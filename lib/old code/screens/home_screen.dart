@@ -1,5 +1,5 @@
 // import 'package:flutter/material.dart';
-// import 'amin_calculator_screen.dart';
+// import 'calculator_page.dart';
 // import 'converter_screen.dart';
 //
 // class HomeScreen extends StatefulWidget {

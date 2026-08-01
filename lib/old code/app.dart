@@ -1,4 +1,4 @@
-// import 'package:digital_amin/screens/home_screen.dart';
+// import 'package:digital_amin/pages/home_screen.dart';
 // import 'package:flutter/material.dart';
 //
 // class AminLandCalculatorApp extends StatelessWidget {
