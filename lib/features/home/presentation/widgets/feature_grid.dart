@@ -1,44 +1,40 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../app/theme/theme.dart';
+import '../../domain/models/home_feature.dart';
 import 'feature_card.dart';
 
 class FeatureGrid extends StatelessWidget {
   const FeatureGrid({
-    super.key,
+    super.key, required this.features,
   });
-
+  final List<HomeFeature> features;
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      crossAxisCount: 2,
+    return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: AppSizes.gridSpacing,
-      mainAxisSpacing: AppSizes.gridSpacing,
-      childAspectRatio: 1.15,
-      children: [
-        FeatureCard(
-          title: 'Calculator',
-          icon: Icons.calculate_rounded,
-          onTap: () {},
-        ),
-        FeatureCard(
-          title: 'Converter',
-          icon: Icons.swap_horiz_rounded,
-          onTap: () {},
-        ),
-        FeatureCard(
-          title: 'Saved Records',
-          icon: Icons.bookmark_rounded,
-          onTap: () {},
-        ),
-        FeatureCard(
-          title: 'Search',
-          icon: Icons.search_rounded,
-          onTap: () {},
-        ),
-      ],
+
+      itemCount: features.length,
+
+      gridDelegate:
+      const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: AppSpacing.lg,
+        crossAxisSpacing: AppSpacing.lg,
+        childAspectRatio: .95,
+      ),
+
+      itemBuilder: (context, index) {
+
+        final feature = features[index];
+
+        return FeatureCard(
+          title: feature.title,
+          icon: feature.icon,
+          onTap: feature.onTap,
+        );
+      },
     );
   }
 }

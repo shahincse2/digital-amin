@@ -23,7 +23,7 @@ abstract final class AppStrings {
 
   static const search = 'Search';
 
-  static const calculator = 'Calculator';
+  static const status = 'Status';
 
   static const converter = 'Converter';
 

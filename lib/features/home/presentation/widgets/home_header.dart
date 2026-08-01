@@ -7,10 +7,12 @@ import '../../../../../shared/shared.dart';
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
     super.key,
-    this.userName = 'Guest',
+    this.userName = 'Guest', required this.savedRecords, required this.appVersion,
   });
 
   final String userName;
+  final int savedRecords;
+  final String appVersion;
 
   @override
   Widget build(BuildContext context) {
@@ -139,25 +141,25 @@ class HomeHeader extends StatelessWidget {
               ),
 
               Row(
-                children: const [
+                children: [
 
                   Expanded(
-                    child: _StatItem(
-                      value: '0',
+                    child: DashboardStatistics(
+                      value: savedRecords.toString(),
                       label: AppStrings.saved,
                     ),
                   ),
 
                   Expanded(
-                    child: _StatItem(
+                    child: DashboardStatistics(
                       value: AppStrings.ready,
-                      label: AppStrings.calculator,
+                      label: AppStrings.status,
                     ),
                   ),
 
                   Expanded(
-                    child: _StatItem(
-                      value: '1.0',
+                    child: DashboardStatistics(
+                      value: appVersion,
                       label: AppStrings.version,
                     ),
                   ),
@@ -185,8 +187,8 @@ class HomeHeader extends StatelessWidget {
   }
 }
 
-class _StatItem extends StatelessWidget {
-  const _StatItem({
+class DashboardStatistics extends StatelessWidget {
+  const DashboardStatistics({
     required this.value,
     required this.label,
   });
