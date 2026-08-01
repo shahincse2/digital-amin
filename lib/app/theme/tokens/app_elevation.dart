@@ -1,6 +1,3 @@
-/// Centralized elevation values.
-///
-/// Never hardcode elevation values.
 abstract final class AppElevation {
   AppElevation._();
 

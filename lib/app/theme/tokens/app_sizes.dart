@@ -78,4 +78,23 @@ abstract final class AppSizes {
   //========================
 
   static const double dividerThickness = 1;
+
+  //========================
+// Feature Cards
+//========================
+
+  static const double featureIconContainer = 56;
+  static const double featureCardMinHeight = 150;
+
+//========================
+// Loading
+//========================
+
+  static const double loadingIndicator = 40;
+
+//========================
+// Grid
+//========================
+
+  static const double gridSpacing = 16;
 }

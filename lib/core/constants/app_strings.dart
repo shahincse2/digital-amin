@@ -11,6 +11,12 @@ abstract final class AppStrings {
 
   static const save = 'Save';
 
+  static const saved = 'Saved';
+  static const ready = 'Ready';
+  static const version = 'Version';
+
+
+
   static const cancel = 'Cancel';
 
   static const delete = 'Delete';
@@ -22,4 +28,17 @@ abstract final class AppStrings {
   static const converter = 'Converter';
 
   static const settings = 'Settings';
+
+  static const savedRecords = 'Saved Records';
+
+  static const recentRecords = 'Recent Records';
+  static const seeAll = 'See All';
+
+  static const logout = 'Logout';
+
+  static const goodMorning = 'Good Morning 👋';
+  static const goodAfternoon = 'Good Afternoon 👋';
+  static const goodEvening = 'Good Evening 👋';
+
+
 }

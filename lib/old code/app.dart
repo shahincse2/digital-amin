@@ -13,7 +13,7 @@
 //         primarySwatch: Colors.blueGrey,
 //         useMaterial3: true,
 //       ),
-//       home: const HomeScreen(),
+//       domain: const HomeScreen(),
 //     );
 //   }
 // }

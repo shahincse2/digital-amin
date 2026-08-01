@@ -21,3 +21,6 @@ export 'tokens/app_border_radius.dart';
 export 'tokens/app_text_styles.dart';
 export 'tokens/app_durations.dart';
 export 'tokens/app_elevation.dart';
+export 'tokens/app_shadows.dart';
+export 'tokens/app_animation.dart';
+export 'tokens/app_opacity.dart';

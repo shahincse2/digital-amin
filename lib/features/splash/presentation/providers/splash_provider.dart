@@ -3,8 +3,9 @@ import 'package:digital_amin/core/providers/providers.dart';
 
 class SplashProvider extends BaseProvider {
 
-  bool _isLoading = true;
+  final bool _isLoading = true;
 
+  @override
   bool get isLoading => _isLoading;
 
   Future<SplashDestination> initialize() async {

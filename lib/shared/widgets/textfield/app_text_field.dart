@@ -5,31 +5,28 @@ class AppTextField extends StatelessWidget {
     super.key,
     this.controller,
     this.focusNode,
-    this.labelText,
     this.hintText,
+    this.labelText,
     this.helperText,
     this.errorText,
     this.prefixIcon,
     this.suffixIcon,
     this.keyboardType,
     this.textInputAction,
-    this.validator,
-    this.onChanged,
-    this.onTap,
-    this.onSubmitted,
     this.obscureText = false,
-    this.readOnly = false,
     this.enabled = true,
-    this.autofocus = false,
     this.maxLines = 1,
-    this.minLines,
+    this.onChanged,
+    this.validator,
+    this.onTap,
+    this.readOnly = false,
   });
 
   final TextEditingController? controller;
   final FocusNode? focusNode;
 
-  final String? labelText;
   final String? hintText;
+  final String? labelText;
   final String? helperText;
   final String? errorText;
 
@@ -39,19 +36,16 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
 
-  final String? Function(String?)? validator;
-
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onSubmitted;
-  final VoidCallback? onTap;
-
   final bool obscureText;
-  final bool readOnly;
   final bool enabled;
-  final bool autofocus;
+  final bool readOnly;
 
   final int maxLines;
-  final int? minLines;
+
+  final ValueChanged<String>? onChanged;
+  final FormFieldValidator<String>? validator;
+
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -61,29 +55,23 @@ class AppTextField extends StatelessWidget {
 
       enabled: enabled,
       readOnly: readOnly,
-      autofocus: autofocus,
 
       obscureText: obscureText,
 
       keyboardType: keyboardType,
       textInputAction: textInputAction,
 
+      maxLines: maxLines,
+
       validator: validator,
-
       onChanged: onChanged,
-      onFieldSubmitted: onSubmitted,
-
       onTap: onTap,
 
-      maxLines: obscureText ? 1 : maxLines,
-      minLines: minLines,
-
       decoration: InputDecoration(
-        labelText: labelText,
         hintText: hintText,
+        labelText: labelText,
         helperText: helperText,
         errorText: errorText,
-
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
       ),

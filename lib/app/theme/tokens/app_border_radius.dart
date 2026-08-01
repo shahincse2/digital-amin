@@ -42,4 +42,16 @@ abstract final class AppBorderRadius {
   BorderRadius.all(
     Radius.circular(AppRadius.full),
   );
+
+  static const BorderRadius card = BorderRadius.all(
+    Radius.circular(AppRadius.card),
+  );
+
+  static const BorderRadius button = BorderRadius.all(
+    Radius.circular(AppRadius.button),
+  );
+
+  static const BorderRadius bottomSheet = BorderRadius.vertical(
+    top: Radius.circular(AppRadius.bottomSheet),
+  );
 }

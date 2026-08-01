@@ -27,4 +27,16 @@ abstract final class AppSpacing {
   static const double iconMd = 20.0;
   static const double iconLg = 24.0;
   static const double iconXl = 32.0;
+
+  //========================
+// Section
+//========================
+
+  static const double sectionGap = 32;
+
+//========================
+// Grid
+//========================
+
+  static const double gridGap = 16;
 }
