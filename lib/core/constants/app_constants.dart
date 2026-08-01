@@ -1,8 +1,6 @@
 abstract final class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Digital Amin';
-
   static const double mobileDesignWidth = 390;
 
   static const double mobileDesignHeight = 844;

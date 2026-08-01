@@ -1,11 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import 'app_radius.dart';
 
-/// Centralized BorderRadius constants.
-///
-/// Never create BorderRadius.circular(...)
-/// directly inside widgets.
 abstract final class AppBorderRadius {
   AppBorderRadius._();
 
@@ -42,8 +38,8 @@ abstract final class AppBorderRadius {
     Radius.circular(AppRadius.xxl),
   );
 
-  static const BorderRadius pill =
+  static const BorderRadius full =
   BorderRadius.all(
-    Radius.circular(AppRadius.pill),
+    Radius.circular(AppRadius.full),
   );
 }

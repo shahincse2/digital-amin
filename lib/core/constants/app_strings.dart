@@ -3,6 +3,12 @@ abstract final class AppStrings {
 
   static const appName = 'Digital Amin';
 
+  static const appTagline = 'Smart Land Measurement';
+
+  static const initializing = 'Initializing...';
+
+  static const copyright = '© 2026 Digital Amin';
+
   static const save = 'Save';
 
   static const cancel = 'Cancel';

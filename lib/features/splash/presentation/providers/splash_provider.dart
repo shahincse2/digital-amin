@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/enums/splash_destination.dart';
 import 'package:digital_amin/core/providers/providers.dart';
 
 class SplashProvider extends BaseProvider {
@@ -6,7 +7,7 @@ class SplashProvider extends BaseProvider {
 
   bool get isLoading => _isLoading;
 
-  Future<void> initialize() async {
+  Future<SplashDestination> initialize() async {
     try {
       setLoading(true);
 
@@ -14,12 +15,27 @@ class SplashProvider extends BaseProvider {
         const Duration(seconds: 2),
       );
 
-      // TODO: Initialize App
+      // TODO:
+      // Load Settings
 
-    } catch (e) {
-      setError(
-        e.toString(),
-      );
+      // TODO:
+      // Initialize Local Database
+
+      // TODO:
+      // Initialize SharedPreferences
+
+      // TODO:
+      // Initialize Supabase
+
+      // TODO:
+      // Check Authentication
+
+      return SplashDestination.home;
+
+    } catch (_) {
+
+      return SplashDestination.maintenance;
+
     } finally {
       setLoading(false);
     }
