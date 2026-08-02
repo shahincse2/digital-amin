@@ -6,6 +6,8 @@ import 'package:digital_amin/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../shared/widgets/navigation/app_bottom_navigation_bar.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({
     super.key,
@@ -38,28 +40,22 @@ class _HomePageState extends State<HomePage> {
       ),
 
       body: SingleChildScrollView(
-        padding: AppInsets.screen,
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-
             HomeHeader(
               userName: provider.userName,
               savedRecords: provider.savedRecords,
               appVersion: provider.appVersion,
             ),
 
-            const SizedBox(
-              height: AppSpacing.xxl,
+            const SizedBox(height: AppSpacing.xxl),
+
+            FeatureGrid(
+              features: provider.features,
             ),
 
-            FeatureGrid(features: provider.features,),
-
-            const SizedBox(
-              height: AppSpacing.xxl,
-            ),
+            const SizedBox(height: AppSpacing.xxl),
 
             const RecentRecordsSection(),
           ],
