@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'app/app.dart';
+import 'digital_amin.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  runApp(
-    const DigitalAminApp(),
-  );
+  runApp(DigitalAmin());
 }
