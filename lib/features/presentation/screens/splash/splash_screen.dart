@@ -38,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen>
     // After initialization, navigate to home (with a short delay for UX)
     if (mounted) {
       Future.delayed(const Duration(milliseconds: 500), () {
-        context.goNamed('home');
+        context.goNamed('main-bottom-nav-bar');
       });
     }
   }

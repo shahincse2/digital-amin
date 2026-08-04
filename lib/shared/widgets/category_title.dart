@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+
+import '../../app/extensions/utils_extension.dart';
 class CategoryTitle extends StatelessWidget {
   const CategoryTitle({
     super.key,
-    required this.theme,
     required this.title,
     this.seeAll,
     this.onTap,
   });
 
-  final ThemeData theme;
   final String title;
   final String? seeAll;
   final VoidCallback? onTap;
@@ -22,7 +22,7 @@ class CategoryTitle extends StatelessWidget {
         children: [
           Text(
             title,
-            style: theme.textTheme.titleSmall?.copyWith(
+            style: context.theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -31,8 +31,8 @@ class CategoryTitle extends StatelessWidget {
               onPressed: onTap,
               child: Text(
                 seeAll!,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.primary,
+                style: context.theme.textTheme.bodySmall?.copyWith(
+                  color: context.theme.colorScheme.primary,
                   fontWeight: FontWeight.w500,
                 ),
               ),

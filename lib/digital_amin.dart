@@ -1,7 +1,9 @@
+import 'package:digital_amin/shared/presentation/providers/main_nav_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'presentation/screens/splash/splash_view_model.dart';
-import 'router/app_router.dart';
+
+import 'app/router/app_router.dart';
+import 'features/presentation/screens/splash/splash_view_model.dart';
 
 class DigitalAmin extends StatefulWidget {
   const DigitalAmin({super.key});
@@ -16,19 +18,14 @@ class _DigitalAminState extends State<DigitalAmin> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => SplashViewModel()),
+        ChangeNotifierProvider(create: (_) => MainNavProvider()),
         // Add other providers here if needed
       ],
       child: MaterialApp.router(
-        title: 'Digital Amin',
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.green,
-            brightness: Brightness.light,
-          ),
-        ),
         routerConfig: appRouter,
         debugShowCheckedModeBanner: false,
+        title: 'Digital Amin',
+
       ),
     );
   }

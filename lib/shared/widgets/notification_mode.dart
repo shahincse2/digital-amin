@@ -14,7 +14,7 @@ class NotificationMode extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       decoration: BoxDecoration(
-        color: AppColors.notificationMode,
+        color: AppColors.notificationModeColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

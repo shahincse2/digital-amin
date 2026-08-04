@@ -47,7 +47,7 @@ class ListCard extends StatelessWidget {
               '${squareValue.toStringAsFixed(2)} শতক',
               style: context.theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary,
+                color: AppColors.primaryColor,
               ),
             ),
           ],

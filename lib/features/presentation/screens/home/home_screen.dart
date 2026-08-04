@@ -1,12 +1,13 @@
+import 'package:digital_amin/app/app_strings.dart';
 import 'package:digital_amin/shared/widgets/category_card_builder.dart';
-import 'package:digital_amin/shared/widgets/list_card.dart';
 import 'package:digital_amin/shared/widgets/list_card_view.dart';
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/category_card.dart';
-import '../../../shared/widgets/notification_mode.dart';
-import '../../../shared/widgets/category_title.dart';
-import '../../widgets/app_bar_widget.dart';
+import '../../../../app/app_icons.dart';
+import '../../../../app/app_scaffold.dart';
+import '../../../../shared/widgets/category_title.dart';
+import '../../../../shared/widgets/notification_mode.dart';
+import '../../../../shared/widgets/app_bar_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,12 +16,16 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SafeArea(
-      child: Scaffold(
+      child: AppScaffold(
         body: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppBarWidget(),
+              AppBarWidget(
+                title: AppStrings.appName,
+                userName: AppStrings.userName,
+                icon: AppIcons.notificationIcon,
+              ),
 
               const SizedBox(height: 16),
 
@@ -33,7 +38,6 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 24),
 
                     CategoryTitle(
-                      theme: Theme.of(context),
                       title: 'দ্রুত প্রকল্প',
                       seeAll: 'সব দেখুন',
                       onTap: () {},
@@ -43,7 +47,6 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 28),
 
                     CategoryTitle(
-                      theme: theme,
                       title: 'সাম্প্রতিক হিসাব',
                       seeAll: 'সব দেখুন',
                       onTap: () {},
@@ -65,4 +68,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
