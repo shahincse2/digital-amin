@@ -42,7 +42,7 @@ class _MainBottomNavBarState
             type: BottomNavigationBarType.fixed,
             backgroundColor: AppColors.primaryColor,
             selectedItemColor: Colors.white,
-            unselectedItemColor: Colors.grey,
+            unselectedItemColor: Colors.white60,
             showUnselectedLabels: true,
             showSelectedLabels: true,
             selectedFontSize: 12,

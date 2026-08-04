@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/app_strings.dart';
 import '../../../../shared/widgets/app_bar_widget.dart';
 import '../../../../shared/widgets/list_tile_card_view.dart';
+import 'models/menu_item.dart';
 
 class MoreScreen extends StatefulWidget {
   const MoreScreen({super.key});
@@ -13,42 +14,35 @@ class MoreScreen extends StatefulWidget {
 }
 
 class _MoreScreenState extends State<MoreScreen> {
-  final List<Map<String, dynamic>> recordsAndHistory = [
-    {
-      "leading": Icons.history,
-      "title": "Measurement History",
-      "onTap": () {},
-    },
-    {
-      "leading": Icons.star_border_outlined,
-      "title": "Wish List",
-      "onTap": () {},
-    },
-    {
-      "leading": Icons.compare_arrows_outlined,
-      "title": "Compare More",
-      "onTap": () {},
-    },
+  final recordsAndHistory = [
+    MenuItem(
+      leading: Icons.history,
+      title: "Measurement History",
+      onTap: () {},
+    ),
+    MenuItem(
+      leading: Icons.star_border_outlined,
+      title: "Wish List",
+      onTap: () {},
+    ),
+    MenuItem(
+      leading: Icons.compare_arrows_outlined,
+      title: "Compare More",
+      onTap: () {},
+    ),
   ];
 
-  final List<Map<String, dynamic>> userAccount = [
-    {
-      "leading": Icons.person,
-      "title": "Profile",
-      "onTap": () {},
-    },
-    {
-      "leading": Icons.settings_outlined,
-      "title": "Settings",
-      "onTap": () {},
-    },
+  final userAccount = [
+    MenuItem(leading: Icons.perm_identity_outlined, title: "Profile", onTap: () {}),
+    MenuItem(leading: Icons.settings_outlined, title: "Settings", onTap: () {}),
   ];
+
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Column(
         children: [
-          AppBarWidget(title: 'Plot Screen'),
+          AppBarWidget(title: 'More Screen'),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -56,16 +50,14 @@ class _MoreScreenState extends State<MoreScreen> {
               crossAxisAlignment: .start,
               children: [
                 CategoryTitle(title: AppStrings.recordsAndHistory),
-
-                const SizedBox(height: 12),
-
-                ListTileCardView(recordsAndHistory: recordsAndHistory,),
+                const SizedBox(height: 4),
+                ListTileCardView(recordsAndHistory: recordsAndHistory),
 
                 const SizedBox(height: 20),
 
                 CategoryTitle(title: 'অ্যাকাউন্ট'),
+                const SizedBox(height: 4),
                 ListTileCardView(recordsAndHistory: userAccount),
-
               ],
             ),
           ),
