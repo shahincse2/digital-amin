@@ -1,4 +1,4 @@
-import 'package:digital_amin/features/presentation/screens/calculator/calculator_screen.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/screens/calculator_screen.dart';
 import 'package:digital_amin/features/presentation/screens/plot/plot_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

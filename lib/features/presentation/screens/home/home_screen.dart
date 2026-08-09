@@ -1,6 +1,7 @@
 import 'package:digital_amin/app/app_strings.dart';
 import 'package:digital_amin/shared/widgets/category_card_builder.dart';
 import 'package:digital_amin/shared/widgets/list_card_view.dart';
+import 'package:digital_amin/shared/widgets/models/notification_item.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../app/app_icons.dart';
@@ -33,7 +34,14 @@ class HomeScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   children: [
-                    NotificationMode(theme: theme),
+                    NotificationCard(
+                      notification: NotificationItem(
+                        icon: Icons.cloud_off_outlined,
+                        mode: 'Offline Mode',
+                        title: "Coming Soon",
+                        isOnline: false,
+                      ),
+                    ),
 
                     const SizedBox(height: 24),
 
