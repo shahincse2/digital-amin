@@ -1,32 +1,170 @@
 import 'package:flutter/material.dart';
 
+import '../models/measurement_input.dart';
+import '../models/measurement_method.dart';
 import 'add_more_field_and_delete_button.dart';
 
-class MeasurementInputFieldWithButton extends StatelessWidget {
+class MeasurementInputFieldWithButton
+    extends StatelessWidget {
   const MeasurementInputFieldWithButton({
     super.key,
     required this.isAddButton,
     required this.onPressed,
-    required this.measurementLabel,
-    required this.controller,
-    this.hintText,
-    this.onChanged,
+    required this.measurementMethod,
+    required this.input,
   });
 
   final bool isAddButton;
   final VoidCallback onPressed;
-  final String measurementLabel;
-  final TextEditingController controller;
-  final String? hintText;
-  final ValueChanged<String>? onChanged;
+
+  final MeasurementMethod measurementMethod;
+  final MeasurementInput input;
+
+  InputDecoration _decoration(
+      String hint,
+      ) {
+    return InputDecoration(
+      hintText: hint,
+      isDense: true,
+    );
+  }
+
+  Widget _field({
+    required TextEditingController controller,
+    required String hint,
+    double width = 70,
+  }) {
+    return SizedBox(
+      width: width,
+      child: TextFormField(
+        controller: controller,
+        keyboardType:
+        const TextInputType.numberWithOptions(
+          decimal: true,
+        ),
+        decoration: _decoration(hint),
+      ),
+    );
+  }
+
+  Widget _unitText(
+      String text,
+      ) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: 5,
+        right: 8,
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  // =========================================
+  // Input Fields
+  // =========================================
+
+  List<Widget> _buildFields() {
+    switch (measurementMethod) {
+    // =====================================
+    // Feet
+    // =====================================
+
+      case MeasurementMethod.feet:
+        return [
+          _field(
+            controller:
+            input.primaryController,
+            hint: '৬৮',
+          ),
+          _unitText('ফুট'),
+          _field(
+            controller:
+            input.secondaryController,
+            hint: '৩',
+          ),
+          _unitText('ইঞ্চি'),
+        ];
+
+    // =====================================
+    // Guniya
+    // =====================================
+
+      case MeasurementMethod.guniya:
+        return [
+          _field(
+            controller:
+            input.primaryController,
+            hint: '৬.৮',
+            width: 90,
+          ),
+          _unitText('গুনিয়া'),
+        ];
+
+    // =====================================
+    // Nol
+    // =====================================
+
+      case MeasurementMethod.nol:
+        return [
+          _field(
+            controller:
+            input.primaryController,
+            hint: '১',
+          ),
+          _unitText('নল'),
+          _field(
+            controller:
+            input.secondaryController,
+            hint: '৩',
+          ),
+          _unitText('হাত'),
+          _field(
+            controller:
+            input.inchController,
+            hint: '৬',
+          ),
+          _unitText('ইঞ্চি'),
+        ];
+    }
+  }
+
+  // =========================================
+  // Label
+  // =========================================
+
+  String _label() {
+    switch (measurementMethod) {
+      case MeasurementMethod.feet:
+        return 'ফুট/ফিট এর মাপ';
+
+      case MeasurementMethod.guniya:
+        return 'গুনিয়া স্কেলের মাপ';
+
+      case MeasurementMethod.nol:
+        return 'নলের মাপ';
+    }
+  }
+
+  // =========================================
+  // Build
+  // =========================================
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+      BuildContext context,
+      ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+      CrossAxisAlignment.start,
       children: [
         Text(
-          measurementLabel,
+          _label(),
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
@@ -37,22 +175,21 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
         const SizedBox(height: 6),
 
         Row(
+          crossAxisAlignment:
+          CrossAxisAlignment.center,
           children: [
             Expanded(
-              child: TextFormField(
-                controller: controller,
-                keyboardType:
-                const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                onChanged: onChanged,
-                decoration: InputDecoration(
-                  hintText: hintText,
+              child: SingleChildScrollView(
+                scrollDirection:
+                Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: _buildFields(),
                 ),
               ),
             ),
 
-            const SizedBox(width: 12),
+            const SizedBox(width: 8),
 
             AddMoreFieldAndDeleteButton(
               onPressed: onPressed,

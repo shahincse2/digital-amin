@@ -14,18 +14,15 @@ class ResultMeasurementCard extends StatelessWidget {
   });
 
   final String title;
-  final List<MeasurementInput> inputs;
+  final List inputs;
   final MeasurementMethod measurementMethod;
-
-  double _getValue(MeasurementInput input) {
-    return double.tryParse(
-      input.value.trim(),
-    ) ??
-        0;
-  }
 
   @override
   Widget build(BuildContext context) {
+    final validInputs = inputs
+        .where((input) => !input.isEmpty)
+        .toList();
+
     return Card(
       elevation: 1,
       margin: EdgeInsets.zero,
@@ -57,18 +54,66 @@ class ResultMeasurementCard extends StatelessWidget {
             const Divider(height: 12),
 
             ...List.generate(
-              inputs.length,
+              validInputs.length,
                   (index) {
-                final value = _getValue(
-                  inputs[index],
+                final input = validInputs[index];
+
+                final feet = input.toFeet(
+                  measurementMethod,
                 );
 
-                final converted =
-                MeasurementFormatter
-                    .inputToFeetAndInch(
-                  value: value,
-                  method: measurementMethod,
-                );
+                // =====================================
+                // Guniya
+                // =====================================
+
+                if (measurementMethod ==
+                    MeasurementMethod.guniya) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${index + 1}. '
+                                '${input.primaryValue} লিঙ্ক',
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.blackColor,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(width: 8),
+
+                        const Icon(
+                          Icons.arrow_forward,
+                          size: 17,
+                          color: Colors.black45,
+                        ),
+
+                        const SizedBox(width: 8),
+
+                        Text(
+                          MeasurementFormatter.feetAndInch(
+                            feet,
+                          ),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: AppColors.primaryColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                // =====================================
+                // Feet / Nol
+                // =====================================
 
                 return Padding(
                   padding: const EdgeInsets.symmetric(
@@ -79,8 +124,7 @@ class ResultMeasurementCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '${index + 1}. '
-                              '${MeasurementFormatter.formatNumber(value)} '
-                              '${measurementMethod.shortLabel}',
+                              '${_inputText(input)}',
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -100,7 +144,9 @@ class ResultMeasurementCard extends StatelessWidget {
                       const SizedBox(width: 8),
 
                       Text(
-                        converted,
+                        MeasurementFormatter.feetAndInch(
+                          feet,
+                        ),
                         style: const TextStyle(
                           fontSize: 14,
                           color: AppColors.primaryColor,
@@ -116,5 +162,27 @@ class ResultMeasurementCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  // =========================================
+  // Input Text
+  // =========================================
+
+  String _inputText(
+      MeasurementInput input,
+      ) {
+    switch (measurementMethod) {
+      case MeasurementMethod.feet:
+        return '${input.primaryValue} ফুট '
+            '${input.secondaryValue} ইঞ্চি';
+
+      case MeasurementMethod.guniya:
+        return '${input.primaryValue} লিঙ্ক';
+
+      case MeasurementMethod.nol:
+        return '${input.primaryValue} নল '
+            '${input.secondaryValue} হাত '
+            '${input.inchValue} ইঞ্চি';
+    }
   }
 }

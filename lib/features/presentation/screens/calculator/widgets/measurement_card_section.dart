@@ -9,7 +9,7 @@ class MeasurementCardSection extends StatefulWidget {
   const MeasurementCardSection({
     super.key,
     required this.measurementMethod,
-    this.onInputsChanged,
+    required this.onInputsChanged,
   });
 
   final MeasurementMethod measurementMethod;
@@ -17,10 +17,10 @@ class MeasurementCardSection extends StatefulWidget {
   final void Function(
       List<MeasurementInput> lengthInputs,
       List<MeasurementInput> widthInputs,
-      )? onInputsChanged;
+      ) onInputsChanged;
 
   @override
-  State<MeasurementCardSection> createState() =>
+  MeasurementCardSectionState createState() =>
       MeasurementCardSectionState();
 }
 
@@ -34,55 +34,26 @@ class MeasurementCardSectionState
     MeasurementInput(),
   ];
 
+  // =========================================================
+  // Init
+  // =========================================================
+
   @override
   void initState() {
     super.initState();
 
+    _addListeners();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
       _notifyInputsChanged();
     });
   }
 
-  // =========================
-  // Notify Parent
-  // =========================
-
-  void _notifyInputsChanged() {
-    widget.onInputsChanged?.call(
-      lengthInputs,
-      widthInputs,
-    );
-  }
-
-  // =========================
-  // Reset Inputs
-  // =========================
-
-  void resetInputs() {
-    for (final input in lengthInputs) {
-      input.dispose();
-    }
-
-    for (final input in widthInputs) {
-      input.dispose();
-    }
-
-    setState(() {
-      lengthInputs
-        ..clear()
-        ..add(MeasurementInput());
-
-      widthInputs
-        ..clear()
-        ..add(MeasurementInput());
-    });
-
-    _notifyInputsChanged();
-  }
-
-  // =========================
-  // Measurement Method Change
-  // =========================
+  // =========================================================
+  // Method Change
+  // =========================================================
 
   @override
   void didUpdateWidget(
@@ -92,83 +63,249 @@ class MeasurementCardSectionState
 
     if (oldWidget.measurementMethod !=
         widget.measurementMethod) {
-      resetInputs();
+      _resetInputsForMethodChange();
     }
   }
 
-  // =========================
+  // =========================================================
+  // Add Listeners
+  // =========================================================
+
+  void _addListeners() {
+    for (final input in lengthInputs) {
+      _addInputListeners(input);
+    }
+
+    for (final input in widthInputs) {
+      _addInputListeners(input);
+    }
+  }
+
+  void _addInputListeners(
+      MeasurementInput input,
+      ) {
+    input.primaryController.addListener(
+      _notifyInputsChanged,
+    );
+
+    input.secondaryController.addListener(
+      _notifyInputsChanged,
+    );
+
+    input.inchController.addListener(
+      _notifyInputsChanged,
+    );
+  }
+
+  // =========================================================
+  // Remove Listeners
+  // =========================================================
+
+  void _removeInputListeners(
+      MeasurementInput input,
+      ) {
+    input.primaryController.removeListener(
+      _notifyInputsChanged,
+    );
+
+    input.secondaryController.removeListener(
+      _notifyInputsChanged,
+    );
+
+    input.inchController.removeListener(
+      _notifyInputsChanged,
+    );
+  }
+
+  // =========================================================
+  // Notify Parent
+  // =========================================================
+
+  void _notifyInputsChanged() {
+    widget.onInputsChanged(
+      lengthInputs,
+      widthInputs,
+    );
+  }
+
+  // =========================================================
+  // Reset
+  // =========================================================
+
+  void resetInputs() {
+    _clearInputs();
+
+    _notifyInputsChanged();
+  }
+
+  // =========================================================
+  // Reset When Measurement Method Changes
+  // =========================================================
+
+  void _resetInputsForMethodChange() {
+    _clearInputs();
+
+    _notifyInputsChanged();
+  }
+
+  // =========================================================
+  // Clear All Inputs
+  // =========================================================
+
+  void _clearInputs() {
+    for (final input in lengthInputs) {
+      _removeInputListeners(input);
+      input.dispose();
+    }
+
+    for (final input in widthInputs) {
+      _removeInputListeners(input);
+      input.dispose();
+    }
+
+    setState(() {
+      lengthInputs
+        ..clear()
+        ..add(
+          MeasurementInput(),
+        );
+
+      widthInputs
+        ..clear()
+        ..add(
+          MeasurementInput(),
+        );
+    });
+
+    _addListeners();
+  }
+
+  // =========================================================
   // Length
-  // =========================
+  // =========================================================
 
   void _addLengthInput() {
+    final input = MeasurementInput();
+
+    _addInputListeners(input);
+
     setState(() {
-      lengthInputs.add(
-        MeasurementInput(),
-      );
+      lengthInputs.add(input);
     });
 
     _notifyInputsChanged();
   }
 
-  void _removeLengthInput(int index) {
+  void _removeLengthInput(
+      int index,
+      ) {
     if (lengthInputs.length <= 1) {
       return;
     }
 
-    final input = lengthInputs[index];
+    final input = lengthInputs.removeAt(index);
 
-    setState(() {
-      lengthInputs.removeAt(index);
-    });
-
+    _removeInputListeners(input);
     input.dispose();
 
+    setState(() {});
+
     _notifyInputsChanged();
   }
 
-  // =========================
+  // =========================================================
   // Width
-  // =========================
+  // =========================================================
 
   void _addWidthInput() {
+    final input = MeasurementInput();
+
+    _addInputListeners(input);
+
     setState(() {
-      widthInputs.add(
-        MeasurementInput(),
-      );
+      widthInputs.add(input);
     });
 
     _notifyInputsChanged();
   }
 
-  void _removeWidthInput(int index) {
+  void _removeWidthInput(
+      int index,
+      ) {
     if (widthInputs.length <= 1) {
       return;
     }
 
-    final input = widthInputs[index];
+    final input = widthInputs.removeAt(index);
 
-    setState(() {
-      widthInputs.removeAt(index);
-    });
-
+    _removeInputListeners(input);
     input.dispose();
+
+    setState(() {});
 
     _notifyInputsChanged();
   }
 
-  // =========================
+  // =========================================================
+  // Build Input
+  // =========================================================
+
+  Widget _buildInput({
+    required MeasurementInput input,
+    required int index,
+    required bool isLength,
+  }) {
+    final inputs = isLength
+        ? lengthInputs
+        : widthInputs;
+
+    final isLast =
+        index == inputs.length - 1;
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: isLast ? 0 : 12,
+      ),
+      child: MeasurementInputFieldWithButton(
+        measurementMethod:
+        widget.measurementMethod,
+        input: input,
+        isAddButton: isLast,
+        onPressed: () {
+          if (isLength) {
+            if (isLast) {
+              _addLengthInput();
+            } else {
+              _removeLengthInput(index);
+            }
+          } else {
+            if (isLast) {
+              _addWidthInput();
+            } else {
+              _removeWidthInput(index);
+            }
+          }
+        },
+      ),
+    );
+  }
+
+  // =========================================================
   // Build
-  // =========================
+  // =========================================================
 
   @override
-  Widget build(BuildContext context) {
-    final method = widget.measurementMethod;
+  Widget build(
+      BuildContext context,
+      ) {
+    final method =
+        widget.measurementMethod;
 
     return Column(
       children: [
-        // =========================
-        // দৈর্ঘ্য
-        // =========================
+        // ===================================================
+        // Length
+        // ===================================================
 
         CalculatorInputFieldCard(
           lengthTitle:
@@ -176,31 +313,10 @@ class MeasurementCardSectionState
           items: List.generate(
             lengthInputs.length,
                 (index) {
-              final isLast =
-                  index == lengthInputs.length - 1;
-
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: isLast ? 0 : 12,
-                ),
-                child:
-                MeasurementInputFieldWithButton(
-                  measurementLabel:
-                  method.inputLabel,
-                  hintText:
-                  method.hintText,
-                  isAddButton:
-                  isLast,
-                  controller:
-                  lengthInputs[index].controller,
-                  onPressed: () {
-                    if (isLast) {
-                      _addLengthInput();
-                    } else {
-                      _removeLengthInput(index);
-                    }
-                  },
-                ),
+              return _buildInput(
+                input: lengthInputs[index],
+                index: index,
+                isLength: true,
               );
             },
           ),
@@ -208,9 +324,9 @@ class MeasurementCardSectionState
 
         const SizedBox(height: 16),
 
-        // =========================
-        // প্রস্থ
-        // =========================
+        // ===================================================
+        // Width
+        // ===================================================
 
         CalculatorInputFieldCard(
           lengthTitle:
@@ -218,31 +334,10 @@ class MeasurementCardSectionState
           items: List.generate(
             widthInputs.length,
                 (index) {
-              final isLast =
-                  index == widthInputs.length - 1;
-
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: isLast ? 0 : 12,
-                ),
-                child:
-                MeasurementInputFieldWithButton(
-                  measurementLabel:
-                  method.inputLabel,
-                  hintText:
-                  method.hintText,
-                  isAddButton:
-                  isLast,
-                  controller:
-                  widthInputs[index].controller,
-                  onPressed: () {
-                    if (isLast) {
-                      _addWidthInput();
-                    } else {
-                      _removeWidthInput(index);
-                    }
-                  },
-                ),
+              return _buildInput(
+                input: widthInputs[index],
+                index: index,
+                isLength: false,
               );
             },
           ),
@@ -251,17 +346,19 @@ class MeasurementCardSectionState
     );
   }
 
-  // =========================
+  // =========================================================
   // Dispose
-  // =========================
+  // =========================================================
 
   @override
   void dispose() {
     for (final input in lengthInputs) {
+      _removeInputListeners(input);
       input.dispose();
     }
 
     for (final input in widthInputs) {
+      _removeInputListeners(input);
       input.dispose();
     }
 

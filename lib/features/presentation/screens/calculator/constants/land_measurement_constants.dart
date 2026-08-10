@@ -1,48 +1,44 @@
 class LandMeasurementConstants {
-  LandMeasurementConstants._();
+  const LandMeasurementConstants._();
 
-  // 1 হাত = 18 inch
-  static const double inchPerHand = 18;
+  // =========================================
+  // Guniya
+  // =========================================
 
-  // 1 foot = 12 inch
-  static const double inchPerFoot = 12;
+  /// ১ গুনিয়া = ১০ ফুট
+  ///
+  /// উদাহরণ:
+  /// ৬.৮ গুনিয়া = ৬৮ ফুট
+  /// ৩.২ গুনিয়া = ৩২ ফুট
+  static const double feetPerGuniya = 10.0;
 
-  // 1 হাত = 1.5 feet
-  static const double feetPerHand =
-      inchPerHand / inchPerFoot;
+  // =========================================
+  // Nol
+  // =========================================
 
-  // 4 হাত = 1 নল
-  static const double handsPerNol = 4;
+  /// ১ হাত = ১৮ ইঞ্চি = ১.৫ ফুট
+  static const double feetPerHat = 1.5;
 
-  // 1 নল = 6 feet
+  /// ৪ হাত = ১ নল
+  static const double hatPerNol = 4.0;
+
+  /// ১ নল = ৬ ফুট
   static const double feetPerNol =
-      handsPerNol * feetPerHand;
+      hatPerNol * feetPerHat;
 
-  // 1 Guniya = 10 feet
-  static const double feetPerGuniya = 10;
+  // =========================================
+  // Land Units
+  // =========================================
 
-  // 20 Nol × 20 Nol = 1 Bigha
-  static const double nolPerBigha = 20;
-
-  // 1 Bigha = 20 Katha
-  static const double kathaPerBigha = 20;
-
-  // 1 Bigha = 33 Shotok
-  static const double shotokPerBigha = 33;
-
-  // 20 × 6 = 120 feet
-  // 120 × 120 = 14,400 sq ft
+  /// ২০ × ২০ নল = ১ বিঘা
   static const double squareFeetPerBigha =
-      (nolPerBigha * feetPerNol) *
-          (nolPerBigha * feetPerNol);
+      feetPerNol * 20 * feetPerNol * 20;
 
-  // 14,400 / 20 = 720 sq ft
+  /// ১ বিঘা = ২০ কাঠা
   static const double squareFeetPerKatha =
-      squareFeetPerBigha /
-          kathaPerBigha;
+      squareFeetPerBigha / 20;
 
-  // 14,400 / 33 ≈ 436.36 sq ft
+  /// ১ বিঘা = ৩৩ শতক
   static const double squareFeetPerShotok =
-      squareFeetPerBigha /
-          shotokPerBigha;
+      squareFeetPerBigha / 33;
 }

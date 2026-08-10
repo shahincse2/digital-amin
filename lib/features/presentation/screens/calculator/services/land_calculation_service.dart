@@ -6,143 +6,220 @@ import '../models/measurement_method.dart';
 class LandCalculationService {
   const LandCalculationService();
 
+  // =========================================
+  // Calculate
+  // =========================================
+
   CalculationResult calculate({
     required MeasurementMethod method,
     required List<MeasurementInput> lengthInputs,
     required List<MeasurementInput> widthInputs,
   }) {
-    final squareFeet = _calculateSquareFeet(
+    if (lengthInputs.isEmpty ||
+        widthInputs.isEmpty) {
+      throw ArgumentError(
+        'দৈর্ঘ্য এবং প্রস্থের মাপ দিন।',
+      );
+    }
+
+    final lengthInFeet =
+    _calculateAverageInFeet(
+      inputs: lengthInputs,
       method: method,
-      lengthInputs: lengthInputs,
-      widthInputs: widthInputs,
+      fieldName: 'দৈর্ঘ্য',
     );
+
+    final widthInFeet =
+    _calculateAverageInFeet(
+      inputs: widthInputs,
+      method: method,
+      fieldName: 'প্রস্থ',
+    );
+
+    final squareFeet =
+        lengthInFeet * widthInFeet;
 
     return CalculationResult(
       squareFeet: squareFeet,
       bigha: squareFeet /
-          LandMeasurementConstants.squareFeetPerBigha,
+          LandMeasurementConstants
+              .squareFeetPerBigha,
       katha: squareFeet /
-          LandMeasurementConstants.squareFeetPerKatha,
+          LandMeasurementConstants
+              .squareFeetPerKatha,
       shotok: squareFeet /
-          LandMeasurementConstants.squareFeetPerShotok,
+          LandMeasurementConstants
+              .squareFeetPerShotok,
     );
   }
 
-  // =========================
-  // Calculate Square Feet
-  // =========================
-
-  double _calculateSquareFeet({
-    required MeasurementMethod method,
-    required List<MeasurementInput> lengthInputs,
-    required List<MeasurementInput> widthInputs,
-  }) {
-    // -------------------------
-    // দৈর্ঘ্যের Average
-    // -------------------------
-
-    final lengthAverage = _calculateAverage(
-      inputs: lengthInputs,
-      fieldName: 'দৈর্ঘ্য',
-    );
-
-    // -------------------------
-    // প্রস্থের Average
-    // -------------------------
-
-    final widthAverage = _calculateAverage(
-      inputs: widthInputs,
-      fieldName: 'প্রস্থ',
-    );
-
-    // -------------------------
-    // Feet এ Convert
-    // -------------------------
-
-    final lengthInFeet = _convertToFeet(
-      lengthAverage,
-      method,
-    );
-
-    final widthInFeet = _convertToFeet(
-      widthAverage,
-      method,
-    );
-
-    // -------------------------
-    // Area
-    // -------------------------
-
-    return lengthInFeet * widthInFeet;
-  }
-
-  // =========================
+  // =========================================
   // Average
-  // =========================
+  // =========================================
 
-  double _calculateAverage({
+  double _calculateAverageInFeet({
     required List<MeasurementInput> inputs,
+    required MeasurementMethod method,
     required String fieldName,
   }) {
-    if (inputs.isEmpty) {
-      throw FormatException(
-        '$fieldName এর মাপ দিন।',
-      );
-    }
-
-    double total = 0;
+    double totalFeet = 0;
 
     for (int i = 0; i < inputs.length; i++) {
-      total += _parseInput(
-        inputs[i],
-        fieldName,
-        i,
+      totalFeet += _convertInputToFeet(
+        input: inputs[i],
+        method: method,
+        fieldName: fieldName,
+        index: i,
       );
     }
 
-    return total / inputs.length;
+    return totalFeet / inputs.length;
   }
 
-  // =========================
-  // Convert to Feet
-  // =========================
+  // =========================================
+  // Convert To Feet
+  // =========================================
 
-  double _convertToFeet(
-      double value,
-      MeasurementMethod method,
-      ) {
+  double _convertInputToFeet({
+    required MeasurementInput input,
+    required MeasurementMethod method,
+    required String fieldName,
+    required int index,
+  }) {
     switch (method) {
+    // =======================================
+    // Feet
+    // =======================================
+
       case MeasurementMethod.feet:
-        return value;
+        final feet = _parse(
+          input.primaryController.text,
+          fieldName,
+          index,
+        );
+
+        final inchText =
+        input.secondaryController.text
+            .trim();
+
+        final inches =
+        inchText.isEmpty
+            ? 0
+            : _parse(
+          inchText,
+          '$fieldName-এর ইঞ্চি',
+          index,
+        );
+
+        if (inches >= 12) {
+          throw FormatException(
+            '$fieldName ${index + 1} নম্বর ঘরের ইঞ্চি ১২-এর কম হতে হবে।',
+          );
+        }
+
+        return feet + (inches / 12);
+
+    // =======================================
+    // Guniya
+    // =======================================
 
       case MeasurementMethod.guniya:
-        return value *
+        final guniya = _parse(
+          input.primaryController.text,
+          fieldName,
+          index,
+        );
+
+        return guniya *
             LandMeasurementConstants.feetPerGuniya;
 
+    // =======================================
+    // Nol
+    // =======================================
+
       case MeasurementMethod.nol:
-        return value *
-            LandMeasurementConstants.feetPerNol;
+        final nol = _parse(
+          input.primaryController.text,
+          fieldName,
+          index,
+        );
+
+        final hatText =
+        input.secondaryController.text
+            .trim();
+
+        final inchText =
+        input.inchController.text
+            .trim();
+
+        final hat =
+        hatText.isEmpty
+            ? 0
+            : _parse(
+          hatText,
+          '$fieldName-এর হাত',
+          index,
+        );
+
+        final inches =
+        inchText.isEmpty
+            ? 0
+            : _parse(
+          inchText,
+          '$fieldName-এর ইঞ্চি',
+          index,
+        );
+
+        if (hat >= 4) {
+          throw FormatException(
+            '$fieldName ${index + 1} নম্বর ঘরের হাত ৪-এর কম হতে হবে।',
+          );
+        }
+
+        if (inches >= 18) {
+          throw FormatException(
+            '$fieldName ${index + 1} নম্বর ঘরের ইঞ্চি ১৮-এর কম হতে হবে।',
+          );
+        }
+
+        final nolInFeet =
+            nol *
+                LandMeasurementConstants
+                    .feetPerNol;
+
+        final hatInFeet =
+            hat *
+                LandMeasurementConstants
+                    .feetPerHat;
+
+        final inchInFeet =
+            inches / 12;
+
+        return nolInFeet +
+            hatInFeet +
+            inchInFeet;
     }
   }
 
-  // =========================
-  // Parse Input
-  // =========================
+  // =========================================
+  // Parse
+  // =========================================
 
-  double _parseInput(
-      MeasurementInput input,
+  double _parse(
+      String value,
       String fieldName,
       int index,
       ) {
-    final value = input.value.trim();
+    final text = value.trim();
 
-    if (value.isEmpty) {
+    if (text.isEmpty) {
       throw FormatException(
         '$fieldName ${index + 1} নম্বর ঘরটি খালি।',
       );
     }
 
-    final number = double.tryParse(value);
+    final number =
+    double.tryParse(text);
 
     if (number == null) {
       throw FormatException(
@@ -150,9 +227,9 @@ class LandCalculationService {
       );
     }
 
-    if (number <= 0) {
+    if (number < 0) {
       throw FormatException(
-        '$fieldName ${index + 1} নম্বর ঘরে ০-এর বেশি সংখ্যা দিন।',
+        '$fieldName ${index + 1} নম্বর ঘরে ঋণাত্মক সংখ্যা দেওয়া যাবে না।',
       );
     }
 
