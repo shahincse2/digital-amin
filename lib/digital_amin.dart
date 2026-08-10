@@ -1,8 +1,8 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/shared/presentation/providers/main_nav_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'app/app_theme.dart';
 import 'app/router/app_router.dart';
 import 'features/presentation/screens/splash/splash_view_model.dart';
 
@@ -26,10 +26,9 @@ class _DigitalAminState extends State<DigitalAmin> {
         routerConfig: appRouter,
         debugShowCheckedModeBanner: false,
         title: 'Digital Amin',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
-          useMaterial3: true,
-        ),
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: ThemeMode.light,
       ),
     );
   }
