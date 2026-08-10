@@ -19,12 +19,44 @@ class AppTheme {
     );
   }
 
+  // static FilledButtonThemeData get _filledButtonLightTheme {
+  //   return FilledButtonThemeData(
+  //     style: FilledButton.styleFrom(
+  //       backgroundColor: AppColors.primaryColor,
+  //       foregroundColor: Colors.white,
+  //       shape: const StadiumBorder(),
+  //     ),
+  //   );
+  // }
+
   static FilledButtonThemeData get _filledButtonLightTheme {
     return FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.primaryColor,
         foregroundColor: Colors.white,
         shape: const StadiumBorder(),
+        minimumSize: const Size(
+          double.infinity,
+          52,
+        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 14,
+        ),
+        textStyle: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+        elevation: 0,
+        disabledBackgroundColor:
+        AppColors.primaryColor.withValues(
+          alpha: 0.4,
+        ),
+        disabledForegroundColor:
+        Colors.white70,
+        overlayColor: Colors.white.withValues(
+          alpha: 0.10,
+        ),
       ),
     );
   }

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 class MeasurementInput {
   MeasurementInput({
     String value = '',
-  }) : controller = TextEditingController(text: value);
+  }) : controller = TextEditingController(
+    text: value,
+  );
 
   final TextEditingController controller;
 

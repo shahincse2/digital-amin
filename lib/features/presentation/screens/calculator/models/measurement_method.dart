@@ -2,8 +2,6 @@ enum MeasurementMethod {
   feet,
   guniya,
   nol,
-  scale,
-  kathi,
 }
 
 extension MeasurementMethodExtension on MeasurementMethod {
@@ -17,12 +15,6 @@ extension MeasurementMethodExtension on MeasurementMethod {
 
       case MeasurementMethod.nol:
         return 'Nol (4 Nol)';
-
-      case MeasurementMethod.scale:
-        return 'Scale';
-
-      case MeasurementMethod.kathi:
-        return 'Kathi (4 Kathi)';
     }
   }
 
@@ -36,12 +28,6 @@ extension MeasurementMethodExtension on MeasurementMethod {
 
       case MeasurementMethod.nol:
         return 'Nol';
-
-      case MeasurementMethod.scale:
-        return 'Scale';
-
-      case MeasurementMethod.kathi:
-        return 'Kathi';
     }
   }
 
@@ -55,12 +41,6 @@ extension MeasurementMethodExtension on MeasurementMethod {
 
       case MeasurementMethod.nol:
         return 'নল এর মাপ';
-
-      case MeasurementMethod.scale:
-        return 'স্কেল এর মাপ';
-
-      case MeasurementMethod.kathi:
-        return 'কাঠি এর মাপ';
     }
   }
 
@@ -70,16 +50,10 @@ extension MeasurementMethodExtension on MeasurementMethod {
         return 'উদাহরণঃ ৬২';
 
       case MeasurementMethod.guniya:
-        return 'উদাহরণঃ ১০';
+        return 'উদাহরণঃ ৩.২';
 
       case MeasurementMethod.nol:
-        return 'উদাহরণঃ ২';
-
-      case MeasurementMethod.scale:
-        return 'উদাহরণঃ ৫';
-
-      case MeasurementMethod.kathi:
-        return 'উদাহরণঃ ৪';
+        return 'উদাহরণঃ ১০';
     }
   }
 }
