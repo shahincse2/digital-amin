@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../app/app_scaffold.dart';
 import '../../../../app/app_colors.dart';
-import '../../../features/presentation/screens/converter/converter_screen.dart';
+import '../../../features/presentation/screens/converter/screens/unit_converter_screen.dart';
 import '../../../features/presentation/screens/home/home_screen.dart';
 import '../../../features/presentation/screens/more/more_screen.dart';
 import '../providers/main_nav_providers.dart';
@@ -26,7 +26,7 @@ class _MainBottomNavBarState
     HomeScreen(),
     CalculatorScreen(),
     PlotScreen(),
-    ConverterScreen(),
+    UnitConverterScreen(),
     MoreScreen(),
   ];
 

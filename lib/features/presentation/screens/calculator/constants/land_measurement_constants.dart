@@ -6,10 +6,6 @@ class LandMeasurementConstants {
   // =========================================
 
   /// ১ গুনিয়া = ১০ ফুট
-  ///
-  /// উদাহরণ:
-  /// ৬.৮ গুনিয়া = ৬৮ ফুট
-  /// ৩.২ গুনিয়া = ৩২ ফুট
   static const double feetPerGuniya = 10.0;
 
   // =========================================
@@ -38,7 +34,7 @@ class LandMeasurementConstants {
   static const double squareFeetPerKatha =
       squareFeetPerBigha / 20;
 
-  /// ১ বিঘা = ৩৩ শতক
+  /// ১ শতক = ৪৩৫.৬ বর্গফুট
   static const double squareFeetPerShotok =
-      squareFeetPerBigha / 33;
+  435.6;
 }

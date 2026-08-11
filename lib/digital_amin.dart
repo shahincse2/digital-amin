@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'app/app_theme.dart';
 import 'app/router/app_router.dart';
+import 'features/presentation/screens/converter/providers/unit_converter_provider.dart';
 import 'features/presentation/screens/splash/splash_view_model.dart';
 
 class DigitalAmin extends StatefulWidget {
@@ -20,6 +21,7 @@ class _DigitalAminState extends State<DigitalAmin> {
       providers: [
         ChangeNotifierProvider(create: (_) => SplashViewModel()),
         ChangeNotifierProvider(create: (_) => MainNavProvider()),
+        ChangeNotifierProvider(create: (_) => UnitConverterProvider())
         // Add other providers here if needed
       ],
       child: MaterialApp.router(
