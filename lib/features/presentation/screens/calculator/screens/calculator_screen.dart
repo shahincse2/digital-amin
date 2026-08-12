@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../app/app_colors.dart';
 import '../../../../../shared/widgets/app_bar_widget.dart';
 import '../../../../../shared/widgets/category_title.dart';
 import '../../../../../shared/widgets/models/notification_item.dart';
 import '../../../../../shared/widgets/notification_mode.dart';
+import '../../history/domain/entities/measurement_history.dart';
+import '../../history/presentation/providers/measurement_history_provider.dart';
 import '../models/calculation_result.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
@@ -14,31 +17,25 @@ import '../widgets/calculation_result_bottom_sheet.dart';
 import '../widgets/measurement_card_section.dart';
 
 class CalculatorScreen extends StatefulWidget {
-  const CalculatorScreen({
-    super.key,
-  });
+  const CalculatorScreen({super.key});
 
   @override
-  State<CalculatorScreen> createState() =>
-      _CalculatorScreenState();
+  State<CalculatorScreen> createState() => _CalculatorScreenState();
 }
 
-class _CalculatorScreenState
-    extends State<CalculatorScreen> {
+class _CalculatorScreenState extends State<CalculatorScreen> {
   // =========================
   // Selected Method
   // =========================
 
-  MeasurementMethod selectedMethod =
-      MeasurementMethod.feet;
+  MeasurementMethod selectedMethod = MeasurementMethod.feet;
 
   // =========================
   // Measurement Card Key
   // =========================
 
-  final GlobalKey<MeasurementCardSectionState>
-  _measurementCardKey =
-  GlobalKey<MeasurementCardSectionState>();
+  final GlobalKey<MeasurementCardSectionState> _measurementCardKey =
+      GlobalKey<MeasurementCardSectionState>();
 
   // =========================
   // Input References
@@ -58,18 +55,17 @@ class _CalculatorScreenState
   // Calculation Service
   // =========================
 
-  static const LandCalculationService
-  _calculationService =
-  LandCalculationService();
+  static const LandCalculationService _calculationService =
+      LandCalculationService();
 
   // =========================
   // Inputs Changed
   // =========================
 
   void _onInputsChanged(
-      List<MeasurementInput> length,
-      List<MeasurementInput> width,
-      ) {
+    List<MeasurementInput> length,
+    List<MeasurementInput> width,
+  ) {
     lengthInputs = length;
     widthInputs = width;
   }
@@ -78,9 +74,7 @@ class _CalculatorScreenState
   // Select Method
   // =========================
 
-  void _selectMethod(
-      MeasurementMethod method,
-      ) {
+  void _selectMethod(MeasurementMethod method) {
     if (selectedMethod == method) {
       return;
     }
@@ -98,25 +92,51 @@ class _CalculatorScreenState
   void _calculate() {
     FocusScope.of(context).unfocus();
 
-    if (lengthInputs.isEmpty ||
-        widthInputs.isEmpty) {
-      _showMessage(
-        'দৈর্ঘ্য এবং প্রস্থের মাপ দিন।',
-      );
+    if (lengthInputs.isEmpty || widthInputs.isEmpty) {
+      _showMessage('দৈর্ঘ্য এবং প্রস্থের মাপ দিন।');
       return;
     }
 
     try {
-      final result =
-      _calculationService.calculate(
+      // =========================
+      // Calculate Result
+      // =========================
+
+      final result = _calculationService.calculate(
         method: selectedMethod,
         lengthInputs: lengthInputs,
         widthInputs: widthInputs,
       );
 
+      // =========================
+      // Update UI Result
+      // =========================
+
       setState(() {
         calculationResult = result;
       });
+
+      // =========================
+      // Create History
+      // =========================
+
+      final history = MeasurementHistory(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        method: selectedMethod,
+        createdAt: DateTime.now(),
+        shotok: result.shotok,
+        isFavorite: false,
+        lengthInputs: List<MeasurementInput>.from(lengthInputs),
+        widthInputs: List<MeasurementInput>.from(widthInputs),
+      );
+
+      // =========================
+      // Save History
+      // =========================
+
+      context
+          .read<MeasurementHistoryProvider>()
+          .addHistory(history);
 
       // =========================
       // Show Result Bottom Sheet
@@ -127,29 +147,24 @@ class _CalculatorScreenState
         isScrollControlled: true,
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
-          borderRadius:
-          BorderRadius.vertical(
+          borderRadius: BorderRadius.vertical(
             top: Radius.circular(24),
           ),
         ),
         builder: (context) {
           return CalculationResultBottomSheet(
             result: result,
-            measurementMethod:
-            selectedMethod,
+            measurementMethod: selectedMethod,
             lengthInputs: lengthInputs,
             widthInputs: widthInputs,
           );
         },
       );
     } on FormatException catch (error) {
-      _showMessage(
-        error.message,
-      );
+      _showMessage(error.message);
     } on ArgumentError catch (error) {
       _showMessage(
-        error.message ??
-            'ইনপুট সঠিক নয়।',
+        error.message ?? 'ইনপুট সঠিক নয়।',
       );
     } catch (error) {
       _showMessage(
@@ -163,8 +178,7 @@ class _CalculatorScreenState
   // =========================
 
   void _reset() {
-    _measurementCardKey.currentState
-        ?.resetInputs();
+    _measurementCardKey.currentState?.resetInputs();
 
     setState(() {
       calculationResult = null;
@@ -175,16 +189,10 @@ class _CalculatorScreenState
   // SnackBar
   // =========================
 
-  void _showMessage(
-      String message,
-      ) {
+  void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-        ),
-      );
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   // =========================
@@ -192,84 +200,53 @@ class _CalculatorScreenState
   // =========================
 
   @override
-  Widget build(
-      BuildContext context,
-      ) {
+  Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          const AppBarWidget(
-            title: 'Calculator Screen',
-          ),
+          const AppBarWidget(title: 'Calculator Screen'),
 
           const SizedBox(height: 16),
 
           Padding(
-            padding:
-            const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
-                const CategoryTitle(
-                  title:
-                  'পরিমাপের মাধ্যম',
-                ),
+                const CategoryTitle(title: 'পরিমাপের মাধ্যম'),
 
                 const SizedBox(height: 8),
 
                 // =========================
                 // Measurement Methods
                 // =========================
-
                 SingleChildScrollView(
-                  scrollDirection:
-                  Axis.horizontal,
+                  scrollDirection: Axis.horizontal,
                   child: Row(
-                    children:
-                    MeasurementMethod.values
-                        .map(
-                          (method) {
-                        final isSelected =
-                            selectedMethod ==
-                                method;
+                    children: MeasurementMethod.values.map((method) {
+                      final isSelected = selectedMethod == method;
 
-                        return Padding(
-                          padding:
-                          const EdgeInsets
-                              .only(
-                            right: 4,
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: ChoiceChip(
+                          selected: isSelected,
+                          selectedColor: AppColors.primaryColor,
+                          checkmarkColor: Colors.white60,
+                          labelStyle: TextStyle(
+                            color: isSelected
+                                ? Colors.white
+                                : AppColors.blackColor,
                           ),
-                          child: ChoiceChip(
-                            selected:
-                            isSelected,
-                            selectedColor:
-                            AppColors
-                                .primaryColor,
-                            checkmarkColor:
-                            Colors.white60,
-                            labelStyle:
-                            TextStyle(
-                              color: isSelected
-                                  ? Colors.white
-                                  : AppColors
-                                  .blackColor,
-                            ),
-                            label: Text(
-                              method.label,
-                            ),
-                            onSelected:
-                                (value) {
-                              if (!value) {
-                                return;
-                              }
+                          label: Text(method.label),
+                          onSelected: (value) {
+                            if (!value) {
+                              return;
+                            }
 
-                              _selectMethod(
-                                method,
-                              );
-                            },
-                          ),
-                        );
-                      },
-                    ).toList(),
+                            _selectMethod(method);
+                          },
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ),
 
@@ -278,15 +255,11 @@ class _CalculatorScreenState
                 // =========================
                 // Notification
                 // =========================
-
                 NotificationCard(
-                  notification:
-                  NotificationItem(
+                  notification: NotificationItem(
                     icon: Icons.cloud,
-                    mode:
-                    'Online Mode',
-                    title:
-                    'You are online.',
+                    mode: 'Online Mode',
+                    title: 'You are online.',
                     isOnline: true,
                   ),
                   isOnline: true,
@@ -297,13 +270,10 @@ class _CalculatorScreenState
                 // =========================
                 // Measurement Cards
                 // =========================
-
                 MeasurementCardSection(
                   key: _measurementCardKey,
-                  measurementMethod:
-                  selectedMethod,
-                  onInputsChanged:
-                  _onInputsChanged,
+                  measurementMethod: selectedMethod,
+                  onInputsChanged: _onInputsChanged,
                 ),
 
                 const SizedBox(height: 16),
@@ -311,13 +281,10 @@ class _CalculatorScreenState
                 // =========================
                 // Action Buttons
                 // =========================
-
                 ActionButtonsRow(
                   child: 'হিসাব করুন',
-                  onCalculate:
-                  _calculate,
-                  onReset:
-                  _reset,
+                  onCalculate: _calculate,
+                  onReset: _reset,
                   icon: Icons.refresh,
                 ),
 

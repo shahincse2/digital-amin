@@ -10,11 +10,16 @@ class AppBarWidget extends StatelessWidget {
     required this.title,
     this.userName,
     this.icon,
+    this.leading,
+    this.onPressed,
   });
 
   final String title;
   final String? userName;
   final Icon? icon;
+  final IconData? leading;
+  final VoidCallback? onPressed;
+
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +31,13 @@ class AppBarWidget extends StatelessWidget {
         children: [
           Row(
             children: [
+              if (leading != null)
+                IconButton(
+                  onPressed: onPressed,
+                  icon: Icon(Icons.arrow_back_ios_new_outlined, size: 18),
+                  color: context.theme.colorScheme.onPrimary,
+                ),
+
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),

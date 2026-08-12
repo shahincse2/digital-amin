@@ -7,13 +7,13 @@ class ListCard extends StatelessWidget {
     super.key,
     required this.title,
     required this.time,
-    required this.squareValue,
+    required this.dagNumber,
     required this.shatakValue,
   });
 
   final String title;
   final String time;
-  final double squareValue;
+  final int dagNumber;
   final double shatakValue;
 
   @override
@@ -31,7 +31,7 @@ class ListCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$title: ${squareValue.toStringAsFixed(2)} বর্গফুট',
+                  '$title: ${dagNumber.toStringAsFixed(2)} বর্গফুট',
                   style: context.theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -44,7 +44,7 @@ class ListCard extends StatelessWidget {
               ],
             ),
             Text(
-              '${squareValue.toStringAsFixed(2)} শতক',
+              '${dagNumber.toStringAsFixed(2)} শতক',
               style: context.theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.primaryColor,

@@ -7,11 +7,12 @@ class ListTileCardView extends StatelessWidget {
   const ListTileCardView({super.key, required this.recordsAndHistory});
 
   final List<MenuItem> recordsAndHistory;
+
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.zero,
-      elevation: 4,
+      elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: Colors.grey.shade300),
@@ -27,11 +28,7 @@ class ListTileCardView extends StatelessWidget {
           final title = item.title;
           final onTap = item.onTap;
 
-          return ListTileCard(
-            leading: leading,
-            title: title,
-            onTap: onTap,
-          );
+          return ListTileCard(leading: leading, title: title, onTap: onTap);
         },
         separatorBuilder: (context, index) => Divider(
           color: Colors.grey,

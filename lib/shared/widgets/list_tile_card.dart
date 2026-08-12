@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../app/extensions/utils_extension.dart';
-
 class ListTileCard extends StatelessWidget {
   const ListTileCard({
     super.key,
@@ -16,28 +14,27 @@ class ListTileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          mainAxisAlignment: .start,
-          children: [
-            const SizedBox(width: 8),
-            Icon(leading,),
-            const SizedBox(width: 4),
-            Text(
-              title,
-              style: context.theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
+    return ListTile(
+      onTap: onTap,
+
+      leading: Icon(
+        leading,
+        color: Colors.blueGrey,
+      ),
+
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
         ),
-        IconButton(
-          onPressed: onTap,
-          icon: Icon(Icons.arrow_forward_ios_outlined, size: 14),
-        ),
-      ],
+      ),
+
+      trailing: const Icon(
+        Icons.arrow_forward_ios,
+        size: 16,
+        color: Colors.blueGrey,
+      ),
     );
   }
 }

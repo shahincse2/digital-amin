@@ -11,47 +11,47 @@ class ListCardView extends StatelessWidget {
       {
         'title': 'ফুট স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 1500.5,
+        'dagNumber': 15,
         'shatakValue': 5.54,
       },
       {
         'title': 'গুনিয়া স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 2000.0,
+        'dagNumber': 21,
         'shatakValue': 6.58,},
       {
         'title': 'নল',
         'time': '১০:২০ এম',
-        'squareValue': 1852.59,
+        'dagNumber': 18,
         'shatakValue': 6.58,
       },
       {
         'title': 'ফুট স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 5000.548,
+        'dagNumber': 51,
         'shatakValue': 16.58,
       },
       {
         'title': 'ফুট স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 1500.5,
+        'dagNumber': 150,
         'shatakValue': 5.54,
       },
       {
         'title': 'গুনিয়া স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 2000.0,
+        'dagNumber': 200,
         'shatakValue': 6.58,},
       {
         'title': 'নল',
         'time': '১০:২০ এম',
-        'squareValue': 1852.59,
+        'dagNumber': 185,
         'shatakValue': 6.58,
       },
       {
         'title': 'ফুট স্কেল',
         'time': '১০:২০ এম',
-        'squareValue': 5000.548,
+        'dagNumber': 50,
         'shatakValue': 16.58,
       },
 
@@ -68,7 +68,7 @@ class ListCardView extends StatelessWidget {
           child: ListCard(
             title: item['title'] as String,
             time: item['time'] as String,
-            squareValue: item['squareValue'] as double,
+            dagNumber: item['dagNumber'],
             shatakValue: item['shatakValue'] as double,
           ),
         );
