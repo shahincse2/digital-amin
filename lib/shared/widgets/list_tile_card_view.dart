@@ -1,6 +1,7 @@
 import 'package:digital_amin/shared/widgets/list_tile_card.dart';
 import 'package:flutter/material.dart';
 
+import '../../app/app_colors.dart';
 import '../../features/presentation/screens/more/models/menu_item.dart';
 
 class ListTileCardView extends StatelessWidget {
@@ -13,6 +14,7 @@ class ListTileCardView extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       elevation: 2,
+      color: AppColors.cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: Colors.grey.shade300),

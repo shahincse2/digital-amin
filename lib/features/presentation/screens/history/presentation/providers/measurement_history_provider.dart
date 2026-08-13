@@ -21,7 +21,8 @@ class MeasurementHistoryProvider extends ChangeNotifier {
   // Getters
   // =========================================
 
-  List<MeasurementHistory> get history => _history;
+  List<MeasurementHistory> get history =>
+      List.unmodifiable(_history);
 
   HistoryFilter get selectedFilter => _selectedFilter;
 
@@ -42,7 +43,7 @@ class MeasurementHistoryProvider extends ChangeNotifier {
   // =========================================
 
   List<MeasurementHistory> get recentHistory {
-    final recent = [..._history];
+    final recent = List<MeasurementHistory>.from(_history);
 
     recent.sort(
           (a, b) => b.createdAt.compareTo(a.createdAt),
@@ -58,7 +59,7 @@ class MeasurementHistoryProvider extends ChangeNotifier {
   List<MeasurementHistory> get filteredHistory {
     switch (_selectedFilter) {
       case HistoryFilter.all:
-        return _history;
+        return List<MeasurementHistory>.from(_history);
 
       case HistoryFilter.linked:
         return _history
@@ -81,7 +82,19 @@ class MeasurementHistoryProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _history = await _repository.getHistory();
+      // IMPORTANT:
+      // Repository থেকে unmodifiable list আসতে পারে।
+      // তাই এখানে নতুন mutable List তৈরি করছি।
+      _history = List<MeasurementHistory>.from(
+        await _repository.getHistory(),
+      );
+    } catch (error, stackTrace) {
+      debugPrint(
+        'LOAD HISTORY ERROR: $error',
+      );
+      debugPrintStack(
+        stackTrace: stackTrace,
+      );
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -97,7 +110,18 @@ class MeasurementHistoryProvider extends ChangeNotifier {
       ) async {
     await _repository.addHistory(history);
 
-    _history = await _repository.getHistory();
+    // নিশ্চিত করছি যে list mutable
+    _history = List<MeasurementHistory>.from(
+      _history,
+    );
+
+    // একই ID থাকলে পুরোনো item remove
+    _history.removeWhere(
+          (item) => item.id == history.id,
+    );
+
+    // সর্বশেষ হিসাব শুরুতে রাখছি
+    _history.insert(0, history);
 
     notifyListeners();
   }
@@ -114,7 +138,6 @@ class MeasurementHistoryProvider extends ChangeNotifier {
     }
 
     _selectedFilter = filter;
-
     notifyListeners();
   }
 

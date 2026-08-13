@@ -1,0 +1,74 @@
+import '../../calculator/models/calculation_result.dart';
+import '../../calculator/models/measurement_input.dart';
+import '../../calculator/models/measurement_method.dart';
+
+class PlotDraft {
+  const PlotDraft({
+    this.division,
+    this.district,
+    this.union,
+    this.mouza,
+    this.jlNumber,
+    this.dagNumber,
+    this.khatianNumber,
+    this.ownerName,
+    this.measurementMethod,
+    this.lengthInputs = const [],
+    this.widthInputs = const [],
+    this.calculationResult,
+    this.historyId,
+  });
+
+  final String? division;
+  final String? district;
+  final String? union;
+  final String? mouza;
+  final String? jlNumber;
+
+  final String? dagNumber;
+  final String? khatianNumber;
+  final String? ownerName;
+
+  final MeasurementMethod? measurementMethod;
+
+  final List<MeasurementInput> lengthInputs;
+  final List<MeasurementInput> widthInputs;
+
+  final CalculationResult? calculationResult;
+
+  final String? historyId;
+
+  bool get hasCalculation => calculationResult != null;
+
+  PlotDraft copyWith({
+    String? division,
+    String? district,
+    String? union,
+    String? mouza,
+    String? jlNumber,
+    String? dagNumber,
+    String? khatianNumber,
+    String? ownerName,
+    MeasurementMethod? measurementMethod,
+    List<MeasurementInput>? lengthInputs,
+    List<MeasurementInput>? widthInputs,
+    CalculationResult? calculationResult,
+    String? historyId,
+  }) {
+    return PlotDraft(
+      division: division ?? this.division,
+      district: district ?? this.district,
+      union: union ?? this.union,
+      mouza: mouza ?? this.mouza,
+      jlNumber: jlNumber ?? this.jlNumber,
+      dagNumber: dagNumber ?? this.dagNumber,
+      khatianNumber: khatianNumber ?? this.khatianNumber,
+      ownerName: ownerName ?? this.ownerName,
+      measurementMethod: measurementMethod ?? this.measurementMethod,
+      lengthInputs: lengthInputs ?? this.lengthInputs,
+      widthInputs: widthInputs ?? this.widthInputs,
+      calculationResult: calculationResult ?? this.calculationResult,
+      historyId: historyId ?? this.historyId,
+    );
+  }
+}

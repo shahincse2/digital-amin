@@ -1,5 +1,4 @@
 import 'package:digital_amin/features/presentation/screens/calculator/screens/calculator_screen.dart';
-import 'package:digital_amin/features/presentation/screens/plot/plot_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +7,7 @@ import '../../../../app/app_colors.dart';
 import '../../../features/presentation/screens/converter/screens/unit_converter_screen.dart';
 import '../../../features/presentation/screens/home/home_screen.dart';
 import '../../../features/presentation/screens/more/more_screen.dart';
+import '../../../features/presentation/screens/plot/presentation/screens/plot_record_screen.dart';
 import '../providers/main_nav_providers.dart';
 
 
@@ -25,7 +25,7 @@ class _MainBottomNavBarState
   final List<Widget> _screens = [
     HomeScreen(),
     CalculatorScreen(),
-    PlotScreen(),
+    PlotRecordScreen(),
     UnitConverterScreen(),
     MoreScreen(),
   ];

@@ -14,6 +14,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
     required this.measurementMethod,
     required this.lengthInputs,
     required this.widthInputs,
+    required this.onSave,
   });
 
   final CalculationResult result;
@@ -21,6 +22,8 @@ class CalculationResultBottomSheet extends StatelessWidget {
 
   final List<MeasurementInput> lengthInputs;
   final List<MeasurementInput> widthInputs;
+
+  final VoidCallback onSave;
 
   @override
   Widget build(BuildContext context) {
@@ -130,15 +133,13 @@ class CalculationResultBottomSheet extends StatelessWidget {
               // Save
               // =========================
               FilledButton(
-                onPressed: () {
-                  //TODO: Save Result to Database or File
-                },
+                onPressed: onSave,
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.save_outlined, size: 18),
                     SizedBox(width: 8),
-                    Text('সেভ করুন'),
+                    Text('সংরক্ষণ করুন'),
                   ],
                 ),
               ),

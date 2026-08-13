@@ -7,6 +7,8 @@ import 'app/router/app_router.dart';
 import 'features/presentation/screens/converter/providers/unit_converter_provider.dart';
 import 'features/presentation/screens/history/data/repositories/measurement_history_repository_impl.dart';
 import 'features/presentation/screens/history/presentation/providers/measurement_history_provider.dart';
+import 'features/presentation/screens/plot/data/repositories/plot_repository_impl.dart';
+import 'features/presentation/screens/plot/presentation/providers/plot_provider.dart';
 import 'features/presentation/screens/splash/splash_view_model.dart';
 
 class DigitalAmin extends StatefulWidget {
@@ -28,15 +30,27 @@ class _DigitalAminState extends State<DigitalAmin> {
         ChangeNotifierProvider(
           create: (_) => MainNavProvider(),
         ),
+
         ChangeNotifierProvider(
           create: (_) => UnitConverterProvider(),
         ),
 
+        // =========================================
+        // Measurement History
+        // =========================================
+
         ChangeNotifierProvider(
           create: (_) => MeasurementHistoryProvider(
-            repository:
-            MeasurementHistoryRepositoryImpl(),
+            repository: MeasurementHistoryRepositoryImpl(),
           )..loadHistory(),
+        ),
+
+        ChangeNotifierProvider(
+          create: (_) =>
+          PlotProvider(
+            repository: PlotRepositoryImpl(),
+          )
+            ..loadPlots(),
         ),
       ],
       child: MaterialApp.router(

@@ -6,8 +6,12 @@ import '../../../../../shared/widgets/app_bar_widget.dart';
 import '../../../../../shared/widgets/category_title.dart';
 import '../../../../../shared/widgets/models/notification_item.dart';
 import '../../../../../shared/widgets/notification_mode.dart';
+
 import '../../history/domain/entities/measurement_history.dart';
 import '../../history/presentation/providers/measurement_history_provider.dart';
+
+import '../../plot/presentation/screens/add_plot_screen.dart';
+import '../../plot/presentation/screens/new_plot_screen.dart';
 import '../models/calculation_result.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
@@ -16,51 +20,36 @@ import '../widgets/calculate_and_reset_button.dart';
 import '../widgets/calculation_result_bottom_sheet.dart';
 import '../widgets/measurement_card_section.dart';
 
+import '../../plot/models/plot_draft.dart';
+
 class CalculatorScreen extends StatefulWidget {
-  const CalculatorScreen({super.key});
+  const CalculatorScreen({super.key, this.initialPlotDraft, this.plotContext});
+
+  final PlotDraft? initialPlotDraft;
+  final PlotCalculationContext? plotContext;
 
   @override
   State<CalculatorScreen> createState() => _CalculatorScreenState();
 }
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
-  // =========================
-  // Selected Method
-  // =========================
-
   MeasurementMethod selectedMethod = MeasurementMethod.feet;
-
-  // =========================
-  // Measurement Card Key
-  // =========================
 
   final GlobalKey<MeasurementCardSectionState> _measurementCardKey =
       GlobalKey<MeasurementCardSectionState>();
-
-  // =========================
-  // Input References
-  // =========================
 
   List<MeasurementInput> lengthInputs = [];
 
   List<MeasurementInput> widthInputs = [];
 
-  // =========================
-  // Result
-  // =========================
-
   CalculationResult? calculationResult;
-
-  // =========================
-  // Calculation Service
-  // =========================
 
   static const LandCalculationService _calculationService =
       LandCalculationService();
 
-  // =========================
-  // Inputs Changed
-  // =========================
+  // =========================================
+  // Inputs
+  // =========================================
 
   void _onInputsChanged(
     List<MeasurementInput> length,
@@ -70,9 +59,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     widthInputs = width;
   }
 
-  // =========================
-  // Select Method
-  // =========================
+  // =========================================
+  // Method
+  // =========================================
 
   void _selectMethod(MeasurementMethod method) {
     if (selectedMethod == method) {
@@ -85,11 +74,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     });
   }
 
-  // =========================
+  // =========================================
   // Calculate
-  // =========================
+  // =========================================
 
-  void _calculate() {
+  Future<void> _calculate() async {
     FocusScope.of(context).unfocus();
 
     if (lengthInputs.isEmpty || widthInputs.isEmpty) {
@@ -98,30 +87,25 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
 
     try {
-      // =========================
-      // Calculate Result
-      // =========================
-
       final result = _calculationService.calculate(
         method: selectedMethod,
         lengthInputs: lengthInputs,
         widthInputs: widthInputs,
       );
 
-      // =========================
-      // Update UI Result
-      // =========================
-
       setState(() {
         calculationResult = result;
       });
 
-      // =========================
-      // Create History
-      // =========================
+      // =====================================
+      // ONLY RECENT HISTORY
+      // =====================================
 
       final history = MeasurementHistory(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        id: DateTime
+            .now()
+            .microsecondsSinceEpoch
+            .toString(),
         method: selectedMethod,
         createdAt: DateTime.now(),
         shotok: result.shotok,
@@ -130,52 +114,99 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         widthInputs: List<MeasurementInput>.from(widthInputs),
       );
 
-      // =========================
-      // Save History
-      // =========================
+      await context.read<MeasurementHistoryProvider>().addHistory(history);
 
-      context
-          .read<MeasurementHistoryProvider>()
-          .addHistory(history);
+      if (!mounted) {
+        return;
+      }
 
-      // =========================
-      // Show Result Bottom Sheet
-      // =========================
+      // =====================================
+      // Result
+      // =====================================
 
-      showModalBottomSheet(
+      await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(24),
-          ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        builder: (context) {
+        builder: (_) {
           return CalculationResultBottomSheet(
             result: result,
             measurementMethod: selectedMethod,
             lengthInputs: lengthInputs,
             widthInputs: widthInputs,
+
+            // IMPORTANT
+            onSave: () {
+              Navigator.pop(context);
+              _saveToPlot();
+            },
           );
         },
       );
     } on FormatException catch (error) {
       _showMessage(error.message);
     } on ArgumentError catch (error) {
+      _showMessage(error.message ?? 'ইনপুট সঠিক নয়।');
+    } catch (error, stackTrace) {
+      debugPrint('CALCULATION ERROR: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
       _showMessage(
-        error.message ?? 'ইনপুট সঠিক নয়।',
-      );
-    } catch (error) {
-      _showMessage(
-        'হিসাব করার সময় সমস্যা হয়েছে।',
+        'হিসাব করার সময় সমস্যা হয়েছে: $error',
       );
     }
   }
 
-  // =========================
+  // =========================================
+  // Save
+  // =========================================
+
+  Future<void> _saveToPlot() async {
+    if (calculationResult == null) {
+      return;
+    }
+
+    final updatedDraft = (widget.initialPlotDraft ?? const PlotDraft())
+        .copyWith(
+      measurementMethod: selectedMethod,
+      lengthInputs: List<MeasurementInput>.from(lengthInputs),
+      widthInputs: List<MeasurementInput>.from(widthInputs),
+      calculationResult: calculationResult,
+      historyId: DateTime
+          .now()
+          .microsecondsSinceEpoch
+          .toString(),
+    );
+
+    // =====================================
+    // Flow 2:
+    // New Plot → Calculator → Save
+    // =====================================
+
+    if (widget.initialPlotDraft != null) {
+      Navigator.pop(context, updatedDraft);
+      return;
+    }
+
+    // =====================================
+    // Flow 3:
+    // Calculator → Save → New Plot
+    // =====================================
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => NewPlotScreen(initialDraft: updatedDraft),
+      ),
+    );
+  }
+
+  // =========================================
   // Reset
-  // =========================
+  // =========================================
 
   void _reset() {
     _measurementCardKey.currentState?.resetInputs();
@@ -185,114 +216,104 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     });
   }
 
-  // =========================
-  // SnackBar
-  // =========================
-
   void _showMessage(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  // =========================
+  // =========================================
   // Build
-  // =========================
+  // =========================================
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const AppBarWidget(title: 'Calculator Screen'),
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            AppBarWidget(
+              leading: Icons.arrow_back_ios_new_outlined,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              title: 'Calculator Screen',
+            ),
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                const CategoryTitle(title: 'পরিমাপের মাধ্যম'),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                children: [
+                  const CategoryTitle(title: 'পরিমাপের মাধ্যম'),
 
-                const SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
-                // =========================
-                // Measurement Methods
-                // =========================
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: MeasurementMethod.values.map((method) {
-                      final isSelected = selectedMethod == method;
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: MeasurementMethod.values.map((method) {
+                        final selected = selectedMethod == method;
 
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 4),
-                        child: ChoiceChip(
-                          selected: isSelected,
-                          selectedColor: AppColors.primaryColor,
-                          checkmarkColor: Colors.white60,
-                          labelStyle: TextStyle(
-                            color: isSelected
-                                ? Colors.white
-                                : AppColors.blackColor,
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: ChoiceChip(
+                            selected: selected,
+                            selectedColor: AppColors.primaryColor,
+                            checkmarkColor: Colors.white,
+                            labelStyle: TextStyle(
+                              color: selected
+                                  ? Colors.white
+                                  : AppColors.blackColor,
+                            ),
+                            label: Text(method.label),
+                            onSelected: (value) {
+                              if (value) {
+                                _selectMethod(method);
+                              }
+                            },
                           ),
-                          label: Text(method.label),
-                          onSelected: (value) {
-                            if (!value) {
-                              return;
-                            }
-
-                            _selectMethod(method);
-                          },
-                        ),
-                      );
-                    }).toList(),
+                        );
+                      }).toList(),
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                // =========================
-                // Notification
-                // =========================
-                NotificationCard(
-                  notification: NotificationItem(
-                    icon: Icons.cloud,
-                    mode: 'Online Mode',
-                    title: 'You are online.',
+                  NotificationCard(
+                    notification: NotificationItem(
+                      icon: Icons.cloud,
+                      mode: 'Online Mode',
+                      title: 'You are online.',
+                      isOnline: true,
+                    ),
                     isOnline: true,
                   ),
-                  isOnline: true,
-                ),
 
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                // =========================
-                // Measurement Cards
-                // =========================
-                MeasurementCardSection(
-                  key: _measurementCardKey,
-                  measurementMethod: selectedMethod,
-                  onInputsChanged: _onInputsChanged,
-                ),
+                  MeasurementCardSection(
+                    key: _measurementCardKey,
+                    measurementMethod: selectedMethod,
+                    onInputsChanged: _onInputsChanged,
+                  ),
 
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-                // =========================
-                // Action Buttons
-                // =========================
-                ActionButtonsRow(
-                  child: 'হিসাব করুন',
-                  onCalculate: _calculate,
-                  onReset: _reset,
-                  icon: Icons.refresh,
-                ),
+                  ActionButtonsRow(
+                    child: 'হিসাব করুন',
+                    onCalculate: _calculate,
+                    onReset: _reset,
+                    icon: Icons.refresh,
+                  ),
 
-                const SizedBox(height: 24),
-              ],
+                  const SizedBox(height: 24),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

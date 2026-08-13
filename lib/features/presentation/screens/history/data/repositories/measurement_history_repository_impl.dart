@@ -1,6 +1,3 @@
-import 'package:flutter/foundation.dart';
-
-import '../../../calculator/models/measurement_input.dart';
 import '../../../calculator/models/measurement_method.dart';
 import '../../domain/entities/measurement_history.dart';
 import '../../domain/repositories/measurement_history_repository.dart';
@@ -16,11 +13,10 @@ class MeasurementHistoryRepositoryImpl
       ),
       shotok: 4.591,
       isFavorite: false,
+      dagNumber: '145',
       lengthInputs: const [],
       widthInputs: const [],
-      dagNumber: '145',
     ),
-
     MeasurementHistory(
       id: '2',
       method: MeasurementMethod.guniya,
@@ -32,7 +28,6 @@ class MeasurementHistoryRepositoryImpl
       lengthInputs: const [],
       widthInputs: const [],
     ),
-
     MeasurementHistory(
       id: '3',
       method: MeasurementMethod.nol,
@@ -55,11 +50,11 @@ class MeasurementHistoryRepositoryImpl
   Future<void> addHistory(
       MeasurementHistory history,
       ) async {
-    _history.insert(0, history);
-
-    debugPrint(
-      'History added: ${history.id}',
+    _history.removeWhere(
+          (item) => item.id == history.id,
     );
+
+    _history.insert(0, history);
   }
 
   @override

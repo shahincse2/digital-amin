@@ -21,7 +21,7 @@ class CategoryCard extends StatelessWidget {
       child: Card(
         margin: .zero,
         color: AppColors.primaryColor,
-        elevation: 4,
+        elevation: 2,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12)),
         child: Padding(

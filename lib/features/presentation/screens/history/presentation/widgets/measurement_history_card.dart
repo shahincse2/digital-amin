@@ -28,7 +28,7 @@ class MeasurementHistoryCard
           vertical: 12,
         ),
         decoration: BoxDecoration(
-          color: Colors.transparent,
+          color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: Colors.grey.shade300,
