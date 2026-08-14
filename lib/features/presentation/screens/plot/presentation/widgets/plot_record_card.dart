@@ -1,3 +1,4 @@
+import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
@@ -124,7 +125,7 @@ class PlotRecordCard extends StatelessWidget {
                 ),
 
                 Text(
-                  '${_formatNumber(plot.shotok)} শতক',
+                  '${NumberFormatter.shotok(plot.shotok)} শতক',
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
@@ -202,17 +203,5 @@ class PlotRecordCard extends StatelessWidget {
     final year = plot.createdAt.year;
 
     return '$day/$month/$year';
-  }
-
-  // =========================================
-  // Number
-  // =========================================
-
-  String _formatNumber(double value) {
-    if (value == value.roundToDouble()) {
-      return value.toInt().toString();
-    }
-
-    return value.toStringAsFixed(3).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 }

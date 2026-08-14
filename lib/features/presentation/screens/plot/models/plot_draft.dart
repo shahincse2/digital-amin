@@ -6,6 +6,7 @@ class PlotDraft {
   const PlotDraft({
     this.division,
     this.district,
+    this.upazila,
     this.union,
     this.mouza,
     this.jlNumber,
@@ -21,6 +22,7 @@ class PlotDraft {
 
   final String? division;
   final String? district;
+  final String? upazila;
   final String? union;
   final String? mouza;
   final String? jlNumber;
@@ -38,11 +40,13 @@ class PlotDraft {
 
   final String? historyId;
 
+
   bool get hasCalculation => calculationResult != null;
 
   PlotDraft copyWith({
     String? division,
     String? district,
+    String? upazila,
     String? union,
     String? mouza,
     String? jlNumber,
@@ -58,6 +62,7 @@ class PlotDraft {
     return PlotDraft(
       division: division ?? this.division,
       district: district ?? this.district,
+      upazila: upazila ?? this.upazila,
       union: union ?? this.union,
       mouza: mouza ?? this.mouza,
       jlNumber: jlNumber ?? this.jlNumber,

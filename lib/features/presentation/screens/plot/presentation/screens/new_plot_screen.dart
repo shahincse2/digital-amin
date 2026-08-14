@@ -4,14 +4,21 @@ import 'package:provider/provider.dart';
 import '../../../../../../app/app_colors.dart';
 import '../../../../../../shared/utils/app_snackbar.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
+
 import '../../../calculator/models/measurement_method.dart';
 import '../../../calculator/screens/calculator_screen.dart';
+
+import '../../data/bangladesh_location_data.dart';
+
 import '../../domain/entities/plot.dart';
 import '../../models/plot_draft.dart';
 import '../providers/plot_provider.dart';
 
 class NewPlotScreen extends StatefulWidget {
-  const NewPlotScreen({super.key, this.initialDraft});
+  const NewPlotScreen({
+    super.key,
+    this.initialDraft,
+  });
 
   final PlotDraft? initialDraft;
 
@@ -20,17 +27,50 @@ class NewPlotScreen extends StatefulWidget {
 }
 
 class _NewPlotScreenState extends State<NewPlotScreen> {
-  late String? division;
-  late String? district;
-  late String? union;
-  late String? mouza;
+  // =========================================
+  // Administrative Values
+  // =========================================
+
+  String? division;
+  String? district;
+  String? upazila;
+  String? union;
+  String? mouza;
+
+  // =========================================
+  // Administrative IDs
+  // =========================================
+
+  String? divisionId;
+  String? districtId;
+  String? upazilaId;
+  String? unionId;
+
+  // =========================================
+  // Loading
+  // =========================================
+
+  bool _isLocationLoading = true;
+  String? _locationError;
+
+  // =========================================
+  // Controllers
+  // =========================================
 
   late final TextEditingController jlController;
   late final TextEditingController dagController;
   late final TextEditingController khatianController;
   late final TextEditingController ownerController;
 
+  // =========================================
+  // Draft
+  // =========================================
+
   PlotDraft? draft;
+
+  // =========================================
+  // Init
+  // =========================================
 
   @override
   void initState() {
@@ -45,16 +85,129 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
     union = initial?.union;
     mouza = initial?.mouza;
 
-    jlController = TextEditingController(text: initial?.jlNumber ?? '');
+    jlController = TextEditingController(
+      text: initial?.jlNumber ?? '',
+    );
 
-    dagController = TextEditingController(text: initial?.dagNumber ?? '');
+    dagController = TextEditingController(
+      text: initial?.dagNumber ?? '',
+    );
 
     khatianController = TextEditingController(
       text: initial?.khatianNumber ?? '',
     );
 
-    ownerController = TextEditingController(text: initial?.ownerName ?? '');
+    ownerController = TextEditingController(
+      text: initial?.ownerName ?? '',
+    );
+
+    _loadLocationData();
   }
+
+  // =========================================
+  // Load Location Data
+  // =========================================
+
+  Future<void> _loadLocationData() async {
+    try {
+      await BangladeshLocationData.load();
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _isLocationLoading = false;
+        _locationError = null;
+      });
+
+      _restoreInitialLocation();
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _isLocationLoading = false;
+        _locationError =
+        'প্রশাসনিক তথ্য লোড করা যায়নি।';
+      });
+    }
+  }
+
+  // =========================================
+  // Restore Initial Location
+  // =========================================
+
+  void _restoreInitialLocation() {
+    if (division == null) {
+      return;
+    }
+
+    final divisions = BangladeshLocationData.divisions;
+
+    final divisionItem = divisions.cast<Map<String, dynamic>?>().firstWhere(
+          (item) => item?['bn_name'] == division,
+      orElse: () => null,
+    );
+
+    if (divisionItem == null) {
+      return;
+    }
+
+    divisionId = divisionItem['id'].toString();
+
+    final districts =
+    BangladeshLocationData.districts(divisionId!);
+
+    final districtItem =
+    districts.cast<Map<String, dynamic>?>().firstWhere(
+          (item) => item?['bn_name'] == district,
+      orElse: () => null,
+    );
+
+    if (districtItem == null) {
+      setState(() {});
+      return;
+    }
+
+    districtId = districtItem['id'].toString();
+
+    final upazilas =
+    BangladeshLocationData.upazilas(districtId!);
+
+    final upazilaItem =
+    upazilas.cast<Map<String, dynamic>?>().firstWhere(
+          (item) => item?['bn_name'] == upazila,
+      orElse: () => null,
+    );
+
+    if (upazilaItem != null) {
+      upazilaId = upazilaItem['id'].toString();
+    }
+
+    final unions = upazilaId == null
+        ? <Map<String, dynamic>>[]
+        : BangladeshLocationData.unions(
+      upazilaId!,
+    );
+
+    final unionItem =
+    unions.cast<Map<String, dynamic>?>().firstWhere(
+          (item) => item?['bn_name'] == union,
+      orElse: () => null,
+    );
+
+    if (unionItem != null) {
+      unionId = unionItem['id'].toString();
+    }
+
+    setState(() {});
+  }
+
+  // =========================================
+  // Dispose
+  // =========================================
 
   @override
   void dispose() {
@@ -74,7 +227,10 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
     final result = await Navigator.push<PlotDraft>(
       context,
       MaterialPageRoute(
-        builder: (_) => CalculatorScreen(initialPlotDraft: _buildDraft()),
+        builder: (_) =>
+            CalculatorScreen(
+              initialPlotDraft: _buildDraft(),
+            ),
       ),
     );
 
@@ -114,44 +270,253 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
   // =========================================
 
   Future<void> _savePlot() async {
+    if (division == null || division!.trim().isEmpty) {
+      AppSnackBar.show(
+        context,
+        'বিভাগ নির্বাচন করুন।',
+      );
+      return;
+    }
+
+    if (district == null || district!.trim().isEmpty) {
+      AppSnackBar.show(
+        context,
+        'জেলা নির্বাচন করুন।',
+      );
+      return;
+    }
+
+    if (upazila == null || upazila!.trim().isEmpty) {
+      AppSnackBar.show(
+        context,
+        'উপজেলা নির্বাচন করুন।',
+      );
+      return;
+    }
+
+    if (union == null || union!.trim().isEmpty) {
+      AppSnackBar.show(
+        context,
+        'ইউনিয়ন নির্বাচন করুন।',
+      );
+      return;
+    }
+
+    if (mouza == null || mouza!.trim().isEmpty) {
+      AppSnackBar.show(
+        context,
+        'মৌজা / গ্রাম নির্বাচন করুন।',
+      );
+      return;
+    }
+
     if (dagController.text.trim().isEmpty) {
-      AppSnackBar.show(context, 'দাগ নম্বর অবশ্যই দিতে হবে।');
+      AppSnackBar.show(
+        context,
+        'দাগ নম্বর অবশ্যই দিতে হবে।',
+      );
       return;
     }
 
     if (draft?.calculationResult == null) {
-      AppSnackBar.show(context, 'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।');
+      AppSnackBar.show(
+        context,
+        'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।',
+      );
+      return;
+    }
+
+    if (draft?.measurementMethod == null) {
+      AppSnackBar.show(
+        context,
+        'পরিমাপের মাধ্যম পাওয়া যায়নি।',
+      );
       return;
     }
 
     final plotDraft = _buildDraft();
 
     final plot = Plot(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      id: DateTime
+          .now()
+          .microsecondsSinceEpoch
+          .toString(),
+
       division: plotDraft.division ?? '',
       district: plotDraft.district ?? '',
-      upazila: '',
+
+      // Plot entity-তে Upazila আলাদা field আছে।
+      // এখন selected upazila-এর বাংলা নাম পাঠানো হচ্ছে।
+      upazila: upazila ?? '',
+
       union: plotDraft.union ?? '',
       mouza: plotDraft.mouza ?? '',
+
       jlNumber: plotDraft.jlNumber ?? '',
       dagNumber: plotDraft.dagNumber ?? '',
+
       khatianNumber: plotDraft.khatianNumber,
       ownerName: plotDraft.ownerName,
-      shotok: plotDraft.calculationResult!.shotok,
-      measurementMethod: plotDraft.measurementMethod!,
+
+      shotok:
+      plotDraft.calculationResult!.shotok,
+
+      measurementMethod:
+      plotDraft.measurementMethod!,
+
       createdAt: DateTime.now(),
-      lengthInputs: plotDraft.lengthInputs,
-      widthInputs: plotDraft.widthInputs,
-      calculationResult: plotDraft.calculationResult,
+
+      lengthInputs:
+      plotDraft.lengthInputs,
+
+      widthInputs:
+      plotDraft.widthInputs,
+
+      calculationResult:
+      plotDraft.calculationResult,
     );
 
-    await context.read<PlotProvider>().addPlot(plot);
+    try {
+      await context
+          .read<PlotProvider>()
+          .addPlot(plot);
 
-    if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
 
-    AppSnackBar.show(context, 'প্লট সফলভাবে সংরক্ষণ করা হয়েছে।');
+      AppSnackBar.show(
+        context,
+        'প্লট সফলভাবে সংরক্ষণ করা হয়েছে।',
+      );
 
-    Navigator.pop(context, plot);
+      Navigator.pop(context, plot);
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+
+      AppSnackBar.show(
+        context,
+        'প্লট সংরক্ষণ করা যায়নি।',
+      );
+    }
+  }
+
+  // =========================================
+  // Select Division
+  // =========================================
+
+  void _onDivisionChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+
+    final selected =
+    BangladeshLocationData.divisions.firstWhere(
+          (item) =>
+      item['id'].toString() == value,
+    );
+
+    setState(() {
+      divisionId = selected['id'].toString();
+      division = selected['bn_name'].toString();
+
+      districtId = null;
+      district = null;
+
+      upazilaId = null;
+      upazila = null;
+
+      unionId = null;
+      union = null;
+
+      mouza = null;
+    });
+  }
+
+  // =========================================
+  // Select District
+  // =========================================
+
+  void _onDistrictChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+
+    final selected =
+    BangladeshLocationData.districts(
+      divisionId!,
+    ).firstWhere(
+          (item) =>
+      item['id'].toString() == value,
+    );
+
+    setState(() {
+      districtId = selected['id'].toString();
+      district = selected['bn_name'].toString();
+
+      upazilaId = null;
+      upazila = null;
+
+      unionId = null;
+      union = null;
+
+      mouza = null;
+    });
+  }
+
+  // =========================================
+  // Select Upazila
+  // =========================================
+
+  void _onUpazilaChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+
+    final selected =
+    BangladeshLocationData.upazilas(
+      districtId!,
+    ).firstWhere(
+          (item) =>
+      item['id'].toString() == value,
+    );
+
+    setState(() {
+      upazilaId = selected['id'].toString();
+      upazila = selected['bn_name'].toString();
+
+      unionId = null;
+      union = null;
+
+      mouza = null;
+    });
+  }
+
+  // =========================================
+  // Select Union
+  // =========================================
+
+  void _onUnionChanged(String? value) {
+    if (value == null) {
+      return;
+    }
+
+    final selected =
+    BangladeshLocationData.unions(
+      upazilaId!,
+    ).firstWhere(
+          (item) =>
+      item['id'].toString() == value,
+    );
+
+    setState(() {
+      unionId = selected['id'].toString();
+      union = selected['bn_name'].toString();
+
+      mouza = null;
+    });
   }
 
   // =========================================
@@ -165,7 +530,8 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
         child: Column(
           children: [
             AppBarWidget(
-              leading: Icons.close,
+              leading:
+              Icons.arrow_back_ios_new_outlined,
               onPressed: () {
                 Navigator.pop(context);
               },
@@ -173,199 +539,361 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
             ),
 
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'প্রশাসনিক অবস্থান',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    _DropdownField(
-                      value: division,
-                      hint: 'বিভাগ',
-                      items: const [
-                        'ঢাকা',
-                        'চট্টগ্রাম',
-                        'রাজশাহী',
-                        'খুলনা',
-                        'বরিশাল',
-                        'সিলেট',
-                        'রংপুর',
-                        'ময়মনসিংহ',
-                      ],
-                      onChanged: (value) {
-                        setState(() {
-                          division = value;
-                          district = null;
-                          union = null;
-                          mouza = null;
-                        });
-                      },
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _DropdownField(
-                      value: district,
-                      hint: 'জেলা',
-                      items: const ['ঢাকা', 'গাজীপুর', 'নারায়ণগঞ্জ', 'নরসিংদী'],
-                      onChanged: (value) {
-                        setState(() {
-                          district = value;
-                          union = null;
-                          mouza = null;
-                        });
-                      },
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _DropdownField(
-                      value: union,
-                      hint: 'ইউনিয়ন',
-                      items: const ['নমুনা ইউনিয়ন'],
-                      onChanged: (value) {
-                        setState(() {
-                          union = value;
-                          mouza = null;
-                        });
-                      },
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _DropdownField(
-                      value: mouza,
-                      hint: 'মৌজা / গ্রাম',
-                      items: const ['নমুনা মৌজা'],
-                      onChanged: (value) {
-                        setState(() {
-                          mouza = value;
-                        });
-                      },
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _TextField(controller: jlController, hint: 'জে এল নং'),
-
-                    const SizedBox(height: 24),
-
-                    const Text(
-                      'প্লট পরিচিতি',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _TextField(
-                            controller: dagController,
-                            hint: 'দাগ নং *',
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _TextField(
-                            controller: khatianController,
-                            hint: 'খতিয়ান',
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    _TextField(
-                      controller: ownerController,
-                      hint: 'মালিকের নাম',
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    // =================================
-                    // Calculation
-                    // =================================
-                    const Text(
-                      'জমির পরিমাপ',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    if (draft?.calculationResult == null)
-                      InkWell(
-                        onTap: _openCalculator,
-                        borderRadius: BorderRadius.circular(16),
-                        child: Container(
-                          height: 100,
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey.shade300),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: const Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.calculate_outlined,
-                                size: 32,
-                                color: AppColors.primaryColor,
-                              ),
-                              SizedBox(height: 8),
-                              Text('ক্যালকুলেটর দিয়ে যুক্ত করুন'),
-                            ],
-                          ),
-                        ),
-                      )
-                    else
-                      _CalculationSummary(
-                        draft: draft!,
-                        onEdit: _openCalculator,
-                      ),
-
-                    const SizedBox(height: 24),
-
-                    SizedBox(
-                      width: double.infinity,
-                      height: 54,
-                      child: ElevatedButton.icon(
-                        onPressed: _savePlot,
-                        icon: const Icon(Icons.save_outlined),
-                        label: const Text(
-                          'প্লট সংরক্ষণ করুন',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              child: _buildBody(),
             ),
           ],
         ),
       ),
     );
   }
+
+  // =========================================
+  // Body
+  // =========================================
+
+  Widget _buildBody() {
+    if (_isLocationLoading) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
+
+    if (_locationError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.error_outline,
+                size: 42,
+                color: Colors.redAccent,
+              ),
+
+              const SizedBox(height: 12),
+
+              Text(
+                _locationError!,
+                textAlign: TextAlign.center,
+              ),
+
+              const SizedBox(height: 16),
+
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    _isLocationLoading = true;
+                    _locationError = null;
+                  });
+
+                  _loadLocationData();
+                },
+                child: const Text('আবার চেষ্টা করুন'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment:
+        CrossAxisAlignment.start,
+        children: [
+          // =====================================
+          // Administrative Location
+          // =====================================
+
+          const Text(
+            'প্রশাসনিক অবস্থান',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          // =====================================
+          // Division
+          // =====================================
+
+          _DropdownField(
+            value: divisionId,
+            hint: 'বিভাগ',
+            items:
+            BangladeshLocationData.divisions
+                .map(
+                  (item) =>
+                  DropdownItem(
+                    value:
+                    item['id'].toString(),
+                    label:
+                    item['bn_name']
+                        .toString(),
+                  ),
+            )
+                .toList(),
+            onChanged: _onDivisionChanged,
+          ),
+
+          const SizedBox(height: 10),
+
+          // =====================================
+          // District
+          // =====================================
+
+          _DropdownField(
+            value: districtId,
+            hint: 'জেলা',
+            enabled: divisionId != null,
+            items: divisionId == null
+                ? []
+                : BangladeshLocationData
+                .districts(divisionId!)
+                .map(
+                  (item) =>
+                  DropdownItem(
+                    value:
+                    item['id'].toString(),
+                    label:
+                    item['bn_name']
+                        .toString(),
+                  ),
+            )
+                .toList(),
+            onChanged: _onDistrictChanged,
+          ),
+
+          const SizedBox(height: 10),
+
+          // =====================================
+          // Upazila
+          // =====================================
+
+          _DropdownField(
+            value: upazilaId,
+            hint: 'উপজেলা',
+            enabled: districtId != null,
+            items: districtId == null
+                ? []
+                : BangladeshLocationData
+                .upazilas(districtId!)
+                .map(
+                  (item) =>
+                  DropdownItem(
+                    value:
+                    item['id'].toString(),
+                    label:
+                    item['bn_name']
+                        .toString(),
+                  ),
+            )
+                .toList(),
+            onChanged: _onUpazilaChanged,
+          ),
+
+          const SizedBox(height: 10),
+
+          // =====================================
+          // Union
+          // =====================================
+
+          _DropdownField(
+            value: unionId,
+            hint: 'ইউনিয়ন',
+            enabled: upazilaId != null,
+            items: upazilaId == null
+                ? []
+                : BangladeshLocationData
+                .unions(upazilaId!)
+                .map(
+                  (item) =>
+                  DropdownItem(
+                    value:
+                    item['id'].toString(),
+                    label:
+                    item['bn_name']
+                        .toString(),
+                  ),
+            )
+                .toList(),
+            onChanged: _onUnionChanged,
+          ),
+
+          const SizedBox(height: 10),
+
+          // =====================================
+          // Mouza
+          // =====================================
+
+          _DropdownField(
+            value: mouza,
+            hint: 'মৌজা / গ্রাম',
+            enabled: unionId != null,
+            items: const [
+              DropdownItem(
+                value: 'sample_mouza',
+                label: 'নমুনা মৌজা',
+              ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                mouza = value;
+              });
+            },
+          ),
+
+          const SizedBox(height: 10),
+
+          _TextField(
+            controller: jlController,
+            hint: 'জে এল নং',
+          ),
+
+          const SizedBox(height: 24),
+
+          // =====================================
+          // Plot Identity
+          // =====================================
+
+          const Text(
+            'প্লট পরিচিতি',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Row(
+            children: [
+              Expanded(
+                child: _TextField(
+                  controller: dagController,
+                  hint: 'দাগ নং *',
+                ),
+              ),
+
+              const SizedBox(width: 10),
+
+              Expanded(
+                child: _TextField(
+                  controller:
+                  khatianController,
+                  hint: 'খতিয়ান',
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 10),
+
+          _TextField(
+            controller: ownerController,
+            hint: 'মালিকের নাম',
+          ),
+
+          const SizedBox(height: 24),
+
+          // =====================================
+          // Measurement
+          // =====================================
+
+          const Text(
+            'জমির পরিমাপ',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          if (draft?.calculationResult == null)
+            InkWell(
+              onTap: _openCalculator,
+              borderRadius:
+              BorderRadius.circular(16),
+              child: Container(
+                height: 100,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: Colors.grey.shade300,
+                  ),
+                  borderRadius:
+                  BorderRadius.circular(16),
+                ),
+                child: const Column(
+                  mainAxisAlignment:
+                  MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.calculate_outlined,
+                      size: 32,
+                      color:
+                      AppColors.primaryColor,
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'ক্যালকুলেটর দিয়ে যুক্ত করুন',
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            _CalculationSummary(
+              draft: draft!,
+              onEdit: _openCalculator,
+            ),
+
+          const SizedBox(height: 24),
+
+          // =====================================
+          // Save
+          // =====================================
+
+          SizedBox(
+            width: double.infinity,
+            height: 54,
+            child: ElevatedButton.icon(
+              onPressed: _savePlot,
+              icon: const Icon(
+                Icons.save_outlined,
+              ),
+              label: const Text(
+                'প্লট সংরক্ষণ করুন',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// =============================================
+// Dropdown Item
+// =============================================
+
+class DropdownItem {
+  const DropdownItem({
+    required this.value,
+    required this.label,
+  });
+
+  final String value;
+  final String label;
 }
 
 // =============================================
@@ -378,28 +906,44 @@ class _DropdownField extends StatelessWidget {
     required this.hint,
     required this.items,
     required this.onChanged,
+    this.enabled = true,
   });
 
   final String? value;
   final String hint;
-  final List<String> items;
+  final List<DropdownItem> items;
   final ValueChanged<String?> onChanged;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
+    final validValue =
+    items.any((item) => item.value == value)
+        ? value
+        : null;
+
     return DropdownButtonFormField<String>(
-      initialValue: value,
+      initialValue: validValue,
       isExpanded: true,
       decoration: InputDecoration(
         hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        border: OutlineInputBorder(
+          borderRadius:
+          BorderRadius.circular(12),
+        ),
       ),
       items: items
           .map(
-            (item) => DropdownMenuItem<String>(value: item, child: Text(item)),
-          )
+            (item) =>
+            DropdownMenuItem<String>(
+              value: item.value,
+              child: Text(item.label),
+            ),
+      )
           .toList(),
-      onChanged: onChanged,
+      onChanged: enabled
+          ? onChanged
+          : null,
     );
   }
 }
@@ -409,7 +953,10 @@ class _DropdownField extends StatelessWidget {
 // =============================================
 
 class _TextField extends StatelessWidget {
-  const _TextField({required this.controller, required this.hint});
+  const _TextField({
+    required this.controller,
+    required this.hint,
+  });
 
   final TextEditingController controller;
   final String hint;
@@ -420,7 +967,10 @@ class _TextField extends StatelessWidget {
       controller: controller,
       decoration: InputDecoration(
         hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        border: OutlineInputBorder(
+          borderRadius:
+          BorderRadius.circular(12),
+        ),
       ),
     );
   }
@@ -431,35 +981,52 @@ class _TextField extends StatelessWidget {
 // =============================================
 
 class _CalculationSummary extends StatelessWidget {
-  const _CalculationSummary({required this.draft, required this.onEdit});
+  const _CalculationSummary({
+    required this.draft,
+    required this.onEdit,
+  });
 
   final PlotDraft draft;
   final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
-    final result = draft.calculationResult!;
+    final result =
+    draft.calculationResult!;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade300),
+        borderRadius:
+        BorderRadius.circular(16),
+        border: Border.all(
+          color: Colors.grey.shade300,
+        ),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment:
+        CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               const Expanded(
                 child: Text(
                   'পরিমাপের ফলাফল',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontWeight:
+                    FontWeight.bold,
+                  ),
                 ),
               ),
-              TextButton(onPressed: onEdit, child: const Text('পরিবর্তন')),
+
+              TextButton(
+                onPressed: onEdit,
+                child: const Text(
+                  'পরিবর্তন',
+                ),
+              ),
             ],
           ),
 
@@ -467,17 +1034,18 @@ class _CalculationSummary extends StatelessWidget {
 
           Text(
             'পদ্ধতি: '
-            '${draft.measurementMethod?.label ?? '-'}',
+                '${draft.measurementMethod?.label ?? '-'}',
           ),
 
           const SizedBox(height: 6),
 
           Text(
-            '${result.shotok.toStringAsFixed(3)} শতক',
+            '${result.shotok.toStringAsFixed(2)} শতক',
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: AppColors.primaryColor,
+              color:
+              AppColors.primaryColor,
             ),
           ),
         ],

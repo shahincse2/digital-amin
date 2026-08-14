@@ -1,3 +1,4 @@
+import 'package:digital_amin/features/presentation/screens/plot/presentation/screens/plot_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,7 +6,7 @@ import '../../../../../../app/app_colors.dart';
 import '../../../../../../app/app_scaffold.dart';
 import '../../domain/entities/plot.dart';
 import '../providers/plot_provider.dart';
-import '../widgets/plot_card.dart';
+import '../widgets/plot_record_card.dart';
 import 'new_plot_screen.dart';
 
 class PlotRecordScreen extends StatelessWidget {
@@ -302,8 +303,17 @@ class _PlotList extends StatelessWidget {
     );
   }
 
-  void _openPlotDetails(BuildContext context, Plot plot) {
-    // Plot details screen পরে এখানে যুক্ত হবে।
+  void _openPlotDetails(BuildContext context,
+      Plot plot,) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            PlotDetailsScreen(
+              plot: plot,
+            ),
+      ),
+    );
   }
 }
 
