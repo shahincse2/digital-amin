@@ -11,7 +11,7 @@ import '../../../../../shared/widgets/notification_mode.dart';
 import '../../history/domain/entities/measurement_history.dart';
 import '../../history/presentation/providers/measurement_history_provider.dart';
 
-import '../../plot/presentation/screens/add_plot_screen.dart';
+import '../../plot/presentation/models/plot_calculation_context.dart';
 import '../../plot/presentation/screens/new_plot_screen.dart';
 import '../models/calculation_result.dart';
 import '../models/measurement_input.dart';

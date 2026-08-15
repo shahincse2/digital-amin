@@ -11,7 +11,7 @@ class BangladeshDivision {
   final String bnName;
   final String url;
 
-  factory BangladeshDivision.fromJson(Map<String, dynamic> json) {
+  factory BangladeshDivision.fromJson(Map<String, dynamic> json,) {
     return BangladeshDivision(
       id: json['id'].toString(),
       name: json['name']?.toString() ?? '',
@@ -40,7 +40,7 @@ class BangladeshDistrict {
   final String lon;
   final String url;
 
-  factory BangladeshDistrict.fromJson(Map<String, dynamic> json) {
+  factory BangladeshDistrict.fromJson(Map<String, dynamic> json,) {
     return BangladeshDistrict(
       id: json['id'].toString(),
       divisionId: json['division_id'].toString(),
@@ -68,7 +68,7 @@ class BangladeshUpazila {
   final String bnName;
   final String url;
 
-  factory BangladeshUpazila.fromJson(Map<String, dynamic> json) {
+  factory BangladeshUpazila.fromJson(Map<String, dynamic> json,) {
     return BangladeshUpazila(
       id: json['id'].toString(),
       districtId: json['district_id'].toString(),
@@ -94,7 +94,7 @@ class BangladeshUnion {
   final String bnName;
   final String url;
 
-  factory BangladeshUnion.fromJson(Map<String, dynamic> json) {
+  factory BangladeshUnion.fromJson(Map<String, dynamic> json,) {
     return BangladeshUnion(
       id: json['id'].toString(),
       upazillaId: json['upazilla_id'].toString(),

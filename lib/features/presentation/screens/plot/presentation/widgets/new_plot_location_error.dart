@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+
+class NewPlotLocationError extends StatelessWidget {
+  const NewPlotLocationError({
+    super.key,
+    required this.message,
+    required this.onRetry,
+  });
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.location_off_outlined,
+              size: 42,
+              color: Colors.blueGrey,
+            ),
+
+            const SizedBox(height: 12),
+
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.blueGrey),
+            ),
+
+            const SizedBox(height: 16),
+
+            ElevatedButton(
+              onPressed: onRetry,
+              child: const Text('আবার চেষ্টা করুন'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

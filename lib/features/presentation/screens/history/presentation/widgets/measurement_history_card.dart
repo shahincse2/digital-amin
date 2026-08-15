@@ -4,8 +4,7 @@ import '../../../../../../app/app_colors.dart';
 import '../../../calculator/models/measurement_method.dart';
 import '../../domain/entities/measurement_history.dart';
 
-class MeasurementHistoryCard
-    extends StatelessWidget {
+class MeasurementHistoryCard extends StatelessWidget {
   const MeasurementHistoryCard({
     super.key,
     required this.item,
@@ -23,23 +22,17 @@ class MeasurementHistoryCard
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 12,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: Colors.grey.shade300,
-          ),
+          border: Border.all(color: Colors.grey.shade300),
         ),
         child: Row(
           children: [
             Expanded(
               child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     _title(),
@@ -60,16 +53,14 @@ class MeasurementHistoryCard
             const SizedBox(width: 8),
 
             Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
                   '${_formatNumber(item.shotok)} শতক',
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
-                    color:
-                    AppColors.primaryColor,
+                    color: AppColors.primaryColor,
                   ),
                 ),
 
@@ -78,12 +69,9 @@ class MeasurementHistoryCard
                 IconButton(
                   onPressed: onFavoriteTap,
                   padding: EdgeInsets.zero,
-                  constraints:
-                  const BoxConstraints(),
+                  constraints: const BoxConstraints(),
                   icon: Icon(
-                    item.isFavorite
-                        ? Icons.star
-                        : Icons.star_border,
+                    item.isFavorite ? Icons.star : Icons.star_border,
                     size: 20,
                     color: item.isFavorite
                         ? Colors.deepOrange
@@ -101,7 +89,7 @@ class MeasurementHistoryCard
   String _title() {
     switch (item.method) {
       case MeasurementMethod.feet:
-        return 'ফুট মোড - ${_formatTime()}';
+        return 'ফুট স্কেল - ${_formatTime()}';
 
       case MeasurementMethod.guniya:
         return 'গুনিয়া স্কেল - ${_formatTime()}';
@@ -116,18 +104,11 @@ class MeasurementHistoryCard
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
-            Icons.attach_file,
-            size: 16,
-            color: Colors.black87,
-          ),
+          const Icon(Icons.attach_file, size: 16, color: Colors.black87),
           const SizedBox(width: 3),
           Text(
             'দাগ ও ${item.dagNumber}-এর সাথে যুক্ত',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.deepOrange,
-            ),
+            style: const TextStyle(fontSize: 12, color: Colors.deepOrange),
           ),
         ],
       );
@@ -135,10 +116,7 @@ class MeasurementHistoryCard
 
     return const Text(
       'যুক্ত করা হয়নি',
-      style: TextStyle(
-        fontSize: 12,
-        color: Colors.blueGrey,
-      ),
+      style: TextStyle(fontSize: 12, color: Colors.blueGrey),
     );
   }
 
@@ -148,8 +126,7 @@ class MeasurementHistoryCard
 
     final period = hour >= 12 ? 'PM' : 'AM';
 
-    final displayHour =
-    hour % 12 == 0 ? 12 : hour % 12;
+    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
 
     return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
   }
@@ -159,11 +136,6 @@ class MeasurementHistoryCard
       return value.toInt().toString();
     }
 
-    return value
-        .toStringAsFixed(3)
-        .replaceFirst(
-      RegExp(r'\.?0+$'),
-      '',
-    );
+    return value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 }
