@@ -28,9 +28,18 @@ class HomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppBarWidget(
+                leadingIcon: Icons.menu_outlined,
+                onLeadingPressed: () {
+                  //TODO: Drawer Open For Another Settings
+                },
                 title: AppStrings.appName,
                 userName: AppStrings.userName,
-                icon: AppIcons.notificationIcon,
+                centerTitle: true,
+
+                actionIcon: Icons.notification_add_outlined,
+                onActionPressed: () {
+                  //TODO: Notification Open
+                },
               ),
 
               const SizedBox(height: 16),

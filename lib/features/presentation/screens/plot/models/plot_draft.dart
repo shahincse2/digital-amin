@@ -1,6 +1,7 @@
 import '../../calculator/models/calculation_result.dart';
 import '../../calculator/models/measurement_input.dart';
 import '../../calculator/models/measurement_method.dart';
+import '../domain/entities/plot.dart';
 
 class PlotDraft {
   const PlotDraft({
@@ -74,6 +75,24 @@ class PlotDraft {
       widthInputs: widthInputs ?? this.widthInputs,
       calculationResult: calculationResult ?? this.calculationResult,
       historyId: historyId ?? this.historyId,
+    );
+  }
+
+  PlotDraft _draftFromPlot(Plot plot) {
+    return PlotDraft(
+      division: plot.division,
+      district: plot.district,
+      upazila: plot.upazila,
+      union: plot.union,
+      mouza: plot.mouza,
+      jlNumber: plot.jlNumber,
+      dagNumber: plot.dagNumber,
+      khatianNumber: plot.khatianNumber,
+      ownerName: plot.ownerName,
+      measurementMethod: plot.measurementMethod,
+      lengthInputs: plot.lengthInputs ?? const [],
+      widthInputs: plot.widthInputs ?? const [],
+      calculationResult: plot.calculationResult,
     );
   }
 }

@@ -3,14 +3,66 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../../../../app/app_colors.dart';
 import '../../../../../../app/app_scaffold.dart';
+import '../../../../../../shared/utils/app_snack_bar.dart';
 import '../../../../../../shared/utils/number_formatter.dart';
 import '../../../calculator/widgets/result_measurement_card.dart';
 import '../../domain/entities/plot.dart';
+import '../screens/new_plot_screen.dart';
 
-class PlotDetailsScreen extends StatelessWidget {
-  const PlotDetailsScreen({super.key, required this.plot});
+class PlotDetailsScreen extends StatefulWidget {
+  const PlotDetailsScreen({
+    super.key,
+    required this.plot,
+  });
 
   final Plot plot;
+
+  @override
+  State<PlotDetailsScreen> createState() => _PlotDetailsScreenState();
+}
+
+class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
+  late Plot plot;
+
+  @override
+  void initState() {
+    super.initState();
+
+    plot = widget.plot;
+  }
+
+  // =========================================
+  // Edit Plot
+  // =========================================
+
+  Future<void> _editPlot() async {
+    final updatedPlot = await Navigator.push<Plot>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            NewPlotScreen(
+              editingPlot: plot,
+            ),
+      ),
+    );
+
+    if (!mounted || updatedPlot == null) {
+      return;
+    }
+
+    setState(() {
+      plot = updatedPlot;
+    });
+
+    AppSnackBar.show(
+      context,
+      'প্লটের তথ্য আপডেট হয়েছে।',
+    );
+  }
+
+  // =========================================
+  // Build
+  // =========================================
 
   @override
   Widget build(BuildContext context) {
@@ -18,18 +70,45 @@ class PlotDetailsScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            AppBarWidget(
-              leading: Icons.arrow_back_ios_new_outlined,
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              actionIcon: Icons.edit_outlined,
-              onActionPressed: () {
-                // Edit functionality can be added here.
-              },
+            // =======================================
+            // App Bar
+            // =======================================
 
-              title: 'প্লটের বিস্তারিত',
+            Stack(
+              children: [
+                AppBarWidget(
+                  leadingIcon: Icons.arrow_back_ios_new_outlined,
+                  onLeadingPressed: () {
+                    Navigator.pop(context);
+                  },
+                  title: 'প্লটের বিস্তারিত',
+                ),
+
+                // Existing AppBarWidget-এ
+                // actionIcon নেই।
+                // তাই তার উপর Edit button বসানো হয়েছে।
+                Positioned(
+                  right: 4,
+                  top: 0,
+                  bottom: 0,
+                  child: IconButton(
+                    onPressed: _editPlot,
+                    tooltip: 'এডিট',
+                    icon: Icon(
+                      Icons.edit_outlined,
+                      color: Theme
+                          .of(context)
+                          .colorScheme
+                          .onPrimary,
+                    ),
+                  ),
+                ),
+              ],
             ),
+
+            // =======================================
+            // Content
+            // =======================================
 
             Expanded(
               child: SingleChildScrollView(
@@ -38,6 +117,7 @@ class PlotDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildPlotHeader(),
+
                     const SizedBox(height: 12),
 
                     _buildSection(
@@ -92,7 +172,9 @@ class PlotDetailsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(
+          color: Colors.grey.shade300,
+        ),
       ),
       child: Column(
         children: [
@@ -100,7 +182,9 @@ class PlotDetailsScreen extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: AppColors.primaryColor.withValues(alpha: 0.10),
+              color: AppColors.primaryColor.withValues(
+                alpha: 0.10,
+              ),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -126,15 +210,23 @@ class PlotDetailsScreen extends StatelessWidget {
           Text(
             _locationText(),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, color: Colors.blueGrey),
+            style: const TextStyle(
+              fontSize: 13,
+              color: Colors.blueGrey,
+            ),
           ),
 
           const SizedBox(height: 14),
 
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 8,
+            ),
             decoration: BoxDecoration(
-              color: AppColors.primaryColor.withValues(alpha: 0.08),
+              color: AppColors.primaryColor.withValues(
+                alpha: 0.08,
+              ),
               borderRadius: BorderRadius.circular(30),
             ),
             child: Text(
@@ -163,6 +255,7 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.division,
           icon: Icons.map_outlined,
         ),
+
         _divider(),
 
         _infoRow(
@@ -170,6 +263,7 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.district,
           icon: Icons.location_city_outlined,
         ),
+
         _divider(),
 
         _infoRow(
@@ -177,6 +271,7 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.upazila,
           icon: Icons.apartment_outlined,
         ),
+
         _divider(),
 
         _infoRow(
@@ -184,6 +279,7 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.union,
           icon: Icons.account_balance_outlined,
         ),
+
         _divider(),
 
         _infoRow(
@@ -191,6 +287,7 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.mouza,
           icon: Icons.home_work_outlined,
         ),
+
         _divider(),
 
         _infoRow(
@@ -214,18 +311,24 @@ class PlotDetailsScreen extends StatelessWidget {
           value: plot.dagNumber,
           icon: Icons.pin_drop_outlined,
         ),
+
         _divider(),
 
         _infoRow(
           label: 'খতিয়ান নাম্বার',
-          value: _optionalValue(plot.khatianNumber),
+          value: _optionalValue(
+            plot.khatianNumber,
+          ),
           icon: Icons.description_outlined,
         ),
+
         _divider(),
 
         _infoRow(
           label: 'মালিকের নাম',
-          value: _optionalValue(plot.ownerName),
+          value: _optionalValue(
+            plot.ownerName,
+          ),
           icon: Icons.person_outline,
         ),
       ],
@@ -243,7 +346,10 @@ class PlotDetailsScreen extends StatelessWidget {
     if (length.isEmpty && width.isEmpty) {
       return const Text(
         'কোনো পরিমাপের তথ্য নেই',
-        style: TextStyle(fontSize: 13, color: Colors.blueGrey),
+        style: TextStyle(
+          fontSize: 13,
+          color: Colors.blueGrey,
+        ),
       );
     }
 
@@ -257,7 +363,8 @@ class PlotDetailsScreen extends StatelessWidget {
             measurementMethod: plot.measurementMethod,
           ),
 
-        if (length.isNotEmpty && width.isNotEmpty) const SizedBox(height: 10),
+        if (length.isNotEmpty && width.isNotEmpty)
+          const SizedBox(height: 10),
 
         if (width.isNotEmpty)
           ResultMeasurementCard(
@@ -278,28 +385,52 @@ class PlotDetailsScreen extends StatelessWidget {
 
     if (result == null) {
       return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(
+          vertical: 10,
+        ),
         child: Text(
           'হিসাবের ফলাফল পাওয়া যায়নি।',
-          style: TextStyle(color: Colors.blueGrey),
+          style: TextStyle(
+            color: Colors.blueGrey,
+          ),
         ),
       );
     }
 
     return Column(
       children: [
-        _resultRow(label: 'বর্গফুট', value: _formatNumber(result.squareFeet)),
+        _resultRow(
+          label: 'বর্গফুট',
+          value: _formatNumber(
+            result.squareFeet,
+          ),
+        ),
+
         _divider(),
 
-        _resultRow(label: 'বিঘা', value: _formatNumber(result.bigha)),
+        _resultRow(
+          label: 'বিঘা',
+          value: _formatNumber(
+            result.bigha,
+          ),
+        ),
+
         _divider(),
 
-        _resultRow(label: 'কাঠা', value: _formatNumber(result.katha)),
+        _resultRow(
+          label: 'কাঠা',
+          value: _formatNumber(
+            result.katha,
+          ),
+        ),
+
         _divider(),
 
         _resultRow(
           label: 'শতক',
-          value: NumberFormatter.shotok(result.shotok),
+          value: NumberFormatter.shotok(
+            result.shotok,
+          ),
           highlight: true,
         ),
       ],
@@ -317,19 +448,32 @@ class PlotDetailsScreen extends StatelessWidget {
   }) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(
+        16,
+        14,
+        16,
+        14,
+      ),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(
+          color: Colors.grey.shade300,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 21, color: AppColors.primaryColor),
+              Icon(
+                icon,
+                size: 21,
+                color: AppColors.primaryColor,
+              ),
+
               const SizedBox(width: 8),
+
               Text(
                 title,
                 style: const TextStyle(
@@ -359,17 +503,26 @@ class PlotDetailsScreen extends StatelessWidget {
     required IconData icon,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
+      padding: const EdgeInsets.symmetric(
+        vertical: 9,
+      ),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Colors.blueGrey),
+          Icon(
+            icon,
+            size: 20,
+            color: Colors.blueGrey,
+          ),
 
           const SizedBox(width: 12),
 
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: Colors.blueGrey),
+              style: const TextStyle(
+                fontSize: 13,
+                color: Colors.blueGrey,
+              ),
             ),
           ),
 
@@ -401,7 +554,9 @@ class PlotDetailsScreen extends StatelessWidget {
     bool highlight = false,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        vertical: 10,
+      ),
       child: Row(
         children: [
           Expanded(
@@ -409,8 +564,12 @@ class PlotDetailsScreen extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 14,
-                color: highlight ? AppColors.primaryColor : Colors.blueGrey,
-                fontWeight: highlight ? FontWeight.w600 : FontWeight.normal,
+                color: highlight
+                    ? AppColors.primaryColor
+                    : Colors.blueGrey,
+                fontWeight: highlight
+                    ? FontWeight.w600
+                    : FontWeight.normal,
               ),
             ),
           ),
@@ -420,7 +579,9 @@ class PlotDetailsScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: highlight ? 18 : 14,
               fontWeight: FontWeight.bold,
-              color: highlight ? AppColors.primaryColor : AppColors.blackColor,
+              color: highlight
+                  ? AppColors.primaryColor
+                  : AppColors.blackColor,
             ),
           ),
         ],
@@ -433,7 +594,10 @@ class PlotDetailsScreen extends StatelessWidget {
   // =========================================
 
   Widget _divider() {
-    return Divider(height: 1, color: Colors.grey.shade300);
+    return Divider(
+      height: 1,
+      color: Colors.grey.shade300,
+    );
   }
 
   // =========================================
@@ -467,7 +631,9 @@ class PlotDetailsScreen extends StatelessWidget {
       parts.add(plot.district);
     }
 
-    return parts.isEmpty ? 'ঠিকানা দেওয়া হয়নি' : parts.join(' • ');
+    return parts.isEmpty
+        ? 'ঠিকানা দেওয়া হয়নি'
+        : parts.join(' • ');
   }
 
   // =========================================
@@ -493,6 +659,11 @@ class PlotDetailsScreen extends StatelessWidget {
       return value.toInt().toString();
     }
 
-    return value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+    return value
+        .toStringAsFixed(2)
+        .replaceFirst(
+      RegExp(r'\.?0+$'),
+      '',
+    );
   }
 }

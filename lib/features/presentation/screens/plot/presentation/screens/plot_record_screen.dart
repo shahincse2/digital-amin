@@ -1,4 +1,5 @@
 import 'package:digital_amin/features/presentation/screens/plot/presentation/screens/plot_details_screen.dart';
+import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -20,33 +21,13 @@ class PlotRecordScreen extends StatelessWidget {
           // =====================================
           // App Bar
           // =====================================
-          Container(
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-            decoration: const BoxDecoration(
-              color: AppColors.primaryColor,
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(0)),
-            ),
-            child: Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'প্লট রেকর্ড',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-
-                IconButton(
-                  onPressed: () {
-                    _openNewPlot(context);
-                  },
-                  icon: const Icon(Icons.add, color: Colors.white),
-                ),
-              ],
-            ),
+          AppBarWidget(
+            title: 'প্লট রেকর্ড',
+            centerTitle: true,
+            actionIcon: Icons.add,
+            onActionPressed: () {
+              _openNewPlot(context);
+            },
           ),
 
           // =====================================
@@ -303,16 +284,10 @@ class _PlotList extends StatelessWidget {
     );
   }
 
-  void _openPlotDetails(BuildContext context,
-      Plot plot,) {
+  void _openPlotDetails(BuildContext context, Plot plot) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) =>
-            PlotDetailsScreen(
-              plot: plot,
-            ),
-      ),
+      MaterialPageRoute(builder: (_) => PlotDetailsScreen(plot: plot)),
     );
   }
 }

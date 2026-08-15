@@ -30,9 +30,9 @@ class _MeasurementHistoryView
         child: Column(
           children: [
             AppBarWidget(
-              leading:
+              leadingIcon:
               Icons.arrow_back_ios_new_outlined,
-              onPressed:
+              onLeadingPressed:
               Navigator.of(context).pop,
               title: 'পরিমাপের ইতিহাস',
             ),

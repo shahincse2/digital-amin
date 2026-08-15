@@ -1,12 +1,12 @@
 import 'package:digital_amin/shared/widgets/category_title.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../app/app_strings.dart';
-import '../../../../shared/widgets/app_bar_widget.dart';
-import '../../../../shared/widgets/list_tile_card_view.dart';
-import '../history/presentation/screens/measurement_history_screen.dart';
-import '../history/presentation/screens/wish_list_screen.dart';
-import 'models/menu_item.dart';
+import '../../../../../app/app_strings.dart';
+import '../../../../../shared/widgets/app_bar_widget.dart';
+import '../../../../../shared/widgets/list_tile_card_view.dart';
+import '../../history/presentation/screens/measurement_history_screen.dart';
+import '../../history/presentation/screens/wish_list_screen.dart';
+import '../models/menu_item.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -65,6 +65,7 @@ class MoreScreen extends StatelessWidget {
         children: [
           const AppBarWidget(
             title: 'More Screen',
+            centerTitle: true,
           ),
 
           const SizedBox(height: 16),

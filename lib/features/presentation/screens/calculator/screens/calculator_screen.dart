@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../app/app_colors.dart';
+import '../../../../../app/app_scaffold.dart';
 import '../../../../../shared/widgets/app_bar_widget.dart';
 import '../../../../../shared/widgets/category_title.dart';
 import '../../../../../shared/widgets/models/notification_item.dart';
@@ -228,16 +229,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
             AppBarWidget(
-              leading: Icons.arrow_back_ios_new_outlined,
-              onPressed: () {
-                Navigator.pop(context);
-              },
               title: 'Calculator Screen',
+              centerTitle: true,
             ),
 
             const SizedBox(height: 16),

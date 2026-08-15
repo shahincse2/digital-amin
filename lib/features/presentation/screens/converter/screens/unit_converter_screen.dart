@@ -72,7 +72,10 @@ class _UnitConverterScreenState extends State<UnitConverterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppBarWidget(title: 'ভূমি একক রূপান্তরকারী'),
+            const AppBarWidget(
+              title: 'ভূমি একক রূপান্তরকারী',
+              centerTitle: true,
+            ),
 
             Expanded(
               child: Consumer<UnitConverterProvider>(

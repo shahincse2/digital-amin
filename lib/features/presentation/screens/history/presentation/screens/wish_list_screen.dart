@@ -18,8 +18,8 @@ class WishListScreen extends StatelessWidget {
         child: Column(
           children: [
             AppBarWidget(
-              leading: Icons.arrow_back_ios_new_outlined,
-              onPressed: (){
+              leadingIcon: Icons.arrow_back_ios_new_outlined,
+              onLeadingPressed: () {
                 Navigator.pop(context);
               },
               title: 'পছন্দের তালিকা',

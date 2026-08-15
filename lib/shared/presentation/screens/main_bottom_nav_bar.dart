@@ -6,7 +6,7 @@ import '../../../../app/app_scaffold.dart';
 import '../../../../app/app_colors.dart';
 import '../../../features/presentation/screens/converter/screens/unit_converter_screen.dart';
 import '../../../features/presentation/screens/home/home_screen.dart';
-import '../../../features/presentation/screens/more/more_screen.dart';
+import '../../../features/presentation/screens/more/screens/more_screen.dart';
 import '../../../features/presentation/screens/plot/presentation/screens/plot_record_screen.dart';
 import '../providers/main_nav_providers.dart';
 

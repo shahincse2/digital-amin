@@ -9,20 +9,19 @@ class AppBarWidget extends StatelessWidget {
     super.key,
     required this.title,
     this.userName,
-    this.icon,
-    this.leading,
-    this.onPressed,
+    this.leadingIcon,
+    this.onLeadingPressed,
     this.actionIcon,
     this.onActionPressed,
+    this.centerTitle = false,
   });
 
   final String title;
   final String? userName;
+  final bool centerTitle;
 
-  final Icon? icon;
-
-  final IconData? leading;
-  final VoidCallback? onPressed;
+  final IconData? leadingIcon;
+  final VoidCallback? onLeadingPressed;
 
   // Action
   final IconData? actionIcon;
@@ -30,32 +29,34 @@ class AppBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasLeading = leadingIcon != null;
+    final hasAction = actionIcon != null;
+
     return Container(
       height: userName != null && userName!.isNotEmpty ? 64 : 52,
       color: AppColors.primaryColor,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-          Row(
-            children: [
-              if (leading != null)
-                IconButton(
-                  onPressed: onPressed,
-                  icon: Icon(leading, size: 18),
-                  color: context.theme.colorScheme.onPrimary,
-                ),
-
-              Expanded(
+          // =====================================
+          // Center Title
+          // =====================================
+          // =====================================
+          // Center Title
+          // =====================================
+          if (centerTitle)
+            Positioned.fill(
+              child: Center(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 8,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 56),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
                         style: context.theme.textTheme.titleLarge?.copyWith(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -64,32 +65,91 @@ class AppBarWidget extends StatelessWidget {
                         ),
                       ),
 
-                      const SizedBox(height: 2),
+                      if (userName != null && userName!.isNotEmpty) ...[
+                        const SizedBox(height: 8),
 
-                      if (userName != null && userName!.isNotEmpty)
                         Text(
                           '${AppStrings.welcomeNote}$userName',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                           style: context.theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 12,
                             color: context.theme.colorScheme.onPrimary,
                             height: 1,
                           ),
                         ),
+                      ],
                     ],
                   ),
                 ),
               ),
+            ),
 
-              // =====================================
-              // Action Icon
-              // =====================================
-              if (actionIcon != null)
-                IconButton(
-                  onPressed: onActionPressed,
-                  icon: Icon(actionIcon),
-                  color: context.theme.colorScheme.onPrimary,
-                ),
-            ],
-          ),
+          // =====================================
+          // Normal Title
+          // =====================================
+          if (!centerTitle)
+            Positioned(
+              left: hasLeading ? 56 : 8,
+              right: hasAction ? 56 : 8,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.theme.textTheme.titleLarge?.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: context.theme.colorScheme.onPrimary,
+                      height: 1,
+                    ),
+                  ),
+
+                  if (userName != null && userName!.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      '${AppStrings.welcomeNote}$userName',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.theme.textTheme.bodyMedium?.copyWith(
+                        color: context.theme.colorScheme.onPrimary,
+                        height: 1,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+
+          // =====================================
+          // Leading Icon
+          // =====================================
+          if (hasLeading)
+            Positioned(
+              left: 0,
+              child: IconButton(
+                onPressed: onLeadingPressed,
+                icon: Icon(leadingIcon, size: 20),
+                color: context.theme.colorScheme.onPrimary,
+              ),
+            ),
+
+          // =====================================
+          // Action Icon
+          // =====================================
+          if (hasAction)
+            Positioned(
+              right: 0,
+              child: IconButton(
+                onPressed: onActionPressed,
+                icon: Icon(actionIcon),
+                color: context.theme.colorScheme.onPrimary,
+              ),
+            ),
         ],
       ),
     );
