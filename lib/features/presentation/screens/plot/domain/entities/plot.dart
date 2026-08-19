@@ -1,4 +1,5 @@
 import '../../../calculator/models/calculation_result.dart';
+import '../../../calculator/models/land_measurement_section.dart';
 import '../../../calculator/models/measurement_input.dart';
 import '../../../calculator/models/measurement_method.dart';
 
@@ -20,6 +21,7 @@ class Plot {
     this.lengthInputs,
     this.widthInputs,
     this.calculationResult,
+    this.measurementSection,
   });
 
   final String id;
@@ -32,6 +34,7 @@ class Plot {
   final String jlNumber;
 
   final String dagNumber;
+
   final String? khatianNumber;
   final String? ownerName;
 
@@ -42,7 +45,10 @@ class Plot {
   final DateTime createdAt;
 
   final List<MeasurementInput>? lengthInputs;
+
   final List<MeasurementInput>? widthInputs;
 
   final CalculationResult? calculationResult;
+
+  final LandMeasurementSection? measurementSection;
 }

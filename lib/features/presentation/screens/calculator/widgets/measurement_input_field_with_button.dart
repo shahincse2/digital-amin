@@ -20,14 +20,27 @@ class MeasurementInputFieldWithButton
   final MeasurementMethod measurementMethod;
   final MeasurementInput input;
 
+  // =========================================================
+  // Decoration
+  // =========================================================
+
   InputDecoration _decoration(
       String hint,
       ) {
     return InputDecoration(
       hintText: hint,
       isDense: true,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 10,
+      ),
+      border: const OutlineInputBorder(),
     );
   }
+
+  // =========================================================
+  // Input Field
+  // =========================================================
 
   Widget _field({
     required TextEditingController controller,
@@ -42,10 +55,15 @@ class MeasurementInputFieldWithButton
         const TextInputType.numberWithOptions(
           decimal: true,
         ),
+        textInputAction: TextInputAction.next,
         decoration: _decoration(hint),
       ),
     );
   }
+
+  // =========================================================
+  // Unit Text
+  // =========================================================
 
   Widget _unitText(
       String text,
@@ -65,78 +83,94 @@ class MeasurementInputFieldWithButton
     );
   }
 
-  // =========================================
+  // =========================================================
   // Input Fields
-  // =========================================
+  // =========================================================
 
   List<Widget> _buildFields() {
     switch (measurementMethod) {
-    // =====================================
+    // =====================================================
     // Feet
-    // =====================================
+    // =====================================================
 
       case MeasurementMethod.feet:
         return [
           _field(
-            controller:
-            input.primaryController,
+            controller: input.primaryController,
             hint: '৬৮',
+            width: 75,
           ),
           _unitText('ফুট'),
+
           _field(
-            controller:
-            input.secondaryController,
+            controller: input.secondaryController,
             hint: '৩',
+            width: 65,
           ),
           _unitText('ইঞ্চি'),
         ];
 
-    // =====================================
+    // =====================================================
     // Guniya
-    // =====================================
+    // =====================================================
 
       case MeasurementMethod.guniya:
         return [
           _field(
-            controller:
-            input.primaryController,
-            hint: '৬.৮',
-            width: 90,
+            controller: input.primaryController,
+            hint: '৬',
+            width: 70,
           ),
           _unitText('গুনিয়া'),
+
+          _field(
+            controller: input.secondaryController,
+            hint: '৫',
+            width: 65,
+          ),
+          _unitText('ফুট'),
+
+          _field(
+            controller: input.inchController,
+            hint: '৬',
+            width: 65,
+          ),
+          _unitText('ইঞ্চি'),
         ];
 
-    // =====================================
+    // =====================================================
     // Nol
-    // =====================================
+    // =====================================================
 
       case MeasurementMethod.nol:
         return [
           _field(
-            controller:
-            input.primaryController,
+            controller: input.primaryController,
             hint: '১',
+            width: 65,
           ),
           _unitText('নল'),
+
           _field(
-            controller:
-            input.secondaryController,
+            controller: input.secondaryController,
             hint: '৩',
+            width: 65,
           ),
           _unitText('হাত'),
+
           _field(
-            controller:
-            input.inchController,
+            controller: input.inchController,
             hint: '৬',
+            width: 65,
           ),
           _unitText('ইঞ্চি'),
         ];
     }
   }
 
-  // =========================================
+  // =========================================================
   // Label
-  // =========================================
+  // =========================================================
 
   String _label() {
     switch (measurementMethod) {
@@ -151,9 +185,9 @@ class MeasurementInputFieldWithButton
     }
   }
 
-  // =========================================
+  // =========================================================
   // Build
-  // =========================================
+  // =========================================================
 
   @override
   Widget build(
@@ -183,7 +217,8 @@ class MeasurementInputFieldWithButton
                 scrollDirection:
                 Axis.horizontal,
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize:
+                  MainAxisSize.min,
                   children: _buildFields(),
                 ),
               ),

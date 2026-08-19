@@ -1,4 +1,5 @@
 import '../../calculator/models/calculation_result.dart';
+import '../../calculator/models/land_measurement_section.dart';
 import '../../calculator/models/measurement_input.dart';
 import '../../calculator/models/measurement_method.dart';
 import '../domain/entities/plot.dart';
@@ -18,6 +19,7 @@ class PlotDraft {
     this.lengthInputs = const [],
     this.widthInputs = const [],
     this.calculationResult,
+    this.measurementSection,
     this.historyId,
   });
 
@@ -34,13 +36,16 @@ class PlotDraft {
 
   final MeasurementMethod? measurementMethod;
 
+  // Legacy compatibility
   final List<MeasurementInput> lengthInputs;
   final List<MeasurementInput> widthInputs;
 
   final CalculationResult? calculationResult;
 
-  final String? historyId;
+  // New multi-part structure
+  final LandMeasurementSection? measurementSection;
 
+  final String? historyId;
 
   bool get hasCalculation => calculationResult != null;
 
@@ -58,6 +63,7 @@ class PlotDraft {
     List<MeasurementInput>? lengthInputs,
     List<MeasurementInput>? widthInputs,
     CalculationResult? calculationResult,
+    LandMeasurementSection? measurementSection,
     String? historyId,
   }) {
     return PlotDraft(
@@ -74,6 +80,7 @@ class PlotDraft {
       lengthInputs: lengthInputs ?? this.lengthInputs,
       widthInputs: widthInputs ?? this.widthInputs,
       calculationResult: calculationResult ?? this.calculationResult,
+      measurementSection: measurementSection ?? this.measurementSection,
       historyId: historyId ?? this.historyId,
     );
   }
@@ -93,6 +100,7 @@ class PlotDraft {
       lengthInputs: plot.lengthInputs ?? const [],
       widthInputs: plot.widthInputs ?? const [],
       calculationResult: plot.calculationResult,
+      measurementSection: plot.measurementSection,
     );
   }
 }

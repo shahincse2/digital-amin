@@ -16,11 +16,14 @@ import '../../plot/presentation/models/plot_calculation_context.dart';
 import '../../plot/presentation/screens/new_plot_screen.dart';
 
 import '../models/calculation_result.dart';
+import '../models/land_measurement_section.dart';
 import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
+
 import '../services/land_calculation_service.dart';
+
 import '../widgets/calculate_and_reset_button.dart';
 import '../widgets/calculation_result_bottom_sheet.dart';
 import '../widgets/measurement_card_section.dart';
@@ -33,74 +36,54 @@ class CalculatorScreen extends StatefulWidget {
   });
 
   final PlotDraft? initialPlotDraft;
+
   final PlotCalculationContext? plotContext;
 
   @override
-  State<CalculatorScreen> createState() => _CalculatorScreenState();
+  State<CalculatorScreen> createState() =>
+      _CalculatorScreenState();
 }
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
-  // =========================================
-  // Selected Options
-  // =========================================
+  // =========================================================
+  // Method
+  // =========================================================
 
   MeasurementMethod selectedMethod =
       MeasurementMethod.feet;
 
-  LandShape selectedShape =
-      LandShape.rectangle;
+  // =========================================================
+  // Multi Parts
+  // =========================================================
 
-  // =========================================
-  // Measurement
-  // =========================================
+  LandMeasurementSection
+  measurementSection =
+  const LandMeasurementSection(
+    parts: [
+      LandShapeMeasurement(
+        shape: LandShape.rectangle,
+        groups: [],
+      ),
+    ],
+  );
 
-  final GlobalKey<MeasurementCardSectionState>
-  _measurementCardKey =
-  GlobalKey<MeasurementCardSectionState>();
-
-  List<MeasurementInput> lengthInputs = [];
-  List<MeasurementInput> widthInputs = [];
-
-  LandShapeMeasurement? currentMeasurement;
+  final List<
+      GlobalKey<MeasurementCardSectionState>>
+  _measurementKeys = [
+    GlobalKey<MeasurementCardSectionState>(),
+  ];
 
   CalculationResult? calculationResult;
 
-  // =========================================
-  // Calculation Service
-  // =========================================
+  List<double> sectionAreas = [];
 
   static const LandCalculationService
   _calculationService =
   LandCalculationService();
 
-  // =========================================
-  // Inputs Changed
-  // =========================================
-
-  void _onInputsChanged(LandShapeMeasurement measurement,) {
-    currentMeasurement = measurement;
-
-    final state =
-        _measurementCardKey.currentState;
-
-    if (state != null) {
-      lengthInputs = List<MeasurementInput>.from(
-        state.lengthInputs,
-      );
-
-      widthInputs = List<MeasurementInput>.from(
-        state.widthInputs,
-      );
-    }
-
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  // =========================================
-  // Measurement Method
-  // =========================================
+  // =========================================================
+  // Method Selection
+  // =========================================================
 
   void _selectMethod(MeasurementMethod method,) {
     if (selectedMethod == method) {
@@ -110,28 +93,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     setState(() {
       selectedMethod = method;
       calculationResult = null;
+      sectionAreas = [];
     });
   }
 
-  // =========================================
-  // Land Shape
-  // =========================================
-
-  void _selectShape(LandShape shape,) {
-    if (selectedShape == shape) {
-      return;
-    }
-
-    setState(() {
-      selectedShape = shape;
-      calculationResult = null;
-      currentMeasurement = null;
-    });
-  }
-
-  // =========================================
+  // =========================================================
   // Shape Icon
-  // =========================================
+  // =========================================================
 
   IconData _shapeIcon(LandShape shape,) {
     switch (shape) {
@@ -155,35 +123,212 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
   }
 
-  // =========================================
+  // =========================================================
+  // Part Shape
+  // =========================================================
+
+  void _selectPartShape(int index,
+      LandShape shape,) {
+    if (measurementSection
+        .parts[index]
+        .shape ==
+        shape) {
+      return;
+    }
+
+    final updated =
+    LandShapeMeasurement(
+      shape: shape,
+      groups: const [],
+    );
+
+    setState(() {
+      measurementSection =
+          measurementSection.updatePart(
+            index,
+            updated,
+          );
+
+      calculationResult = null;
+      sectionAreas = [];
+    });
+  }
+
+  // =========================================================
+// Measurement Changed
+// =========================================================
+
+  void _onMeasurementChanged(int index,
+      LandShapeMeasurement measurement,) {
+    if (index >= measurementSection.partCount) {
+      return;
+    }
+
+    // এখানে setState() ব্যবহার করা যাবে না।
+    // MeasurementCardSection build/update phase-এর সময়
+    // callback করলে parent-কে rebuild করতে গেলে
+    // "setState() or markNeedsBuild() called during build"
+    // error হয়।
+
+    measurementSection = measurementSection.updatePart(
+      index,
+      measurement,
+    );
+
+    calculationResult = null;
+    sectionAreas = [];
+  }
+
+  // =========================================================
+  // Add Another Part
+  // =========================================================
+
+  Future<void> _addAnotherPart() async {
+    final shape =
+    await _showShapePicker();
+
+    if (!mounted || shape == null) {
+      return;
+    }
+
+    setState(() {
+      measurementSection =
+          measurementSection.addPart(
+            LandShapeMeasurement(
+              shape: shape,
+              groups: const [],
+            ),
+          );
+
+      _measurementKeys.add(
+        GlobalKey<
+            MeasurementCardSectionState>(),
+      );
+
+      calculationResult = null;
+      sectionAreas = [];
+    });
+  }
+
+  // =========================================================
+  // Shape Picker
+  // =========================================================
+
+  Future<LandShape?> _showShapePicker() {
+    return showModalBottomSheet<LandShape>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(24),
+        ),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              16,
+              12,
+              16,
+              20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 42,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: Colors.black26,
+                    borderRadius:
+                    BorderRadius.circular(20),
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                const Text(
+                  'জমির আকৃতি নির্বাচন করুন',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                SingleChildScrollView(
+                  scrollDirection:
+                  Axis.horizontal,
+                  child: Row(
+                    children:
+                    LandShape.values.map(
+                          (shape) {
+                        return Padding(
+                          padding:
+                          const EdgeInsets.only(
+                            right: 6,
+                          ),
+                          child: ChoiceChip(
+                            selected: false,
+                            showCheckmark: false,
+                            avatar: Icon(
+                              _shapeIcon(shape),
+                              size: 18,
+                            ),
+                            label:
+                            Text(shape.label),
+                            onSelected: (_) {
+                              Navigator.pop(
+                                context,
+                                shape,
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    ).toList(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // =========================================================
+  // Remove Part
+  // =========================================================
+
+  void _removePart(int index) {
+    if (measurementSection.partCount <=
+        1) {
+      return;
+    }
+
+    setState(() {
+      measurementSection =
+          measurementSection.removePart(
+            index,
+          );
+
+      _measurementKeys.removeAt(index);
+
+      calculationResult = null;
+      sectionAreas = [];
+    });
+  }
+
+  // =========================================================
   // Calculate
-  // =========================================
+  // =========================================================
 
   Future<void> _calculate() async {
     FocusScope.of(context).unfocus();
 
-    final measurementCard =
-        _measurementCardKey.currentState;
-
-    if (measurementCard == null) {
-      _showMessage(
-        'মাপের ইনপুট পাওয়া যায়নি।',
-      );
-      return;
-    }
-
-    final measurement =
-        measurementCard.measurement;
-
-    final hasInput =
-    measurement.groups.any(
-          (group) =>
-          group.inputs.any(
-                (input) => !input.isEmpty,
-          ),
-    );
-
-    if (!hasInput) {
+    if (measurementSection.isEmpty) {
       _showMessage(
         'জমির মাপ দিন।',
       );
@@ -191,33 +336,71 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
 
     try {
-      // =====================================
-      // Calculate
-      // =====================================
+      final areas = <double>[];
+
+      for (int i = 0;
+      i < measurementSection.partCount;
+      i++) {
+        final measurement =
+        measurementSection.parts[i];
+
+        if (!measurement.hasInput) {
+          if (measurement.shape ==
+              LandShape.polygon) {
+            throw const FormatException(
+              'অনিয়মিত জমির জন্য জমিকে সহজ অংশে '
+                  'ভাগ করে অংশ যোগ করুন।',
+            );
+          }
+
+          throw FormatException(
+            'অংশ ${i + 1}-এর '
+                '${measurement.shape.label} এর মাপ দিন।',
+          );
+        }
+
+        final area =
+        _calculationService
+            .calculateShapeArea(
+          measurement: measurement,
+          method: selectedMethod,
+        );
+
+        areas.add(area);
+      }
 
       final result =
-      _calculationService.calculate(
+      _calculationService.calculateAll(
+        measurements:
+        measurementSection.parts,
         method: selectedMethod,
-        shape: selectedShape,
-        measurement: measurement,
-        lengthInputs:
-        measurementCard.lengthInputs,
-        widthInputs:
-        measurementCard.widthInputs,
       );
-
-      if (!mounted) {
-        return;
-      }
 
       setState(() {
         calculationResult = result;
-        currentMeasurement = measurement;
+        sectionAreas = areas;
       });
 
-      // =====================================
-      // Recent History
-      // =====================================
+      // =====================================================
+      // History
+      // =====================================================
+
+      final first =
+          measurementSection.parts.first;
+
+      final legacyLength =
+      first.groups.isNotEmpty
+          ? List<MeasurementInput>.from(
+        first.groups.first.inputs,
+      )
+          : <MeasurementInput>[];
+
+      final legacyWidth =
+      first.groups.length > 1
+          ? List<MeasurementInput>.from(
+        first.groups[1].inputs,
+      )
+          : <MeasurementInput>[];
 
       final history =
       MeasurementHistory(
@@ -229,27 +412,24 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         createdAt: DateTime.now(),
         shotok: result.shotok,
         isFavorite: false,
-        lengthInputs:
-        List<MeasurementInput>.from(
-          measurementCard.lengthInputs,
-        ),
-        widthInputs:
-        List<MeasurementInput>.from(
-          measurementCard.widthInputs,
-        ),
+        lengthInputs: legacyLength,
+        widthInputs: legacyWidth,
+        measurementSection:
+        measurementSection,
       );
 
       await context
-          .read<MeasurementHistoryProvider>()
+          .read<
+          MeasurementHistoryProvider>()
           .addHistory(history);
 
       if (!mounted) {
         return;
       }
 
-      // =====================================
-      // Result Bottom Sheet
-      // =====================================
+      // =====================================================
+      // Result
+      // =====================================================
 
       await showModalBottomSheet(
         context: context,
@@ -267,10 +447,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             result: result,
             measurementMethod:
             selectedMethod,
-            lengthInputs:
-            measurementCard.lengthInputs,
-            widthInputs:
-            measurementCard.widthInputs,
+            measurements:
+            measurementSection.parts,
+            sectionAreas: areas,
             onSave: () {
               Navigator.pop(context);
               _saveToPlot();
@@ -278,46 +457,55 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
           );
         },
       );
-    } on FormatException catch (
-    error) {
+    } on FormatException catch (error) {
       _showMessage(
         error.message,
       );
-    } on ArgumentError catch (
-    error) {
+    } on ArgumentError catch (error) {
       _showMessage(
         error.message ??
             'ইনপুট সঠিক নয়।',
       );
-    }
-    catch
-    (
-    error
-    ,
-    stackTrace,
-    ) {
-    debugPrint(
-    'CALCULATION ERROR: $error',
-    );
+    } catch (error, stackTrace) {
+      debugPrint(
+        'CALCULATION ERROR: $error',
+      );
 
-    debugPrintStack(
-    stackTrace: stackTrace,
-    );
+      debugPrintStack(
+        stackTrace: stackTrace,
+      );
 
-    _showMessage(
-    'হিসাব করার সময় সমস্যা হয়েছে: $error',
-    );
+      _showMessage(
+        'হিসাব করার সময় সমস্যা হয়েছে: $error',
+      );
     }
   }
 
-  // =========================================
+  // =========================================================
   // Save To Plot
-  // =========================================
+  // =========================================================
 
   Future<void> _saveToPlot() async {
     if (calculationResult == null) {
       return;
     }
+
+    final first =
+        measurementSection.parts.first;
+
+    final lengthInputs =
+    first.groups.isNotEmpty
+        ? List<MeasurementInput>.from(
+      first.groups.first.inputs,
+    )
+        : <MeasurementInput>[];
+
+    final widthInputs =
+    first.groups.length > 1
+        ? List<MeasurementInput>.from(
+      first.groups[1].inputs,
+    )
+        : <MeasurementInput>[];
 
     final updatedDraft =
     (widget.initialPlotDraft ??
@@ -326,36 +514,37 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       measurementMethod:
       selectedMethod,
       lengthInputs:
-      List<MeasurementInput>.from(
-        lengthInputs,
-      ),
+      lengthInputs,
       widthInputs:
-      List<MeasurementInput>.from(
-        widthInputs,
-      ),
+      widthInputs,
       calculationResult:
       calculationResult,
-      historyId: DateTime
+      measurementSection:
+      measurementSection,
+      historyId:
+      DateTime
           .now()
           .microsecondsSinceEpoch
           .toString(),
     );
 
-    // =====================================
+    // =====================================================
     // New Plot → Calculator → Save
-    // =====================================
+    // =====================================================
 
-    if (widget.initialPlotDraft != null) {
+    if (widget.initialPlotDraft !=
+        null) {
       Navigator.pop(
         context,
         updatedDraft,
       );
+
       return;
     }
 
-    // =====================================
+    // =====================================================
     // Calculator → Save → New Plot
-    // =====================================
+    // =====================================================
 
     await Navigator.push(
       context,
@@ -369,24 +558,41 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     );
   }
 
-  // =========================================
+  // =========================================================
   // Reset
-  // =========================================
+  // =========================================================
 
   void _reset() {
-    _measurementCardKey
-        .currentState
-        ?.resetInputs();
+    for (final key in _measurementKeys) {
+      key.currentState?.resetInputs();
+    }
 
     setState(() {
+      measurementSection =
+          LandMeasurementSection(
+            parts: [
+              const LandShapeMeasurement(
+                shape: LandShape.rectangle,
+                groups: [],
+              ),
+            ],
+          );
+
+      _measurementKeys
+        ..clear()
+        ..add(
+          GlobalKey<
+              MeasurementCardSectionState>(),
+        );
+
       calculationResult = null;
-      currentMeasurement = null;
+      sectionAreas = [];
     });
   }
 
-  // =========================================
+  // =========================================================
   // Message
-  // =========================================
+  // =========================================================
 
   void _showMessage(String message,) {
     ScaffoldMessenger.of(context)
@@ -398,53 +604,175 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       );
   }
 
-  // =========================================
+  // =========================================================
+  // Build Part
+  // =========================================================
+
+  Widget _buildPart(int index) {
+    final part =
+    measurementSection.parts[index];
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius:
+        BorderRadius.circular(16),
+        border: Border.all(
+          color: Colors.black12,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment:
+        CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'জমির অংশ ${index + 1}',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+
+              if (measurementSection
+                  .partCount >
+                  1)
+                IconButton(
+                  onPressed: () {
+                    _removePart(index);
+                  },
+                  tooltip: 'অংশ মুছে দিন',
+                  icon: const Icon(
+                    Icons.delete_outline,
+                    size: 20,
+                  ),
+                ),
+            ],
+          ),
+
+          const SizedBox(height: 8),
+
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children:
+              LandShape.values.map(
+                    (shape) {
+                  final selected =
+                      part.shape == shape;
+
+                  return Padding(
+                    padding:
+                    const EdgeInsets.only(
+                      right: 5,
+                    ),
+                    child: ChoiceChip(
+                      selected: selected,
+                      selectedColor:
+                      AppColors.primaryColor,
+                      showCheckmark: false,
+                      labelStyle:
+                      TextStyle(
+                        color: selected
+                            ? Colors.white
+                            : AppColors.blackColor,
+                      ),
+                      label: Row(
+                        mainAxisSize:
+                        MainAxisSize.min,
+                        children: [
+                          Icon(
+                            _shapeIcon(shape),
+                            size: 17,
+                            color: selected
+                                ? Colors.white
+                                : AppColors.blackColor,
+                          ),
+                          const SizedBox(
+                            width: 5,
+                          ),
+                          Text(shape.label),
+                        ],
+                      ),
+                      onSelected: (value) {
+                        if (value) {
+                          _selectPartShape(
+                            index,
+                            shape,
+                          );
+                        }
+                      },
+                    ),
+                  );
+                },
+              ).toList(),
+            ),
+          ),
+
+          const SizedBox(height: 14),
+
+          MeasurementCardSection(
+            key: _measurementKeys[index],
+            measurementMethod:
+            selectedMethod,
+            landShape:
+            part.shape,
+            onMeasurementChanged:
+                (measurement) {
+              _onMeasurementChanged(
+                index,
+                measurement,
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =========================================================
   // Build
-  // =========================================
+  // =========================================================
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(BuildContext context) {
     return AppScaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // =================================
-            // App Bar
-            // =================================
-
             AppBarWidget(
               title: 'Calculator Screen',
               centerTitle: true,
             ),
 
-            const SizedBox(
-              height: 16,
-            ),
+            const SizedBox(height: 16),
 
             Padding(
               padding:
               const EdgeInsets.all(8),
               child: Column(
                 children: [
-                  // ===================================
+                  // =================================================
                   // Measurement Method
-                  // ===================================
+                  // =================================================
 
                   const CategoryTitle(
                     title: 'পরিমাপের মাধ্যম',
                   ),
 
-                  const SizedBox(
-                    height: 8,
-                  ),
+                  const SizedBox(height: 8),
 
                   SingleChildScrollView(
                     scrollDirection:
                     Axis.horizontal,
                     child: Row(
                       children:
-                      MeasurementMethod.values
-                          .map(
+                      MeasurementMethod.values.map(
                             (method) {
                           final selected =
                               selectedMethod ==
@@ -452,30 +780,25 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
                           return Padding(
                             padding:
-                            const EdgeInsets
-                                .only(
+                            const EdgeInsets.only(
                               right: 4,
                             ),
-                            child:
-                            ChoiceChip(
+                            child: ChoiceChip(
                               selected:
                               selected,
                               selectedColor:
                               AppColors
                                   .primaryColor,
-                              showCheckmark:
-                              false,
+                              showCheckmark: false,
                               labelStyle:
                               TextStyle(
                                 color: selected
-                                    ? Colors
-                                    .white
+                                    ? Colors.white
                                     : AppColors
                                     .blackColor,
                               ),
-                              label: Text(
-                                method.label,
-                              ),
+                              label:
+                              Text(method.label),
                               onSelected:
                                   (value) {
                                 if (value) {
@@ -491,103 +814,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     ),
                   ),
 
-                  const SizedBox(
-                    height: 16,
-                  ),
+                  const SizedBox(height: 16),
 
-                  // ===================================
-                  // Land Shape
-                  // ===================================
-
-                  const CategoryTitle(
-                    title: 'জমির আকৃতি',
-                  ),
-
-                  const SizedBox(
-                    height: 8,
-                  ),
-
-                  SingleChildScrollView(
-                    scrollDirection:
-                    Axis.horizontal,
-                    child: Row(
-                      children:
-                      LandShape.values
-                          .map(
-                            (shape) {
-                          final selected =
-                              selectedShape ==
-                                  shape;
-
-                          return Padding(
-                            padding:
-                            const EdgeInsets
-                                .only(
-                              right: 4,
-                            ),
-                            child:
-                            ChoiceChip(
-                              selected:
-                              selected,
-                              selectedColor:
-                              AppColors
-                                  .primaryColor,
-                              showCheckmark:
-                              false,
-                              labelStyle:
-                              TextStyle(
-                                color: selected
-                                    ? Colors
-                                    .white
-                                    : AppColors
-                                    .blackColor,
-                              ),
-                              label: Row(
-                                mainAxisSize:
-                                MainAxisSize
-                                    .min,
-                                children: [
-                                  Icon(
-                                    _shapeIcon(
-                                      shape,
-                                    ),
-                                    size: 18,
-                                    color: selected
-                                        ? Colors
-                                        .white
-                                        : AppColors
-                                        .blackColor,
-                                  ),
-                                  const SizedBox(
-                                    width: 6,
-                                  ),
-                                  Text(
-                                    shape.label,
-                                  ),
-                                ],
-                              ),
-                              onSelected:
-                                  (value) {
-                                if (value) {
-                                  _selectShape(
-                                    shape,
-                                  );
-                                }
-                              },
-                            ),
-                          );
-                        },
-                      ).toList(),
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 16,
-                  ),
-
-                  // ===================================
-                  // Online Mode
-                  // ===================================
+                  // =================================================
+                  // Online
+                  // =================================================
 
                   NotificationCard(
                     notification:
@@ -601,47 +832,62 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     isOnline: true,
                   ),
 
-                  const SizedBox(
-                    height: 16,
+                  const SizedBox(height: 16),
+
+                  // =================================================
+                  // Parts
+                  // =================================================
+
+                  for (int i = 0;
+                  i <
+                      measurementSection
+                          .partCount;
+                  i++) ...[
+                    _buildPart(i),
+                    if (i <
+                        measurementSection
+                            .partCount -
+                            1)
+                      const SizedBox(
+                        height: 14,
+                      ),
+                  ],
+
+                  const SizedBox(height: 16),
+
+                  // =================================================
+                  // Add Another Part
+                  // =================================================
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed:
+                      _addAnotherPart,
+                      icon: const Icon(
+                        Icons.add,
+                      ),
+                      label: const Text(
+                        'আরেকটি অংশ যোগ করুন',
+                      ),
+                    ),
                   ),
 
-                  // ===================================
-                  // Measurement Inputs
-                  // ===================================
+                  const SizedBox(height: 12),
 
-                  MeasurementCardSection(
-                    key:
-                    _measurementCardKey,
-                    measurementMethod:
-                    selectedMethod,
-                    landShape:
-                    selectedShape,
-                    onInputsChanged:
-                    _onInputsChanged,
-                  ),
-
-                  const SizedBox(
-                    height: 16,
-                  ),
-
-                  // ===================================
-                  // Actions
-                  // ===================================
+                  // =================================================
+                  // Calculate + Reset
+                  // =================================================
 
                   ActionButtonsRow(
-                    child:
-                    'হিসাব করুন',
+                    child: 'হিসাব করুন',
                     onCalculate:
                     _calculate,
-                    onReset:
-                    _reset,
-                    icon:
-                    Icons.refresh,
+                    onReset: _reset,
+                    icon: Icons.refresh,
                   ),
 
-                  const SizedBox(
-                    height: 24,
-                  ),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),

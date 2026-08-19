@@ -1,3 +1,4 @@
+import '../../../calculator/models/land_measurement_section.dart';
 import '../../../calculator/models/measurement_input.dart';
 import '../../../calculator/models/measurement_method.dart';
 
@@ -8,8 +9,9 @@ class MeasurementHistory {
     required this.createdAt,
     required this.shotok,
     required this.isFavorite,
-    required this.lengthInputs,
-    required this.widthInputs,
+    this.lengthInputs = const [],
+    this.widthInputs = const [],
+    this.measurementSection,
     this.dagNumber,
   });
 
@@ -23,13 +25,20 @@ class MeasurementHistory {
 
   final bool isFavorite;
 
+  // Legacy compatibility
   final List<MeasurementInput> lengthInputs;
 
   final List<MeasurementInput> widthInputs;
 
+  // New multi-part structure
+  final LandMeasurementSection? measurementSection;
+
   final String? dagNumber;
 
   bool get isLinked => dagNumber != null;
+
+  bool get hasMultipleParts =>
+      measurementSection != null && measurementSection!.partCount > 1;
 
   MeasurementHistory copyWith({
     String? id,
@@ -39,6 +48,7 @@ class MeasurementHistory {
     bool? isFavorite,
     List<MeasurementInput>? lengthInputs,
     List<MeasurementInput>? widthInputs,
+    LandMeasurementSection? measurementSection,
     String? dagNumber,
   }) {
     return MeasurementHistory(
@@ -49,6 +59,7 @@ class MeasurementHistory {
       isFavorite: isFavorite ?? this.isFavorite,
       lengthInputs: lengthInputs ?? this.lengthInputs,
       widthInputs: widthInputs ?? this.widthInputs,
+      measurementSection: measurementSection ?? this.measurementSection,
       dagNumber: dagNumber ?? this.dagNumber,
     );
   }

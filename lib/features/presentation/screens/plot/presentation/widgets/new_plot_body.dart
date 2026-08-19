@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../shared/widgets/app_bar_widget.dart';
-
 import '../controllers/new_plot_controller.dart';
 import 'new_plot_administrative_section.dart';
 import 'new_plot_form_fields.dart';

@@ -132,7 +132,7 @@ class _NewPlotScreenState extends State<NewPlotScreen> {
             Expanded(
               child: AnimatedBuilder(
                 animation: controller,
-                builder: (_, __) {
+                builder: (_, _) {
                   return NewPlotBody(
                     controller: controller,
                     isEditing: widget.isEditing,

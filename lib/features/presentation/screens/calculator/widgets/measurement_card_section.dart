@@ -13,16 +13,15 @@ class MeasurementCardSection extends StatefulWidget {
     super.key,
     required this.measurementMethod,
     required this.landShape,
-    required this.onInputsChanged,
+    required this.onMeasurementChanged,
   });
 
   final MeasurementMethod measurementMethod;
   final LandShape landShape;
 
   final void Function(
-      List<MeasurementInput> lengthInputs,
-      List<MeasurementInput> widthInputs,
-      ) onInputsChanged;
+      LandShapeMeasurement measurement,
+      ) onMeasurementChanged;
 
   @override
   State<MeasurementCardSection> createState() =>
@@ -30,14 +29,13 @@ class MeasurementCardSection extends StatefulWidget {
 }
 
 class MeasurementCardSectionState extends State<MeasurementCardSection> {
-  // =========================================================
-  // Input Lists
-  // =========================================================
-
-  final List<MeasurementInput> lengthInputs = [];
-  final List<MeasurementInput> widthInputs = [];
-
   late List<MeasurementInputGroup> inputGroups;
+
+  // =========================================================
+  // Rectangle Calculation Mode
+  // =========================================================
+
+  bool _isDetailedRectangleMode = false;
 
   // =========================================================
   // Current Measurement
@@ -61,14 +59,9 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
     super.initState();
 
     _createGroups();
-    _syncLegacyInputs();
     _addListeners();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-
-      _notifyInputsChanged();
-    });
+    _notifyMeasurementChangedPostFrame();
   }
 
   // =========================================================
@@ -76,22 +69,40 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   // =========================================================
 
   void _createGroups() {
-    inputGroups = [];
-
     switch (widget.landShape) {
     // =====================================================
     // Rectangle
     // =====================================================
 
       case LandShape.rectangle:
-        inputGroups = [
-          MeasurementInputGroup(
-            title: 'দৈর্ঘ্য',
-          ),
-          MeasurementInputGroup(
-            title: 'প্রস্থ',
-          ),
-        ];
+        if (_isDetailedRectangleMode) {
+          inputGroups = [
+            MeasurementInputGroup(
+              title: 'উত্তর আইল',
+            ),
+            MeasurementInputGroup(
+              title: 'পূর্ব আইল',
+            ),
+            MeasurementInputGroup(
+              title: 'দক্ষিণ আইল',
+            ),
+            MeasurementInputGroup(
+              title: 'পশ্চিম আইল',
+            ),
+            MeasurementInputGroup(
+              title: 'কর্ণ',
+            ),
+          ];
+        } else {
+          inputGroups = [
+            MeasurementInputGroup(
+              title: 'দৈর্ঘ্য',
+            ),
+            MeasurementInputGroup(
+              title: 'প্রস্থ',
+            ),
+          ];
+        }
         break;
 
     // =====================================================
@@ -166,6 +177,115 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   }
 
   // =========================================================
+  // Rectangle Mode Selector
+  // =========================================================
+
+  Widget _buildRectangleModeSelector() {
+    if (widget.landShape != LandShape.rectangle) {
+      return const SizedBox.shrink();
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Theme
+            .of(context)
+            .colorScheme
+            .surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _buildModeButton(
+              title: 'দৈর্ঘ্য × প্রস্থ',
+              selected: !_isDetailedRectangleMode,
+              onTap: () {
+                if (_isDetailedRectangleMode) {
+                  _changeRectangleMode(false);
+                }
+              },
+            ),
+          ),
+          Expanded(
+            child: _buildModeButton(
+              title: '৪ আইল + কর্ণ',
+              selected: _isDetailedRectangleMode,
+              onTap: () {
+                if (!_isDetailedRectangleMode) {
+                  _changeRectangleMode(true);
+                }
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModeButton({
+    required String title,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final colorScheme =
+        Theme
+            .of(context)
+            .colorScheme;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(9),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(
+          milliseconds: 180,
+        ),
+        padding: const EdgeInsets.symmetric(
+          vertical: 12,
+          horizontal: 8,
+        ),
+        decoration: BoxDecoration(
+          color: selected
+              ? colorScheme.primary
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
+          style: Theme
+              .of(context)
+              .textTheme
+              .labelLarge
+              ?.copyWith(
+            color: selected
+                ? colorScheme.onPrimary
+                : colorScheme.onSurface,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // =========================================================
+  // Change Rectangle Mode
+  // =========================================================
+
+  void _changeRectangleMode(bool detailed) {
+    _clearInputs();
+
+    setState(() {
+      _isDetailedRectangleMode = detailed;
+      _createGroups();
+      _addListeners();
+    });
+
+    _notifyMeasurementChangedPostFrame();
+  }
+
+  // =========================================================
   // Widget Update
   // =========================================================
 
@@ -173,17 +293,31 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   void didUpdateWidget(covariant MeasurementCardSection oldWidget,) {
     super.didUpdateWidget(oldWidget);
 
-    if (oldWidget.measurementMethod !=
-        widget.measurementMethod ||
-        oldWidget.landShape != widget.landShape) {
-      _clearInputs();
+    final methodChanged =
+        oldWidget.measurementMethod !=
+            widget.measurementMethod;
 
-      _createGroups();
-      _syncLegacyInputs();
-      _addListeners();
+    final shapeChanged =
+        oldWidget.landShape !=
+            widget.landShape;
 
-      _notifyInputsChanged();
+    if (!methodChanged && !shapeChanged) {
+      return;
     }
+
+    _clearInputs();
+
+    // Shape পরিবর্তন হলে rectangle-এর default mode
+    // আবার সাধারণ mode-এ থাকবে।
+    if (shapeChanged &&
+        widget.landShape == LandShape.rectangle) {
+      _isDetailedRectangleMode = false;
+    }
+
+    _createGroups();
+    _addListeners();
+
+    _notifyMeasurementChangedPostFrame();
   }
 
   // =========================================================
@@ -200,29 +334,29 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
 
   void _addInputListeners(MeasurementInput input,) {
     input.primaryController.addListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
 
     input.secondaryController.addListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
 
     input.inchController.addListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
   }
 
   void _removeInputListeners(MeasurementInput input,) {
     input.primaryController.removeListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
 
     input.secondaryController.removeListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
 
     input.inchController.removeListener(
-      _notifyInputsChanged,
+      _notifyMeasurementChanged,
     );
   }
 
@@ -230,17 +364,40 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   // Notify Parent
   // =========================================================
 
-  void _notifyInputsChanged() {
-    _syncLegacyInputs();
+  void _notifyMeasurementChanged() {
+    if (!mounted) {
+      return;
+    }
 
-    widget.onInputsChanged(
-      lengthInputs,
-      widthInputs,
+    widget.onMeasurementChanged(
+      measurement,
     );
   }
 
+  // =========================================================
+  // Post Frame Notify
+  // =========================================================
+
+  void _notifyMeasurementChangedPostFrame() {
+    WidgetsBinding.instance.addPostFrameCallback(
+          (_) {
+        if (!mounted) {
+          return;
+        }
+
+        widget.onMeasurementChanged(
+          measurement,
+        );
+      },
+    );
+  }
+
+  // =========================================================
+  // Public Notify
+  // =========================================================
+
   void notifyMeasurementChanged() {
-    _notifyInputsChanged();
+    _notifyMeasurementChanged();
   }
 
   // =========================================================
@@ -250,19 +407,17 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   void resetInputs() {
     _clearInputs();
 
-    _createGroups();
-    _syncLegacyInputs();
-    _addListeners();
+    setState(() {
+      _isDetailedRectangleMode = false;
+      _createGroups();
+      _addListeners();
+    });
 
-    _notifyInputsChanged();
-
-    if (mounted) {
-      setState(() {});
-    }
+    _notifyMeasurementChangedPostFrame();
   }
 
   // =========================================================
-  // Clear
+  // Clear Inputs
   // =========================================================
 
   void _clearInputs() {
@@ -276,9 +431,6 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
         }
       }
     }
-
-    lengthInputs.clear();
-    widthInputs.clear();
   }
 
   // =========================================================
@@ -294,8 +446,7 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
       group.inputs.add(input);
     });
 
-    _syncLegacyInputs();
-    _notifyInputsChanged();
+    _notifyMeasurementChanged();
   }
 
   // =========================================================
@@ -308,119 +459,15 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
       return;
     }
 
-    final input = group.inputs.removeAt(index);
+    final input =
+    group.inputs.removeAt(index);
 
     _removeInputListeners(input);
     input.dispose();
 
     setState(() {});
 
-    _syncLegacyInputs();
-    _notifyInputsChanged();
-  }
-
-  // =========================================================
-  // Sync Legacy Inputs
-  //
-  // CalculatorScreen / History-এর পুরোনো structure
-  // compatibility রাখার জন্য।
-  // =========================================================
-
-  void _syncLegacyInputs() {
-    lengthInputs.clear();
-    widthInputs.clear();
-
-    switch (widget.landShape) {
-    // =====================================================
-    // Rectangle
-    // =====================================================
-
-      case LandShape.rectangle:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-
-        if (inputGroups.length > 1) {
-          widthInputs.addAll(
-            inputGroups[1].inputs,
-          );
-        }
-        break;
-
-    // =====================================================
-    // Square
-    // =====================================================
-
-      case LandShape.square:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-        break;
-
-    // =====================================================
-    // Triangle
-    // =====================================================
-
-      case LandShape.triangle:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-
-        if (inputGroups.length > 1) {
-          widthInputs.addAll(
-            inputGroups[1].inputs,
-          );
-        }
-        break;
-
-    // =====================================================
-    // Trapezium
-    // =====================================================
-
-      case LandShape.trapezium:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-
-        if (inputGroups.length > 2) {
-          widthInputs.addAll(
-            inputGroups[2].inputs,
-          );
-        }
-        break;
-
-    // =====================================================
-    // Circle
-    // =====================================================
-
-      case LandShape.circle:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-        break;
-
-    // =====================================================
-    // Polygon
-    // =====================================================
-
-      case LandShape.polygon:
-        if (inputGroups.isNotEmpty) {
-          lengthInputs.addAll(
-            inputGroups[0].inputs,
-          );
-        }
-        break;
-    }
+    _notifyMeasurementChanged();
   }
 
   // =========================================================
@@ -428,21 +475,25 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   // =========================================================
 
   Widget _buildGroup(MeasurementInputGroup group,) {
-    final method = widget.measurementMethod;
+    final method =
+        widget.measurementMethod;
 
     return CalculatorInputFieldCard(
-      lengthTitle: '${group.title} (${method.shortLabel})',
+      lengthTitle:
+      '${group.title} (${method.shortLabel})',
       items: List.generate(
         group.inputs.length,
             (index) {
           final isLast =
-              index == group.inputs.length - 1;
+              index ==
+                  group.inputs.length - 1;
 
           return Padding(
             padding: EdgeInsets.only(
               bottom: isLast ? 0 : 12,
             ),
-            child: MeasurementInputFieldWithButton(
+            child:
+            MeasurementInputFieldWithButton(
               measurementMethod: method,
               input: group.inputs[index],
               isAddButton: isLast,
@@ -468,12 +519,25 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
   // =========================================================
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(BuildContext context) {
     return Column(
       children: [
-        for (int i = 0; i < inputGroups.length; i++) ...[
-          _buildGroup(inputGroups[i]),
-          if (i < inputGroups.length - 1)
+        _buildRectangleModeSelector(),
+
+        if (widget.landShape ==
+            LandShape.rectangle)
+          const SizedBox(height: 16),
+
+        for (
+        int i = 0;
+        i < inputGroups.length;
+        i++
+        ) ...[
+          _buildGroup(
+            inputGroups[i],
+          ),
+          if (i <
+              inputGroups.length - 1)
             const SizedBox(height: 16),
         ],
       ],

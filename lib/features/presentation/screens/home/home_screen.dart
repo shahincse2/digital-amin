@@ -4,7 +4,6 @@ import 'package:digital_amin/shared/widgets/models/notification_item.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../app/app_icons.dart';
 import '../../../../app/app_scaffold.dart';
 import '../../../../shared/widgets/category_title.dart';
 import '../../../../shared/widgets/notification_mode.dart';

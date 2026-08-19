@@ -11,405 +11,401 @@ class LandCalculationService {
   const LandCalculationService();
 
   // =========================================================
-  // Bangladesh Land Conversion
+  // Public API
   // =========================================================
 
-  // 1 বিঘা = 20 কাঠা
-  // 1 বিঘা = 33 শতক
-  // 1 শতক = 435.6 square feet
-  static const double squareFeetPerShotok = 435.6;
-  static const double shotokPerBigha = 33.0;
-  static const double kathaPerBigha = 20.0;
-
-  // =========================================================
-  // Main Calculation
-  // =========================================================
-
+  /// পুরোনো Rectangle-based calculation API।
+  ///
+  /// Length × Width calculation-এর জন্য backward compatible।
   CalculationResult calculate({
     required MeasurementMethod method,
-    required LandShapeMeasurement measurement,
+    required List<MeasurementInput> lengthInputs,
+    required List<MeasurementInput> widthInputs,
   }) {
-    if (measurement.groups.isEmpty) {
-      throw const FormatException(
-        'জমির মাপের তথ্য পাওয়া যায়নি।',
-      );
-    }
-
-    final squareFeet = _calculateSquareFeet(
-      method: method,
-      measurement: measurement,
+    final measurement = LandShapeMeasurement(
+      shape: LandShape.rectangle,
+      groups: [
+        MeasurementInputGroup(title: 'দৈর্ঘ্য', inputs: lengthInputs),
+        MeasurementInputGroup(title: 'প্রস্থ', inputs: widthInputs),
+      ],
     );
 
-    if (squareFeet <= 0) {
-      throw const FormatException(
-        'সঠিক জমির মাপ দিন।',
+    return _createResult(
+      calculateShapeArea(measurement: measurement, method: method),
+    );
+  }
+
+  /// একটি নির্দিষ্ট shape-এর area বের করে।
+  double calculateShapeArea({
+    required LandShapeMeasurement measurement,
+    required MeasurementMethod method,
+  }) {
+    if (measurement.groups.isEmpty) {
+      throw const FormatException('জমির মাপ দিন।');
+    }
+
+    switch (measurement.shape) {
+      case LandShape.rectangle:
+        return _rectangle(measurement, method);
+
+      case LandShape.square:
+        return _square(measurement, method);
+
+      case LandShape.triangle:
+        return _triangle(measurement, method);
+
+      case LandShape.trapezium:
+        return _trapezium(measurement, method);
+
+      case LandShape.circle:
+        return _circle(measurement, method);
+
+      case LandShape.polygon:
+        return _polygon(measurement, method);
+    }
+  }
+
+  /// একাধিক অংশের area যোগ করে final result তৈরি করে।
+  CalculationResult calculateAll({
+    required MeasurementMethod method,
+    required List<LandShapeMeasurement> measurements,
+  }) {
+    if (measurements.isEmpty) {
+      throw const FormatException('কমপক্ষে একটি জমির অংশের মাপ দিন।');
+    }
+
+    double totalSquareFeet = 0;
+
+    for (final measurement in measurements) {
+      totalSquareFeet += calculateShapeArea(
+        measurement: measurement,
+        method: method,
       );
     }
 
-    return _buildResult(squareFeet);
-  }
-
-  // =========================================================
-  // Shape Calculation
-  // =========================================================
-
-  double _calculateSquareFeet({
-    required MeasurementMethod method,
-    required LandShapeMeasurement measurement,
-  }) {
-    switch (measurement.shape) {
-    // -------------------------------------------------------
-    // Rectangle
-    // -------------------------------------------------------
-
-      case LandShape.rectangle:
-        return _rectangle(
-          method: method,
-          lengthGroup: measurement.groups[0],
-          widthGroup: measurement.groups[1],
-        );
-
-    // -------------------------------------------------------
-    // Square
-    // -------------------------------------------------------
-
-      case LandShape.square:
-        return _square(
-          method: method,
-          sideGroup: measurement.groups[0],
-        );
-
-    // -------------------------------------------------------
-    // Triangle
-    // -------------------------------------------------------
-
-      case LandShape.triangle:
-        return _triangle(
-          method: method,
-          baseGroup: measurement.groups[0],
-          heightGroup: measurement.groups[1],
-        );
-
-    // -------------------------------------------------------
-    // Trapezium
-    // -------------------------------------------------------
-
-      case LandShape.trapezium:
-        return _trapezium(
-          method: method,
-          firstBaseGroup: measurement.groups[0],
-          secondBaseGroup: measurement.groups[1],
-          heightGroup: measurement.groups[2],
-        );
-
-    // -------------------------------------------------------
-    // Circle
-    // -------------------------------------------------------
-
-      case LandShape.circle:
-        return _circle(
-          method: method,
-          radiusGroup: measurement.groups[0],
-        );
-
-    // -------------------------------------------------------
-    // Polygon
-    // -------------------------------------------------------
-
-      case LandShape.polygon:
-        throw const FormatException(
-          'অনিয়মিত/বহুভুজের হিসাবের জন্য আলাদা অংশের মাপ প্রয়োজন।',
-        );
+    if (totalSquareFeet <= 0) {
+      throw const FormatException('সঠিক জমির মাপ দিন।');
     }
+
+    return _createResult(totalSquareFeet);
   }
 
   // =========================================================
   // Rectangle
   // =========================================================
 
-  double _rectangle({
-    required MeasurementMethod method,
-    required MeasurementInputGroup lengthGroup,
-    required MeasurementInputGroup widthGroup,
-  }) {
-    final lengths = _inputValues(
-      method,
-      lengthGroup.inputs,
-    );
+  double _rectangle(
+    LandShapeMeasurement measurement,
+    MeasurementMethod method,
+  ) {
+    /*
+     * Rectangle-এর দুই ধরনের input support করা হচ্ছে:
+     *
+     * 1. সাধারণ:
+     *    দৈর্ঘ্য + প্রস্থ
+     *
+     * 2. বাস্তব জমির মাপ:
+     *    উত্তর + পূর্ব + দক্ষিণ + পশ্চিম + কর্ণ
+     *
+     * ৫টি group থাকলে বাস্তব জমির measurement
+     * হিসেবে triangle decomposition ব্যবহার করা হবে।
+     */
 
-    final widths = _inputValues(
-      method,
-      widthGroup.inputs,
-    );
+    // -------------------------------------------------------
+    // Standard Rectangle
+    // -------------------------------------------------------
 
-    if (lengths.isEmpty || widths.isEmpty) {
+    if (measurement.groups.length == 2) {
+      final lengthGroup = _group(measurement, 0, 'দৈর্ঘ্য');
+
+      final widthGroup = _group(measurement, 1, 'প্রস্থ');
+
+      final length = _sumInputs(lengthGroup.inputs, method);
+
+      final width = _sumInputs(widthGroup.inputs, method);
+
+      _validatePositive(length, 'দৈর্ঘ্য');
+      _validatePositive(width, 'প্রস্থ');
+
+      return length * width;
+    }
+
+    // -------------------------------------------------------
+    // Real Land Measurement
+    // -------------------------------------------------------
+
+    if (measurement.groups.length == 5) {
+      return _rectangleByFourSidesAndDiagonal(measurement, method);
+    }
+
+    throw const FormatException(
+      'আয়তক্ষেত্রের জন্য সঠিক measurement method নির্বাচন করুন।',
+    );
+  }
+
+  // =========================================================
+  // Rectangle - Four Sides + Diagonal
+  // =========================================================
+
+  double _rectangleByFourSidesAndDiagonal(
+    LandShapeMeasurement measurement,
+    MeasurementMethod method,
+  ) {
+    final northGroup = _group(measurement, 0, 'উত্তর আইল');
+
+    final eastGroup = _group(measurement, 1, 'পূর্ব আইল');
+
+    final southGroup = _group(measurement, 2, 'দক্ষিণ আইল');
+
+    final westGroup = _group(measurement, 3, 'পশ্চিম আইল');
+
+    final diagonalGroup = _group(measurement, 4, 'কর্ণ');
+
+    final north = _sumInputs(northGroup.inputs, method);
+
+    final east = _sumInputs(eastGroup.inputs, method);
+
+    final south = _sumInputs(southGroup.inputs, method);
+
+    final west = _sumInputs(westGroup.inputs, method);
+
+    final diagonal = _sumInputs(diagonalGroup.inputs, method);
+
+    _validatePositive(north, 'উত্তর আইল');
+    _validatePositive(east, 'পূর্ব আইল');
+    _validatePositive(south, 'দক্ষিণ আইল');
+    _validatePositive(west, 'পশ্চিম আইল');
+    _validatePositive(diagonal, 'কর্ণ');
+
+    /*
+     * Diagonal দিয়ে quadrilateral-কে দুইটি triangle-এ ভাগ করছি।
+     *
+     * Triangle 1:
+     * উত্তর + পূর্ব + কর্ণ
+     *
+     * Triangle 2:
+     * দক্ষিণ + পশ্চিম + কর্ণ
+     *
+     * Area = Triangle 1 + Triangle 2
+     */
+
+    final firstTriangleArea = _heronArea(north, east, diagonal);
+
+    final secondTriangleArea = _heronArea(south, west, diagonal);
+
+    final totalArea = firstTriangleArea + secondTriangleArea;
+
+    if (totalArea <= 0) {
       throw const FormatException(
-        'দৈর্ঘ্য ও প্রস্থের মাপ দিন।',
+        'প্রদত্ত আইল ও কর্ণের মাপ দিয়ে বৈধ জমির ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।',
       );
     }
 
-    // একাধিক মাপ থাকলে 각각ের 대응 area যোগ
-    //
-    // 예:
-    // length = [20, 30]
-    // width  = [10, 15]
-    //
-    // area = 20×10 + 30×15
-    //
-    // যদি একটি মাত্র width থাকে:
-    // [20, 30] × [10]
-    // => 20×10 + 30×10
+    return totalArea;
+  }
 
-    return _multiplyGroups(
-      lengths,
-      widths,
-    );
+  // =========================================================
+  // Heron's Formula
+  // =========================================================
+
+  double _heronArea(double a, double b, double c) {
+    /*
+     * Triangle inequality:
+     *
+     * a + b > c
+     * a + c > b
+     * b + c > a
+     */
+
+    if (a + b <= c || a + c <= b || b + c <= a) {
+      throw const FormatException(
+        'আইল ও কর্ণের মাপ দিয়ে বৈধ ত্রিভুজ তৈরি হচ্ছে না। '
+        'মাপগুলো যাচাই করুন।',
+      );
+    }
+
+    final semiPerimeter = (a + b + c) / 2;
+
+    final value =
+        semiPerimeter *
+        (semiPerimeter - a) *
+        (semiPerimeter - b) *
+        (semiPerimeter - c);
+
+    if (value <= 0) {
+      throw const FormatException(
+        'প্রদত্ত মাপ দিয়ে ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।',
+      );
+    }
+
+    return math.sqrt(value);
   }
 
   // =========================================================
   // Square
   // =========================================================
 
-  double _square({
-    required MeasurementMethod method,
-    required MeasurementInputGroup sideGroup,
-  }) {
-    final sides = _inputValues(
-      method,
-      sideGroup.inputs,
-    );
+  double _square(LandShapeMeasurement measurement, MeasurementMethod method) {
+    final sideGroup = _group(measurement, 0, 'এক পাশ');
 
-    if (sides.isEmpty) {
-      throw const FormatException(
-        'বর্গক্ষেত্রের এক পাশের মাপ দিন।',
-      );
-    }
+    final side = _sumInputs(sideGroup.inputs, method);
 
-    // একাধিক অংশ থাকলে প্রতিটি অংশের square area যোগ হবে।
-    return sides.fold<double>(
-      0,
-          (total, side) => total + (side * side),
-    );
+    _validatePositive(side, 'এক পাশ');
+
+    return side * side;
   }
 
   // =========================================================
   // Triangle
   // =========================================================
 
-  double _triangle({
-    required MeasurementMethod method,
-    required MeasurementInputGroup baseGroup,
-    required MeasurementInputGroup heightGroup,
-  }) {
-    final bases = _inputValues(
-      method,
-      baseGroup.inputs,
-    );
+  double _triangle(LandShapeMeasurement measurement, MeasurementMethod method) {
+    final baseGroup = _group(measurement, 0, 'ভূমি');
 
-    final heights = _inputValues(
-      method,
-      heightGroup.inputs,
-    );
+    final heightGroup = _group(measurement, 1, 'উচ্চতা');
 
-    if (bases.isEmpty || heights.isEmpty) {
-      throw const FormatException(
-        'ভূমি ও উচ্চতার মাপ দিন।',
-      );
-    }
+    final base = _sumInputs(baseGroup.inputs, method);
 
-    return _multiplyGroups(
-      bases,
-      heights,
-      multiplier: 0.5,
-    );
+    final height = _sumInputs(heightGroup.inputs, method);
+
+    _validatePositive(base, 'ভূমি');
+    _validatePositive(height, 'উচ্চতা');
+
+    return (base * height) / 2;
   }
 
   // =========================================================
   // Trapezium
   // =========================================================
 
-  double _trapezium({
-    required MeasurementMethod method,
-    required MeasurementInputGroup firstBaseGroup,
-    required MeasurementInputGroup secondBaseGroup,
-    required MeasurementInputGroup heightGroup,
-  }) {
-    final firstBases = _inputValues(
-      method,
-      firstBaseGroup.inputs,
-    );
+  double _trapezium(
+    LandShapeMeasurement measurement,
+    MeasurementMethod method,
+  ) {
+    final firstBaseGroup = _group(measurement, 0, 'প্রথম সমান্তরাল বাহু');
 
-    final secondBases = _inputValues(
-      method,
-      secondBaseGroup.inputs,
-    );
+    final secondBaseGroup = _group(measurement, 1, 'দ্বিতীয় সমান্তরাল বাহু');
 
-    final heights = _inputValues(
-      method,
-      heightGroup.inputs,
-    );
+    final heightGroup = _group(measurement, 2, 'উচ্চতা');
 
-    if (firstBases.isEmpty ||
-        secondBases.isEmpty ||
-        heights.isEmpty) {
-      throw const FormatException(
-        'ট্রাপিজিয়ামের সব মাপ দিন।',
-      );
-    }
+    final firstBase = _sumInputs(firstBaseGroup.inputs, method);
 
-    final count = math.max(
-      firstBases.length,
-      math.max(
-        secondBases.length,
-        heights.length,
-      ),
-    );
+    final secondBase = _sumInputs(secondBaseGroup.inputs, method);
 
-    double total = 0;
+    final height = _sumInputs(heightGroup.inputs, method);
 
-    for (int i = 0; i < count; i++) {
-      final a = _valueAt(
-        firstBases,
-        i,
-      );
+    _validatePositive(firstBase, 'প্রথম সমান্তরাল বাহু');
 
-      final b = _valueAt(
-        secondBases,
-        i,
-      );
+    _validatePositive(secondBase, 'দ্বিতীয় সমান্তরাল বাহু');
 
-      final h = _valueAt(
-        heights,
-        i,
-      );
+    _validatePositive(height, 'উচ্চতা');
 
-      total += ((a + b) * h) / 2;
-    }
-
-    return total;
+    return ((firstBase + secondBase) * height) / 2;
   }
 
   // =========================================================
   // Circle
   // =========================================================
 
-  double _circle({
-    required MeasurementMethod method,
-    required MeasurementInputGroup radiusGroup,
-  }) {
-    final radii = _inputValues(
-      method,
-      radiusGroup.inputs,
-    );
+  double _circle(LandShapeMeasurement measurement, MeasurementMethod method) {
+    final radiusGroup = _group(measurement, 0, 'ব্যাসার্ধ');
 
-    if (radii.isEmpty) {
-      throw const FormatException(
-        'বৃত্তের ব্যাসার্ধের মাপ দিন।',
-      );
+    final radius = _sumInputs(radiusGroup.inputs, method);
+
+    _validatePositive(radius, 'ব্যাসার্ধ');
+
+    return math.pi * radius * radius;
+  }
+
+  // =========================================================
+  // Polygon / Irregular
+  // =========================================================
+
+  double _polygon(LandShapeMeasurement measurement, MeasurementMethod method) {
+    if (measurement.groups.length >= 2) {
+      return _rectangle(measurement, method);
     }
 
-    return radii.fold<double>(
-      0,
-          (total, radius) {
-        return total +
-            (math.pi * radius * radius);
-      },
+    throw const FormatException(
+      'অনিয়মিত/বহুভুজ জমির সঠিক হিসাবের জন্য '
+      'জমিটিকে কয়েকটি সহজ অংশে ভাগ করুন।',
     );
   }
 
   // =========================================================
-  // Convert Inputs → Feet
+  // Input Conversion
   // =========================================================
 
-  List<double> _inputValues(MeasurementMethod method,
-      List<MeasurementInput> inputs,) {
-    final values = <double>[];
-
-    for (final input in inputs) {
-      if (input.isEmpty) {
-        continue;
-      }
-
-      final feet = input.toFeet(method);
-
-      if (feet <= 0) {
-        continue;
-      }
-
-      values.add(feet);
+  double _sumInputs(List<MeasurementInput> inputs, MeasurementMethod method) {
+    if (inputs.isEmpty) {
+      throw const FormatException('মাপের ঘর খালি রাখা যাবে না।');
     }
-
-    return values;
-  }
-
-  // =========================================================
-  // Multiply Groups
-  // =========================================================
-
-  double _multiplyGroups(List<double> first,
-      List<double> second, {
-        double multiplier = 1,
-      }) {
-    final count = math.max(
-      first.length,
-      second.length,
-    );
 
     double total = 0;
 
-    for (int i = 0; i < count; i++) {
-      final a = _valueAt(
-        first,
-        i,
-      );
-
-      final b = _valueAt(
-        second,
-        i,
-      );
-
-      total += a * b * multiplier;
+    for (final input in inputs) {
+      total += _inputToFeet(input, method);
     }
 
     return total;
   }
 
   // =========================================================
-  // Get Value
+  // MeasurementInput → Feet
   // =========================================================
 
-  double _valueAt(List<double> values,
-      int index,
-      ) {
-    if (values.isEmpty) {
-      return 0;
+  double _inputToFeet(MeasurementInput input, MeasurementMethod method) {
+    return input.toFeet(method);
+  }
+
+  // =========================================================
+  // Group
+  // =========================================================
+
+  MeasurementInputGroup _group(
+    LandShapeMeasurement measurement,
+    int index,
+    String title,
+  ) {
+    if (index >= measurement.groups.length) {
+      throw FormatException('$title-এর মাপ পাওয়া যায়নি।');
     }
 
-    if (index < values.length) {
-      return values[index];
-    }
+    return measurement.groups[index];
+  }
 
-    // একটি মাপ থাকলে সেটি পরবর্তী অংশেও ব্যবহার হবে।
-    if (values.length == 1) {
-      return values.first;
-    }
+  // =========================================================
+  // Validation
+  // =========================================================
 
-    return 0;
+  void _validatePositive(double value, String field) {
+    if (value <= 0) {
+      throw FormatException('$field-এর মাপ দিন।');
+    }
   }
 
   // =========================================================
   // Result
   // =========================================================
 
-  CalculationResult _buildResult(double squareFeet,) {
-    final shotok =
-        squareFeet / squareFeetPerShotok;
+  CalculationResult _createResult(double squareFeet) {
+    if (squareFeet <= 0) {
+      throw const FormatException('সঠিক জমির মাপ দিন।');
+    }
 
-    final bigha =
-        shotok / shotokPerBigha;
+    // ১ শতক = ৪৩৫.৬ বর্গফুট
+    const squareFeetPerShotok = 435.6;
 
-    final katha =
-        bigha * kathaPerBigha;
+    // ১ বিঘা = ২০ কাঠা
+    // ১ বিঘা = ৩৩ শতক
+    const shotokPerBigha = 33.0;
+    const shotokPerKatha = 33.0 / 20.0;
+
+    final shotok = squareFeet / squareFeetPerShotok;
+
+    final bigha = shotok / shotokPerBigha;
+
+    final katha = shotok / shotokPerKatha;
 
     return CalculationResult(
       squareFeet: squareFeet,
