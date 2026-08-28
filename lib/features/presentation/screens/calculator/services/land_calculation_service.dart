@@ -99,20 +99,22 @@ class LandCalculationService {
     MeasurementMethod method,
   ) {
     /*
-     * Rectangle-এর দুই ধরনের input support করা হচ্ছে:
-     *
-     * 1. সাধারণ:
-     *    দৈর্ঘ্য + প্রস্থ
-     *
-     * 2. বাস্তব জমির মাপ:
-     *    উত্তর + পূর্ব + দক্ষিণ + পশ্চিম + কর্ণ
-     *
-     * ৫টি group থাকলে বাস্তব জমির measurement
-     * হিসেবে triangle decomposition ব্যবহার করা হবে।
-     */
+   * Rectangle-এর দুই ধরনের input support করা হচ্ছে:
+   *
+   * 1. সাধারণ:
+   *    এক বা একাধিক দৈর্ঘ্য + এক বা একাধিক প্রস্থ
+   *
+   *    হিসাব:
+   *    গড় দৈর্ঘ্য × গড় প্রস্থ
+   *
+   * 2. বাস্তব জমির মাপ:
+   *    উত্তর + পূর্ব + দক্ষিণ + পশ্চিম + কর্ণ
+   *
+   *    ৫টি group থাকলে triangle decomposition ব্যবহার করা হবে।
+   */
 
     // -------------------------------------------------------
-    // Standard Rectangle
+    // Standard Rectangle: Length × Width
     // -------------------------------------------------------
 
     if (measurement.groups.length == 2) {
@@ -120,14 +122,62 @@ class LandCalculationService {
 
       final widthGroup = _group(measurement, 1, 'প্রস্থ');
 
-      final length = _sumInputs(lengthGroup.inputs, method);
+      final lengths = lengthGroup.inputs;
+      final widths = widthGroup.inputs;
 
-      final width = _sumInputs(widthGroup.inputs, method);
+      // অন্তত একটি দৈর্ঘ্য থাকতে হবে।
+      if (lengths.isEmpty) {
+        throw const FormatException('কমপক্ষে একটি দৈর্ঘ্য দিন।');
+      }
 
-      _validatePositive(length, 'দৈর্ঘ্য');
-      _validatePositive(width, 'প্রস্থ');
+      // অন্তত একটি প্রস্থ থাকতে হবে।
+      if (widths.isEmpty) {
+        throw const FormatException('কমপক্ষে একটি প্রস্থ দিন।');
+      }
 
-      return length * width;
+      // -------------------------------------------------------
+      // সব দৈর্ঘ্য Feet-এ convert করে Average বের করা
+      // -------------------------------------------------------
+
+      double totalLength = 0;
+
+      for (int i = 0; i < lengths.length; i++) {
+        final length = _inputToFeet(lengths[i], method);
+
+        _validatePositive(length, 'দৈর্ঘ্য ${i + 1}');
+
+        totalLength += length;
+      }
+
+      final averageLength = totalLength / lengths.length;
+
+      // -------------------------------------------------------
+      // সব প্রস্থ Feet-এ convert করে Average বের করা
+      // -------------------------------------------------------
+
+      double totalWidth = 0;
+
+      for (int i = 0; i < widths.length; i++) {
+        final width = _inputToFeet(widths[i], method);
+
+        _validatePositive(width, 'প্রস্থ ${i + 1}');
+
+        totalWidth += width;
+      }
+
+      final averageWidth = totalWidth / widths.length;
+
+      // -------------------------------------------------------
+      // Final Rectangle Area
+      // -------------------------------------------------------
+
+      final totalArea = averageLength * averageWidth;
+
+      if (totalArea <= 0) {
+        throw const FormatException('সঠিক দৈর্ঘ্য ও প্রস্থের মাপ দিন।');
+      }
+
+      return totalArea;
     }
 
     // -------------------------------------------------------
@@ -259,44 +309,23 @@ class LandCalculationService {
   // Triangle
   // =========================================================
 
-  double _triangle(LandShapeMeasurement measurement,
-      MeasurementMethod method,) {
+  double _triangle(LandShapeMeasurement measurement, MeasurementMethod method) {
     // =======================================================
     // Triangle: Base + Height
     // =======================================================
 
     if (measurement.groups.length == 2) {
-      final baseGroup = _group(
-        measurement,
-        0,
-        'ভূমি',
-      );
+      final baseGroup = _group(measurement, 0, 'ভূমি');
 
-      final heightGroup = _group(
-        measurement,
-        1,
-        'উচ্চতা',
-      );
+      final heightGroup = _group(measurement, 1, 'উচ্চতা');
 
-      final base = _sumInputs(
-        baseGroup.inputs,
-        method,
-      );
+      final base = _sumInputs(baseGroup.inputs, method);
 
-      final height = _sumInputs(
-        heightGroup.inputs,
-        method,
-      );
+      final height = _sumInputs(heightGroup.inputs, method);
 
-      _validatePositive(
-        base,
-        'ভূমি',
-      );
+      _validatePositive(base, 'ভূমি');
 
-      _validatePositive(
-        height,
-        'উচ্চতা',
-      );
+      _validatePositive(height, 'উচ্চতা');
 
       return (base * height) / 2;
     }
@@ -306,64 +335,28 @@ class LandCalculationService {
     // =======================================================
 
     if (measurement.groups.length == 3) {
-      final firstSideGroup = _group(
-        measurement,
-        0,
-        'বাহু ১',
-      );
+      final firstSideGroup = _group(measurement, 0, 'বাহু ১');
 
-      final secondSideGroup = _group(
-        measurement,
-        1,
-        'বাহু ২',
-      );
+      final secondSideGroup = _group(measurement, 1, 'বাহু ২');
 
-      final thirdSideGroup = _group(
-        measurement,
-        2,
-        'বাহু ৩',
-      );
+      final thirdSideGroup = _group(measurement, 2, 'বাহু ৩');
 
-      final firstSide = _sumInputs(
-        firstSideGroup.inputs,
-        method,
-      );
+      final firstSide = _sumInputs(firstSideGroup.inputs, method);
 
-      final secondSide = _sumInputs(
-        secondSideGroup.inputs,
-        method,
-      );
+      final secondSide = _sumInputs(secondSideGroup.inputs, method);
 
-      final thirdSide = _sumInputs(
-        thirdSideGroup.inputs,
-        method,
-      );
+      final thirdSide = _sumInputs(thirdSideGroup.inputs, method);
 
-      _validatePositive(
-        firstSide,
-        'বাহু ১',
-      );
+      _validatePositive(firstSide, 'বাহু ১');
 
-      _validatePositive(
-        secondSide,
-        'বাহু ২',
-      );
+      _validatePositive(secondSide, 'বাহু ২');
 
-      _validatePositive(
-        thirdSide,
-        'বাহু ৩',
-      );
+      _validatePositive(thirdSide, 'বাহু ৩');
 
-      return _heronArea(
-        firstSide,
-        secondSide,
-        thirdSide,
-      );
+      return _heronArea(firstSide, secondSide, thirdSide);
     }
 
-    throw const FormatException(
-      'Triangle-এর সঠিক মাপ দিন।',
-    );
+    throw const FormatException('Triangle-এর সঠিক মাপ দিন।');
   }
 
   // =========================================================
