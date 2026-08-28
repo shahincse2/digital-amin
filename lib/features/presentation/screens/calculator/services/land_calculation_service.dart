@@ -259,19 +259,111 @@ class LandCalculationService {
   // Triangle
   // =========================================================
 
-  double _triangle(LandShapeMeasurement measurement, MeasurementMethod method) {
-    final baseGroup = _group(measurement, 0, 'ভূমি');
+  double _triangle(LandShapeMeasurement measurement,
+      MeasurementMethod method,) {
+    // =======================================================
+    // Triangle: Base + Height
+    // =======================================================
 
-    final heightGroup = _group(measurement, 1, 'উচ্চতা');
+    if (measurement.groups.length == 2) {
+      final baseGroup = _group(
+        measurement,
+        0,
+        'ভূমি',
+      );
 
-    final base = _sumInputs(baseGroup.inputs, method);
+      final heightGroup = _group(
+        measurement,
+        1,
+        'উচ্চতা',
+      );
 
-    final height = _sumInputs(heightGroup.inputs, method);
+      final base = _sumInputs(
+        baseGroup.inputs,
+        method,
+      );
 
-    _validatePositive(base, 'ভূমি');
-    _validatePositive(height, 'উচ্চতা');
+      final height = _sumInputs(
+        heightGroup.inputs,
+        method,
+      );
 
-    return (base * height) / 2;
+      _validatePositive(
+        base,
+        'ভূমি',
+      );
+
+      _validatePositive(
+        height,
+        'উচ্চতা',
+      );
+
+      return (base * height) / 2;
+    }
+
+    // =======================================================
+    // Triangle: Three Sides / Heron's Formula
+    // =======================================================
+
+    if (measurement.groups.length == 3) {
+      final firstSideGroup = _group(
+        measurement,
+        0,
+        'বাহু ১',
+      );
+
+      final secondSideGroup = _group(
+        measurement,
+        1,
+        'বাহু ২',
+      );
+
+      final thirdSideGroup = _group(
+        measurement,
+        2,
+        'বাহু ৩',
+      );
+
+      final firstSide = _sumInputs(
+        firstSideGroup.inputs,
+        method,
+      );
+
+      final secondSide = _sumInputs(
+        secondSideGroup.inputs,
+        method,
+      );
+
+      final thirdSide = _sumInputs(
+        thirdSideGroup.inputs,
+        method,
+      );
+
+      _validatePositive(
+        firstSide,
+        'বাহু ১',
+      );
+
+      _validatePositive(
+        secondSide,
+        'বাহু ২',
+      );
+
+      _validatePositive(
+        thirdSide,
+        'বাহু ৩',
+      );
+
+      return _heronArea(
+        firstSide,
+        secondSide,
+        thirdSide,
+      );
+    }
+
+    throw const FormatException(
+      'Triangle-এর সঠিক মাপ দিন।',
+    );
   }
 
   // =========================================================
