@@ -1,85 +1,53 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
-import '../providers/measurement_history_provider.dart';
+import '../providers/history_providers.dart';
 import '../widgets/measurement_history_card.dart';
 
-class WishListScreen extends StatelessWidget {
-  const WishListScreen({
-    super.key,
-  });
+class WishListScreen extends ConsumerWidget {
+  const WishListScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final history = ref.watch(historyProvider);
+    final favorites = ref.watch(favoriteHistoryProvider);
+
     return AppScaffold(
       body: SafeArea(
         child: Column(
           children: [
             AppBarWidget(
               leadingIcon: Icons.arrow_back_ios_new_outlined,
-              onLeadingPressed: () {
-                Navigator.pop(context);
-              },
+              onLeadingPressed: () => Navigator.pop(context),
               title: 'পছন্দের তালিকা',
             ),
-
             Expanded(
-              child: Consumer<MeasurementHistoryProvider>(
-                builder: (
-                    context,
-                    provider,
-                    child,
-                    ) {
-                  if (provider.isLoading) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
-                  }
+              child: history.isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : favorites.isEmpty
+                      ? const _EmptyWishList()
+                      : ListView.builder(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                          itemCount: favorites.length,
+                          itemBuilder: (context, index) {
+                            final item = favorites[index];
 
-                  final favorites =
-                      provider.favoriteHistory;
-
-                  if (favorites.isEmpty) {
-                    return const _EmptyWishList();
-                  }
-
-                  return ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(
-                      16,
-                      12,
-                      16,
-                      24,
-                    ),
-                    itemCount: favorites.length,
-                    itemBuilder: (
-                        context,
-                        index,
-                        ) {
-                      final item = favorites[index];
-
-                      return Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: 10,
-                        ),
-                        child: MeasurementHistoryCard(
-                          item: item,
-                          onTap: () {
-                            // TODO:
-                            // History details
-                          },
-                          onFavoriteTap: () {
-                            provider.toggleFavorite(
-                              item.id,
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: MeasurementHistoryCard(
+                                item: item,
+                                onTap: () {
+                                  // TODO: History details
+                                },
+                                onFavoriteTap: () => ref
+                                    .read(historyProvider.notifier)
+                                    .toggleFavorite(item.id),
+                              ),
                             );
                           },
                         ),
-                      );
-                    },
-                  );
-                },
-              ),
             ),
           ],
         ),
@@ -104,9 +72,7 @@ class _EmptyWishList extends StatelessWidget {
               size: 56,
               color: Colors.blueGrey.shade200,
             ),
-
             const SizedBox(height: 12),
-
             const Text(
               'কোনো পছন্দের পরিমাপ নেই',
               style: TextStyle(
@@ -115,16 +81,11 @@ class _EmptyWishList extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
             ),
-
             const SizedBox(height: 6),
-
             const Text(
               'ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.blueGrey,
-              ),
+              style: TextStyle(fontSize: 13, color: Colors.blueGrey),
             ),
           ],
         ),

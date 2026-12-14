@@ -1,11 +1,11 @@
+import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
 
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
 import 'add_more_field_and_delete_button.dart';
 
-class MeasurementInputFieldWithButton
-    extends StatelessWidget {
+class MeasurementInputFieldWithButton extends StatelessWidget {
   const MeasurementInputFieldWithButton({
     super.key,
     required this.isAddButton,
@@ -20,157 +20,113 @@ class MeasurementInputFieldWithButton
   final MeasurementMethod measurementMethod;
   final MeasurementInput input;
 
-  // =========================================================
-  // Decoration
-  // =========================================================
-
-  InputDecoration _decoration(
-      String hint,
-      ) {
+  InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
+      hintStyle: const TextStyle(fontSize: 17, color: Colors.black38),
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 10,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
       border: const OutlineInputBorder(),
     );
   }
 
-  // =========================================================
-  // Input Field
-  // =========================================================
-
+  /// একটি সংখ্যার ঘর। [unit] স্ক্রিন-রিডারকে বলে ঘরটা কিসের।
   Widget _field({
     required TextEditingController controller,
     required String hint,
-    double width = 70,
+    required String unit,
+    double width = 80,
   }) {
     return SizedBox(
       width: width,
-      child: TextFormField(
-        controller: controller,
-        keyboardType:
-        const TextInputType.numberWithOptions(
-          decimal: true,
+      child: Semantics(
+        label: unit,
+        child: TextFormField(
+          controller: controller,
+          style: const TextStyle(fontSize: 18),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: const [DigitInputFormatter.decimal()],
+          textInputAction: TextInputAction.next,
+          decoration: _decoration(hint),
         ),
-        textInputAction: TextInputAction.next,
-        decoration: _decoration(hint),
       ),
     );
   }
 
-  // =========================================================
-  // Unit Text
-  // =========================================================
-
-  Widget _unitText(
-      String text,
-      ) {
+  Widget _unitText(String text) {
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 5,
-        right: 8,
-      ),
+      padding: const EdgeInsets.only(left: 5, right: 8),
       child: Text(
         text,
-        style: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w500,
-        ),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       ),
     );
   }
-
-  // =========================================================
-  // Input Fields
-  // =========================================================
 
   List<Widget> _buildFields() {
     switch (measurementMethod) {
-    // =====================================================
-    // Feet
-    // =====================================================
-
       case MeasurementMethod.feet:
         return [
           _field(
             controller: input.primaryController,
             hint: '৬৮',
-            width: 75,
+            unit: 'ফুট',
+            width: 85,
           ),
           _unitText('ফুট'),
-
           _field(
             controller: input.secondaryController,
             hint: '৩',
-            width: 65,
+            unit: 'ইঞ্চি',
+            width: 75,
           ),
           _unitText('ইঞ্চি'),
         ];
-
-    // =====================================================
-    // Guniya
-    // =====================================================
 
       case MeasurementMethod.guniya:
         return [
           _field(
             controller: input.primaryController,
-            hint: '৬',
-            width: 70,
+            hint: '২.৬',
+            unit: 'লিংক',
+            width: 95,
           ),
-          _unitText('গুনিয়া'),
-
-          _field(
-            controller: input.secondaryController,
-            hint: '৫',
-            width: 65,
-          ),
-          _unitText('ফুট'),
-
+          _unitText('লিংক'),
           _field(
             controller: input.inchController,
-            hint: '৬',
-            width: 65,
+            hint: '৫',
+            unit: 'ইঞ্চি',
+            width: 75,
           ),
           _unitText('ইঞ্চি'),
         ];
-
-    // =====================================================
-    // Nol
-    // =====================================================
 
       case MeasurementMethod.nol:
         return [
           _field(
             controller: input.primaryController,
             hint: '১',
-            width: 65,
+            unit: 'নল',
+            width: 75,
           ),
           _unitText('নল'),
-
           _field(
             controller: input.secondaryController,
             hint: '৩',
-            width: 65,
+            unit: 'হাত',
+            width: 75,
           ),
           _unitText('হাত'),
-
           _field(
             controller: input.inchController,
             hint: '৬',
-            width: 65,
+            unit: 'ইঞ্চি',
+            width: 75,
           ),
           _unitText('ইঞ্চি'),
         ];
     }
   }
-
-  // =========================================================
-  // Label
-  // =========================================================
 
   String _label() {
     switch (measurementMethod) {
@@ -178,47 +134,37 @@ class MeasurementInputFieldWithButton
         return 'ফুট/ফিট এর মাপ';
 
       case MeasurementMethod.guniya:
-        return 'গুনিয়া স্কেলের মাপ';
+        return 'গুনিয়া স্কেলের মাপ';
 
       case MeasurementMethod.nol:
         return 'নলের মাপ';
     }
   }
 
-  // =========================================================
-  // Build
-  // =========================================================
-
   @override
-  Widget build(
-      BuildContext context,
-      ) {
+  Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment:
-      CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           _label(),
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.w500,
             color: Colors.black87,
           ),
         ),
 
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
 
         Row(
-          crossAxisAlignment:
-          CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: SingleChildScrollView(
-                scrollDirection:
-                Axis.horizontal,
+                scrollDirection: Axis.horizontal,
                 child: Row(
-                  mainAxisSize:
-                  MainAxisSize.min,
+                  mainAxisSize: MainAxisSize.min,
                   children: _buildFields(),
                 ),
               ),

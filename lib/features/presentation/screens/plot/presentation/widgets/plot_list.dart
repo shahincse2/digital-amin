@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+
+import '../../domain/entities/plot.dart';
+import '../screens/plot_details_screen.dart';
+import 'plot_record_card.dart';
+
+/// প্লটের তালিকা; খালি হলে কারণ অনুযায়ী আলাদা বার্তা দেখায়।
+class PlotList extends StatelessWidget {
+  const PlotList({super.key, required this.plots, required this.isSearching});
+
+  final List<Plot> plots;
+
+  /// সার্চ বা ফিল্টার চালু থাকলে `true`।
+  final bool isSearching;
+
+  @override
+  Widget build(BuildContext context) {
+    if (plots.isEmpty) {
+      return _Empty(isSearching: isSearching);
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      itemCount: plots.length,
+      itemBuilder: (context, index) {
+        final plot = plots[index];
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: PlotRecordCard(
+            plot: plot,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => PlotDetailsScreen(plot: plot)),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Empty extends StatelessWidget {
+  const _Empty({required this.isSearching});
+
+  final bool isSearching;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isSearching ? Icons.search_off : Icons.landscape_outlined,
+              size: 58,
+              color: Colors.blueGrey.shade200,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              isSearching ? 'কিছু পাওয়া যায়নি' : 'কোনো প্লট রেকর্ড নেই',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.blueGrey,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              isSearching
+                  ? 'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।'
+                  : 'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13, color: Colors.blueGrey),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

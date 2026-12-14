@@ -1,0 +1,82 @@
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/utils/digit_input_formatter.dart';
+import 'package:flutter/material.dart';
+
+/// প্লট রেকর্ডের সার্চ ঘর। [numeric] হলে শুধু সংখ্যা লেখা যায়।
+class PlotSearchBox extends StatefulWidget {
+  const PlotSearchBox({
+    super.key,
+    required this.value,
+    required this.hint,
+    required this.numeric,
+    required this.onChanged,
+    required this.onClear,
+  });
+
+  final String value;
+  final String hint;
+  final bool numeric;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onClear;
+
+  @override
+  State<PlotSearchBox> createState() => _PlotSearchFieldState();
+}
+
+class _PlotSearchFieldState extends State<PlotSearchBox> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.value);
+  }
+
+  @override
+  void didUpdateWidget(covariant PlotSearchBox oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // বাইরে থেকে (যেমন ক্লিয়ার করলে) মান বদলালে ঘরেও বদলায়।
+    if (widget.value != _controller.text) {
+      _controller.text = widget.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  OutlineInputBorder _border(Color color) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: color),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _controller,
+      onChanged: widget.onChanged,
+      keyboardType: widget.numeric ? TextInputType.number : null,
+      inputFormatters:
+          widget.numeric ? const [DigitInputFormatter.integer()] : null,
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        hintStyle: const TextStyle(color: Colors.blueGrey, fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: Colors.blueGrey),
+        suffixIcon: widget.value.isEmpty
+            ? null
+            : IconButton(
+                tooltip: 'মুছুন',
+                onPressed: widget.onClear,
+                icon: const Icon(Icons.close, size: 19),
+              ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        border: _border(Colors.grey.shade300),
+        enabledBorder: _border(Colors.grey.shade300),
+        focusedBorder: _border(AppColors.primaryColor),
+      ),
+    );
+  }
+}

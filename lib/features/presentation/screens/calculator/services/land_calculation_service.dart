@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:digital_amin/core/constants/land_constants.dart';
+
 import '../models/calculation_result.dart';
 import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
@@ -407,14 +409,41 @@ class LandCalculationService {
   // =========================================================
 
   double _polygon(LandShapeMeasurement measurement, MeasurementMethod method) {
-    if (measurement.groups.length >= 2) {
-      return _rectangle(measurement, method);
+    /*
+     * অনিয়মিত জমিকে কর্ণ টেনে ত্রিভুজে ভাগ করা হয়।
+     * প্রতিটি ত্রিভুজের ৩টি বাহু (৩টি group) থাকে এবং
+     * হেরনের সূত্রে ক্ষেত্রফল বের করে সব যোগ করা হয়।
+     */
+    final groupCount = measurement.groups.length;
+
+    if (groupCount < 3 || groupCount % 3 != 0) {
+      throw const FormatException(
+        'অনিয়মিত জমির প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।',
+      );
     }
 
-    throw const FormatException(
-      'অনিয়মিত/বহুভুজ জমির সঠিক হিসাবের জন্য '
-      'জমিটিকে কয়েকটি সহজ অংশে ভাগ করুন।',
-    );
+    double total = 0;
+
+    for (int start = 0; start < groupCount; start += 3) {
+      final number = start ~/ 3 + 1;
+      final sides = <double>[];
+
+      for (int side = 0; side < 3; side++) {
+        final title = 'ত্রিভুজ $number-এর বাহু ${side + 1}';
+        final group = _group(measurement, start + side, title);
+        final value = _sumInputs(group.inputs, method);
+        _validatePositive(value, title);
+        sides.add(value);
+      }
+
+      try {
+        total += _heronArea(sides[0], sides[1], sides[2]);
+      } on FormatException catch (error) {
+        throw FormatException('ত্রিভুজ $number: ${error.message}');
+      }
+    }
+
+    return total;
   }
 
   // =========================================================
@@ -478,25 +507,11 @@ class LandCalculationService {
       throw const FormatException('সঠিক জমির মাপ দিন।');
     }
 
-    // ১ শতক = ৪৩৫.৬ বর্গফুট
-    const squareFeetPerShotok = 435.6;
-
-    // ১ বিঘা = ২০ কাঠা
-    // ১ বিঘা = ৩৩ শতক
-    const shotokPerBigha = 33.0;
-    const shotokPerKatha = 33.0 / 20.0;
-
-    final shotok = squareFeet / squareFeetPerShotok;
-
-    final bigha = shotok / shotokPerBigha;
-
-    final katha = shotok / shotokPerKatha;
-
     return CalculationResult(
       squareFeet: squareFeet,
-      bigha: bigha,
-      katha: katha,
-      shotok: shotok,
+      bigha: squareFeet / LandConstants.squareFeetPerBigha,
+      katha: squareFeet / LandConstants.squareFeetPerKatha,
+      shotok: squareFeet / LandConstants.squareFeetPerShotok,
     );
   }
 }

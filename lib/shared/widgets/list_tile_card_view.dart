@@ -32,7 +32,7 @@ class ListTileCardView extends StatelessWidget {
 
           return ListTileCard(leading: leading, title: title, onTap: onTap);
         },
-        separatorBuilder: (context, index) => Divider(
+        separatorBuilder: (context, index) => const Divider(
           color: Colors.grey,
           thickness: 0.5,
           height: 0.6,

@@ -1,4 +1,16 @@
+import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
+
+const double _kFieldFontSize = 17;
+
+InputDecoration _decoration(String hint) {
+  return InputDecoration(
+    hintText: hint,
+    hintStyle: const TextStyle(fontSize: _kFieldFontSize),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+  );
+}
 
 class DropdownItem {
   const DropdownItem({required this.value, required this.label});
@@ -30,10 +42,8 @@ class NewPlotDropdownField extends StatelessWidget {
     return DropdownButtonFormField<String>(
       initialValue: validValue,
       isExpanded: true,
-      decoration: InputDecoration(
-        hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+      style: const TextStyle(fontSize: _kFieldFontSize, color: Colors.black87),
+      decoration: _decoration(hint),
       items: items
           .map(
             (item) => DropdownMenuItem<String>(
@@ -52,19 +62,23 @@ class NewPlotTextField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.hint,
+    this.numeric = false,
   });
 
   final TextEditingController controller;
   final String hint;
 
+  /// `true` হলে শুধু সংখ্যা লেখা যায় (দাগ, খতিয়ান, জে.এল.)।
+  final bool numeric;
+
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
-      decoration: InputDecoration(
-        hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+      style: const TextStyle(fontSize: _kFieldFontSize),
+      keyboardType: numeric ? TextInputType.number : null,
+      inputFormatters: numeric ? const [DigitInputFormatter.integer()] : null,
+      decoration: _decoration(hint),
     );
   }
 }

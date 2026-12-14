@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
 
-import '../controllers/new_plot_controller.dart';
+import '../models/plot_form_controllers.dart';
+import '../providers/new_plot_form_provider.dart';
 import 'new_plot_administrative_section.dart';
 import 'new_plot_form_fields.dart';
 import 'new_plot_identity_section.dart';
-import 'new_plot_location_error.dart';
 import 'new_plot_measurement_section.dart';
 
 class NewPlotBody extends StatelessWidget {
   const NewPlotBody({
     super.key,
-    required this.controller,
+    required this.state,
+    required this.notifier,
+    required this.controllers,
     required this.isEditing,
     required this.onAddMeasurement,
     required this.onEditMeasurement,
     required this.onSave,
   });
 
-  final NewPlotController controller;
+  final NewPlotFormState state;
+  final NewPlotFormNotifier notifier;
+  final PlotFormControllers controllers;
   final bool isEditing;
 
   final VoidCallback onAddMeasurement;
@@ -26,59 +30,46 @@ class NewPlotBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (controller.isLocationLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    if (controller.locationError != null) {
-      return NewPlotLocationError(
-        message: controller.locationError!,
-        onRetry: controller.loadLocationData,
-      );
-    }
-
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          NewPlotAdministrativeSection(controller: controller),
-
-          const SizedBox(height: 10),
-
-          NewPlotTextField(
-            controller: controller.jlController,
-            hint: 'জে এল নং',
+          NewPlotAdministrativeSection(
+            location: state.location,
+            notifier: notifier,
+            jlController: controllers.jl,
           ),
-
+          const SizedBox(height: 12),
+          NewPlotTextField(
+            controller: controllers.jl,
+            hint: 'জে এল নং',
+            numeric: true,
+          ),
           const SizedBox(height: 24),
-
-          NewPlotIdentitySection(controller: controller),
-
+          NewPlotIdentitySection(controllers: controllers),
           const SizedBox(height: 24),
-
           NewPlotMeasurementSection(
-            draft: controller.draft,
+            draft: state.draft,
             onAdd: onAddMeasurement,
             onEdit: onEditMeasurement,
           ),
-
           const SizedBox(height: 24),
-
           SizedBox(
             width: double.infinity,
-            height: 54,
+            height: 60,
             child: FilledButton(
               onPressed: onSave,
               child: Text(
                 isEditing ? 'পরিবর্তন সংরক্ষণ করুন' : 'প্লট সংরক্ষণ করুন',
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
           ),
+          const SizedBox(height: 16),
         ],
       ),
     );

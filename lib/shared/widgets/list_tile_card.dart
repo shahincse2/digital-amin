@@ -16,23 +16,15 @@ class ListTileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap,
-
-      leading: Icon(
-        leading,
-        color: Colors.blueGrey,
-      ),
-
+      minTileHeight: 60,
+      leading: Icon(leading, color: Colors.blueGrey, size: 28),
       title: Text(
         title,
-        style: const TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w500,
-        ),
+        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
       ),
-
       trailing: const Icon(
         Icons.arrow_forward_ios,
-        size: 16,
+        size: 18,
         color: Colors.blueGrey,
       ),
     );

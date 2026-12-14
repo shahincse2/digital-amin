@@ -85,7 +85,7 @@ class PlotDraft {
     );
   }
 
-  PlotDraft _draftFromPlot(Plot plot) {
+  factory PlotDraft.fromPlot(Plot plot) {
     return PlotDraft(
       division: plot.division,
       district: plot.district,

@@ -28,20 +28,20 @@ class ConverterResultList
       crossAxisAlignment:
       CrossAxisAlignment.start,
       children: [
-        Row(
+        const Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(
+            Icon(
               Icons.ads_click_outlined,
               color: Colors.blueGrey,
               size: 18,
             ),
-            const SizedBox(width: 4),
+            SizedBox(width: 4),
 
             Expanded(
               child: Text(
                 'রূপান্তরিত ফলাফল (বিস্তারিত দেখতে ট্যাপ করুন):',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.blueGrey,

@@ -80,7 +80,7 @@ class BangladeshLocationData {
 
     return decoded
         .map<Map<String, dynamic>>(
-          (item) => Map<String, dynamic>.from(item),
+          (item) => Map<String, dynamic>.from(item as Map<dynamic, dynamic>),
     )
         .toList();
   }

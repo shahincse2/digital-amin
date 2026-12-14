@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../../app/app_colors.dart';
 
 class ActionButtonsRow extends StatelessWidget {
@@ -21,12 +22,15 @@ class ActionButtonsRow extends StatelessWidget {
       children: [
         Expanded(
           child: SizedBox(
-            height: 52,
+            height: 58,
             child: FilledButton(
               onPressed: onCalculate,
               child: Text(
                 child,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -34,15 +38,19 @@ class ActionButtonsRow extends StatelessWidget {
 
         const SizedBox(width: 12),
 
-        SizedBox(
-          height: 52,
-          width: 80,
-          child: FilledButton(
-            onPressed: onReset,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.errorColor
+        // শুধু আইকন, তাই টুলটিপ দিয়ে নাম বলা হয়েছে (স্ক্রিন-রিডারও পড়ে)।
+        Tooltip(
+          message: 'সব মুছে নতুন করে শুরু করুন',
+          child: SizedBox(
+            height: 58,
+            width: 80,
+            child: FilledButton(
+              onPressed: onReset,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.errorColor,
+              ),
+              child: Icon(icon, size: 26),
             ),
-            child: Icon(icon, size: 22),
           ),
         ),
       ],

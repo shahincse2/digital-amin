@@ -1,17 +1,19 @@
-# digital_amin
+# ডিজিটাল আমিন (Digital Amin)
 
-A new Flutter project.
+বাংলাদেশের জমির পরিমাপ (ফুট/গুনিয়া/নল) ও এককের রূপান্তর (শতক, কাঠা, বিঘা, একর, হেক্টর ইত্যাদি) করার Flutter অ্যাপ।
 
-## Getting Started
+## চালানোর নিয়ম
+```bash
+flutter pub get
+flutter run
+flutter analyze   # কমিটের আগে এরর/ওয়ার্নিং শূন্য হওয়া চাই
+flutter test
+```
 
-This project is a starting point for a Flutter application.
+## ফিচার
+- জমির ক্ষেত্রফল ক্যালকুলেটর (৬টি আকৃতি, একাধিক অংশ)
+- ইউনিট কনভার্টার
+- প্লট রেকর্ড (বিভাগ থেকে ইউনিয়ন পর্যন্ত ঠিকানাসহ)
+- হিসাবের ইতিহাস ও পছন্দের তালিকা
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+স্থাপত্যের নিয়ম দেখুন: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)

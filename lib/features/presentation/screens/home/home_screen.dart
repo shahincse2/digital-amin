@@ -1,120 +1,134 @@
 import 'package:digital_amin/app/app_strings.dart';
-import 'package:digital_amin/shared/widgets/category_card_builder.dart';
-import 'package:digital_amin/shared/widgets/models/notification_item.dart';
+import 'package:digital_amin/shared/presentation/providers/main_nav_providers.dart';
+import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/app_scaffold.dart';
-import '../../../../shared/widgets/category_title.dart';
-import '../../../../shared/widgets/notification_mode.dart';
-import '../../../../shared/widgets/app_bar_widget.dart';
-import '../history/presentation/providers/measurement_history_provider.dart';
+import '../history/presentation/providers/history_providers.dart';
+import '../history/presentation/screens/measurement_history_screen.dart';
 import '../history/presentation/widgets/measurement_history_card.dart';
+import 'widgets/home_action_grid.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final historyProvider = context.watch<MeasurementHistoryProvider>();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final nav = ref.read(mainNavIndexProvider.notifier);
 
-    final recentHistory = historyProvider.recentHistory;
+    void openHistory() => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const MeasurementHistoryScreen(),
+          ),
+        );
 
-    return SafeArea(
-      child: AppScaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBarWidget(
-                leadingIcon: Icons.menu_outlined,
-                onLeadingPressed: () {
-                  //TODO: Drawer Open For Another Settings
-                },
-                title: AppStrings.appName,
-                userName: AppStrings.userName,
-                centerTitle: true,
-
-                actionIcon: Icons.notification_add_outlined,
-                onActionPressed: () {
-                  //TODO: Notification Open
-                },
-              ),
-
-              const SizedBox(height: 16),
-
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    NotificationCard(
-                      notification: NotificationItem(
-                        icon: Icons.cloud_off_outlined,
-                        mode: 'Offline Mode',
-                        title: "Coming Soon",
-                        isOnline: false,
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    CategoryTitle(
-                      title: 'দ্রুত প্রকল্প',
-                      seeAll: 'সব দেখুন',
-                      onTap: () {},
-                    ),
-
-                    CategoryGridBuilder(),
-                    const SizedBox(height: 28),
-
-                    CategoryTitle(
-                      title: 'সাম্প্রতিক হিসাব',
-                      seeAll: 'সব দেখুন',
-                      onTap: () {},
-                    ),
-                    const SizedBox(height: 12),
-
-                    if (historyProvider.isLoading)
-                      const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(20),
-                          child: CircularProgressIndicator(),
-                        ),
-                      )
-                    else if (recentHistory.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20),
-                        child: Center(
-                          child: Text(
-                            'কোনো সাম্প্রতিক হিসাব নেই',
-                            style: TextStyle(color: Colors.blueGrey),
-                          ),
-                        ),
-                      )
-                    else
-                      ...recentHistory.map(
-                        (item) => Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: MeasurementHistoryCard(
-                            item: item,
-                            onTap: () {
-                              // TODO: History Details
-                            },
-                            onFavoriteTap: () {
-                              historyProvider.toggleFavorite(item.id);
-                            },
-                          ),
-                        ),
-                      ),
-
-                    const SizedBox(height: 28),
-                  ],
+    return AppScaffold(
+      body: Column(
+        children: [
+          const AppBarWidget(title: AppStrings.appName, centerTitle: true),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              children: [
+                const Text(
+                  AppStrings.homeTagline,
+                  style: TextStyle(fontSize: 16, color: Colors.blueGrey),
                 ),
-              ),
-            ],
+                const SizedBox(height: 14),
+                HomeActionGrid(
+                  onCalculate: () => nav.changeIndex(1),
+                  onPlots: () => nav.changeIndex(2),
+                  onConvert: () => nav.changeIndex(3),
+                  onHistory: openHistory,
+                ),
+                const SizedBox(height: 24),
+                _SectionHeader(onSeeAll: openHistory),
+                const SizedBox(height: 8),
+                const _RecentList(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.onSeeAll});
+
+  final VoidCallback onSeeAll;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(
+          child: Text(
+            AppStrings.recentCalculations,
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
           ),
         ),
-      ),
+        TextButton(
+          onPressed: onSeeAll,
+          child: const Text(AppStrings.seeAll, style: TextStyle(fontSize: 15)),
+        ),
+      ],
+    );
+  }
+}
+
+class _RecentList extends ConsumerWidget {
+  const _RecentList();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(historyProvider).isLoading) {
+      return const Padding(
+        padding: EdgeInsets.all(20),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    final recent = ref.watch(recentHistoryProvider);
+
+    if (recent.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 24),
+        child: Column(
+          children: [
+            Text(
+              AppStrings.noRecentCalculations,
+              style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+            ),
+            SizedBox(height: 6),
+            Text(
+              AppStrings.noRecentCalculationsHint,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 14, color: Colors.blueGrey),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        for (final item in recent)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: MeasurementHistoryCard(
+              item: item,
+              onTap: () {
+                // TODO: History details
+              },
+              onFavoriteTap: () => ref
+                  .read(historyProvider.notifier)
+                  .toggleFavorite(item.id),
+            ),
+          ),
+      ],
     );
   }
 }

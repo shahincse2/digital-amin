@@ -1,78 +1,43 @@
-import '../../../calculator/models/measurement_method.dart';
+import 'package:digital_amin/core/storage/json_list_store.dart';
+
 import '../../domain/entities/measurement_history.dart';
 import '../../domain/repositories/measurement_history_repository.dart';
+import '../history_json.dart';
 
+/// হিসাবের ইতিহাস ফোনে সেভ রাখে। নতুন হিসাব তালিকার শুরুতে থাকে।
 class MeasurementHistoryRepositoryImpl
     implements MeasurementHistoryRepository {
-  final List<MeasurementHistory> _history = [
-    MeasurementHistory(
-      id: '1',
-      method: MeasurementMethod.feet,
-      createdAt: DateTime.now().subtract(
-        const Duration(minutes: 5),
-      ),
-      shotok: 4.591,
-      isFavorite: false,
-      dagNumber: '145',
-      lengthInputs: const [],
-      widthInputs: const [],
-    ),
-    MeasurementHistory(
-      id: '2',
-      method: MeasurementMethod.guniya,
-      createdAt: DateTime.now().subtract(
-        const Duration(minutes: 9),
-      ),
-      shotok: 2.484,
-      isFavorite: false,
-      lengthInputs: const [],
-      widthInputs: const [],
-    ),
-    MeasurementHistory(
-      id: '3',
-      method: MeasurementMethod.nol,
-      createdAt: DateTime.now().subtract(
-        const Duration(minutes: 11),
-      ),
-      shotok: 14.963,
-      isFavorite: true,
-      lengthInputs: const [],
-      widthInputs: const [],
-    ),
-  ];
+  MeasurementHistoryRepositoryImpl(this._store);
+
+  final JsonListStore _store;
+
+  List<MeasurementHistory>? _cache;
+
+  List<MeasurementHistory> get _items =>
+      _cache ??= _store.readAll(historyFromJson);
+
+  Future<void> _save() => _store.writeAll(_items, historyToJson);
 
   @override
   Future<List<MeasurementHistory>> getHistory() async {
-    return List.unmodifiable(_history);
+    return List.unmodifiable(_items);
   }
 
   @override
-  Future<void> addHistory(
-      MeasurementHistory history,
-      ) async {
-    _history.removeWhere(
-          (item) => item.id == history.id,
-    );
-
-    _history.insert(0, history);
+  Future<void> addHistory(MeasurementHistory history) async {
+    _items
+      ..removeWhere((item) => item.id == history.id)
+      ..insert(0, history);
+    await _save();
   }
 
   @override
-  Future<void> toggleFavorite(
-      String id,
-      ) async {
-    final index = _history.indexWhere(
-          (item) => item.id == id,
-    );
+  Future<void> toggleFavorite(String id) async {
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index == -1) return;
 
-    if (index == -1) {
-      return;
-    }
-
-    final item = _history[index];
-
-    _history[index] = item.copyWith(
-      isFavorite: !item.isFavorite,
-    );
+    final item = _items[index];
+    _items[index] = item.copyWith(isFavorite: !item.isFavorite);
+    await _save();
   }
 }

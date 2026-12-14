@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -5,9 +6,10 @@ import '../../../../../../../../../app/app_colors.dart';
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/utils/app_snack_bar.dart';
 import '../../../../../../shared/utils/number_formatter.dart';
-import '../../../calculator/widgets/result_measurement_card.dart';
 import '../../domain/entities/plot.dart';
 import '../screens/new_plot_screen.dart';
+import '../utils/mouza_label.dart';
+import '../widgets/plot_measurement_info.dart';
 
 class PlotDetailsScreen extends StatefulWidget {
   const PlotDetailsScreen({
@@ -197,7 +199,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
           const SizedBox(height: 10),
 
           Text(
-            'দাগ নং ${plot.dagNumber}',
+            'দাগ নং ${plot.dagNumber}'.localized,
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -208,7 +210,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
           const SizedBox(height: 5),
 
           Text(
-            _locationText(),
+            _locationText().localized,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 13,
@@ -339,42 +341,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
   // Measurement Info
   // =========================================
 
-  Widget _buildInputs() {
-    final length = plot.lengthInputs ?? [];
-    final width = plot.widthInputs ?? [];
-
-    if (length.isEmpty && width.isEmpty) {
-      return const Text(
-        'কোনো পরিমাপের তথ্য নেই',
-        style: TextStyle(
-          fontSize: 13,
-          color: Colors.blueGrey,
-        ),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (length.isNotEmpty)
-          ResultMeasurementCard(
-            title: 'দৈর্ঘ্য',
-            inputs: length,
-            measurementMethod: plot.measurementMethod,
-          ),
-
-        if (length.isNotEmpty && width.isNotEmpty)
-          const SizedBox(height: 10),
-
-        if (width.isNotEmpty)
-          ResultMeasurementCard(
-            title: 'প্রস্থ',
-            inputs: width,
-            measurementMethod: plot.measurementMethod,
-          ),
-      ],
-    );
-  }
+  Widget _buildInputs() => PlotMeasurementInfo(plot: plot);
 
   // =========================================
   // Calculation Result
@@ -530,7 +497,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
 
           Flexible(
             child: Text(
-              value,
+              value.localized,
               textAlign: TextAlign.right,
               style: const TextStyle(
                 fontSize: 14,
@@ -575,7 +542,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
           ),
 
           Text(
-            value,
+            value.localized,
             style: TextStyle(
               fontSize: highlight ? 18 : 14,
               fontWeight: FontWeight.bold,
@@ -610,7 +577,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
     if (plot.mouza
         .trim()
         .isNotEmpty) {
-      parts.add('মৌজা ${plot.mouza}');
+      parts.add(mouzaLabel(plot.mouza));
     }
 
     if (plot.union

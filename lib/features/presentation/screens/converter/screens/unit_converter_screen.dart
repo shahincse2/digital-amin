@@ -1,73 +1,52 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../shared/widgets/app_bar_widget.dart';
-import '../models/land_unit.dart';
-import '../providers/unit_converter_provider.dart';
+import '../providers/converter_providers.dart';
 import '../widgets/converter_input_card.dart';
 import '../widgets/converter_result_list.dart';
 
-class UnitConverterScreen extends StatefulWidget {
+class UnitConverterScreen extends ConsumerStatefulWidget {
   const UnitConverterScreen({super.key});
 
   @override
-  State<UnitConverterScreen> createState() => _UnitConverterScreenState();
+  ConsumerState<UnitConverterScreen> createState() =>
+      _UnitConverterScreenState();
 }
 
-class _UnitConverterScreenState extends State<UnitConverterScreen> {
-  late final TextEditingController _controller;
+class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
+  final TextEditingController _controller = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-
-    _controller = TextEditingController();
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
-  // =========================================
-  // Unit Changed
-  // =========================================
+  /// একক বদলালে ঘরের সংখ্যাও নতুন মানে বদলায়। টাইপ করার সময় কিছু করে না।
+  void _syncField(String input) {
+    final same = NumberParser.normalize(_controller.text) ==
+        NumberParser.normalize(input);
+    if (same) return;
 
-  void _onUnitChanged(BuildContext context, LandUnit unit) {
-    final provider = context.read<UnitConverterProvider>();
-
-    final convertedValue = provider.selectUnit(unit);
-
-    if (convertedValue != null) {
-      _controller.text = _formatInput(convertedValue);
-
-      _controller.selection = TextSelection.collapsed(
-        offset: _controller.text.length,
-      );
-    }
+    final text = kInputDigitStyle.apply(input);
+    _controller.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
-
-  // =========================================
-  // Input Changed
-  // =========================================
-
-  void _onInputChanged(BuildContext context, String value) {
-    context.read<UnitConverterProvider>().updateInput(value);
-  }
-
-  // =========================================
-  // Format Input
-  // =========================================
-
-  String _formatInput(double value) {
-    if (value == value.roundToDouble()) {
-      return value.toInt().toString();
-    }
-
-    return value.toStringAsFixed(4).replaceFirst(RegExp(r'\.?0+$'), '');
-  }
-
-  // =========================================
-  // Build
-  // =========================================
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(converterProvider.select((s) => s.input), (_, next) {
+      _syncField(next);
+    });
+
+    final state = ref.watch(converterProvider);
+    final notifier = ref.read(converterProvider.notifier);
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -76,74 +55,42 @@ class _UnitConverterScreenState extends State<UnitConverterScreen> {
               title: 'ভূমি একক রূপান্তরকারী',
               centerTitle: true,
             ),
-
             Expanded(
-              child: Consumer<UnitConverterProvider>(
-                builder: (context, provider, child) {
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                    child: Column(
-                      children: [
-                        // =========================
-                        // Input Card
-                        // =========================
-                        ConverterInputCard(
-                          selectedUnit: provider.selectedUnit,
-                          controller: _controller,
-                          onUnitChanged: (unit) {
-                            _onUnitChanged(context, unit);
-                          },
-                          onChanged: (value) {
-                            _onInputChanged(context, value);
-                          },
-                        ),
-
-                        // =========================
-                        // Error
-                        // =========================
-                        if (provider.errorMessage != null) ...[
-                          const SizedBox(height: 8),
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              provider.errorMessage!,
-                              style: const TextStyle(
-                                color: Colors.red,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ),
-                        ],
-
-                        const SizedBox(height: 18),
-
-                        // =========================
-                        // Results
-                        // =========================
-                        ConverterResultList(
-                          results: provider.results,
-                          selectedUnit: provider.selectedUnit,
-                        ),
-                      ],
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                child: Column(
+                  children: [
+                    ConverterInputCard(
+                      selectedUnit: state.unit,
+                      controller: _controller,
+                      onUnitChanged: notifier.selectUnit,
+                      onChanged: notifier.updateInput,
                     ),
-                  );
-                },
+                    if (state.error != null) ...[
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          state.error!,
+                          style: const TextStyle(
+                            color: Colors.red,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    ConverterResultList(
+                      results: state.results,
+                      selectedUnit: state.unit,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  // =========================================
-  // Dispose
-  // =========================================
-
-  @override
-  void dispose() {
-    _controller.dispose();
-
-    super.dispose();
   }
 }

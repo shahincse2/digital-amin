@@ -22,7 +22,7 @@ class AddMoreFieldAndDeleteButton extends StatelessWidget {
         height: 44,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: isAddButton ? Color(0xffc1efc5) : Color(0xFFFBE9E7),
+          color: isAddButton ? const Color(0xffc1efc5) : const Color(0xFFFBE9E7),
         ),
         child: Icon(
           isAddButton ? Icons.add : Icons.delete_outline,

@@ -1,103 +1,28 @@
+/// রূপান্তরযোগ্য জমির একক। এই ক্রমেই ফলাফলের তালিকা দেখায়।
 enum LandUnit {
-  squareFeet,
-  shotok,
-  acre,
-  hectare,
-  bigha,
-  katha,
-  chotak,
-  kani,
-  gonda,
-  kora,
-  kranti,
-  til,
-  squareNol,
-}
+  squareFeet('বর্গফুট (Sq Feet)', 'বর্গফুট'),
+  squareMeter('বর্গমিটার (Sq Meter)', 'বর্গমিটার'),
+  squareYard('বর্গগজ (Sq Yard)', 'বর্গগজ'),
+  squareHat('বর্গ হাত', 'বর্গ হাত'),
+  shotok('শতক / শতাংশ / ডেসিমেল', 'শতক'),
+  acre('একর (Acre)', 'একর'),
+  hectare('হেক্টর (Hectare)', 'হেক্টর'),
+  bigha('বিঘা', 'বিঘা'),
+  katha('কাঠা', 'কাঠা'),
+  chotak('ছটাক', 'ছটাক'),
+  kani('কানি (১২০ বর্গ নল)', 'কানি'),
+  gonda('গণ্ডা', 'গণ্ডা'),
+  kora('কড়া', 'কড়া'),
+  kranti('ক্রান্তি', 'ক্রান্তি'),
+  til('তিল', 'তিল'),
+  squareNol('বর্গ নল (৪ হাতের নল)', 'বর্গ নল'),
+  squareNolEightHat('বর্গ নল (৮ হাতের নল)', 'বর্গ নল (৮ হাত)');
 
-extension LandUnitExtension on LandUnit {
-  String get label {
-    switch (this) {
-      case LandUnit.squareFeet:
-        return 'বর্গফুট (Sq Feet)';
+  const LandUnit(this.label, this.shortLabel);
 
-      case LandUnit.shotok:
-        return 'শতক / শতাংশ / ডেসিমেল';
+  /// ড্রপডাউনে দেখানোর পূর্ণ নাম।
+  final String label;
 
-      case LandUnit.acre:
-        return 'একর (Acre)';
-
-      case LandUnit.hectare:
-        return 'হেক্টর (Hectare)';
-
-      case LandUnit.bigha:
-        return 'বিঘা';
-
-      case LandUnit.katha:
-        return 'কাঠা';
-
-      case LandUnit.chotak:
-        return 'ছটাক';
-
-      case LandUnit.kani:
-        return 'কানি (৪০ শতক)';
-
-      case LandUnit.gonda:
-        return 'গণ্ডা';
-
-      case LandUnit.kora:
-        return 'কড়া';
-
-      case LandUnit.kranti:
-        return 'ক্রান্তি';
-
-      case LandUnit.til:
-        return 'তিল';
-
-      case LandUnit.squareNol:
-        return 'বর্গ নল (৪ হাতের নল)';
-    }
-  }
-
-  String get shortLabel {
-    switch (this) {
-      case LandUnit.squareFeet:
-        return 'বর্গফুট';
-
-      case LandUnit.shotok:
-        return 'শতক';
-
-      case LandUnit.acre:
-        return 'একর';
-
-      case LandUnit.hectare:
-        return 'হেক্টর';
-
-      case LandUnit.bigha:
-        return 'বিঘা';
-
-      case LandUnit.katha:
-        return 'কাঠা';
-
-      case LandUnit.chotak:
-        return 'ছটাক';
-
-      case LandUnit.kani:
-        return 'কানি';
-
-      case LandUnit.gonda:
-        return 'গণ্ডা';
-
-      case LandUnit.kora:
-        return 'কড়া';
-
-      case LandUnit.kranti:
-        return 'ক্রান্তি';
-
-      case LandUnit.til:
-        return 'তিল';
-
-      case LandUnit.squareNol:
-        return 'বর্গ নল';
-    }
-  }
+  /// ফলাফলের কার্ডে দেখানোর সংক্ষিপ্ত নাম।
+  final String shortLabel;
 }

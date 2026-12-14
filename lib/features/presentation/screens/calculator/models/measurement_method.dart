@@ -1,33 +1,25 @@
-enum MeasurementMethod {
-  feet,
-  guniya,
-  nol,
-}
+enum MeasurementMethod { feet, guniya, nol }
 
 extension MeasurementMethodExtension on MeasurementMethod {
   String get label {
     switch (this) {
       case MeasurementMethod.feet:
-        return 'Feet';
-
+        return 'ফুট';
       case MeasurementMethod.guniya:
-        return 'Guniya';
-
+        return 'গুনিয়া';
       case MeasurementMethod.nol:
-        return 'Nol (4 Nol)';
+        return 'নল (৪ হাত)';
     }
   }
 
   String get shortLabel {
     switch (this) {
       case MeasurementMethod.feet:
-        return 'Feet';
-
+        return 'ফুট';
       case MeasurementMethod.guniya:
-        return 'Guniya';
-
+        return 'গুনিয়া';
       case MeasurementMethod.nol:
-        return 'Nol';
+        return 'নল';
     }
   }
 

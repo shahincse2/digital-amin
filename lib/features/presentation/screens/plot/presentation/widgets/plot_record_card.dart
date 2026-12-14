@@ -1,8 +1,10 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
 import '../../domain/entities/plot.dart';
+import '../utils/mouza_label.dart';
 
 class PlotRecordCard extends StatelessWidget {
   const PlotRecordCard({super.key, required this.plot, required this.onTap});
@@ -40,7 +42,7 @@ class PlotRecordCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'দাগ নং ${plot.dagNumber}',
+                        'দাগ নং ${plot.dagNumber}'.localized,
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -51,7 +53,7 @@ class PlotRecordCard extends StatelessWidget {
                       const SizedBox(height: 4),
 
                       Text(
-                        _locationText(),
+                        _locationText().localized,
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.blueGrey,
@@ -116,7 +118,7 @@ class PlotRecordCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _formatDate(),
+                    _formatDate().localized,
                     style: const TextStyle(
                       fontSize: 12,
                       color: Colors.blueGrey,
@@ -163,7 +165,7 @@ class PlotRecordCard extends StatelessWidget {
     final parts = <String>[];
 
     if (plot.mouza.trim().isNotEmpty) {
-      parts.add('মৌজা ${plot.mouza}');
+      parts.add(mouzaLabel(plot.mouza));
     }
 
     if (plot.khatianNumber != null && plot.khatianNumber!.trim().isNotEmpty) {

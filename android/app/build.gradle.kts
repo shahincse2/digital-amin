@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.digital_amin"
+    namespace = "com.digitalamin.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,10 +20,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.digital_amin"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        // Play Store-এ একবার আপলোড করলে এই ID আর বদলানো যায় না।
+        applicationId = "com.digitalamin.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -32,8 +30,7 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO(step-10): রিলিজের আগে নিজের keystore দিয়ে সাইন করতে হবে।
             signingConfig = signingConfigs.getByName("debug")
         }
     }

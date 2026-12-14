@@ -1,127 +1,108 @@
 import 'package:flutter/material.dart';
 
 import '../../data/bangladesh_location_data.dart';
-import '../controllers/new_plot_controller.dart';
+import '../models/plot_location.dart';
+import '../providers/new_plot_form_provider.dart';
 import 'new_plot_form_fields.dart';
+import 'new_plot_mouza_field.dart';
 
 class NewPlotAdministrativeSection extends StatelessWidget {
-  const NewPlotAdministrativeSection({super.key, required this.controller});
+  const NewPlotAdministrativeSection({
+    super.key,
+    required this.location,
+    required this.notifier,
+    required this.jlController,
+  });
 
-  final NewPlotController controller;
+  final PlotLocation location;
+  final NewPlotFormNotifier notifier;
+  final TextEditingController jlController;
 
   @override
   Widget build(BuildContext context) {
+    final divisionId = location.divisionId;
+    final districtId = location.districtId;
+    final upazilaId = location.upazilaId;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
           'প্রশাসনিক অবস্থান',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
-
         const SizedBox(height: 8),
-
-        // =====================================================
-        // Division
-        // =====================================================
-        NewPlotDropdownField(
-          value: controller.divisionId,
+        _dropdown(
           hint: 'বিভাগ',
-          items: BangladeshLocationData.divisions
-              .map((item) => DropdownItem(value: item.id, label: item.bnName))
-              .toList(),
-          onChanged: controller.onDivisionChanged,
+          value: divisionId,
+          items: [
+            for (final i in BangladeshLocationData.divisions)
+              DropdownItem(value: i.id, label: i.bnName),
+          ],
+          onChanged: notifier.selectDivision,
         ),
-
         const SizedBox(height: 10),
-
-        // =====================================================
-        // District
-        // =====================================================
-        NewPlotDropdownField(
-          value: controller.districtId,
+        _dropdown(
           hint: 'জেলা',
-          enabled: controller.divisionId != null,
-          items: controller.divisionId == null
-              ? []
-              : BangladeshLocationData.districts(controller.divisionId!)
-                    .map(
-                      (item) =>
-                          DropdownItem(value: item.id, label: item.bnName),
-                    )
-                    .toList(),
-          onChanged: controller.onDistrictChanged,
+          value: districtId,
+          items: [
+            if (divisionId != null)
+              for (final i in BangladeshLocationData.districts(divisionId))
+                DropdownItem(value: i.id, label: i.bnName),
+          ],
+          enabled: divisionId != null,
+          onChanged: notifier.selectDistrict,
         ),
-
         const SizedBox(height: 10),
-
-        // =====================================================
-        // Upazila
-        // =====================================================
-        NewPlotDropdownField(
-          value: controller.upazilaId,
+        _dropdown(
           hint: 'উপজেলা',
-          enabled: controller.districtId != null,
-          items: controller.districtId == null
-              ? []
-              : BangladeshLocationData.upazilas(controller.districtId!)
-                    .map(
-                      (item) =>
-                          DropdownItem(value: item.id, label: item.bnName),
-                    )
-                    .toList(),
-          onChanged: controller.onUpazilaChanged,
+          value: upazilaId,
+          items: [
+            if (districtId != null)
+              for (final i in BangladeshLocationData.upazilas(districtId))
+                DropdownItem(value: i.id, label: i.bnName),
+          ],
+          enabled: districtId != null,
+          onChanged: notifier.selectUpazila,
         ),
-
         const SizedBox(height: 10),
-
-        // =====================================================
-        // Union
-        // =====================================================
-        NewPlotDropdownField(
-          value: controller.unionId,
-          hint: 'ইউনিয়ন',
-          enabled: controller.upazilaId != null,
-          items: controller.upazilaId == null
-              ? []
-              : BangladeshLocationData.unions(controller.upazilaId!)
-                    .map(
-                      (item) =>
-                          DropdownItem(value: item.id, label: item.bnName),
-                    )
-                    .toList(),
-          onChanged: controller.onUnionChanged,
+        _dropdown(
+          hint: 'ইউনিয়ন',
+          value: location.unionId,
+          items: [
+            if (upazilaId != null)
+              for (final i in BangladeshLocationData.unions(upazilaId))
+                DropdownItem(value: i.id, label: i.bnName),
+          ],
+          enabled: upazilaId != null,
+          onChanged: notifier.selectUnion,
         ),
-
         const SizedBox(height: 10),
-
-        // =====================================================
-        // Mouza
-        // =====================================================
-        NewPlotDropdownField(
-          value: controller.mouza,
-          hint: 'মৌজা / গ্রাম',
-          enabled: controller.unionId != null,
-          items: _mouzaItems(),
-          onChanged: controller.onMouzaChanged,
+        NewPlotMouzaField(
+          location: location,
+          notifier: notifier,
+          jlController: jlController,
         ),
       ],
     );
   }
 
-  List<DropdownItem> _mouzaItems() {
-    final items = <DropdownItem>[
-      const DropdownItem(value: 'নমুনা মৌজা', label: 'নমুনা মৌজা'),
-    ];
-
-    final mouza = controller.mouza;
-
-    if (mouza != null &&
-        mouza.trim().isNotEmpty &&
-        !items.any((item) => item.value == mouza)) {
-      items.insert(0, DropdownItem(value: mouza, label: mouza));
-    }
-
-    return items;
+  /// `key` বদলালে ড্রপডাউন নতুন করে বানায়, ফলে উপরের ধাপ বদলে নিচের ধাপ
+  /// খালি হলে পুরোনো বাছাই আর দেখা যায় না।
+  Widget _dropdown({
+    required String hint,
+    required String? value,
+    required List<DropdownItem> items,
+    required ValueChanged<String?> onChanged,
+    bool enabled = true,
+  }) {
+    return NewPlotDropdownField(
+      key: ValueKey('$hint-$value'),
+      value: value,
+      hint: hint,
+      items: items,
+      enabled: enabled,
+      onChanged: onChanged,
+    );
   }
 }

@@ -1,7 +1,7 @@
+import 'package:digital_amin/app/app_strings.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
-import 'splash_view_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,25 +22,21 @@ class _SplashScreenState extends State<SplashScreen>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
     _fadeController.forward();
 
-    // Trigger initialization and navigation
     _initializeApp();
   }
 
   Future<void> _initializeApp() async {
-    final viewModel = context.read<SplashViewModel>();
-    await viewModel.initialize();
+    // ব্র্যান্ডিং দেখানোর জন্য অল্প সময় থেমে হোমে যাই।
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
 
-    // After initialization, navigate to home (with a short delay for UX)
-    if (mounted) {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        context.goNamed('main-bottom-nav-bar');
-      });
-    }
+    if (!mounted) return;
+    context.goNamed('main-bottom-nav-bar');
   }
 
   @override
@@ -59,55 +55,33 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Main Title
               Text(
-                'Digital Amin',
+                AppStrings.appName,
                 style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: theme.colorScheme.primary,
                 ),
               ),
               const SizedBox(height: 8),
-              // Subtitle
               Text(
-                'Smart Land Measurement',
+                'জমির মাপ, সহজ হিসাব',
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 48),
-              // Loading indicator with text
-              const Column(
-                children: [
-                  CircularProgressIndicator.adaptive(),
-                  SizedBox(height: 16),
-                  Text(
-                    'Initializing...',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
+              const CircularProgressIndicator.adaptive(),
+              const SizedBox(height: 16),
+              const Text(
+                'একটু অপেক্ষা করুন…',
+                style: TextStyle(fontSize: 18, color: Colors.black54),
               ),
               const SizedBox(height: 64),
-              // Version and copyright
-              Column(
-                children: [
-                  Text(
-                    'Version 1.0.0',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '© 2026 Digital Amin',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                    ),
-                  ),
-                ],
+              Text(
+                'সংস্করণ 1.0.0'.localized,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
               ),
             ],
           ),

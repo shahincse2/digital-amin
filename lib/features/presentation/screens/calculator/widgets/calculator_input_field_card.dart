@@ -26,12 +26,15 @@ class CalculatorInputFieldCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              lengthTitle,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.blackColor,
+            Semantics(
+              header: true,
+              child: Text(
+                lengthTitle,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.blackColor,
+                ),
               ),
             ),
             const SizedBox(height: 12),

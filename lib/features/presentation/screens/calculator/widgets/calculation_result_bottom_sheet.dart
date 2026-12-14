@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/app_colors.dart';
@@ -31,17 +32,11 @@ class CalculationResultBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          16,
-          8,
-          16,
-          16,
-        ),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(
                 child: Container(
@@ -49,36 +44,29 @@ class CalculationResultBottomSheet extends StatelessWidget {
                   height: 5,
                   decoration: BoxDecoration(
                     color: Colors.black26,
-                    borderRadius:
-                    BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                 ),
               ),
 
               const SizedBox(height: 16),
 
-              Stack(
-                alignment: Alignment.center,
+              Row(
                 children: [
-                  const Text(
-                    'হিসাবের ফলাফল',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.blackColor,
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      icon: const Icon(
-                        Icons.close,
+                  const Expanded(
+                    child: Text(
+                      'হিসাবের ফলাফল',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
                         color: AppColors.blackColor,
                       ),
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'বন্ধ করুন',
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(Icons.close, color: AppColors.blackColor),
                   ),
                 ],
               ),
@@ -88,11 +76,8 @@ class CalculationResultBottomSheet extends StatelessWidget {
               Center(
                 child: Text(
                   'পরিমাপের মাধ্যম: '
-                      '${measurementMethod.label}',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.black54,
-                  ),
+                  '${measurementMethod.label}',
+                  style: const TextStyle(fontSize: 14, color: Colors.black54),
                 ),
               ),
 
@@ -101,17 +86,13 @@ class CalculationResultBottomSheet extends StatelessWidget {
               // =================================================
               // Parts
               // =================================================
-
-              for (int i = 0;
-              i < measurements.length;
-              i++) ...[
+              for (int i = 0; i < measurements.length; i++) ...[
                 _PartResultCard(
                   index: i + 1,
                   shape: measurements[i].shape,
                   squareFeet: sectionAreas[i],
                 ),
-                if (i < measurements.length - 1)
-                  const SizedBox(height: 10),
+                if (i < measurements.length - 1) const SizedBox(height: 10),
               ],
 
               const SizedBox(height: 18),
@@ -119,23 +100,16 @@ class CalculationResultBottomSheet extends StatelessWidget {
               // =================================================
               // Total
               // =================================================
-
-              ResultSummaryCard(
-                result: result,
-              ),
+              ResultSummaryCard(result: result),
 
               const SizedBox(height: 16),
 
               FilledButton(
                 onPressed: onSave,
                 child: const Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.save_outlined,
-                      size: 18,
-                    ),
+                    Icon(Icons.save_outlined, size: 18),
                     SizedBox(width: 8),
                     Text('সংরক্ষণ করুন'),
                   ],
@@ -184,32 +158,21 @@ class _PartResultCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
-        borderRadius:
-        BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            size: 22,
-            color: AppColors.primaryColor,
-          ),
+          Icon(icon, size: 22, color: AppColors.primaryColor),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'অংশ $index · ${shape.label}',
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              'অংশ $index · ${shape.label}'.localized,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),
           Text(
-            '${squareFeet.toStringAsFixed(2)} বর্গফুট',
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
+            '${squareFeet.toStringAsFixed(2)} বর্গফুট'.localized,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ],
       ),

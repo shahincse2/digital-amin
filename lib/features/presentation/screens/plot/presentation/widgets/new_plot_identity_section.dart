@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../controllers/new_plot_controller.dart';
+import '../models/plot_form_controllers.dart';
 import 'new_plot_form_fields.dart';
 
 class NewPlotIdentitySection extends StatelessWidget {
-  const NewPlotIdentitySection({super.key, required this.controller});
+  const NewPlotIdentitySection({super.key, required this.controllers});
 
-  final NewPlotController controller;
+  final PlotFormControllers controllers;
 
   @override
   Widget build(BuildContext context) {
@@ -15,35 +15,30 @@ class NewPlotIdentitySection extends StatelessWidget {
       children: [
         const Text(
           'প্লট পরিচিতি',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
-
         const SizedBox(height: 8),
-
         Row(
           children: [
             Expanded(
               child: NewPlotTextField(
-                controller: controller.dagController,
+                controller: controllers.dag,
                 hint: 'দাগ নং *',
+                numeric: true,
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: NewPlotTextField(
-                controller: controller.khatianController,
-                hint: 'খতিয়ান',
+                controller: controllers.khatian,
+                hint: 'খতিয়ান',
+                numeric: true,
               ),
             ),
           ],
         ),
-
         const SizedBox(height: 10),
-
-        NewPlotTextField(
-          controller: controller.ownerController,
-          hint: 'মালিকের নাম',
-        ),
+        NewPlotTextField(controller: controllers.owner, hint: 'মালিকের নাম'),
       ],
     );
   }

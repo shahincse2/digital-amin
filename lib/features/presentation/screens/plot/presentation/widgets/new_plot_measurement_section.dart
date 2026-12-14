@@ -1,3 +1,4 @@
+import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
@@ -104,7 +105,7 @@ class _CalculationSummary extends StatelessWidget {
           const SizedBox(height: 6),
 
           Text(
-            '${result.shotok.toStringAsFixed(2)} শতক',
+            '${NumberFormatter.shotok(result.shotok)} শতক',
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,

@@ -1,20 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class MainNavProvider extends ChangeNotifier {
-  int _currentIndex = 0;
+/// নিচের নেভিগেশন বারের বর্তমান ট্যাব (০ = হোম)।
+class MainNavNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
 
-  int get currentIndex => _currentIndex;
+  void changeIndex(int index) => state = index;
 
-  void changeIndex(int index) {
-    _currentIndex = index;
-    notifyListeners();
-  }
-
-  void moveToCategoryScreen() {
-    changeIndex(1);
-  }
-
-  void backToHomeScreen() {
-    changeIndex(0);
-  }
+  void backToHome() => state = 0;
 }
+
+final mainNavIndexProvider = NotifierProvider<MainNavNotifier, int>(
+  MainNavNotifier.new,
+);

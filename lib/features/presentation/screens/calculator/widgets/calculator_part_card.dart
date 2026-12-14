@@ -1,0 +1,76 @@
+import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape_measurement.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/state/calculator_state.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/widgets/land_shape_chips.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_card_section.dart';
+import 'package:flutter/material.dart';
+
+/// একটি "জমির অংশ": আকৃতি বাছাই ও মাপের ঘর।
+class CalculatorPartCard extends StatelessWidget {
+  const CalculatorPartCard({
+    super.key,
+    required this.part,
+    required this.number,
+    required this.method,
+    required this.canRemove,
+    required this.onShapeSelected,
+    required this.onRemove,
+    required this.onMeasurementChanged,
+  });
+
+  final CalculatorPart part;
+
+  /// ব্যবহারকারীকে দেখানোর ক্রমিক নম্বর (১ থেকে)।
+  final int number;
+  final MeasurementMethod method;
+  final bool canRemove;
+  final ValueChanged<LandShape> onShapeSelected;
+  final VoidCallback onRemove;
+  final ValueChanged<LandShapeMeasurement> onMeasurementChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.black12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'জমির অংশ $number',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              if (canRemove)
+                IconButton(
+                  onPressed: onRemove,
+                  tooltip: 'অংশ মুছে দিন',
+                  icon: const Icon(Icons.delete_outline, size: 20),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          LandShapeChips(selected: part.shape, onSelected: onShapeSelected),
+          const SizedBox(height: 14),
+          MeasurementCardSection(
+            measurementMethod: method,
+            landShape: part.shape,
+            onMeasurementChanged: onMeasurementChanged,
+          ),
+        ],
+      ),
+    );
+  }
+}

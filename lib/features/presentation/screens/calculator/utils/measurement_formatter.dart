@@ -1,4 +1,6 @@
-import '../constants/land_measurement_constants.dart';
+import 'package:digital_amin/core/constants/land_constants.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
+
 import '../models/measurement_method.dart';
 
 class MeasurementFormatter {
@@ -6,7 +8,7 @@ class MeasurementFormatter {
 
   static String formatNumber(double value) {
     if (value == value.roundToDouble()) {
-      return value.toInt().toString();
+      return value.toInt().toString().localized;
     }
 
     return value
@@ -14,7 +16,8 @@ class MeasurementFormatter {
         .replaceFirst(
       RegExp(r'\.?0+$'),
       '',
-    );
+    )
+        .localized;
   }
 
   static double toFeet({
@@ -27,11 +30,11 @@ class MeasurementFormatter {
 
       case MeasurementMethod.guniya:
         return value *
-            LandMeasurementConstants.feetPerGuniya;
+            LandConstants.feetPerGuniya;
 
       case MeasurementMethod.nol:
         return value *
-            LandMeasurementConstants.feetPerNol;
+            LandConstants.feetPerNol;
     }
   }
 
@@ -49,7 +52,7 @@ class MeasurementFormatter {
       inches = 0;
     }
 
-    return '$finalFeet ফুট $inches ইঞ্চি';
+    return '$finalFeet ফুট $inches ইঞ্চি'.localized;
   }
 
   static String inputToFeetAndInch({

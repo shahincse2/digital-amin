@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
@@ -37,7 +38,7 @@ class MeasurementHistoryCard extends StatelessWidget {
                   Text(
                     _title(),
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: AppColors.blackColor,
                     ),
@@ -56,9 +57,9 @@ class MeasurementHistoryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '${_formatNumber(item.shotok)} শতক',
+                  '${_formatNumber(item.shotok)} শতক'.localized,
                   style: const TextStyle(
-                    fontSize: 19,
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                     color: AppColors.primaryColor,
                   ),
@@ -67,12 +68,18 @@ class MeasurementHistoryCard extends StatelessWidget {
                 const SizedBox(height: 2),
 
                 IconButton(
+                  tooltip: item.isFavorite
+                      ? 'পছন্দের তালিকা থেকে সরান'
+                      : 'পছন্দের তালিকায় রাখুন',
                   onPressed: onFavoriteTap,
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
                   icon: Icon(
                     item.isFavorite ? Icons.star : Icons.star_border,
-                    size: 20,
+                    size: 28,
                     color: item.isFavorite
                         ? Colors.deepOrange
                         : Colors.blueGrey,
@@ -104,11 +111,11 @@ class MeasurementHistoryCard extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.attach_file, size: 16, color: Colors.black87),
+          const Icon(Icons.attach_file, size: 18, color: Colors.black87),
           const SizedBox(width: 3),
           Text(
-            'দাগ ও ${item.dagNumber}-এর সাথে যুক্ত',
-            style: const TextStyle(fontSize: 12, color: Colors.deepOrange),
+            'দাগ ও ${item.dagNumber}-এর সাথে যুক্ত'.localized,
+            style: const TextStyle(fontSize: 14, color: Colors.deepOrange),
           ),
         ],
       );
@@ -116,7 +123,7 @@ class MeasurementHistoryCard extends StatelessWidget {
 
     return const Text(
       'যুক্ত করা হয়নি',
-      style: TextStyle(fontSize: 12, color: Colors.blueGrey),
+      style: TextStyle(fontSize: 14, color: Colors.blueGrey),
     );
   }
 
@@ -124,11 +131,17 @@ class MeasurementHistoryCard extends StatelessWidget {
     final hour = item.createdAt.hour;
     final minute = item.createdAt.minute;
 
-    final period = hour >= 12 ? 'PM' : 'AM';
+    final period = switch (hour) {
+      >= 4 && < 12 => 'সকাল',
+      >= 12 && < 15 => 'দুপুর',
+      >= 15 && < 18 => 'বিকাল',
+      >= 18 && < 20 => 'সন্ধ্যা',
+      _ => 'রাত',
+    };
 
     final displayHour = hour % 12 == 0 ? 12 : hour % 12;
 
-    return '$displayHour:${minute.toString().padLeft(2, '0')} $period';
+    return '$period $displayHour:${minute.toString().padLeft(2, '0')}'.localized;
   }
 
   String _formatNumber(double value) {
