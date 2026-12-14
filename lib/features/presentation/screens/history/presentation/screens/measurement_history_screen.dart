@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -89,9 +90,9 @@ class _DateHeader extends StatelessWidget {
     if (value == null) return const SizedBox.shrink();
 
     return Text(
-      '${_months[value.month - 1]}, ${value.day}',
+      '${_months[value.month - 1]}, ${value.day}'.localized,
       style: const TextStyle(
-        fontSize: 13,
+        fontSize: 15,
         color: Colors.blueGrey,
         fontWeight: FontWeight.w500,
       ),

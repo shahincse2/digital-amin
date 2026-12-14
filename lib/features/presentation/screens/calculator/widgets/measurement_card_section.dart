@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 import '../models/land_shape.dart';
@@ -556,7 +557,8 @@ class MeasurementCardSectionState extends State<MeasurementCardSection> {
 
     return CalculatorInputFieldCard(
       lengthTitle:
-          '${group.title} (${method == MeasurementMethod.guniya ? 'লিংক' : method.shortLabel})',
+          '${group.title} (${method == MeasurementMethod.guniya ? 'লিংক' : method.shortLabel})'
+              .localized,
       items: List.generate(group.inputs.length, (index) {
         final isLast = index == group.inputs.length - 1;
 

@@ -55,11 +55,9 @@ class PlotRecordCard extends StatelessWidget {
                       Text(
                         _locationText().localized,
                         style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.blueGrey,
+                          fontSize: 14,
+                          color: Colors.black54,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),

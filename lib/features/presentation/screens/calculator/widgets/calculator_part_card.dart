@@ -4,6 +4,7 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/mea
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculator_state.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/land_shape_chips.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_card_section.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 /// একটি "জমির অংশ": আকৃতি বাছাই ও মাপের ঘর।
@@ -46,7 +47,7 @@ class CalculatorPartCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'জমির অংশ $number',
+                  'জমির অংশ $number'.localized,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,

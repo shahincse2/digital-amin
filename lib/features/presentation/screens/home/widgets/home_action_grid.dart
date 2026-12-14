@@ -3,6 +3,9 @@ import 'package:digital_amin/app/app_strings.dart';
 import 'package:flutter/material.dart';
 
 /// হোমের চারটি বড় বাটন: নতুন হিসাব, প্লট রেকর্ড, একক রূপান্তর, ইতিহাস।
+///
+/// প্রতিটি সারির দুই বাটন সমান উচ্চতার। ফন্ট বড় হলে বাটন নিজে লম্বা হয়,
+/// লেখা কাটা পড়ে না বা overflow হয় না।
 class HomeActionGrid extends StatelessWidget {
   const HomeActionGrid({
     super.key,
@@ -19,35 +22,47 @@ class HomeActionGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      crossAxisSpacing: 12,
-      mainAxisSpacing: 12,
-      childAspectRatio: 1.25,
+    return Column(
       children: [
-        _ActionCard(
-          icon: Icons.calculate_outlined,
-          label: AppStrings.newCalculation,
-          onTap: onCalculate,
+        _row(
+          _ActionCard(
+            icon: Icons.calculate_outlined,
+            label: AppStrings.newCalculation,
+            onTap: onCalculate,
+          ),
+          _ActionCard(
+            icon: Icons.folder_copy_outlined,
+            label: AppStrings.plotRecords,
+            onTap: onPlots,
+          ),
         ),
-        _ActionCard(
-          icon: Icons.folder_copy_outlined,
-          label: AppStrings.plotRecords,
-          onTap: onPlots,
-        ),
-        _ActionCard(
-          icon: Icons.import_export_outlined,
-          label: AppStrings.unitConverter,
-          onTap: onConvert,
-        ),
-        _ActionCard(
-          icon: Icons.history,
-          label: AppStrings.history,
-          onTap: onHistory,
+        const SizedBox(height: 12),
+        _row(
+          _ActionCard(
+            icon: Icons.import_export_outlined,
+            label: AppStrings.unitConverter,
+            onTap: onConvert,
+          ),
+          _ActionCard(
+            icon: Icons.history,
+            label: AppStrings.history,
+            onTap: onHistory,
+          ),
         ),
       ],
+    );
+  }
+
+  Widget _row(Widget left, Widget right) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: left),
+          const SizedBox(width: 12),
+          Expanded(child: right),
+        ],
+      ),
     );
   }
 }
@@ -71,23 +86,28 @@ class _ActionCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: Colors.white, size: 44),
-              const SizedBox(height: 10),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 120),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ExcludeSemantics(
+                  child: Icon(icon, color: Colors.white, size: 44),
                 ),
-              ),
-            ],
+                const SizedBox(height: 10),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

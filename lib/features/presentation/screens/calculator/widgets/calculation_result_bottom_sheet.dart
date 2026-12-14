@@ -161,18 +161,34 @@ class _PartResultCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 22, color: AppColors.primaryColor),
+          ExcludeSemantics(
+            child: Icon(icon, size: 24, color: AppColors.primaryColor),
+          ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              'অংশ $index · ${shape.label}'.localized,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'অংশ $index · ${shape.label}'.localized,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${squareFeet.toStringAsFixed(2)} বর্গফুট'.localized,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+              ],
             ),
-          ),
-          Text(
-            '${squareFeet.toStringAsFixed(2)} বর্গফুট'.localized,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ],
       ),
