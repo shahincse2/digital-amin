@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
@@ -21,16 +22,8 @@ class ConverterResultCard extends StatefulWidget {
 class _ConverterResultCardState extends State<ConverterResultCard> {
   bool expanded = false;
 
-  String _format(double value) {
-    if (value == value.roundToDouble()) {
-      return value.toInt().toString().localized;
-    }
-
-    return value
-        .toStringAsFixed(4)
-        .replaceFirst(RegExp(r'\.?0+$'), '')
-        .localized;
-  }
+  /// সর্বোচ্চ ৪ দশমিক, ইউজারের অঙ্কে।
+  String _format(double value) => DecimalText.trimmed(value, digits: 4).localized;
 
   @override
   Widget build(BuildContext context) {

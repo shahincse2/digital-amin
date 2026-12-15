@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
@@ -201,7 +202,7 @@ class _PartResultCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${squareFeet.toStringAsFixed(2)} বর্গফুট'.localized,
+                  '${DecimalText.fixed(squareFeet)} বর্গফুট'.localized,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,

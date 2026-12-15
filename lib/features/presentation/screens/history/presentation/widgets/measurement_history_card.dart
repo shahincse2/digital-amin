@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
@@ -46,7 +47,7 @@ class MeasurementHistoryCard extends StatelessWidget {
 
                   const SizedBox(height: 5),
 
-                  _buildSubtitle(),
+                  _LinkSubtitle(item: item),
                 ],
               ),
             ),
@@ -57,7 +58,7 @@ class MeasurementHistoryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '${_formatNumber(item.shotok)} শতক'.localized,
+                  '${DecimalText.trimmed(item.shotok)} শতক'.localized,
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -106,27 +107,6 @@ class MeasurementHistoryCard extends StatelessWidget {
     }
   }
 
-  Widget _buildSubtitle() {
-    if (item.isLinked) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.attach_file, size: 18, color: Colors.black87),
-          const SizedBox(width: 3),
-          Text(
-            'দাগ ও ${item.dagNumber}-এর সাথে যুক্ত'.localized,
-            style: const TextStyle(fontSize: 14, color: Colors.deepOrange),
-          ),
-        ],
-      );
-    }
-
-    return const Text(
-      'যুক্ত করা হয়নি',
-      style: TextStyle(fontSize: 14, color: Colors.blueGrey),
-    );
-  }
-
   String _formatTime() {
     final hour = item.createdAt.hour;
     final minute = item.createdAt.minute;
@@ -143,12 +123,37 @@ class MeasurementHistoryCard extends StatelessWidget {
 
     return '$period $displayHour:${minute.toString().padLeft(2, '0')}'.localized;
   }
+}
 
-  String _formatNumber(double value) {
-    if (value == value.roundToDouble()) {
-      return value.toInt().toString();
+/// কার্ডের নিচের লাইন: প্লটের সাথে যুক্ত থাকলে দাগ নম্বর, নইলে "যুক্ত করা হয়নি"।
+class _LinkSubtitle extends StatelessWidget {
+  const _LinkSubtitle({required this.item});
+
+  final MeasurementHistory item;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!item.isLinked) {
+      return const Text(
+        'যুক্ত করা হয়নি',
+        style: TextStyle(fontSize: 15, color: Colors.blueGrey),
+      );
     }
 
-    return value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const ExcludeSemantics(
+          child: Icon(Icons.attach_file, size: 18, color: Colors.black87),
+        ),
+        const SizedBox(width: 3),
+        Flexible(
+          child: Text(
+            'দাগ নং ${item.dagNumber}-এর সাথে যুক্ত'.localized,
+            style: const TextStyle(fontSize: 15, color: Colors.deepOrange),
+          ),
+        ),
+      ],
+    );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/utils/decimal_text.dart';
+
 import '../../domain/entities/plot.dart';
 import 'mouza_label.dart';
 
@@ -22,9 +24,6 @@ abstract final class PlotDetailText {
     return value;
   }
 
-  /// পূর্ণসংখ্যা হলে দশমিক ছাড়া, নইলে সর্বোচ্চ ২ ঘর (অপ্রয়োজনীয় শূন্য বাদ)।
-  static String number(double value) {
-    if (value == value.roundToDouble()) return value.toInt().toString();
-    return value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
-  }
+  /// সর্বোচ্চ ২ দশমিক, অপ্রয়োজনীয় শূন্য বাদ (`12`, `12.5`, `3.46`)।
+  static String number(double value) => DecimalText.trimmed(value);
 }
