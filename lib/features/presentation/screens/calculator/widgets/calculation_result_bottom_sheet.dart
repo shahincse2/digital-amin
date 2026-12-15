@@ -6,6 +6,7 @@ import '../models/calculation_result.dart';
 import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_method.dart';
+import '../services/land_calculation_service.dart';
 import 'result_summary_card.dart';
 
 class CalculationResultBottomSheet extends StatelessWidget {
@@ -27,6 +28,21 @@ class CalculationResultBottomSheet extends StatelessWidget {
   final List<double> sectionAreas;
 
   final VoidCallback onSave;
+
+  /// অনিয়মিত জমিতে একাধিক ত্রিভুজ থাকলে প্রতিটির ক্ষেত্রফল; নইলে ফাঁকা।
+  List<double> _triangleAreas(LandShapeMeasurement part) {
+    if (part.shape != LandShape.polygon) return const [];
+
+    try {
+      final areas = const LandCalculationService().polygonTriangleAreas(
+        measurement: part,
+        method: measurementMethod,
+      );
+      return areas.length > 1 ? areas : const [];
+    } on FormatException {
+      return const [];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +107,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
                   index: i + 1,
                   shape: measurements[i].shape,
                   squareFeet: sectionAreas[i],
+                  triangleAreas: _triangleAreas(measurements[i]),
                 ),
                 if (i < measurements.length - 1) const SizedBox(height: 10),
               ],
@@ -128,11 +145,15 @@ class _PartResultCard extends StatelessWidget {
     required this.index,
     required this.shape,
     required this.squareFeet,
+    required this.triangleAreas,
   });
 
   final int index;
   final LandShape shape;
   final double squareFeet;
+
+  /// অনিয়মিত জমির ত্রিভুজ-ভিত্তিক ভাগ (একটিই ত্রিভুজ হলে ফাঁকা)।
+  final List<double> triangleAreas;
 
   IconData get icon {
     switch (shape) {
@@ -187,6 +208,19 @@ class _PartResultCard extends StatelessWidget {
                     color: AppColors.primaryColor,
                   ),
                 ),
+                for (var i = 0; i < triangleAreas.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      'ত্রিভুজ ${i + 1}: '
+                              '${triangleAreas[i].toStringAsFixed(2)} বর্গফুট'
+                          .localized,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

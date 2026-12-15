@@ -409,11 +409,19 @@ class LandCalculationService {
   // =========================================================
 
   double _polygon(LandShapeMeasurement measurement, MeasurementMethod method) {
-    /*
-     * অনিয়মিত জমিকে কর্ণ টেনে ত্রিভুজে ভাগ করা হয়।
-     * প্রতিটি ত্রিভুজের ৩টি বাহু (৩টি group) থাকে এবং
-     * হেরনের সূত্রে ক্ষেত্রফল বের করে সব যোগ করা হয়।
-     */
+    final areas = polygonTriangleAreas(measurement: measurement, method: method);
+    return areas.fold<double>(0, (sum, area) => sum + area);
+  }
+
+  /// অনিয়মিত জমির প্রতিটি ত্রিভুজের ক্ষেত্রফল (বর্গফুট), ত্রিভুজের ক্রমে।
+  ///
+  /// অনিয়মিত জমিকে কর্ণ টেনে ত্রিভুজে ভাগ করা হয়। প্রতিটি ত্রিভুজের ৩টি বাহু
+  /// (৩টি group) থাকে এবং হেরনের সূত্রে ক্ষেত্রফল বের হয়। মাপ ভুল হলে
+  /// [FormatException] দেয়।
+  List<double> polygonTriangleAreas({
+    required LandShapeMeasurement measurement,
+    required MeasurementMethod method,
+  }) {
     final groupCount = measurement.groups.length;
 
     if (groupCount < 3 || groupCount % 3 != 0) {
@@ -422,7 +430,7 @@ class LandCalculationService {
       );
     }
 
-    double total = 0;
+    final areas = <double>[];
 
     for (int start = 0; start < groupCount; start += 3) {
       final number = start ~/ 3 + 1;
@@ -437,13 +445,13 @@ class LandCalculationService {
       }
 
       try {
-        total += _heronArea(sides[0], sides[1], sides[2]);
+        areas.add(_heronArea(sides[0], sides[1], sides[2]));
       } on FormatException catch (error) {
         throw FormatException('ত্রিভুজ $number: ${error.message}');
       }
     }
 
-    return total;
+    return areas;
   }
 
   // =========================================================
