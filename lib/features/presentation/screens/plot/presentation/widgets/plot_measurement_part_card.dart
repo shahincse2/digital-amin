@@ -82,14 +82,12 @@ class _SectionView extends StatelessWidget {
     if (rows.isEmpty) return const SizedBox.shrink();
 
     final heading = section.heading;
-    if (heading == null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
-    }
 
+    // সব ভাগ একই হালকা রঙের গোল বক্সে; শিরোনাম থাকলে (ত্রিভুজ) উপরে বসে।
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.circular(12),
@@ -97,31 +95,35 @@ class _SectionView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(
-            header: true,
-            child: Row(
-              children: [
-                const ExcludeSemantics(
-                  child: Icon(
-                    Icons.change_history,
-                    size: 20,
-                    color: AppColors.primaryColor,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    heading.localized,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryColor,
+          if (heading != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Semantics(
+                header: true,
+                child: Row(
+                  children: [
+                    const ExcludeSemantics(
+                      child: Icon(
+                        Icons.change_history,
+                        size: 20,
+                        color: AppColors.primaryColor,
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        heading.localized,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
           ...rows,
         ],
       ),
