@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/settings/settings_provider.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_measurement_section.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape_measurement.dart';
@@ -25,7 +26,8 @@ class CalculatorController extends Notifier<CalculatorState> {
 
   final CalculatorScopeId scope;
 
-  static const _service = LandCalculationService();
+  LandCalculationService get _service =>
+      LandCalculationService(units: ref.read(landUnitSystemProvider));
 
   /// ফর্মগুলো থেকে আসা সর্বশেষ মাপ। এটি পর্দায় দেখানো হয় না, তাই state-এর
   /// অংশ নয়; ফলে লেখার সময় স্ক্রিন বারবার rebuild হয় না।

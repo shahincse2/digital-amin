@@ -1,11 +1,15 @@
 import 'package:digital_amin/core/constants/land_constants.dart';
+import 'package:digital_amin/core/constants/land_unit_system.dart';
 
 import '../models/conversion_result.dart';
 import '../models/land_unit.dart';
 
 /// এক এককের মান থেকে সব এককে রূপান্তর করে (মাঝখানে বর্গফুট)।
 class LandConverterService {
-  const LandConverterService();
+  const LandConverterService({this.units = LandUnitSystem.standard});
+
+  /// বিঘা ও কানির সংজ্ঞা (সেটিংস থেকে)।
+  final LandUnitSystem units;
 
   /// [value]-কে [fromUnit] থেকে সব [LandUnit]-এ রূপান্তর করে।
   List<ConversionResult> convert({
@@ -25,7 +29,7 @@ class LandConverterService {
   }
 
   /// ১ একক = কত বর্গফুট।
-  static double squareFeetPer(LandUnit unit) {
+  double squareFeetPer(LandUnit unit) {
     return switch (unit) {
       LandUnit.squareFeet => 1,
       LandUnit.squareMeter => LandConstants.squareFeetPerSquareMeter,
@@ -34,14 +38,14 @@ class LandConverterService {
       LandUnit.shotok => LandConstants.squareFeetPerShotok,
       LandUnit.acre => LandConstants.squareFeetPerAcre,
       LandUnit.hectare => LandConstants.squareFeetPerHectare,
-      LandUnit.bigha => LandConstants.squareFeetPerBigha,
-      LandUnit.katha => LandConstants.squareFeetPerKatha,
-      LandUnit.chotak => LandConstants.squareFeetPerChotak,
-      LandUnit.kani => LandConstants.squareFeetPerKani,
-      LandUnit.gonda => LandConstants.squareFeetPerGonda,
-      LandUnit.kora => LandConstants.squareFeetPerKora,
-      LandUnit.kranti => LandConstants.squareFeetPerKranti,
-      LandUnit.til => LandConstants.squareFeetPerTil,
+      LandUnit.bigha => units.squareFeetPerBigha,
+      LandUnit.katha => units.squareFeetPerKatha,
+      LandUnit.chotak => units.squareFeetPerChotak,
+      LandUnit.kani => units.squareFeetPerKani,
+      LandUnit.gonda => units.squareFeetPerGonda,
+      LandUnit.kora => units.squareFeetPerKora,
+      LandUnit.kranti => units.squareFeetPerKranti,
+      LandUnit.til => units.squareFeetPerTil,
       LandUnit.squareNol => LandConstants.squareFeetPerSquareNol,
       LandUnit.squareNolEightHat => LandConstants.squareFeetPerSquareNol8Hat,
     };

@@ -17,6 +17,16 @@ abstract final class DecimalText {
     ).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 
+  /// [trimmed], তবে হাজারের কমা সহ (`14,400`, `14,374.8`)।
+  static String grouped(double value, {int digits = 2}) {
+    final parts = trimmed(value, digits: digits).split('.');
+    final integer = parts[0].replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (_) => ',',
+    );
+    return parts.length > 1 ? '$integer.${parts[1]}' : integer;
+  }
+
   static double _round(double value, int digits) {
     var factor = 1.0;
     for (var i = 0; i < digits; i++) {

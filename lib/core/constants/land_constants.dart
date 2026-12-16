@@ -48,6 +48,9 @@ abstract final class LandConstants {
   /// ১ বিঘা = ২০ × ২০ বর্গ নল = ১৪,৪০০ বর্গফুট।
   static const double squareFeetPerBigha = 400 * squareFeetPerSquareNol;
 
+  /// বিকল্প সূত্র: ১ বিঘা = ৩৩ শতক = ১৪,৩৭৪.৮ বর্গফুট (শতকভিত্তিক হিসাব)।
+  static const double squareFeetPerBighaByShotok = 33 * squareFeetPerShotok;
+
   /// ১ কাঠা = ১/২০ বিঘা = ৭২০ বর্গফুট।
   static const double squareFeetPerKatha = squareFeetPerBigha / 20;
 

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../shared/widgets/app_bar_widget.dart';
+import '../../settings/widgets/unit_definition_banner.dart';
 import '../providers/converter_providers.dart';
 import '../widgets/converter_input_card.dart';
 import '../widgets/converter_result_list.dart';
@@ -61,6 +62,8 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                 child: Column(
                   children: [
+                    const UnitDefinitionBanner(),
+                    const SizedBox(height: 12),
                     ConverterInputCard(
                       selectedUnit: state.unit,
                       controller: _controller,

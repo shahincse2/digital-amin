@@ -27,4 +27,6 @@ class AppStrings {
   static const String more = 'আরও';
   static const String measurementHistory = 'পরিমাপের ইতিহাস';
   static const String favorites = 'পছন্দের তালিকা';
+  static const String settingsCategory = 'সেটিংস';
+  static const String unitSettings = 'জমির এককের ধরন';
 }

@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/settings/settings_provider.dart';
 import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,10 +23,15 @@ class ConverterState {
 
 /// জমির একক রূপান্তরের হিসাব।
 class ConverterNotifier extends Notifier<ConverterState> {
-  static const _service = LandConverterService();
+  LandConverterService get _service =>
+      LandConverterService(units: ref.read(landUnitSystemProvider));
 
+  /// সেটিংসে বিঘা/কানির সংজ্ঞা বদলালে এই state নতুন করে শুরু হয়।
   @override
-  ConverterState build() => const ConverterState();
+  ConverterState build() {
+    ref.watch(landUnitSystemProvider);
+    return const ConverterState();
+  }
 
   void updateInput(String value) => state = _compute(state.unit, value);
 

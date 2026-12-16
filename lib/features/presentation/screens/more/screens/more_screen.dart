@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
+import '../../settings/screens/settings_screen.dart';
 import '../models/menu_item.dart';
 
 class MoreScreen extends StatelessWidget {
@@ -30,6 +31,14 @@ class MoreScreen extends StatelessWidget {
       ),
     ];
 
+    final settings = [
+      MenuItem(
+        leading: Icons.tune,
+        title: AppStrings.unitSettings,
+        onTap: () => _open(context, const SettingsScreen()),
+      ),
+    ];
+
     return Column(
       children: [
         const AppBarWidget(title: AppStrings.more, centerTitle: true),
@@ -40,6 +49,10 @@ class MoreScreen extends StatelessWidget {
               const CategoryTitle(title: AppStrings.recordsAndHistory),
               const SizedBox(height: 8),
               ListTileCardView(recordsAndHistory: items),
+              const SizedBox(height: 20),
+              const CategoryTitle(title: AppStrings.settingsCategory),
+              const SizedBox(height: 8),
+              ListTileCardView(recordsAndHistory: settings),
             ],
           ),
         ),

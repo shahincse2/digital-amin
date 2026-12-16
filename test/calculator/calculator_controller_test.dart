@@ -1,9 +1,11 @@
+import 'package:digital_amin/core/storage/preferences_provider.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/providers/calculator_controller.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculation_outcome.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/measurement_builders.dart';
 
@@ -19,8 +21,12 @@ void main() {
           part.id,
       ];
 
-  setUp(() {
-    container = ProviderContainer();
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+    );
     scope = CalculatorScopeId();
     // autoDispose provider-কে টেস্টের সময় বাঁচিয়ে রাখে।
     container.listen(calculatorControllerProvider(scope), (_, _) {});

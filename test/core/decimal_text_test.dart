@@ -36,6 +36,19 @@ void main() {
     });
   });
 
+  group('DecimalText.grouped', () {
+    test('হাজারের কমা বসে', () {
+      expect(DecimalText.grouped(14400), '14,400');
+      expect(DecimalText.grouped(14374.8), '14,374.8');
+      expect(DecimalText.grouped(1234567.5), '1,234,567.5');
+    });
+
+    test('ছোট সংখ্যায় কমা নেই', () {
+      expect(DecimalText.grouped(999), '999');
+      expect(DecimalText.grouped(0.5), '0.5');
+    });
+  });
+
   group('DecimalText.fixed', () {
     test('শেষে শূন্যসহ ২ ঘর', () {
       expect(DecimalText.fixed(12), '12.00');

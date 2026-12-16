@@ -1,4 +1,5 @@
 import 'package:digital_amin/core/constants/land_constants.dart';
+import 'package:digital_amin/core/constants/land_unit_system.dart';
 
 import '../models/calculation_result.dart';
 import '../models/land_shape.dart';
@@ -14,7 +15,10 @@ import 'shape_inputs.dart';
 /// [FormatException] দেয়। আকৃতিভিত্তিক সূত্র আলাদা ফাইলে:
 /// [BasicShapeAreas], [CompositeShapeAreas]।
 class LandCalculationService {
-  const LandCalculationService();
+  const LandCalculationService({this.units = LandUnitSystem.standard});
+
+  /// বিঘা ও কাঠার সংজ্ঞা (সেটিংস থেকে)।
+  final LandUnitSystem units;
 
   /// পুরোনো আয়তক্ষেত্র (দৈর্ঘ্য × প্রস্থ) API।
   CalculationResult calculate({
@@ -100,8 +104,8 @@ class LandCalculationService {
 
     return CalculationResult(
       squareFeet: squareFeet,
-      bigha: squareFeet / LandConstants.squareFeetPerBigha,
-      katha: squareFeet / LandConstants.squareFeetPerKatha,
+      bigha: squareFeet / units.squareFeetPerBigha,
+      katha: squareFeet / units.squareFeetPerKatha,
       shotok: squareFeet / LandConstants.squareFeetPerShotok,
     );
   }
