@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../domain/entities/plot.dart';
 import '../screens/plot_details_screen.dart';
@@ -56,7 +57,7 @@ class _Empty extends StatelessWidget {
             Icon(
               isSearching ? Icons.search_off : Icons.landscape_outlined,
               size: 58,
-              color: Colors.blueGrey.shade200,
+              color: AppColors.emptyIconColor,
             ),
             const SizedBox(height: 12),
             Text(
@@ -64,7 +65,7 @@ class _Empty extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: Colors.blueGrey,
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 6),
@@ -73,7 +74,7 @@ class _Empty extends StatelessWidget {
                   ? 'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।'
                   : 'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Colors.blueGrey),
+              style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
           ],
         ),

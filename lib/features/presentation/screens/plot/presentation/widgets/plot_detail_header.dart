@@ -20,7 +20,7 @@ class PlotDetailHeader extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         children: [
@@ -53,7 +53,7 @@ class PlotDetailHeader extends StatelessWidget {
           Text(
             PlotDetailText.location(plot).localized,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: Colors.blueGrey),
+            style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 14),
           Container(

@@ -32,7 +32,7 @@ class LandShapeChips extends StatelessWidget {
 
   Widget _chip(LandShape shape) {
     final isSelected = shape == selected;
-    final color = isSelected ? Colors.white : AppColors.blackColor;
+    final color = isSelected ? AppColors.whiteColor : AppColors.blackColor;
 
     return ChoiceChip(
       selected: isSelected,

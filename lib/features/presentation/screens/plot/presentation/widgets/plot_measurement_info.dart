@@ -1,3 +1,4 @@
+import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
@@ -24,7 +25,7 @@ class PlotMeasurementInfo extends StatelessWidget {
     if (cards.isEmpty) {
       return const Text(
         'কোনো পরিমাপের তথ্য নেই',
-        style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+        style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
       );
     }
 
@@ -37,7 +38,7 @@ class PlotMeasurementInfo extends StatelessWidget {
           'মাপের পদ্ধতি: ${plot.measurementMethod.label}'
                   '${note == null ? '' : ' ($note)'}'
               .localized,
-          style: const TextStyle(fontSize: 15, color: Colors.blueGrey),
+          style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
         ),
         for (final card in cards) ...[const SizedBox(height: 10), card],
       ],

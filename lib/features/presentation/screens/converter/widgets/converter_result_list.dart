@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../models/conversion_result.dart';
 import '../models/land_unit.dart';
@@ -33,7 +34,7 @@ class ConverterResultList
           children: [
             Icon(
               Icons.ads_click_outlined,
-              color: Colors.blueGrey,
+              color: AppColors.textSecondary,
               size: 18,
             ),
             SizedBox(width: 4),
@@ -44,7 +45,7 @@ class ConverterResultList
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Colors.blueGrey,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ),

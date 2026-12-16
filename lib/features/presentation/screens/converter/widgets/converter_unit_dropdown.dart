@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../models/land_unit.dart';
 
@@ -40,7 +41,7 @@ class ConverterUnitDropdown
           BorderRadius.circular(24),
           borderSide:
           const BorderSide(
-            color: Colors.black54,
+            color: AppColors.textSecondary,
           ),
         ),
         focusedBorder:

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
@@ -61,31 +62,31 @@ class _EmptyWishList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return const Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.star_border_outlined,
               size: 56,
-              color: Colors.blueGrey.shade200,
+              color: AppColors.emptyIconColor,
             ),
-            const SizedBox(height: 12),
-            const Text(
+            SizedBox(height: 12),
+            Text(
               'কোনো পছন্দের পরিমাপ নেই',
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.blueGrey,
+                color: AppColors.textSecondary,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 6),
-            const Text(
+            SizedBox(height: 6),
+            Text(
               'ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Colors.blueGrey),
+              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
           ],
         ),

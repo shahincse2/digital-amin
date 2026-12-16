@@ -37,7 +37,7 @@ class NewPlotMeasurementSection extends StatelessWidget {
               height: 100,
               width: double.infinity,
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: AppColors.borderColor),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const Column(
@@ -75,9 +75,9 @@ class _CalculationSummary extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: AppColors.surfaceSubtle,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

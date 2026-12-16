@@ -94,14 +94,14 @@ class _ActionCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ExcludeSemantics(
-                  child: Icon(icon, color: Colors.white, size: 44),
+                  child: Icon(icon, color: AppColors.whiteColor, size: 44),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   label,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.whiteColor,
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),

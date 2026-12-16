@@ -28,7 +28,7 @@ class CalculatorMethodSelector extends StatelessWidget {
                 showCheckmark: false,
                 labelStyle: TextStyle(
                   color: method == selected
-                      ? Colors.white
+                      ? AppColors.whiteColor
                       : AppColors.blackColor,
                 ),
                 label: Text(method.label),

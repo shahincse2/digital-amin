@@ -6,6 +6,7 @@ import 'package:digital_amin/features/presentation/screens/calculator/widgets/la
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_card_section.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 /// একটি "জমির অংশ": আকৃতি বাছাই ও মাপের ঘর।
 class CalculatorPartCard extends StatelessWidget {
@@ -36,9 +37,9 @@ class CalculatorPartCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.black12),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

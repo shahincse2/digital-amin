@@ -3,6 +3,7 @@ import 'package:digital_amin/shared/presentation/providers/main_nav_providers.da
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../app/app_scaffold.dart';
 import '../history/presentation/providers/history_providers.dart';
@@ -33,7 +34,7 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 const Text(
                   AppStrings.homeTagline,
-                  style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+                  style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 14),
                 HomeActionGrid(
@@ -100,13 +101,13 @@ class _RecentList extends ConsumerWidget {
           children: [
             Text(
               AppStrings.noRecentCalculations,
-              style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
             ),
             SizedBox(height: 6),
             Text(
               AppStrings.noRecentCalculationsHint,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: Colors.blueGrey),
+              style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
             ),
           ],
         ),

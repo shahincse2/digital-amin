@@ -1,5 +1,6 @@
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 const double _kFieldFontSize = 17;
 
@@ -42,7 +43,7 @@ class NewPlotDropdownField extends StatelessWidget {
     return DropdownButtonFormField<String>(
       initialValue: validValue,
       isExpanded: true,
-      style: const TextStyle(fontSize: _kFieldFontSize, color: Colors.black87),
+      style: const TextStyle(fontSize: _kFieldFontSize, color: AppColors.blackColor),
       decoration: _decoration(hint),
       items: items
           .map(

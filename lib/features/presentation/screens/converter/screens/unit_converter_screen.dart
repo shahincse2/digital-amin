@@ -2,6 +2,7 @@ import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../shared/widgets/app_bar_widget.dart';
 import '../providers/converter_providers.dart';
@@ -73,7 +74,7 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
                         child: Text(
                           state.error!,
                           style: const TextStyle(
-                            color: Colors.red,
+                            color: AppColors.errorTextColor,
                             fontSize: 13,
                           ),
                         ),

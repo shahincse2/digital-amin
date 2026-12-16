@@ -27,7 +27,7 @@ class PlotMeasurementPartCard extends StatelessWidget {
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.primaryColor, width: 1.2),
       ),
@@ -150,7 +150,7 @@ class _SectionView extends StatelessWidget {
       if (first) const SizedBox(height: 10) else const Divider(height: 18),
       Text(
         name.localized,
-        style: const TextStyle(fontSize: 15, color: Colors.blueGrey),
+        style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
       ),
       for (final value in values) _EntryRow(value: value, method: method),
     ];
@@ -181,7 +181,7 @@ class _EntryRow extends StatelessWidget {
           ),
           if (!sameAsFeet) ...[
             const ExcludeSemantics(
-              child: Icon(Icons.arrow_forward, size: 18, color: Colors.black54),
+              child: Icon(Icons.arrow_forward, size: 18, color: AppColors.textSecondary),
             ),
             Text(
               feet,

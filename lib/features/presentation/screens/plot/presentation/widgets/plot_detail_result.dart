@@ -1,5 +1,6 @@
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../domain/entities/plot.dart';
 import '../utils/plot_detail_text.dart';
@@ -20,7 +21,7 @@ class PlotCalculationResult extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 10),
         child: Text(
           'হিসাবের ফলাফল পাওয়া যায়নি।',
-          style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+          style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
         ),
       );
     }

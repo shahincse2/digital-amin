@@ -60,7 +60,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
                   width: 42,
                   height: 5,
                   decoration: BoxDecoration(
-                    color: Colors.black26,
+                    color: AppColors.handleColor,
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
@@ -94,7 +94,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
                 child: Text(
                   'পরিমাপের মাধ্যম: '
                   '${measurementMethod.label}',
-                  style: const TextStyle(fontSize: 14, color: Colors.black54),
+                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
                 ),
               ),
 
@@ -218,7 +218,7 @@ class _PartResultCard extends StatelessWidget {
                           .localized,
                       style: const TextStyle(
                         fontSize: 15,
-                        color: Colors.black87,
+                        color: AppColors.blackColor,
                       ),
                     ),
                   ),

@@ -17,7 +17,7 @@ class ListTileCardView extends StatelessWidget {
       color: AppColors.cardColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: Colors.grey.shade300),
+        side: const BorderSide(color: AppColors.borderColor),
       ),
       child: ListView.separated(
         shrinkWrap: true,
@@ -33,7 +33,7 @@ class ListTileCardView extends StatelessWidget {
           return ListTileCard(leading: leading, title: title, onTap: onTap);
         },
         separatorBuilder: (context, index) => const Divider(
-          color: Colors.grey,
+          color: AppColors.textSecondary,
           thickness: 0.5,
           height: 0.6,
           indent: 16,

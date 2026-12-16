@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 /// অনিয়মিত জমির নির্দেশনা: জমিকে ত্রিভুজে ভাগ করে মাপতে হয়।
 class PolygonHelpCard extends StatelessWidget {
@@ -10,9 +11,9 @@ class PolygonHelpCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.amber.shade50,
+        color: AppColors.noteBackground,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.amber.shade200),
+        border: Border.all(color: AppColors.noteBorder),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,

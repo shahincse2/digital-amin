@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 class NewPlotLocationError extends StatelessWidget {
   const NewPlotLocationError({
@@ -21,7 +22,7 @@ class NewPlotLocationError extends StatelessWidget {
             const Icon(
               Icons.location_off_outlined,
               size: 42,
-              color: Colors.blueGrey,
+              color: AppColors.textSecondary,
             ),
 
             const SizedBox(height: 12),
@@ -29,7 +30,7 @@ class NewPlotLocationError extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.blueGrey),
+              style: const TextStyle(color: AppColors.textSecondary),
             ),
 
             const SizedBox(height: 16),

@@ -1,5 +1,6 @@
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
@@ -23,9 +24,10 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(fontSize: 17, color: Colors.black38),
+      hintStyle: const TextStyle(fontSize: 17, color: AppColors.textHint),
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      constraints: const BoxConstraints(minHeight: 48),
       border: const OutlineInputBorder(),
     );
   }
@@ -151,7 +153,7 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
-            color: Colors.black87,
+            color: AppColors.blackColor,
           ),
         ),
 

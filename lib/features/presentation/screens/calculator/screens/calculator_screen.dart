@@ -16,6 +16,7 @@ import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:digital_amin/shared/widgets/category_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../history/presentation/providers/history_providers.dart';
 
@@ -58,7 +59,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),

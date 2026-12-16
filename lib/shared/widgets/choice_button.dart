@@ -26,14 +26,15 @@ class ChoiceButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 48),
+          // দেখতে ৪০ উচ্চতা; ছোঁয়ার জায়গা Material নিজে ৪৮ পর্যন্ত বাড়ায়।
+          minimumSize: const Size(0, 40),
           backgroundColor: selected ? AppColors.primaryColor : null,
-          foregroundColor: selected ? Colors.white : Colors.black87,
+          foregroundColor: selected ? AppColors.whiteColor : AppColors.blackColor,
           side: BorderSide(
-            color: selected ? AppColors.primaryColor : Colors.grey.shade500,
+            color: selected ? AppColors.primaryColor : AppColors.borderStrong,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(8),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         ),

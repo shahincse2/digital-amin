@@ -23,7 +23,7 @@ class PlotDetailSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,14 +78,14 @@ class PlotInfoRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExcludeSemantics(
-            child: Icon(icon, size: 22, color: Colors.blueGrey),
+            child: Icon(icon, size: 22, color: AppColors.textSecondary),
           ),
           const SizedBox(width: 12),
           Expanded(
             flex: 4,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 15, color: Colors.blueGrey),
+              style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
             ),
           ),
           const SizedBox(width: 12),
@@ -132,7 +132,7 @@ class PlotResultRow extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 16,
-                color: highlight ? AppColors.primaryColor : Colors.blueGrey,
+                color: highlight ? AppColors.primaryColor : AppColors.textSecondary,
                 fontWeight: highlight ? FontWeight.w600 : FontWeight.normal,
               ),
             ),
@@ -157,5 +157,5 @@ class PlotDetailDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Divider(height: 1, color: Colors.grey.shade300);
+      const Divider(height: 1, color: AppColors.borderColor);
 }

@@ -1,6 +1,7 @@
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
@@ -93,7 +94,7 @@ class _DateHeader extends StatelessWidget {
       '${_months[value.month - 1]}, ${value.day}'.localized,
       style: const TextStyle(
         fontSize: 15,
-        color: Colors.blueGrey,
+        color: AppColors.textSecondary,
         fontWeight: FontWeight.w500,
       ),
     );
@@ -105,15 +106,15 @@ class _EmptyHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 80),
+    return const Padding(
+      padding: EdgeInsets.only(top: 80),
       child: Column(
         children: [
-          Icon(Icons.history, size: 54, color: Colors.blueGrey.shade200),
-          const SizedBox(height: 12),
-          const Text(
+          Icon(Icons.history, size: 54, color: AppColors.emptyIconColor),
+          SizedBox(height: 12),
+          Text(
             'কোনো পরিমাপের ইতিহাস নেই',
-            style: TextStyle(fontSize: 16, color: Colors.blueGrey),
+            style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
           ),
         ],
       ),

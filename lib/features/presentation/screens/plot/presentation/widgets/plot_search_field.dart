@@ -62,8 +62,8 @@ class _PlotSearchFieldState extends State<PlotSearchBox> {
           widget.numeric ? const [DigitInputFormatter.integer()] : null,
       decoration: InputDecoration(
         hintText: widget.hint,
-        hintStyle: const TextStyle(color: Colors.blueGrey, fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: Colors.blueGrey),
+        hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+        prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary),
         suffixIcon: widget.value.isEmpty
             ? null
             : IconButton(
@@ -73,8 +73,8 @@ class _PlotSearchFieldState extends State<PlotSearchBox> {
               ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        border: _border(Colors.grey.shade300),
-        enabledBorder: _border(Colors.grey.shade300),
+        border: _border(AppColors.borderColor),
+        enabledBorder: _border(AppColors.borderColor),
         focusedBorder: _border(AppColors.primaryColor),
       ),
     );

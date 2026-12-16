@@ -30,7 +30,7 @@ class _ConverterResultCardState extends State<ConverterResultCard> {
     return Card(
       elevation: 1.5,
       margin: EdgeInsets.zero,
-      color: widget.isSelected ? const Color(0xFFDDF2F0) : AppColors.cardColor,
+      color: widget.isSelected ? AppColors.selectedCardColor : AppColors.cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -79,7 +79,7 @@ class _ConverterResultCardState extends State<ConverterResultCard> {
                     expanded
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,
-                    color: Colors.black54,
+                    color: AppColors.textSecondary,
                   ),
                 ],
               ),
@@ -90,7 +90,7 @@ class _ConverterResultCardState extends State<ConverterResultCard> {
                 const SizedBox(height: 4),
                 Text(
                   '১ ${widget.result.unit.shortLabel} এর বিস্তারিত রূপান্তর',
-                  style: const TextStyle(fontSize: 13, color: Colors.black54),
+                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
                 ),
               ],
             ],

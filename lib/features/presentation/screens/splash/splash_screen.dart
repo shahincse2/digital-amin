@@ -2,6 +2,7 @@ import 'package:digital_amin/app/app_strings.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -74,7 +75,7 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 16),
               const Text(
                 'একটু অপেক্ষা করুন…',
-                style: TextStyle(fontSize: 18, color: Colors.black54),
+                style: TextStyle(fontSize: 18, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 64),
               Text(

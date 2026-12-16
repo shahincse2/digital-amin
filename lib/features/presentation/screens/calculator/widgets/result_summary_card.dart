@@ -28,7 +28,7 @@ class ResultSummaryCard extends StatelessWidget {
             title,
             style: const TextStyle(
               fontSize: 15,
-              color: Colors.black87,
+              color: AppColors.blackColor,
             ),
           ),
           Text(
@@ -140,7 +140,7 @@ class ResultSummaryCard extends StatelessWidget {
                 'মোট জমি',
                 style: TextStyle(
                   fontSize: 15,
-                  color: Colors.white70,
+                  color: AppColors.onPrimaryMuted,
                 ),
               ),
 
@@ -152,7 +152,7 @@ class ResultSummaryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: AppColors.whiteColor,
                 ),
               ),
             ],

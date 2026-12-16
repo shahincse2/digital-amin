@@ -26,7 +26,7 @@ class PlotRecordCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade300),
+          border: Border.all(color: AppColors.borderColor),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,7 +56,7 @@ class PlotRecordCard extends StatelessWidget {
                         _locationText().localized,
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Colors.black54,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -75,8 +75,8 @@ class PlotRecordCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isVerified
-                        ? const Color(0xFFE5F5EF)
-                        : const Color(0xFFFFF4D6),
+                        ? AppColors.successBackground
+                        : AppColors.warningBackground,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -87,7 +87,7 @@ class PlotRecordCard extends StatelessWidget {
                             ? Icons.check_circle_outline
                             : Icons.info_outline,
                         size: 14,
-                        color: isVerified ? Colors.teal : Colors.orange,
+                        color: isVerified ? AppColors.successColor : AppColors.warningColor,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -96,8 +96,8 @@ class PlotRecordCard extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: isVerified
-                              ? Colors.teal.shade700
-                              : Colors.orange.shade800,
+                              ? AppColors.successColor
+                              : AppColors.warningColor,
                         ),
                       ),
                     ],
@@ -119,7 +119,7 @@ class PlotRecordCard extends StatelessWidget {
                     _formatDate().localized,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Colors.blueGrey,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ),

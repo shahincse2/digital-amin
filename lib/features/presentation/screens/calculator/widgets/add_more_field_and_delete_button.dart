@@ -15,7 +15,9 @@ class AddMoreFieldAndDeleteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = isAddButton ? 'আরেকটি মাপের ঘর যোগ করুন' : 'এই মাপের ঘরটি মুছুন';
+    final label = isAddButton
+        ? 'আরেকটি মাপের ঘর যোগ করুন'
+        : 'এই মাপের ঘরটি মুছুন';
 
     return Tooltip(
       message: label,
@@ -33,14 +35,12 @@ class AddMoreFieldAndDeleteButton extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isAddButton
-                  ? const Color(0xffc1efc5)
-                  : const Color(0xFFFBE9E7),
+                  ? AppColors.primaryColor
+                  : AppColors.dangerBackground,
             ),
             child: Icon(
               isAddButton ? Icons.add : Icons.delete_outline,
-              color: isAddButton
-                  ? const Color(0xFF2E7D32)
-                  : AppColors.errorColor,
+              color: isAddButton ? AppColors.whiteColor : AppColors.errorColor,
               size: 24,
             ),
           ),

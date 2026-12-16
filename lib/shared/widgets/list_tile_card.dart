@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 class ListTileCard extends StatelessWidget {
   const ListTileCard({
@@ -17,7 +18,7 @@ class ListTileCard extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       minTileHeight: 60,
-      leading: Icon(leading, color: Colors.blueGrey, size: 28),
+      leading: Icon(leading, color: AppColors.textSecondary, size: 28),
       title: Text(
         title,
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
@@ -25,7 +26,7 @@ class ListTileCard extends StatelessWidget {
       trailing: const Icon(
         Icons.arrow_forward_ios,
         size: 18,
-        color: Colors.blueGrey,
+        color: AppColors.textSecondary,
       ),
     );
   }

@@ -28,7 +28,7 @@ class MeasurementHistoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade300),
+          border: Border.all(color: AppColors.borderColor),
         ),
         child: Row(
           children: [
@@ -82,8 +82,8 @@ class MeasurementHistoryCard extends StatelessWidget {
                     item.isFavorite ? Icons.star : Icons.star_border,
                     size: 28,
                     color: item.isFavorite
-                        ? Colors.deepOrange
-                        : Colors.blueGrey,
+                        ? AppColors.accentColor
+                        : AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -136,7 +136,7 @@ class _LinkSubtitle extends StatelessWidget {
     if (!item.isLinked) {
       return const Text(
         'যুক্ত করা হয়নি',
-        style: TextStyle(fontSize: 15, color: Colors.blueGrey),
+        style: TextStyle(fontSize: 15, color: AppColors.textSecondary),
       );
     }
 
@@ -144,13 +144,13 @@ class _LinkSubtitle extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const ExcludeSemantics(
-          child: Icon(Icons.attach_file, size: 18, color: Colors.black87),
+          child: Icon(Icons.attach_file, size: 18, color: AppColors.blackColor),
         ),
         const SizedBox(width: 3),
         Flexible(
           child: Text(
             'দাগ নং ${item.dagNumber}-এর সাথে যুক্ত'.localized,
-            style: const TextStyle(fontSize: 15, color: Colors.deepOrange),
+            style: const TextStyle(fontSize: 15, color: AppColors.accentColor),
           ),
         ),
       ],
