@@ -610,5 +610,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aboutTitle": "About the app",
+  "aboutAppSummary": "Digital Amin works out land area from measurements, converts between land units, and keeps your plot records on your phone.",
+  "aboutNoticeTitle": "Important notice",
+  "aboutNoticeBody": "The results in this app are for guidance only. The records of the government land office are final. Before buying, selling, registering or disputing land, check with the land office or an experienced surveyor (amin).",
+  "aboutRulesTitle": "How we calculate",
+  "aboutRulesBody": "Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron's formula.",
+  "aboutVariantsTitle": "Bigha and kani values",
+  "aboutVariantsBody": "The value of a bigha and a kani differs from area to area. Choose your area's value in Settings and all results will use it.",
+  "aboutPrivacyTitle": "Your data",
+  "aboutPrivacyBody": "Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account."
 }

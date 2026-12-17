@@ -1034,4 +1034,39 @@ class AppLocalizationsBn extends AppLocalizations {
   String triangleHeading(String number) {
     return 'ত্রিভুজ $number';
   }
+
+  @override
+  String get aboutTitle => 'অ্যাপ সম্পর্কে';
+
+  @override
+  String get aboutAppSummary =>
+      'ডিজিটাল আমিন জমির মাপ থেকে ক্ষেত্রফল হিসাব করে, এক জমির একক অন্য এককে বদলে দেয় এবং আপনার প্লটের তথ্য ফোনে জমা রাখে।';
+
+  @override
+  String get aboutNoticeTitle => 'গুরুত্বপূর্ণ সতর্কতা';
+
+  @override
+  String get aboutNoticeBody =>
+      'এই অ্যাপের হিসাব শুধু আনুমানিক ধারণার জন্য। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত। জমি কেনাবেচা, দলিল বা মামলার আগে ভূমি অফিস বা অভিজ্ঞ আমিনের সাথে মিলিয়ে নিন।';
+
+  @override
+  String get aboutRulesTitle => 'হিসাবের নিয়ম';
+
+  @override
+  String get aboutRulesBody =>
+      'ক্ষেত্রফল ও এককের মান বাংলাদেশ সরকারের ভূমি মন্ত্রণালয়ের (minland.gov.bd) প্রকাশিত নিয়ম অনুযায়ী ধরা হয়েছে। ত্রিভুজের তিন বাহু দেওয়া থাকলে হেরনের সূত্রে ক্ষেত্রফল বের হয়।';
+
+  @override
+  String get aboutVariantsTitle => 'বিঘা ও কানির মান';
+
+  @override
+  String get aboutVariantsBody =>
+      'এলাকাভেদে বিঘা ও কানির মান আলাদা হয়। সেটিংসে আপনার এলাকার মান বেছে নিন, হিসাব সেই মানে হবে।';
+
+  @override
+  String get aboutPrivacyTitle => 'আপনার তথ্য';
+
+  @override
+  String get aboutPrivacyBody =>
+      'প্লট, ইতিহাস ও পছন্দ শুধু আপনার ফোনে জমা থাকে। অ্যাপ ইন্টারনেটে কিছু পাঠায় না, আর কোনো অ্যাকাউন্টও লাগে না।';
 }

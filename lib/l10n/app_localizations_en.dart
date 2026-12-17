@@ -1040,4 +1040,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String triangleHeading(String number) {
     return 'Triangle $number';
   }
+
+  @override
+  String get aboutTitle => 'About the app';
+
+  @override
+  String get aboutAppSummary =>
+      'Digital Amin works out land area from measurements, converts between land units, and keeps your plot records on your phone.';
+
+  @override
+  String get aboutNoticeTitle => 'Important notice';
+
+  @override
+  String get aboutNoticeBody =>
+      'The results in this app are for guidance only. The records of the government land office are final. Before buying, selling, registering or disputing land, check with the land office or an experienced surveyor (amin).';
+
+  @override
+  String get aboutRulesTitle => 'How we calculate';
+
+  @override
+  String get aboutRulesBody =>
+      'Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron\'s formula.';
+
+  @override
+  String get aboutVariantsTitle => 'Bigha and kani values';
+
+  @override
+  String get aboutVariantsBody =>
+      'The value of a bigha and a kani differs from area to area. Choose your area\'s value in Settings and all results will use it.';
+
+  @override
+  String get aboutPrivacyTitle => 'Your data';
+
+  @override
+  String get aboutPrivacyBody =>
+      'Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account.';
 }

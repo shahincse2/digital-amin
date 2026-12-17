@@ -1909,6 +1909,66 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ত্রিভুজ {number}'**
   String triangleHeading(String number);
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাপ সম্পর্কে'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutAppSummary.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডিজিটাল আমিন জমির মাপ থেকে ক্ষেত্রফল হিসাব করে, এক জমির একক অন্য এককে বদলে দেয় এবং আপনার প্লটের তথ্য ফোনে জমা রাখে।'**
+  String get aboutAppSummary;
+
+  /// No description provided for @aboutNoticeTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুরুত্বপূর্ণ সতর্কতা'**
+  String get aboutNoticeTitle;
+
+  /// No description provided for @aboutNoticeBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অ্যাপের হিসাব শুধু আনুমানিক ধারণার জন্য। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত। জমি কেনাবেচা, দলিল বা মামলার আগে ভূমি অফিস বা অভিজ্ঞ আমিনের সাথে মিলিয়ে নিন।'**
+  String get aboutNoticeBody;
+
+  /// No description provided for @aboutRulesTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের নিয়ম'**
+  String get aboutRulesTitle;
+
+  /// No description provided for @aboutRulesBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল ও এককের মান বাংলাদেশ সরকারের ভূমি মন্ত্রণালয়ের (minland.gov.bd) প্রকাশিত নিয়ম অনুযায়ী ধরা হয়েছে। ত্রিভুজের তিন বাহু দেওয়া থাকলে হেরনের সূত্রে ক্ষেত্রফল বের হয়।'**
+  String get aboutRulesBody;
+
+  /// No description provided for @aboutVariantsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘা ও কানির মান'**
+  String get aboutVariantsTitle;
+
+  /// No description provided for @aboutVariantsBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এলাকাভেদে বিঘা ও কানির মান আলাদা হয়। সেটিংসে আপনার এলাকার মান বেছে নিন, হিসাব সেই মানে হবে।'**
+  String get aboutVariantsBody;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার তথ্য'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutPrivacyBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট, ইতিহাস ও পছন্দ শুধু আপনার ফোনে জমা থাকে। অ্যাপ ইন্টারনেটে কিছু পাঠায় না, আর কোনো অ্যাকাউন্টও লাগে না।'**
+  String get aboutPrivacyBody;
 }
 
 class _AppLocalizationsDelegate
