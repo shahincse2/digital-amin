@@ -1,5 +1,7 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
@@ -37,7 +39,7 @@ class MeasurementHistoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _title(),
+                    _title(context.l10n),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -58,7 +60,9 @@ class MeasurementHistoryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '${DecimalText.trimmed(item.shotok)} শতক'.localized,
+                  context.l10n.shotokAmount(
+                    DecimalText.trimmed(item.shotok).localized,
+                  ),
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -70,8 +74,8 @@ class MeasurementHistoryCard extends StatelessWidget {
 
                 IconButton(
                   tooltip: item.isFavorite
-                      ? 'পছন্দের তালিকা থেকে সরান'
-                      : 'পছন্দের তালিকায় রাখুন',
+                      ? context.l10n.historyFavoriteRemove
+                      : context.l10n.historyFavoriteAdd,
                   onPressed: onFavoriteTap,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(
@@ -94,34 +98,31 @@ class MeasurementHistoryCard extends StatelessWidget {
     );
   }
 
-  String _title() {
-    switch (item.method) {
-      case MeasurementMethod.feet:
-        return 'ফুট স্কেল - ${_formatTime()}';
-
-      case MeasurementMethod.guniya:
-        return 'গুনিয়া স্কেল - ${_formatTime()}';
-
-      case MeasurementMethod.nol:
-        return 'নল (৪ হাত) - ${_formatTime()}';
-    }
+  String _title(AppLocalizations l10n) {
+    final time = _formatTime(l10n);
+    return switch (item.method) {
+      MeasurementMethod.feet => l10n.historyTitleFeet(time),
+      MeasurementMethod.guniya => l10n.historyTitleGuniya(time),
+      MeasurementMethod.nol => l10n.historyTitleNol(time),
+    };
   }
 
-  String _formatTime() {
+  String _formatTime(AppLocalizations l10n) {
     final hour = item.createdAt.hour;
     final minute = item.createdAt.minute;
 
     final period = switch (hour) {
-      >= 4 && < 12 => 'সকাল',
-      >= 12 && < 15 => 'দুপুর',
-      >= 15 && < 18 => 'বিকাল',
-      >= 18 && < 20 => 'সন্ধ্যা',
-      _ => 'রাত',
+      >= 4 && < 12 => l10n.timeMorning,
+      >= 12 && < 15 => l10n.timeNoon,
+      >= 15 && < 18 => l10n.timeAfternoon,
+      >= 18 && < 20 => l10n.timeEvening,
+      _ => l10n.timeNight,
     };
 
     final displayHour = hour % 12 == 0 ? 12 : hour % 12;
 
-    return '$period $displayHour:${minute.toString().padLeft(2, '0')}'.localized;
+    final clock = '$displayHour:${minute.toString().padLeft(2, '0')}'.localized;
+    return l10n.timeOfDay(period, clock);
   }
 }
 
@@ -134,9 +135,9 @@ class _LinkSubtitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!item.isLinked) {
-      return const Text(
-        'যুক্ত করা হয়নি',
-        style: TextStyle(fontSize: 15, color: AppColors.textSecondary),
+      return Text(
+        context.l10n.historyNotLinked,
+        style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
       );
     }
 
@@ -149,7 +150,7 @@ class _LinkSubtitle extends StatelessWidget {
         const SizedBox(width: 3),
         Flexible(
           child: Text(
-            'দাগ নং ${item.dagNumber}-এর সাথে যুক্ত'.localized,
+            context.l10n.historyLinkedTo('${item.dagNumber}'.localized),
             style: const TextStyle(fontSize: 15, color: AppColors.accentColor),
           ),
         ),

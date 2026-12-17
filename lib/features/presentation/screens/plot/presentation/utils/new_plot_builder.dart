@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import '../../domain/entities/plot.dart';
 import '../../models/plot_draft.dart';
 import '../models/plot_form_controllers.dart';
@@ -12,17 +13,17 @@ abstract final class NewPlotBuilder {
     final location = state.location;
     final draft = state.draft;
 
-    if (_blank(location.division)) return 'বিভাগ নির্বাচন করুন।';
-    if (_blank(location.district)) return 'জেলা নির্বাচন করুন।';
-    if (_blank(location.upazila)) return 'উপজেলা নির্বাচন করুন।';
-    if (_blank(location.union)) return 'ইউনিয়ন নির্বাচন করুন।';
-    if (_blank(location.mouza)) return 'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।';
-    if (_blank(texts.jl)) return 'জে এল নাম্বার দিতে হবে।';
-    if (_blank(texts.dag)) return 'দাগ নম্বর অবশ্যই দিতে হবে।';
+    if (_blank(location.division)) return appL10n.valSelectDivision;
+    if (_blank(location.district)) return appL10n.valSelectDistrict;
+    if (_blank(location.upazila)) return appL10n.valSelectUpazila;
+    if (_blank(location.union)) return appL10n.valSelectUnion;
+    if (_blank(location.mouza)) return appL10n.valMouza;
+    if (_blank(texts.jl)) return appL10n.valJl;
+    if (_blank(texts.dag)) return appL10n.valDag;
     if (draft?.calculationResult == null) {
-      return 'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।';
+      return appL10n.valCalculateFirst;
     }
-    if (draft?.measurementMethod == null) return 'পরিমাপের মাধ্যম পাওয়া যায়নি।';
+    if (draft?.measurementMethod == null) return appL10n.valMethodMissing;
     return null;
   }
 
@@ -61,7 +62,7 @@ abstract final class NewPlotBuilder {
     final method = value.measurementMethod;
 
     if (result == null || method == null) {
-      throw StateError('পরিমাপ ছাড়া প্লট বানানো যায় না।');
+      throw StateError('A plot cannot be built without a measurement.');
     }
 
     return Plot(

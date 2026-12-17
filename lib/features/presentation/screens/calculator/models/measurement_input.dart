@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter/material.dart';
 
@@ -40,10 +41,10 @@ class MeasurementInput {
 
     final parsed = NumberParser.tryParse(text);
     if (parsed == null) {
-      throw FormatException('সঠিক সংখ্যা লিখুন: $text');
+      throw FormatException(appL10n.errInvalidNumberText(text));
     }
     if (parsed < 0) {
-      throw const FormatException('ঋণাত্মক মাপ দেওয়া যাবে না।');
+      throw FormatException(appL10n.errNegativeMeasure);
     }
     return parsed;
   }

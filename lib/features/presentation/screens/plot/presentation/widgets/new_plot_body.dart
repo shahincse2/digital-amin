@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../models/plot_form_controllers.dart';
@@ -43,7 +44,7 @@ class NewPlotBody extends StatelessWidget {
           const SizedBox(height: 12),
           NewPlotTextField(
             controller: controllers.jl,
-            hint: 'জে এল নং',
+            hint: context.l10n.hintJlNo,
             numeric: true,
           ),
           const SizedBox(height: 24),
@@ -61,7 +62,7 @@ class NewPlotBody extends StatelessWidget {
             child: FilledButton(
               onPressed: onSave,
               child: Text(
-                isEditing ? 'পরিবর্তন সংরক্ষণ করুন' : 'প্লট সংরক্ষণ করুন',
+                isEditing ? context.l10n.saveChanges : context.l10n.savePlot,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,

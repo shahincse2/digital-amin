@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'dart:math' as math;
 
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
@@ -161,7 +163,7 @@ void main() {
           isA<FormatException>().having(
             (error) => error.message,
             'message',
-            contains('ত্রিভুজ 2'),
+            contains(appL10n.triangleHeading('2'.localized)),
           ),
         ),
       );

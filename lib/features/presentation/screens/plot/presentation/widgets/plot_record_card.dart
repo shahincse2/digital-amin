@@ -1,3 +1,5 @@
+import 'package:digital_amin/l10n/app_localizations.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +44,7 @@ class PlotRecordCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'দাগ নং ${plot.dagNumber}'.localized,
+                        context.l10n.plotDag(plot.dagNumber.localized),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -53,7 +55,7 @@ class PlotRecordCard extends StatelessWidget {
                       const SizedBox(height: 4),
 
                       Text(
-                        _locationText().localized,
+                        _locationText(context.l10n),
                         style: const TextStyle(
                           fontSize: 14,
                           color: AppColors.textSecondary,
@@ -91,7 +93,9 @@ class PlotRecordCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        isVerified ? 'যাচাইকৃত' : 'অসম্পূর্ণ',
+                        isVerified
+                            ? context.l10n.plotVerified
+                            : context.l10n.plotIncomplete,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -116,7 +120,7 @@ class PlotRecordCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _formatDate().localized,
+                    _formatDate(context.l10n),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -125,7 +129,8 @@ class PlotRecordCard extends StatelessWidget {
                 ),
 
                 Text(
-                  '${NumberFormatter.shotok(plot.shotok)} শতক',
+                  context.l10n.shotokAmount(
+                      NumberFormatter.shotok(plot.shotok)),
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
@@ -159,7 +164,7 @@ class PlotRecordCard extends StatelessWidget {
   // Location
   // =========================================
 
-  String _locationText() {
+  String _locationText(AppLocalizations l10n) {
     final parts = <String>[];
 
     if (plot.mouza.trim().isNotEmpty) {
@@ -167,33 +172,33 @@ class PlotRecordCard extends StatelessWidget {
     }
 
     if (plot.khatianNumber != null && plot.khatianNumber!.trim().isNotEmpty) {
-      parts.add('খতিয়ান ${plot.khatianNumber}');
+      parts.add(l10n.plotKhatian('${plot.khatianNumber}'.localized));
     }
 
-    return parts.isEmpty ? 'ঠিকানা দেওয়া হয়নি' : parts.join(' • ');
+    return parts.isEmpty ? l10n.plotNoAddress : parts.join(' • ');
   }
 
   // =========================================
   // Date
   // =========================================
 
-  String _formatDate() {
+  String _formatDate(AppLocalizations l10n) {
     final difference = DateTime.now().difference(plot.createdAt);
 
     if (difference.inMinutes < 1) {
-      return 'এইমাত্র';
+      return l10n.timeJustNow;
     }
 
     if (difference.inHours < 1) {
-      return '${difference.inMinutes} মিনিট আগে';
+      return l10n.timeMinutesAgo(difference.inMinutes);
     }
 
     if (difference.inDays < 1) {
-      return '${difference.inHours} ঘণ্টা আগে';
+      return l10n.timeHoursAgo(difference.inHours);
     }
 
     if (difference.inDays < 7) {
-      return '${difference.inDays} দিন আগে';
+      return l10n.timeDaysAgo(difference.inDays);
     }
 
     final day = plot.createdAt.day.toString().padLeft(2, '0');
@@ -202,6 +207,6 @@ class PlotRecordCard extends StatelessWidget {
 
     final year = plot.createdAt.year;
 
-    return '$day/$month/$year';
+    return '$day/$month/$year'.localized;
   }
 }

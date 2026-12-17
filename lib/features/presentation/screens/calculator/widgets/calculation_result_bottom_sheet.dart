@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
@@ -70,10 +71,10 @@ class CalculationResultBottomSheet extends StatelessWidget {
 
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'হিসাবের ফলাফল',
-                      style: TextStyle(
+                      context.l10n.resultTitle,
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         color: AppColors.blackColor,
@@ -81,7 +82,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'বন্ধ করুন',
+                    tooltip: context.l10n.commonClose,
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.close, color: AppColors.blackColor),
                   ),
@@ -92,9 +93,11 @@ class CalculationResultBottomSheet extends StatelessWidget {
 
               Center(
                 child: Text(
-                  'পরিমাপের মাধ্যম: '
-                  '${measurementMethod.label}',
-                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  context.l10n.resultMethod(measurementMethod.label),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
 
@@ -124,12 +127,12 @@ class CalculationResultBottomSheet extends StatelessWidget {
 
               FilledButton(
                 onPressed: onSave,
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.save_outlined, size: 18),
-                    SizedBox(width: 8),
-                    Text('সংরক্ষণ করুন'),
+                    const Icon(Icons.save_outlined, size: 18),
+                    const SizedBox(width: 8),
+                    Text(context.l10n.commonSave),
                   ],
                 ),
               ),
@@ -194,7 +197,7 @@ class _PartResultCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'অংশ $index · ${shape.label}'.localized,
+                  context.l10n.resultPart('$index'.localized, shape.label),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -202,7 +205,9 @@ class _PartResultCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${DecimalText.fixed(squareFeet)} বর্গফুট'.localized,
+                  context.l10n.squareFeetAmount(
+                    DecimalText.fixed(squareFeet).localized,
+                  ),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -213,9 +218,10 @@ class _PartResultCard extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
-                      'ত্রিভুজ ${i + 1}: '
-                              '${triangleAreas[i].toStringAsFixed(2)} বর্গফুট'
-                          .localized,
+                      context.l10n.resultTriangle(
+                        '${i + 1}'.localized,
+                        triangleAreas[i].toStringAsFixed(2).localized,
+                      ),
                       style: const TextStyle(
                         fontSize: 15,
                         color: AppColors.blackColor,

@@ -13,12 +13,6 @@ class HistoryFilterWidget extends StatelessWidget {
   final HistoryFilter selectedFilter;
   final ValueChanged<HistoryFilter> onChanged;
 
-  static String _label(HistoryFilter filter) => switch (filter) {
-    HistoryFilter.all => 'সব',
-    HistoryFilter.linked => 'যুক্ত',
-    HistoryFilter.notLinked => 'যুক্ত করা হয়নি',
-  };
-
   @override
   Widget build(BuildContext context) {
     return Wrap(
@@ -27,7 +21,7 @@ class HistoryFilterWidget extends StatelessWidget {
       children: [
         for (final filter in HistoryFilter.values)
           ChoiceButton(
-            label: _label(filter),
+            label: filter.label,
             selected: filter == selectedFilter,
             onTap: () => onChanged(filter),
           ),

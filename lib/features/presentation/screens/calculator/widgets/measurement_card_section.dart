@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../models/land_shape.dart';
@@ -194,8 +195,8 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: MeasurementModeSelector(
-              firstLabel: 'দৈর্ঘ্য × প্রস্থ',
-              secondLabel: '৪ বাহু + কর্ণ',
+              firstLabel: context.l10n.modeLengthWidth,
+              secondLabel: context.l10n.modeFourSides,
               secondSelected: _detailedRectangle,
               onChanged: (detailed) {
                 if (detailed != _detailedRectangle) {
@@ -208,9 +209,9 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: MeasurementModeSelector(
-              title: 'হিসাবের ধরন',
-              firstLabel: 'ভূমি + উচ্চতা',
-              secondLabel: '৩ বাহু',
+              title: context.l10n.modeCalcType,
+              firstLabel: context.l10n.modeBaseHeight,
+              secondLabel: context.l10n.modeThreeSides,
               secondSelected: _heronTriangle,
               onChanged: (heron) {
                 if (heron != _heronTriangle) {

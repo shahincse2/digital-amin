@@ -1,4 +1,5 @@
 import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
 
@@ -48,9 +49,9 @@ class _PlotSearchFieldState extends State<PlotSearchBox> {
   }
 
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: color),
-      );
+    borderRadius: BorderRadius.circular(14),
+    borderSide: BorderSide(color: color),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -58,21 +59,27 @@ class _PlotSearchFieldState extends State<PlotSearchBox> {
       controller: _controller,
       onChanged: widget.onChanged,
       keyboardType: widget.numeric ? TextInputType.number : null,
-      inputFormatters:
-          widget.numeric ? const [DigitInputFormatter.integer()] : null,
+      inputFormatters: widget.numeric
+          ? const [DigitInputFormatter.integer()]
+          : null,
       decoration: InputDecoration(
         hintText: widget.hint,
-        hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+        hintStyle: const TextStyle(
+          color: AppColors.textSecondary,
+          fontSize: 14,
+        ),
         prefixIcon: const Icon(Icons.search, color: AppColors.textSecondary),
         suffixIcon: widget.value.isEmpty
             ? null
             : IconButton(
-                tooltip: 'মুছুন',
+                tooltip: context.l10n.commonClear,
                 onPressed: widget.onClear,
                 icon: const Icon(Icons.close, size: 19),
               ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
         border: _border(AppColors.borderColor),
         enabledBorder: _border(AppColors.borderColor),
         focusedBorder: _border(AppColors.primaryColor),

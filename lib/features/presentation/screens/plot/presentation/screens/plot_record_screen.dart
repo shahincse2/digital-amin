@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,7 +23,7 @@ class PlotRecordScreen extends ConsumerWidget {
       body: Column(
         children: [
           AppBarWidget(
-            title: 'প্লট রেকর্ড',
+            title: context.l10n.plotRecords,
             centerTitle: true,
             actionIcon: Icons.add,
             onActionPressed: () => _openNewPlot(context),
@@ -67,7 +68,7 @@ class _Content extends ConsumerWidget {
         _padded(
           PlotSearchBox(
             value: search.query,
-            hint: PlotSearchScopeChips.hintOf(search.field),
+            hint: PlotSearchScopeChips.hintOf(context.l10n, search.field),
             numeric: PlotSearchScopeChips.isNumeric(search.field),
             onChanged: notifier.setQuery,
             onClear: notifier.clearQuery,
@@ -118,9 +119,12 @@ class _LoadError extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('প্লট পড়া যায়নি।'),
+          Text(context.l10n.plotLoadFailed),
           const SizedBox(height: 8),
-          FilledButton(onPressed: onRetry, child: const Text('আবার চেষ্টা করুন')),
+          FilledButton(
+            onPressed: onRetry,
+            child: Text(context.l10n.commonRetry),
+          ),
         ],
       ),
     );

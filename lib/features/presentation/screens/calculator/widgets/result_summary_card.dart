@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/app_colors.dart';
@@ -46,6 +47,7 @@ class ResultSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final squareFeet =
     MeasurementFormatter.formatNumber(
       result.squareFeet,
@@ -70,9 +72,9 @@ class ResultSummaryCard extends StatelessWidget {
       crossAxisAlignment:
       CrossAxisAlignment.start,
       children: [
-        const Text(
-          'ফলাফল',
-          style: TextStyle(
+        Text(
+          l10n.summaryTitle,
+          style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: AppColors.blackColor,
@@ -95,23 +97,23 @@ class ResultSummaryCard extends StatelessWidget {
             child: Column(
               children: [
                 _resultRow(
-                  title: 'মোট বর্গফুট',
-                  value: '$squareFeet বর্গফুট',
+                  title: l10n.summaryTotalSquareFeet,
+                  value: l10n.squareFeetAmount(squareFeet),
                 ),
 
                 _resultRow(
-                  title: 'বিঘা',
-                  value: '$bigha বিঘা',
+                  title: l10n.summaryBigha,
+                  value: l10n.bighaAmount(bigha),
                 ),
 
                 _resultRow(
-                  title: 'কাঠা',
-                  value: '$katha কাঠা',
+                  title: l10n.summaryKatha,
+                  value: l10n.kathaAmount(katha),
                 ),
 
                 _resultRow(
-                  title: 'শতক',
-                  value: '$shotok শতক',
+                  title: l10n.summaryShotok,
+                  value: l10n.shotokAmount(shotok),
                 ),
               ],
             ),
@@ -136,9 +138,9 @@ class ResultSummaryCard extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const Text(
-                'মোট জমি',
-                style: TextStyle(
+              Text(
+                l10n.summaryTotalLand,
+                style: const TextStyle(
                   fontSize: 15,
                   color: AppColors.onPrimaryMuted,
                 ),
@@ -147,7 +149,7 @@ class ResultSummaryCard extends StatelessWidget {
               const SizedBox(height: 4),
 
               Text(
-                '$shotok শতক',
+                l10n.shotokAmount(shotok),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 30,

@@ -1,3 +1,5 @@
+import '../models/group_title.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/constants/land_constants.dart';
 import 'package:digital_amin/core/constants/land_unit_system.dart';
 
@@ -29,8 +31,8 @@ class LandCalculationService {
     final measurement = LandShapeMeasurement(
       shape: LandShape.rectangle,
       groups: [
-        MeasurementInputGroup(title: 'দৈর্ঘ্য', inputs: lengthInputs),
-        MeasurementInputGroup(title: 'প্রস্থ', inputs: widthInputs),
+        MeasurementInputGroup(title: GroupTitle.length, inputs: lengthInputs),
+        MeasurementInputGroup(title: GroupTitle.width, inputs: widthInputs),
       ],
     );
 
@@ -45,7 +47,7 @@ class LandCalculationService {
     required MeasurementMethod method,
   }) {
     if (measurement.groups.isEmpty) {
-      throw const FormatException('জমির মাপ দিন।');
+      throw FormatException(appL10n.errEnterLand);
     }
 
     final inputs = ShapeInputs(measurement, method);
@@ -83,7 +85,7 @@ class LandCalculationService {
     required List<LandShapeMeasurement> measurements,
   }) {
     if (measurements.isEmpty) {
-      throw const FormatException('কমপক্ষে একটি জমির অংশের মাপ দিন।');
+      throw FormatException(appL10n.errEnterOnePart);
     }
 
     var totalSquareFeet = 0.0;
@@ -99,7 +101,7 @@ class LandCalculationService {
 
   CalculationResult _createResult(double squareFeet) {
     if (squareFeet <= 0) {
-      throw const FormatException('সঠিক জমির মাপ দিন।');
+      throw FormatException(appL10n.errInvalidArea);
     }
 
     return CalculationResult(

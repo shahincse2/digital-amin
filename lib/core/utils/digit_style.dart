@@ -20,12 +20,13 @@ enum DigitStyle {
   }
 }
 
-/// ইনপুট ও লেখার অঙ্কের স্টাইল (সব স্ক্রিনে একই)।
+/// এই মুহূর্তে ইউজারের বেছে নেওয়া অঙ্কের স্টাইল (সব স্ক্রিনে একই)।
 ///
-/// TODO(settings): ভাষা সেটিংস এলে এটা সেখান থেকে আসবে।
-const DigitStyle kInputDigitStyle = DigitStyle.bangla;
+/// শুধু `SettingsNotifier` এটা বদলায় (শুরুতে ও সেটিংস পাল্টালে)।
+/// অন্য কোথাও লিখবেন না; পড়ার জন্য `.localized` বা [DigitStyle.apply] ব্যবহার করুন।
+DigitStyle currentDigitStyle = DigitStyle.bangla;
 
 /// স্ক্রিনে দেখানো লেখার সংখ্যাকে ইউজারের অঙ্কে বদলায়: `'5.48 শতক'.localized`।
 extension LocalizedDigits on String {
-  String get localized => kInputDigitStyle.apply(this);
+  String get localized => currentDigitStyle.apply(this);
 }

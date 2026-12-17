@@ -1,3 +1,7 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
+
+import '../models/group_title.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_method.dart';
 import 'heron_area.dart';
@@ -14,27 +18,25 @@ abstract final class CompositeShapeAreas {
       case 5:
         return _fourSidesAndDiagonal(inputs);
     }
-    throw const FormatException(
-      'আয়তক্ষেত্রের জন্য সঠিক measurement method নির্বাচন করুন।',
-    );
+    throw FormatException(appL10n.errRectangleMode);
   }
 
   /// গড় দৈর্ঘ্য × গড় প্রস্থ (একাধিক ঘর থাকলে গড় নেওয়া হয়)।
   static double _lengthTimesWidth(ShapeInputs inputs) {
     final length = _average(
-      inputs.group(0, 'দৈর্ঘ্য').inputs,
+      inputs.group(0, GroupTitle.length).inputs,
       inputs.method,
-      'দৈর্ঘ্য',
+      GroupTitle.display(GroupTitle.length),
     );
     final width = _average(
-      inputs.group(1, 'প্রস্থ').inputs,
+      inputs.group(1, GroupTitle.width).inputs,
       inputs.method,
-      'প্রস্থ',
+      GroupTitle.display(GroupTitle.width),
     );
 
     final area = length * width;
     if (area <= 0) {
-      throw const FormatException('সঠিক দৈর্ঘ্য ও প্রস্থের মাপ দিন।');
+      throw FormatException(appL10n.errLengthWidth);
     }
     return area;
   }
@@ -45,14 +47,14 @@ abstract final class CompositeShapeAreas {
     String label,
   ) {
     if (values.isEmpty) {
-      throw FormatException('কমপক্ষে একটি $label দিন।');
+      throw FormatException(appL10n.errAtLeastOne(label));
     }
 
     var total = 0.0;
     for (var i = 0; i < values.length; i++) {
       total += ShapeInputs.requirePositive(
         values[i].toFeet(method),
-        '$label ${i + 1}',
+        appL10n.fieldNumbered(label, '${i + 1}'.localized),
       );
     }
     return total / values.length;
@@ -61,19 +63,17 @@ abstract final class CompositeShapeAreas {
   /// কর্ণ দিয়ে চার বাহুর জমিকে দুই ত্রিভুজে ভাগ করা হয়:
   /// (উত্তর + পূর্ব + কর্ণ) এবং (দক্ষিণ + পশ্চিম + কর্ণ)।
   static double _fourSidesAndDiagonal(ShapeInputs inputs) {
-    final north = inputs.positive(0, 'উত্তর আইল');
-    final east = inputs.positive(1, 'পূর্ব আইল');
-    final south = inputs.positive(2, 'দক্ষিণ আইল');
-    final west = inputs.positive(3, 'পশ্চিম আইল');
-    final diagonal = inputs.positive(4, 'কর্ণ');
+    final north = inputs.positive(0, GroupTitle.north);
+    final east = inputs.positive(1, GroupTitle.east);
+    final south = inputs.positive(2, GroupTitle.south);
+    final west = inputs.positive(3, GroupTitle.west);
+    final diagonal = inputs.positive(4, GroupTitle.diagonal);
 
     final area =
         heronArea(north, east, diagonal) + heronArea(south, west, diagonal);
 
     if (area <= 0) {
-      throw const FormatException(
-        'প্রদত্ত আইল ও কর্ণের মাপ দিয়ে বৈধ জমির ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।',
-      );
+      throw FormatException(appL10n.errBoundaryArea);
     }
     return area;
   }
@@ -85,9 +85,7 @@ abstract final class CompositeShapeAreas {
     final count = inputs.groupCount;
 
     if (count < 3 || count % 3 != 0) {
-      throw const FormatException(
-        'অনিয়মিত জমির প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।',
-      );
+      throw FormatException(appL10n.errPolygonSides);
     }
 
     return [
@@ -99,13 +97,18 @@ abstract final class CompositeShapeAreas {
   static double _triangle(ShapeInputs inputs, int start, int number) {
     final sides = [
       for (var side = 0; side < 3; side++)
-        inputs.positive(start + side, 'ত্রিভুজ $number-এর বাহু ${side + 1}'),
+        inputs.positive(
+          start + side,
+          GroupTitle.triangleSide(number, side + 1),
+        ),
     ];
 
     try {
       return heronArea(sides[0], sides[1], sides[2]);
     } on FormatException catch (error) {
-      throw FormatException('ত্রিভুজ $number: ${error.message}');
+      throw FormatException(
+        appL10n.errTrianglePrefix('$number'.localized, error.message),
+      );
     }
   }
 }

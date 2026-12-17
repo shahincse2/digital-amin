@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -21,22 +23,24 @@ class PlotSearchScopeChips extends StatelessWidget {
       field == PlotSearchField.jl;
 
   /// সার্চ ঘরের হিন্ট।
-  static String hintOf(PlotSearchField field) => switch (field) {
-        PlotSearchField.all => 'দাগ, খতিয়ান, মৌজা বা মালিক',
-        PlotSearchField.dag => 'দাগ নম্বর লিখুন',
-        PlotSearchField.khatian => 'খতিয়ান নম্বর লিখুন',
-        PlotSearchField.jl => 'জে.এল. নম্বর লিখুন',
-        PlotSearchField.mouza => 'মৌজার নাম লিখুন',
-        PlotSearchField.owner => 'মালিকের নাম লিখুন',
+  static String hintOf(AppLocalizations l10n, PlotSearchField field) =>
+      switch (field) {
+        PlotSearchField.all => l10n.searchHintAll,
+        PlotSearchField.dag => l10n.searchHintDag,
+        PlotSearchField.khatian => l10n.searchHintKhatian,
+        PlotSearchField.jl => l10n.searchHintJl,
+        PlotSearchField.mouza => l10n.searchHintMouza,
+        PlotSearchField.owner => l10n.searchHintOwner,
       };
 
-  static String _label(PlotSearchField field) => switch (field) {
-        PlotSearchField.all => 'সব',
-        PlotSearchField.dag => 'দাগ',
-        PlotSearchField.khatian => 'খতিয়ান',
-        PlotSearchField.jl => 'জে.এল.',
-        PlotSearchField.mouza => 'মৌজা',
-        PlotSearchField.owner => 'মালিক',
+  static String _label(AppLocalizations l10n, PlotSearchField field) =>
+      switch (field) {
+        PlotSearchField.all => l10n.commonAll,
+        PlotSearchField.dag => l10n.scopeDag,
+        PlotSearchField.khatian => l10n.scopeKhatian,
+        PlotSearchField.jl => l10n.scopeJl,
+        PlotSearchField.mouza => l10n.scopeMouza,
+        PlotSearchField.owner => l10n.scopeOwner,
       };
 
   @override
@@ -49,7 +53,7 @@ class PlotSearchScopeChips extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
-                label: Text(_label(field)),
+                label: Text(_label(context.l10n, field)),
                 selected: field == selected,
                 showCheckmark: false,
                 selectedColor: AppColors.primaryColor,

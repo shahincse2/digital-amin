@@ -2,6 +2,7 @@ import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,12 +18,12 @@ class UnitDefinitionBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final units = ref.watch(landUnitSystemProvider);
-    final bigha = DecimalText.grouped(units.squareFeetPerBigha);
-    final kani = DecimalText.grouped(units.squareFeetPerKani);
+    final bigha = DecimalText.grouped(units.squareFeetPerBigha).localized;
+    final kani = DecimalText.grouped(units.squareFeetPerKani).localized;
 
     return Semantics(
       button: true,
-      hint: 'বিঘা ও কানির মান বদলাতে ছুঁয়ে সেটিংস খুলুন',
+      hint: context.l10n.bannerHint,
       child: Material(
         color: AppColors.noteBackground,
         borderRadius: BorderRadius.circular(12),
@@ -50,7 +51,7 @@ class UnitDefinitionBanner extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    '1 বিঘা = $bigha বর্গফুট, 1 কানি = $kani বর্গফুট'.localized,
+                    context.l10n.bannerText(bigha, kani),
                     style: const TextStyle(
                       fontSize: 15,
                       color: AppColors.blackColor,
@@ -58,9 +59,9 @@ class UnitDefinitionBanner extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'বদলান',
-                  style: TextStyle(
+                Text(
+                  context.l10n.bannerChange,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: AppColors.primaryColor,

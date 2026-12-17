@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/app_colors.dart';
@@ -42,7 +43,7 @@ class AppBarWidget extends StatelessWidget {
         children: [
           if (leadingIcon != null)
             IconButton(
-              tooltip: 'পেছনে যান',
+              tooltip: context.l10n.commonBack,
               onPressed: onLeadingPressed,
               icon: Icon(leadingIcon, size: 22),
               color: onPrimary,
@@ -70,7 +71,9 @@ class AppBarWidget extends StatelessWidget {
             IconButton(
               tooltip:
                   actionTooltip ??
-                  (actionIcon == Icons.add ? 'নতুন যোগ করুন' : 'বাটন'),
+                  (actionIcon == Icons.add
+                      ? context.l10n.commonAddNew
+                      : context.l10n.commonButton),
               onPressed: onActionPressed,
               icon: Icon(actionIcon, size: 26),
               color: onPrimary,

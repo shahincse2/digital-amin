@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -79,17 +80,19 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
       AppSnackBar.show(
         context,
         _args.isEditing
-            ? 'প্লটের তথ্য সফলভাবে আপডেট করা হয়েছে।'
-            : 'প্লট সফলভাবে সংরক্ষণ করা হয়েছে।',
+            ? context.l10n.plotSavedUpdated
+            : context.l10n.plotSavedNew,
       );
       Navigator.pop(context, plot);
     } catch (error, stack) {
-      debugPrint('প্লট সংরক্ষণ ব্যর্থ: $error\n$stack');
+      debugPrint('Plot save failed: $error\n$stack');
       if (!mounted) return;
 
       AppSnackBar.show(
         context,
-        _args.isEditing ? 'প্লট আপডেট করা যায়নি।' : 'প্লট সংরক্ষণ করা যায়নি।',
+        _args.isEditing
+            ? context.l10n.plotUpdateFailed
+            : context.l10n.plotSaveFailed,
       );
     }
   }
@@ -106,14 +109,14 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
               leadingIcon: Icons.arrow_back_ios_new_outlined,
               onLeadingPressed: () => Navigator.pop(context),
               title: _args.isEditing
-                  ? 'প্লট সম্পাদনা করুন'
-                  : 'নতুন প্লট যোগ করুন',
+                  ? context.l10n.plotEditTitle
+                  : context.l10n.plotNewTitle,
             ),
             Expanded(
               child: form.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (_, _) => NewPlotLocationError(
-                  message: 'প্রশাসনিক তথ্য লোড করা যায়নি।',
+                  message: context.l10n.plotLocationLoadFailed,
                   onRetry: () => ref.invalidate(_provider),
                 ),
                 data: (state) => NewPlotBody(

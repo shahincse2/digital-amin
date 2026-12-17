@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
@@ -61,7 +62,9 @@ class _Empty extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              isSearching ? 'কিছু পাওয়া যায়নি' : 'কোনো প্লট রেকর্ড নেই',
+              isSearching
+                  ? context.l10n.plotListNoMatch
+                  : context.l10n.plotListEmpty,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -71,8 +74,8 @@ class _Empty extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               isSearching
-                  ? 'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।'
-                  : 'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।',
+                  ? context.l10n.plotListNoMatchHint
+                  : context.l10n.plotListEmptyHint,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),

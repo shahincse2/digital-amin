@@ -1,0 +1,5 @@
+# অ্যাপের ভাষা-ফাইল (ARB) সেটিং। বাংলা মূল (template), ইংরেজি অনুবাদ।
+arb-dir: lib/l10n
+template-arb-file: app_bn.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false

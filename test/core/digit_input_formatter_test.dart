@@ -45,4 +45,15 @@ void main() {
     expect(result.text, '১২');
     expect(result.selection.baseOffset, 1);
   });
+
+  test('style না দিলে সেটিংসের (currentDigitStyle) অঙ্ক চলে', () {
+    addTearDown(() => currentDigitStyle = DigitStyle.bangla);
+    const auto = DigitInputFormatter.integer();
+
+    currentDigitStyle = DigitStyle.english;
+    expect(_edit(auto, '১২৩').text, '123');
+
+    currentDigitStyle = DigitStyle.bangla;
+    expect(_edit(auto, '123').text, '১২৩');
+  });
 }

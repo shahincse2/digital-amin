@@ -1,9 +1,9 @@
-import 'package:digital_amin/app/app_strings.dart';
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/presentation/providers/main_nav_providers.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../app/app_scaffold.dart';
 import '../history/presentation/providers/history_providers.dart';
@@ -19,22 +19,23 @@ class HomeScreen extends ConsumerWidget {
     final nav = ref.read(mainNavIndexProvider.notifier);
 
     void openHistory() => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const MeasurementHistoryScreen(),
-          ),
-        );
+      MaterialPageRoute<void>(builder: (_) => const MeasurementHistoryScreen()),
+    );
 
     return AppScaffold(
       body: Column(
         children: [
-          const AppBarWidget(title: AppStrings.appName, centerTitle: true),
+          AppBarWidget(title: context.l10n.appName, centerTitle: true),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               children: [
-                const Text(
-                  AppStrings.homeTagline,
-                  style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+                Text(
+                  context.l10n.homeTagline,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 14),
                 HomeActionGrid(
@@ -65,15 +66,18 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            AppStrings.recentCalculations,
-            style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+            context.l10n.recentCalculations,
+            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
           ),
         ),
         TextButton(
           onPressed: onSeeAll,
-          child: const Text(AppStrings.seeAll, style: TextStyle(fontSize: 15)),
+          child: Text(
+            context.l10n.seeAll,
+            style: const TextStyle(fontSize: 15),
+          ),
         ),
       ],
     );
@@ -95,19 +99,25 @@ class _RecentList extends ConsumerWidget {
     final recent = ref.watch(recentHistoryProvider);
 
     if (recent.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 24),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24),
         child: Column(
           children: [
             Text(
-              AppStrings.noRecentCalculations,
-              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+              context.l10n.noRecentCalculations,
+              style: const TextStyle(
+                fontSize: 16,
+                color: AppColors.textSecondary,
+              ),
             ),
-            SizedBox(height: 6),
+            const SizedBox(height: 6),
             Text(
-              AppStrings.noRecentCalculationsHint,
+              context.l10n.noRecentCalculationsHint,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -124,9 +134,8 @@ class _RecentList extends ConsumerWidget {
               onTap: () {
                 // TODO: History details
               },
-              onFavoriteTap: () => ref
-                  .read(historyProvider.notifier)
-                  .toggleFavorite(item.id),
+              onFavoriteTap: () =>
+                  ref.read(historyProvider.notifier).toggleFavorite(item.id),
             ),
           ),
       ],

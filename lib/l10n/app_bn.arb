@@ -1,0 +1,618 @@
+{
+  "@@locale": "bn",
+  "appName": "ডিজিটাল আমিন",
+  "@appName": {
+    "description": "অ্যাপের নাম"
+  },
+  "splashTagline": "জমির মাপ, সহজ হিসাব",
+  "navHome": "হোম",
+  "navCalculate": "হিসাব",
+  "navPlot": "প্লট",
+  "navConvert": "রূপান্তর",
+  "navMore": "আরও",
+  "homeTagline": "জমির মাপ, সহজে ও নির্ভুলভাবে",
+  "newCalculation": "নতুন হিসাব",
+  "plotRecords": "প্লট রেকর্ড",
+  "unitConverter": "একক রূপান্তর",
+  "history": "ইতিহাস",
+  "recentCalculations": "সাম্প্রতিক হিসাব",
+  "seeAll": "সব দেখুন",
+  "noRecentCalculations": "এখনো কোনো হিসাব করা হয়নি",
+  "noRecentCalculationsHint": "উপরের \"নতুন হিসাব\" চেপে প্রথম হিসাব করুন।",
+  "more": "আরও",
+  "recordsAndHistory": "রেকর্ড ও ইতিহাস",
+  "measurementHistory": "পরিমাপের ইতিহাস",
+  "favorites": "পছন্দের তালিকা",
+  "settingsCategory": "সেটিংস",
+  "settingsTitle": "ভাষা ও জমির এককের ধরন",
+  "languageTitle": "ভাষা",
+  "languageHint": "অ্যাপ কোন ভাষায় চলবে, বেছে নিন।",
+  "languageBangla": "বাংলা",
+  "languageBanglaDescription": "অ্যাপ ও সংখ্যা বাংলায় (যেমন ১২৩.৪৫)",
+  "languageEnglish": "English",
+  "languageEnglishDescription": "অ্যাপ ও সংখ্যা ইংরেজিতে (যেমন 123.45)",
+  "bighaTitle": "বিঘার হিসাব",
+  "kaniTitle": "কানির হিসাব",
+  "definitionHint": "আপনার এলাকায় যেভাবে চলে সেটি বেছে নিন।",
+  "optionGovernment": "সরকারি সূত্র",
+  "optionBigha33": "ঠিক ৩৩ শতক",
+  "optionKani40": "ঠিক ৪০ শতক",
+  "bighaGovernmentDescription": "১ বিঘা = ১৪,৪০০ বর্গফুট (প্রায় ৩৩.০৬ শতক)",
+  "bighaShotokDescription": "১ বিঘা = ৩৩ শতক = ১৪,৩৭৪.৮ বর্গফুট (৩৩,০০০ বর্গ লিংক)",
+  "kaniGovernmentDescription": "১ কানি = ১২০ বর্গ নল (৮ হাতের নল) = ১৭,২৮০ বর্গফুট (প্রায় ৩৯.৬৭ শতক)",
+  "kaniShotokDescription": "১ কানি = ৪০ শতক = ১৭,৪২৪ বর্গফুট",
+  "settingsNote": "পরিবর্তন নতুন হিসাব ও একক রূপান্তরে প্রযোজ্য হবে। আগে সংরক্ষিত প্লটের মান বদলাবে না। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।",
+  "bannerHint": "বিঘা ও কানির মান বদলাতে ছুঁয়ে সেটিংস খুলুন",
+  "bannerText": "১ বিঘা = {bigha} বর্গফুট, ১ কানি = {kani} বর্গফুট",
+  "@bannerText": {
+    "description": "রূপান্তর পাতার উপরের হলুদ বার। সংখ্যা আগেই ভাষার অঙ্কে সাজানো থাকে।",
+    "placeholders": {
+      "bigha": {
+        "type": "String"
+      },
+      "kani": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerChange": "বদলান",
+  "commonBack": "পেছনে যান",
+  "commonAddNew": "নতুন যোগ করুন",
+  "commonButton": "বাটন",
+  "commonClose": "বন্ধ করুন",
+  "commonRetry": "আবার চেষ্টা করুন",
+  "commonClear": "মুছুন",
+  "commonEdit": "এডিট",
+  "commonSave": "সংরক্ষণ করুন",
+  "commonAll": "সব",
+  "splashWait": "একটু অপেক্ষা করুন…",
+  "splashVersion": "সংস্করণ ১.০.০",
+  "converterTitle": "ভূমি একক রূপান্তরকারী",
+  "converterSelectUnit": "ইউনিট এবং পরিমাণ নির্বাচন করুন:",
+  "converterAmountLabel": "পরিমাণ ইনপুট দিন",
+  "converterResultsTitle": "রূপান্তরিত ফলাফল (বিস্তারিত দেখতে ট্যাপ করুন):",
+  "converterDetailTitle": "১ {unit} এর বিস্তারিত রূপান্তর",
+  "@converterDetailTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "converterErrorInvalid": "সঠিক সংখ্যা লিখুন।",
+  "converterErrorNegative": "ঋণাত্মক সংখ্যা দেওয়া যাবে না।",
+  "converterErrorFailed": "রূপান্তর করার সময় সমস্যা হয়েছে।",
+  "unitSquareFeet": "বর্গফুট",
+  "unitSquareFeetShort": "বর্গফুট",
+  "unitSquareMeter": "বর্গমিটার",
+  "unitSquareMeterShort": "বর্গমিটার",
+  "unitSquareYard": "বর্গগজ",
+  "unitSquareYardShort": "বর্গগজ",
+  "unitSquareHat": "বর্গ হাত",
+  "unitSquareHatShort": "বর্গ হাত",
+  "unitShotok": "শতক / শতাংশ / ডেসিমেল",
+  "unitShotokShort": "শতক",
+  "unitAcre": "একর",
+  "unitAcreShort": "একর",
+  "unitHectare": "হেক্টর",
+  "unitHectareShort": "হেক্টর",
+  "unitBigha": "বিঘা",
+  "unitBighaShort": "বিঘা",
+  "unitKatha": "কাঠা",
+  "unitKathaShort": "কাঠা",
+  "unitChotak": "ছটাক",
+  "unitChotakShort": "ছটাক",
+  "unitKani": "কানি (১২০ বর্গ নল)",
+  "unitKaniShort": "কানি",
+  "unitGonda": "গণ্ডা",
+  "unitGondaShort": "গণ্ডা",
+  "unitKora": "কড়া",
+  "unitKoraShort": "কড়া",
+  "unitKranti": "ক্রান্তি",
+  "unitKrantiShort": "ক্রান্তি",
+  "unitTil": "তিল",
+  "unitTilShort": "তিল",
+  "unitSquareNol": "বর্গ নল (৪ হাতের নল)",
+  "unitSquareNolShort": "বর্গ নল",
+  "unitSquareNolEight": "বর্গ নল (৮ হাতের নল)",
+  "unitSquareNolEightShort": "বর্গ নল (৮ হাত)",
+  "historyTitle": "পরিমাপের ইতিহাস",
+  "historyEmpty": "কোনো পরিমাপের ইতিহাস নেই",
+  "historyFilterLinked": "যুক্ত",
+  "historyFilterNotLinked": "যুক্ত করা হয়নি",
+  "historyLinkedTo": "দাগ নং {dag}-এর সাথে যুক্ত",
+  "@historyLinkedTo": {
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      }
+    }
+  },
+  "historyNotLinked": "যুক্ত করা হয়নি",
+  "historyFavoriteRemove": "পছন্দের তালিকা থেকে সরান",
+  "historyFavoriteAdd": "পছন্দের তালিকায় রাখুন",
+  "historyTitleFeet": "ফুট স্কেল - {time}",
+  "@historyTitleFeet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitleGuniya": "গুনিয়া স্কেল - {time}",
+  "@historyTitleGuniya": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitleNol": "নল (৪ হাত) - {time}",
+  "@historyTitleNol": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMorning": "সকাল",
+  "timeNoon": "দুপুর",
+  "timeAfternoon": "বিকাল",
+  "timeEvening": "সন্ধ্যা",
+  "timeNight": "রাত",
+  "timeOfDay": "{period} {time}",
+  "@timeOfDay": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dateMonthDay": "{month}, {day}",
+  "@dateMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "month1": "জানুয়ারি",
+  "month2": "ফেব্রুয়ারি",
+  "month3": "মার্চ",
+  "month4": "এপ্রিল",
+  "month5": "মে",
+  "month6": "জুন",
+  "month7": "জুলাই",
+  "month8": "আগস্ট",
+  "month9": "সেপ্টেম্বর",
+  "month10": "অক্টোবর",
+  "month11": "নভেম্বর",
+  "month12": "ডিসেম্বর",
+  "shotokAmount": "{value} শতক",
+  "@shotokAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesTitle": "পছন্দের তালিকা",
+  "favoritesEmpty": "কোনো পছন্দের পরিমাপ নেই",
+  "favoritesEmptyHint": "ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।",
+  "methodFeet": "ফুট",
+  "methodGuniya": "গুনিয়া",
+  "methodNol": "নল (৪ হাত)",
+  "methodNolShort": "নল",
+  "methodInputFeet": "ফুট/ফিট এর মাপ",
+  "methodInputGuniya": "গুনিয়া এর মাপ",
+  "methodInputNol": "নল এর মাপ",
+  "methodHintFeet": "উদাহরণঃ ৬২",
+  "methodHintGuniya": "উদাহরণঃ ৩.২",
+  "methodHintNol": "উদাহরণঃ ১০",
+  "fieldSemanticsFeet": "ফুট/ফিট এর মাপ",
+  "fieldSemanticsGuniya": "গুনিয়া স্কেলের মাপ",
+  "fieldSemanticsNol": "নলের মাপ",
+  "measureFeet": "ফুট",
+  "measureInch": "ইঞ্চি",
+  "measureLink": "লিংক",
+  "measureNol": "নল",
+  "measureHat": "হাত",
+  "feetAndInch": "{feet} ফুট {inches} ইঞ্চি",
+  "@feetAndInch": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      },
+      "inches": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoteGuniya": "১ লিংক = {feet} ফুট",
+  "@unitNoteGuniya": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoteNol": "১ নল = {feet} ফুট (৪ হাত)",
+  "@unitNoteNol": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeRectangle": "আয়তক্ষেত্র",
+  "shapeSquare": "বর্গক্ষেত্র",
+  "shapeTriangle": "ত্রিভুজ",
+  "shapeTrapezium": "ট্রাপিজিয়াম",
+  "shapeCircle": "বৃত্ত",
+  "shapePolygon": "অনিয়মিত/বহুভুজ",
+  "fieldLength": "দৈর্ঘ্য",
+  "fieldWidth": "প্রস্থ",
+  "fieldSide": "এক পাশ",
+  "fieldBase": "ভূমি",
+  "fieldHeight": "উচ্চতা",
+  "fieldSide1": "বাহু ১",
+  "fieldSide2": "বাহু ২",
+  "fieldSide3": "বাহু ৩",
+  "fieldParallel1": "প্রথম সমান্তরাল বাহু",
+  "fieldParallel2": "দ্বিতীয় সমান্তরাল বাহু",
+  "fieldRadius": "ব্যাসার্ধ",
+  "fieldNorth": "উত্তর আইল",
+  "fieldEast": "পূর্ব আইল",
+  "fieldSouth": "দক্ষিণ আইল",
+  "fieldWest": "পশ্চিম আইল",
+  "fieldDiagonal": "কর্ণ",
+  "fieldTriangleSide": "ত্রিভুজ {number} — বাহু {side}",
+  "@fieldTriangleSide": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldNumbered": "{label} {number}",
+  "@fieldNumbered": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "errMissingField": "{field}-এর মাপ পাওয়া যায়নি।",
+  "@errMissingField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "errEnterField": "{field}-এর মাপ দিন।",
+  "@errEnterField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "errEmptyInput": "মাপের ঘর খালি রাখা যাবে না।",
+  "errTriangleSides": "আইল ও কর্ণের মাপ দিয়ে বৈধ ত্রিভুজ তৈরি হচ্ছে না। মাপগুলো যাচাই করুন।",
+  "errAreaFailed": "প্রদত্ত মাপ দিয়ে ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।",
+  "errEnterLand": "জমির মাপ দিন।",
+  "errEnterOnePart": "কমপক্ষে একটি জমির অংশের মাপ দিন।",
+  "errInvalidArea": "সঠিক জমির মাপ দিন।",
+  "errTriangleInvalid": "ত্রিভুজের সঠিক মাপ দিন।",
+  "errRectangleMode": "আয়তক্ষেত্রের জন্য সঠিক পরিমাপ পদ্ধতি নির্বাচন করুন।",
+  "errLengthWidth": "সঠিক দৈর্ঘ্য ও প্রস্থের মাপ দিন।",
+  "errAtLeastOne": "কমপক্ষে একটি {label} দিন।",
+  "@errAtLeastOne": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "errBoundaryArea": "প্রদত্ত আইল ও কর্ণের মাপ দিয়ে বৈধ জমির ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।",
+  "errPolygonSides": "অনিয়মিত জমির প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।",
+  "errTrianglePrefix": "ত্রিভুজ {number}: {message}",
+  "@errTrianglePrefix": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errInvalidNumberText": "সঠিক সংখ্যা লিখুন: {text}",
+  "@errInvalidNumberText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "errNegativeMeasure": "ঋণাত্মক মাপ দেওয়া যাবে না।",
+  "errPolygonEmpty": "অনিয়মিত জমির ত্রিভুজগুলোর বাহুর মাপ দিন।",
+  "errPartEmpty": "অংশ {number}-এর {shape} এর মাপ দিন।",
+  "@errPartEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "errInputInvalid": "ইনপুট সঠিক নয়।",
+  "errCalcFailed": "হিসাব করার সময় সমস্যা হয়েছে।",
+  "calcTitle": "জমির মাপ",
+  "calcMethodTitle": "পরিমাপের মাধ্যম",
+  "calcAddPart": "আরেকটি অংশ যোগ করুন",
+  "calcCalculate": "হিসাব করুন",
+  "calcAddField": "আরেকটি মাপের ঘর যোগ করুন",
+  "calcRemoveField": "এই মাপের ঘরটি মুছুন",
+  "calcPickShape": "জমির আকৃতি নির্বাচন করুন",
+  "calcPartTitle": "জমির অংশ {number}",
+  "@calcPartTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "calcRemovePart": "অংশ মুছে দিন",
+  "calcResetTooltip": "সব মুছে নতুন করে শুরু করুন",
+  "calcPolygonHelp": "অনিয়মিত জমিতে কর্ণ টেনে জমিকে ত্রিভুজে ভাগ করুন। প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।",
+  "calcAddTriangle": "আরেকটি ত্রিভুজ যোগ করুন",
+  "calcRemoveTriangle": "ত্রিভুজ {number} বাদ দিন",
+  "@calcRemoveTriangle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "modeLengthWidth": "দৈর্ঘ্য × প্রস্থ",
+  "modeFourSides": "৪ বাহু + কর্ণ",
+  "modeCalcType": "হিসাবের ধরন",
+  "modeBaseHeight": "ভূমি + উচ্চতা",
+  "modeThreeSides": "৩ বাহু",
+  "resultTitle": "হিসাবের ফলাফল",
+  "resultMethod": "পরিমাপের মাধ্যম: {method}",
+  "@resultMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "resultPart": "অংশ {number} · {shape}",
+  "@resultPart": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "squareFeetAmount": "{value} বর্গফুট",
+  "@squareFeetAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "resultTriangle": "ত্রিভুজ {number}: {value} বর্গফুট",
+  "@resultTriangle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTitle": "ফলাফল",
+  "summaryTotalSquareFeet": "মোট বর্গফুট",
+  "summaryBigha": "বিঘা",
+  "summaryKatha": "কাঠা",
+  "summaryShotok": "শতক",
+  "bighaAmount": "{value} বিঘা",
+  "@bighaAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kathaAmount": "{value} কাঠা",
+  "@kathaAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTotalLand": "মোট জমি",
+  "plotLoadFailed": "প্লট পড়া যায়নি।",
+  "plotDetailsTitle": "প্লটের বিস্তারিত",
+  "plotUpdated": "প্লটের তথ্য আপডেট হয়েছে।",
+  "plotSectionAdmin": "প্রশাসনিক অবস্থান",
+  "plotSectionIdentity": "প্লট পরিচিতি",
+  "plotSectionMeasurement": "পরিমাপের তথ্য",
+  "plotListNoMatch": "কিছু পাওয়া যায়নি",
+  "plotListEmpty": "কোনো প্লট রেকর্ড নেই",
+  "plotListNoMatchHint": "অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।",
+  "plotListEmptyHint": "নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।",
+  "plotDag": "দাগ নং {number}",
+  "@plotDag": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "plotVerified": "যাচাইকৃত",
+  "plotIncomplete": "অসম্পূর্ণ",
+  "plotKhatian": "খতিয়ান {number}",
+  "@plotKhatian": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "plotNoAddress": "ঠিকানা দেওয়া হয়নি",
+  "plotNotGiven": "দেওয়া হয়নি",
+  "timeJustNow": "এইমাত্র",
+  "timeMinutesAgo": "{count, plural, other{{count} মিনিট আগে}}",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "timeHoursAgo": "{count, plural, other{{count} ঘণ্টা আগে}}",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "timeDaysAgo": "{count, plural, other{{count} দিন আগে}}",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mouzaLabel": "মৌজা {name}",
+  "@mouzaLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDivision": "বিভাগ",
+  "infoDistrict": "জেলা",
+  "infoUpazila": "উপজেলা",
+  "infoUnion": "ইউনিয়ন",
+  "infoMouza": "মৌজা / গ্রাম",
+  "infoJl": "জে এল নাম্বার",
+  "infoDag": "দাগ নাম্বার",
+  "infoKhatian": "খতিয়ান নাম্বার",
+  "infoOwner": "মালিকের নাম",
+  "plotResultMissing": "হিসাবের ফলাফল পাওয়া যায়নি।",
+  "valSelectDivision": "বিভাগ নির্বাচন করুন।",
+  "valSelectDistrict": "জেলা নির্বাচন করুন।",
+  "valSelectUpazila": "উপজেলা নির্বাচন করুন।",
+  "valSelectUnion": "ইউনিয়ন নির্বাচন করুন।",
+  "valMouza": "মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।",
+  "valJl": "জে এল নাম্বার দিতে হবে।",
+  "valDag": "দাগ নম্বর অবশ্যই দিতে হবে।",
+  "valCalculateFirst": "প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।",
+  "valMethodMissing": "পরিমাপের মাধ্যম পাওয়া যায়নি।",
+  "plotSavedUpdated": "প্লটের তথ্য সফলভাবে আপডেট করা হয়েছে।",
+  "plotSavedNew": "প্লট সফলভাবে সংরক্ষণ করা হয়েছে।",
+  "plotUpdateFailed": "প্লট আপডেট করা যায়নি।",
+  "plotSaveFailed": "প্লট সংরক্ষণ করা যায়নি।",
+  "plotEditTitle": "প্লট সম্পাদনা করুন",
+  "plotNewTitle": "নতুন প্লট যোগ করুন",
+  "plotLocationLoadFailed": "প্রশাসনিক তথ্য লোড করা যায়নি।",
+  "hintDag": "দাগ নং *",
+  "hintKhatian": "খতিয়ান",
+  "formMeasureTitle": "জমির পরিমাপ",
+  "formAddViaCalculator": "ক্যালকুলেটর দিয়ে যুক্ত করুন",
+  "formMeasureResult": "পরিমাপের ফলাফল",
+  "formChange": "পরিবর্তন",
+  "formMethod": "পদ্ধতি: {method}",
+  "@formMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "hintMouza": "মৌজা / গ্রাম (লিখুন বা তালিকা থেকে বাছুন)",
+  "helperUnionFirst": "আগে ইউনিয়ন বেছে নিন",
+  "jlLabel": "জে.এল. {number}",
+  "@jlLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hintJlNo": "জে এল নং",
+  "saveChanges": "পরিবর্তন সংরক্ষণ করুন",
+  "savePlot": "প্লট সংরক্ষণ করুন",
+  "searchHintAll": "দাগ, খতিয়ান, মৌজা বা মালিক",
+  "searchHintDag": "দাগ নম্বর লিখুন",
+  "searchHintKhatian": "খতিয়ান নম্বর লিখুন",
+  "searchHintJl": "জে.এল. নম্বর লিখুন",
+  "searchHintMouza": "মৌজার নাম লিখুন",
+  "searchHintOwner": "মালিকের নাম লিখুন",
+  "scopeDag": "দাগ",
+  "scopeKhatian": "খতিয়ান",
+  "scopeJl": "জে.এল.",
+  "scopeMouza": "মৌজা",
+  "scopeOwner": "মালিক",
+  "plotNoMeasurement": "কোনো পরিমাপের তথ্য নেই",
+  "plotMeasureMethod": "মাপের পদ্ধতি: {method}",
+  "@plotMeasureMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPartTitle": "অংশ {number} • {shape}",
+  "@plotPartTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plotLegacyTitle": "মাপ",
+  "triangleHeading": "ত্রিভুজ {number}",
+  "@triangleHeading": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
         NumberParser.normalize(input);
     if (same) return;
 
-    final text = kInputDigitStyle.apply(input);
+    final text = currentDigitStyle.apply(input);
     _controller.value = TextEditingValue(
       text: text,
       selection: TextSelection.collapsed(offset: text.length),
@@ -53,8 +54,8 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppBarWidget(
-              title: 'ভূমি একক রূপান্তরকারী',
+            AppBarWidget(
+              title: context.l10n.converterTitle,
               centerTitle: true,
             ),
             Expanded(

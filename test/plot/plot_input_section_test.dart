@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/plot/presentation/widgets/plot_input_section.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,9 +12,13 @@ void main() {
     final sections = PlotInputSection.fromPart(part);
 
     expect(sections, hasLength(2));
-    expect(sections[0].heading, 'ত্রিভুজ 1');
-    expect(sections[1].heading, 'ত্রিভুজ 2');
-    expect(sections[1].rows.map((row) => row.$1), ['বাহু 1', 'বাহু 2', 'বাহু 3']);
+    expect(sections[0].heading, appL10n.triangleHeading('১'));
+    expect(sections[1].heading, appL10n.triangleHeading('২'));
+    expect(sections[1].rows.map((row) => row.$1), [
+      appL10n.fieldSide1,
+      appL10n.fieldSide2,
+      appL10n.fieldSide3,
+    ]);
     expect(sections[1].rows.first.$2.single.primaryValue, '6');
   });
 

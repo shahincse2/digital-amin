@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 
 import '../../domain/entities/plot.dart';
@@ -15,12 +16,12 @@ abstract final class PlotDetailText {
       if (plot.upazila.trim().isNotEmpty) plot.upazila,
       if (plot.district.trim().isNotEmpty) plot.district,
     ];
-    return parts.isEmpty ? 'ঠিকানা দেওয়া হয়নি' : parts.join(' • ');
+    return parts.isEmpty ? appL10n.plotNoAddress : parts.join(' • ');
   }
 
   /// ঐচ্ছিক ঘর ফাঁকা হলে "দেওয়া হয়নি"।
   static String optional(String? value) {
-    if (value == null || value.trim().isEmpty) return 'দেওয়া হয়নি';
+    if (value == null || value.trim().isEmpty) return appL10n.plotNotGiven;
     return value;
   }
 

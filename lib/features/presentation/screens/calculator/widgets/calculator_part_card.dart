@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape_measurement.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
@@ -48,7 +49,7 @@ class CalculatorPartCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'জমির অংশ $number'.localized,
+                  context.l10n.calcPartTitle('$number'.localized),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -58,7 +59,7 @@ class CalculatorPartCard extends StatelessWidget {
               if (canRemove)
                 IconButton(
                   onPressed: onRemove,
-                  tooltip: 'অংশ মুছে দিন',
+                  tooltip: context.l10n.calcRemovePart,
                   icon: const Icon(Icons.delete_outline, size: 20),
                 ),
             ],

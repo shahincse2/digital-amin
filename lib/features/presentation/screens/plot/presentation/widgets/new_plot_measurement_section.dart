@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
 
@@ -22,9 +23,9 @@ class NewPlotMeasurementSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'জমির পরিমাপ',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        Text(
+          context.l10n.formMeasureTitle,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
 
         const SizedBox(height: 8),
@@ -40,16 +41,16 @@ class NewPlotMeasurementSection extends StatelessWidget {
                 border: Border.all(color: AppColors.borderColor),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Column(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.calculate_outlined,
                     size: 32,
                     color: AppColors.primaryColor,
                   ),
-                  SizedBox(height: 8),
-                  Text('ক্যালকুলেটর দিয়ে যুক্ত করুন'),
+                  const SizedBox(height: 8),
+                  Text(context.l10n.formAddViaCalculator),
                 ],
               ),
             ),
@@ -84,28 +85,30 @@ class _CalculationSummary extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'পরিমাপের ফলাফল',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  context.l10n.formMeasureResult,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
 
-              TextButton(onPressed: onEdit, child: const Text('পরিবর্তন')),
+              TextButton(
+                onPressed: onEdit,
+                child: Text(context.l10n.formChange),
+              ),
             ],
           ),
 
           const SizedBox(height: 8),
 
           Text(
-            'পদ্ধতি: '
-            '${draft.measurementMethod?.label ?? '-'}',
+            context.l10n.formMethod(draft.measurementMethod?.label ?? '-'),
           ),
 
           const SizedBox(height: 6),
 
           Text(
-            '${NumberFormatter.shotok(result.shotok)} শতক',
+            context.l10n.shotokAmount(NumberFormatter.shotok(result.shotok)),
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,

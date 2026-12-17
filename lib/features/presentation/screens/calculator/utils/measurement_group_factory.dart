@@ -1,3 +1,4 @@
+import '../models/group_title.dart';
 import '../models/land_shape.dart';
 import '../models/measurement_input_group.dart';
 
@@ -20,21 +21,27 @@ abstract final class MeasurementGroupFactory {
     return switch (shape) {
       LandShape.rectangle => _titles(
         detailedRectangle
-            ? ['উত্তর আইল', 'পূর্ব আইল', 'দক্ষিণ আইল', 'পশ্চিম আইল', 'কর্ণ']
-            : ['দৈর্ঘ্য', 'প্রস্থ'],
+            ? [
+                GroupTitle.north,
+                GroupTitle.east,
+                GroupTitle.south,
+                GroupTitle.west,
+                GroupTitle.diagonal,
+              ]
+            : [GroupTitle.length, GroupTitle.width],
       ),
-      LandShape.square => _titles(['এক পাশ']),
+      LandShape.square => _titles([GroupTitle.side]),
       LandShape.triangle => _titles(
         heronTriangle
-            ? ['বাহু ১', 'বাহু ২', 'বাহু ৩']
-            : ['ভূমি', 'উচ্চতা'],
+            ? [GroupTitle.side1, GroupTitle.side2, GroupTitle.side3]
+            : [GroupTitle.base, GroupTitle.height],
       ),
       LandShape.trapezium => _titles([
-        'প্রথম সমান্তরাল বাহু',
-        'দ্বিতীয় সমান্তরাল বাহু',
-        'উচ্চতা',
+        GroupTitle.parallel1,
+        GroupTitle.parallel2,
+        GroupTitle.height,
       ]),
-      LandShape.circle => _titles(['ব্যাসার্ধ']),
+      LandShape.circle => _titles([GroupTitle.radius]),
       LandShape.polygon => [
         for (var t = 1; t <= polygonTriangles; t++) ...polygonTriangle(t),
       ],
@@ -44,7 +51,8 @@ abstract final class MeasurementGroupFactory {
   /// বহুভুজের [number] নম্বর ত্রিভুজের ৩টি বাহুর group।
   static List<MeasurementInputGroup> polygonTriangle(int number) {
     return _titles([
-      for (var side = 1; side <= 3; side++) 'ত্রিভুজ $number — বাহু $side',
+      for (var side = 1; side <= 3; side++)
+        GroupTitle.triangleSide(number, side),
     ]);
   }
 

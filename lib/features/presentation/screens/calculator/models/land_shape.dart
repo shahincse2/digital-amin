@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+
 enum LandShape {
   rectangle,
   square,
@@ -6,20 +8,16 @@ enum LandShape {
   circle,
   polygon;
 
+  /// বেছে নেওয়া ভাষায় আকৃতির নাম।
   String get label {
-    switch (this) {
-      case LandShape.rectangle:
-        return 'আয়তক্ষেত্র';
-      case LandShape.square:
-        return 'বর্গক্ষেত্র';
-      case LandShape.triangle:
-        return 'ত্রিভুজ';
-      case LandShape.trapezium:
-        return 'ট্রাপিজিয়াম';
-      case LandShape.circle:
-        return 'বৃত্ত';
-      case LandShape.polygon:
-        return 'অনিয়মিত/বহুভুজ';
-    }
+    final l10n = appL10n;
+    return switch (this) {
+      LandShape.rectangle => l10n.shapeRectangle,
+      LandShape.square => l10n.shapeSquare,
+      LandShape.triangle => l10n.shapeTriangle,
+      LandShape.trapezium => l10n.shapeTrapezium,
+      LandShape.circle => l10n.shapeCircle,
+      LandShape.polygon => l10n.shapePolygon,
+    };
   }
 }

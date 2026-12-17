@@ -70,7 +70,7 @@ void main() {
   test('মাপ না দিলে বার্তাসহ Failure', () {
     final outcome = controller().calculate();
     expect(outcome, isA<CalculationFailure>());
-    expect((outcome as CalculationFailure).message, contains('অংশ 1'));
+    expect((outcome as CalculationFailure).message, contains('অংশ ১'));
   });
 
   test('১০০ × ৫০ ফুট → ৫০০০ বর্গফুট ও ইতিহাসের রেকর্ড', () {

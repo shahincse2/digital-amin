@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/app_colors.dart';
@@ -15,9 +16,8 @@ class AddMoreFieldAndDeleteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = isAddButton
-        ? 'আরেকটি মাপের ঘর যোগ করুন'
-        : 'এই মাপের ঘরটি মুছুন';
+    final l10n = context.l10n;
+    final label = isAddButton ? l10n.calcAddField : l10n.calcRemoveField;
 
     return Tooltip(
       message: label,

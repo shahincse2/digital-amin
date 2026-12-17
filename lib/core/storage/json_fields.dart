@@ -6,7 +6,7 @@ extension JsonFields on Map<String, dynamic> {
   String reqString(String key) {
     final value = this[key];
     if (value is String) return value;
-    throw FormatException('"$key" ঘরটি লেখা হতে হবে।');
+    throw FormatException('"$key" must be a string.');
   }
 
   String? optString(String key) {
@@ -17,7 +17,7 @@ extension JsonFields on Map<String, dynamic> {
   double reqDouble(String key) {
     final value = this[key];
     if (value is num) return value.toDouble();
-    throw FormatException('"$key" ঘরটি সংখ্যা হতে হবে।');
+    throw FormatException('"$key" must be a number.');
   }
 
   bool boolOr(String key, {required bool fallback}) {
@@ -31,7 +31,7 @@ extension JsonFields on Map<String, dynamic> {
   Map<String, dynamic> reqMap(String key) {
     final value = this[key];
     if (value is Map<String, dynamic>) return value;
-    throw FormatException('"$key" ঘরটি ম্যাপ হতে হবে।');
+    throw FormatException('"$key" must be a map.');
   }
 
   Map<String, dynamic>? optMap(String key) {

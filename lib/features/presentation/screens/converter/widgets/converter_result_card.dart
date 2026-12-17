@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
@@ -23,14 +24,17 @@ class _ConverterResultCardState extends State<ConverterResultCard> {
   bool expanded = false;
 
   /// সর্বোচ্চ ৪ দশমিক, ইউজারের অঙ্কে।
-  String _format(double value) => DecimalText.trimmed(value, digits: 4).localized;
+  String _format(double value) =>
+      DecimalText.trimmed(value, digits: 4).localized;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 1.5,
       margin: EdgeInsets.zero,
-      color: widget.isSelected ? AppColors.selectedCardColor : AppColors.cardColor,
+      color: widget.isSelected
+          ? AppColors.selectedCardColor
+          : AppColors.cardColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -89,8 +93,13 @@ class _ConverterResultCardState extends State<ConverterResultCard> {
                 const Divider(),
                 const SizedBox(height: 4),
                 Text(
-                  '১ ${widget.result.unit.shortLabel} এর বিস্তারিত রূপান্তর',
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  context.l10n.converterDetailTitle(
+                    widget.result.unit.shortLabel,
+                  ),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ],

@@ -1,4 +1,6 @@
 import 'package:digital_amin/core/constants/land_constants.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 
 import '../models/measurement_method.dart';
 import '../models/measurement_value.dart';
@@ -12,32 +14,38 @@ class MeasurementEntryText {
 
   /// [value]-এর শূন্য নয় এমন অংশগুলো একক সহ জোড়া দেয়।
   static String describe(MeasurementValue value, MeasurementMethod method) {
+    final l10n = appL10n;
     final parts = switch (method) {
       MeasurementMethod.feet => [
-          (value.primary, 'ফুট'),
-          (value.secondary, 'ইঞ্চি'),
-        ],
+        (value.primary, l10n.measureFeet),
+        (value.secondary, l10n.measureInch),
+      ],
       MeasurementMethod.guniya => [
-          (value.primary, 'লিংক'),
-          (value.inch, 'ইঞ্চি'),
-        ],
+        (value.primary, l10n.measureLink),
+        (value.inch, l10n.measureInch),
+      ],
       MeasurementMethod.nol => [
-          (value.primary, 'নল'),
-          (value.secondary, 'হাত'),
-          (value.inch, 'ইঞ্চি'),
-        ],
+        (value.primary, l10n.measureNol),
+        (value.secondary, l10n.measureHat),
+        (value.inch, l10n.measureInch),
+      ],
     };
 
     final text = parts
         .where((part) => part.$1 != 0)
-        .map((part) => '${MeasurementFormatter.formatNumber(part.$1)} ${part.$2}')
+        .map(
+          (part) => '${MeasurementFormatter.formatNumber(part.$1)} ${part.$2}',
+        )
         .join(' ');
 
-    return text.isEmpty ? '0 ফুট' : text;
+    return text.isEmpty ? '${'0'.localized} ${l10n.measureFeet}' : text;
   }
 
   /// মাপটি ফুট-ইঞ্চিতে (যেমন `68 ফুট 0 ইঞ্চি`)।
-  static String asFeetAndInch(MeasurementValue value, MeasurementMethod method) {
+  static String asFeetAndInch(
+    MeasurementValue value,
+    MeasurementMethod method,
+  ) {
     return MeasurementFormatter.feetAndInch(value.toFeet(method));
   }
 
@@ -45,8 +53,12 @@ class MeasurementEntryText {
   static String? unitNote(MeasurementMethod method) {
     return switch (method) {
       MeasurementMethod.feet => null,
-      MeasurementMethod.guniya => '১ লিংক = ${LandConstants.feetPerGuniya.toInt()} ফুট',
-      MeasurementMethod.nol => '১ নল = ${LandConstants.feetPerNol.toInt()} ফুট (৪ হাত)',
+      MeasurementMethod.guniya => appL10n.unitNoteGuniya(
+        '${LandConstants.feetPerGuniya.toInt()}'.localized,
+      ),
+      MeasurementMethod.nol => appL10n.unitNoteNol(
+        '${LandConstants.feetPerNol.toInt()}'.localized,
+      ),
     };
   }
 }

@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -114,8 +116,8 @@ class _NewPlotMouzaFieldState extends ConsumerState<NewPlotMouzaField> {
           textInputAction: TextInputAction.next,
           onChanged: (value) => _onTyped(value, all),
           decoration: InputDecoration(
-            hintText: 'মৌজা / গ্রাম (লিখুন বা তালিকা থেকে বাছুন)',
-            helperText: enabled ? null : 'আগে ইউনিয়ন বেছে নিন',
+            hintText: context.l10n.hintMouza,
+            helperText: enabled ? null : context.l10n.helperUnionFirst,
             suffixIcon: const Icon(Icons.arrow_drop_down),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -141,7 +143,7 @@ class _NewPlotMouzaFieldState extends ConsumerState<NewPlotMouzaField> {
                     title: Text(item.name),
                     trailing: item.jlNumber.isEmpty
                         ? null
-                        : Text('জে.এল. ${item.jlNumber}'),
+                        : Text(context.l10n.jlLabel(item.jlNumber.localized)),
                     onTap: () => onSelected(item),
                   );
                 },

@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
@@ -17,11 +18,11 @@ class PlotCalculationResult extends StatelessWidget {
     final result = plot.calculationResult;
 
     if (result == null) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Text(
-          'হিসাবের ফলাফল পাওয়া যায়নি।',
-          style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+          context.l10n.plotResultMissing,
+          style: const TextStyle(fontSize: 16, color: AppColors.textSecondary),
         ),
       );
     }
@@ -29,22 +30,22 @@ class PlotCalculationResult extends StatelessWidget {
     return Column(
       children: [
         PlotResultRow(
-          label: 'বর্গফুট',
+          label: context.l10n.unitSquareFeet,
           value: PlotDetailText.number(result.squareFeet),
         ),
         const PlotDetailDivider(),
         PlotResultRow(
-          label: 'বিঘা',
+          label: context.l10n.summaryBigha,
           value: PlotDetailText.number(result.bigha),
         ),
         const PlotDetailDivider(),
         PlotResultRow(
-          label: 'কাঠা',
+          label: context.l10n.summaryKatha,
           value: PlotDetailText.number(result.katha),
         ),
         const PlotDetailDivider(),
         PlotResultRow(
-          label: 'শতক',
+          label: context.l10n.summaryShotok,
           value: NumberFormatter.shotok(result.shotok),
           highlight: true,
         ),

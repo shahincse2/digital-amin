@@ -60,7 +60,7 @@ class BangladeshLocationData {
       _loaded = false;
 
       throw Exception(
-        'প্রশাসনিক তথ্য লোড করা যায়নি: $e',
+        'Could not load administrative data: $e',
       );
     }
   }

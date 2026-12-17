@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../app/app_colors.dart';
@@ -54,7 +55,7 @@ class ActionButtonsRow extends StatelessWidget {
           const SizedBox(width: 12),
           // শুধু আইকন, তাই টুলটিপ দিয়ে নাম বলা হয়েছে (স্ক্রিন-রিডারও পড়ে)।
           Tooltip(
-            message: 'সব মুছে নতুন করে শুরু করুন',
+            message: context.l10n.calcResetTooltip,
             child: SizedBox(
               width: 80, // প্রস্থ নির্দিষ্ট; উচ্চতা পাশের বাটনের সমান হয়।
               child: FilledButton(

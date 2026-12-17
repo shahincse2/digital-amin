@@ -1,3 +1,6 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+
+import '../models/group_title.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_input_group.dart';
@@ -15,25 +18,29 @@ class ShapeInputs {
   int get groupCount => measurement.groups.length;
 
   /// [index] নম্বর group; না থাকলে [FormatException]।
-  MeasurementInputGroup group(int index, String title) {
+  ///
+  /// [titleKey] হলো [GroupTitle]-এর কী; বার্তায় এর নাম বসে।
+  MeasurementInputGroup group(int index, String titleKey) {
     if (index >= groupCount) {
-      throw FormatException('$title-এর মাপ পাওয়া যায়নি।');
+      throw FormatException(
+        appL10n.errMissingField(GroupTitle.display(titleKey)),
+      );
     }
     return measurement.groups[index];
   }
 
   /// [index] নম্বর group-এর সব ঘরের যোগফল (ফুট)।
-  double sum(int index, String title) =>
-      sumOf(group(index, title).inputs, method);
+  double sum(int index, String titleKey) =>
+      sumOf(group(index, titleKey).inputs, method);
 
   /// [sum], তবে শূন্য বা ঋণাত্মক হলে [FormatException]।
-  double positive(int index, String title) =>
-      requirePositive(sum(index, title), title);
+  double positive(int index, String titleKey) =>
+      requirePositive(sum(index, titleKey), GroupTitle.display(titleKey));
 
   /// ঘরগুলোর যোগফল (ফুট); একটিও ঘর না থাকলে [FormatException]।
   static double sumOf(List<MeasurementInput> inputs, MeasurementMethod method) {
     if (inputs.isEmpty) {
-      throw const FormatException('মাপের ঘর খালি রাখা যাবে না।');
+      throw FormatException(appL10n.errEmptyInput);
     }
     return inputs.fold<double>(0, (sum, input) => sum + input.toFeet(method));
   }
@@ -41,7 +48,7 @@ class ShapeInputs {
   /// [value] ধনাত্মক না হলে "[field]-এর মাপ দিন।" বলে ব্যর্থ হয়।
   static double requirePositive(double value, String field) {
     if (value <= 0) {
-      throw FormatException('$field-এর মাপ দিন।');
+      throw FormatException(appL10n.errEnterField(field));
     }
     return value;
   }

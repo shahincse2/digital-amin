@@ -1,5 +1,4 @@
 import 'package:digital_amin/app/app_colors.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 /// "একটি বাছুন" ধরনের সারি: শিরোনাম + ব্যাখ্যা। বাছাইকৃতটিতে ✓ আইকন ও সবুজ সীমানা।
@@ -16,7 +15,7 @@ class SettingOptionTile extends StatelessWidget {
 
   final String title;
 
-  /// ASCII অঙ্কে লিখুন; দেখানোর সময় ইউজারের অঙ্কে বদলে যায়।
+  /// ভাষা-ফাইল (ARB) থেকে আসা লেখা; অঙ্ক সেখানেই ভাষা অনুযায়ী লেখা।
   final String description;
   final bool selected;
   final VoidCallback onTap;
@@ -60,7 +59,7 @@ class SettingOptionTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        title.localized,
+                        title,
                         style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
@@ -69,7 +68,7 @@ class SettingOptionTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        description.localized,
+                        description,
                         style: const TextStyle(
                           fontSize: 15,
                           color: AppColors.textSecondary,

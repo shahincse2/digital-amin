@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/constants/land_constants.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
@@ -43,7 +44,10 @@ class MeasurementFormatter {
       inches = 0;
     }
 
-    return '$finalFeet ফুট $inches ইঞ্চি'.localized;
+    return appL10n.feetAndInch(
+      '$finalFeet'.localized,
+      '$inches'.localized,
+    );
   }
 
   static String inputToFeetAndInch({

@@ -1,8 +1,7 @@
-import 'package:digital_amin/app/app_strings.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                AppStrings.appName,
+                context.l10n.appName,
                 style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: theme.colorScheme.primary,
@@ -65,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'জমির মাপ, সহজ হিসাব',
+                context.l10n.splashTagline,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -73,13 +72,16 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 48),
               const CircularProgressIndicator.adaptive(),
               const SizedBox(height: 16),
-              const Text(
-                'একটু অপেক্ষা করুন…',
-                style: TextStyle(fontSize: 18, color: AppColors.textSecondary),
+              Text(
+                context.l10n.splashWait,
+                style: const TextStyle(
+                  fontSize: 18,
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 64),
               Text(
-                'সংস্করণ 1.0.0'.localized,
+                context.l10n.splashVersion,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),

@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_measurement_section.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
@@ -129,17 +131,19 @@ class CalculatorController extends Notifier<CalculatorState> {
     } on FormatException catch (error) {
       return CalculationFailure(error.message);
     } on ArgumentError catch (error) {
-      return CalculationFailure(error.message?.toString() ?? 'ইনপুট সঠিক নয়।');
+      return CalculationFailure(
+        error.message?.toString() ?? appL10n.errInputInvalid,
+      );
     } catch (error, stackTrace) {
       debugPrint('CALCULATION ERROR: $error\n$stackTrace');
-      return const CalculationFailure('হিসাব করার সময় সমস্যা হয়েছে।');
+      return CalculationFailure(appL10n.errCalcFailed);
     }
   }
 
   String _emptyMessage(int index, LandShape shape) {
     if (shape == LandShape.polygon) {
-      return 'অনিয়মিত জমির ত্রিভুজগুলোর বাহুর মাপ দিন।';
+      return appL10n.errPolygonEmpty;
     }
-    return 'অংশ ${index + 1}-এর ${shape.label} এর মাপ দিন।';
+    return appL10n.errPartEmpty('${index + 1}'.localized, shape.label);
   }
 }

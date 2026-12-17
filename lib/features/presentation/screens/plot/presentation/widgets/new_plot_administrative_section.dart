@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/bangladesh_location_data.dart';
@@ -27,13 +28,13 @@ class NewPlotAdministrativeSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'প্রশাসনিক অবস্থান',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        Text(
+          context.l10n.plotSectionAdmin,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         _dropdown(
-          hint: 'বিভাগ',
+          hint: context.l10n.infoDivision,
           value: divisionId,
           items: [
             for (final i in BangladeshLocationData.divisions)
@@ -43,7 +44,7 @@ class NewPlotAdministrativeSection extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _dropdown(
-          hint: 'জেলা',
+          hint: context.l10n.infoDistrict,
           value: districtId,
           items: [
             if (divisionId != null)
@@ -55,7 +56,7 @@ class NewPlotAdministrativeSection extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _dropdown(
-          hint: 'উপজেলা',
+          hint: context.l10n.infoUpazila,
           value: upazilaId,
           items: [
             if (districtId != null)
@@ -67,7 +68,7 @@ class NewPlotAdministrativeSection extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _dropdown(
-          hint: 'ইউনিয়ন',
+          hint: context.l10n.infoUnion,
           value: location.unionId,
           items: [
             if (upazilaId != null)

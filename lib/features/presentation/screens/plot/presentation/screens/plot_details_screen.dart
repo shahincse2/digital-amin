@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
@@ -32,7 +33,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
     if (!mounted || updated == null) return;
 
     setState(() => plot = updated);
-    AppSnackBar.show(context, 'প্লটের তথ্য আপডেট হয়েছে।');
+    AppSnackBar.show(context, context.l10n.plotUpdated);
   }
 
   @override
@@ -46,7 +47,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
                 AppBarWidget(
                   leadingIcon: Icons.arrow_back_ios_new_outlined,
                   onLeadingPressed: () => Navigator.pop(context),
-                  title: 'প্লটের বিস্তারিত',
+                  title: context.l10n.plotDetailsTitle,
                 ),
                 // AppBarWidget-এ action নেই, তাই এডিট বাটন উপরে বসানো।
                 Positioned(
@@ -55,7 +56,7 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
                   bottom: 0,
                   child: IconButton(
                     onPressed: _editPlot,
-                    tooltip: 'এডিট',
+                    tooltip: context.l10n.commonEdit,
                     constraints: const BoxConstraints(
                       minWidth: 48,
                       minHeight: 48,
@@ -77,25 +78,25 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
                     PlotDetailHeader(plot: plot),
                     const SizedBox(height: 12),
                     PlotDetailSection(
-                      title: 'প্রশাসনিক অবস্থান',
+                      title: context.l10n.plotSectionAdmin,
                       icon: Icons.location_on_outlined,
                       child: PlotAdministrativeInfo(plot: plot),
                     ),
                     const SizedBox(height: 12),
                     PlotDetailSection(
-                      title: 'প্লট পরিচিতি',
+                      title: context.l10n.plotSectionIdentity,
                       icon: Icons.landscape_outlined,
                       child: PlotIdentityInfo(plot: plot),
                     ),
                     const SizedBox(height: 12),
                     PlotDetailSection(
-                      title: 'পরিমাপের তথ্য',
+                      title: context.l10n.plotSectionMeasurement,
                       icon: Icons.straighten_outlined,
                       child: PlotMeasurementInfo(plot: plot),
                     ),
                     const SizedBox(height: 12),
                     PlotDetailSection(
-                      title: 'হিসাবের ফলাফল',
+                      title: context.l10n.resultTitle,
                       icon: Icons.calculate_outlined,
                       child: PlotCalculationResult(plot: plot),
                     ),

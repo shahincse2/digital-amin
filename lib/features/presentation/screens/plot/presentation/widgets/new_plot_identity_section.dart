@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../models/plot_form_controllers.dart';
@@ -13,9 +14,9 @@ class NewPlotIdentitySection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'প্লট পরিচিতি',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        Text(
+          context.l10n.plotSectionIdentity,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
         Row(
@@ -23,7 +24,7 @@ class NewPlotIdentitySection extends StatelessWidget {
             Expanded(
               child: NewPlotTextField(
                 controller: controllers.dag,
-                hint: 'দাগ নং *',
+                hint: context.l10n.hintDag,
                 numeric: true,
               ),
             ),
@@ -31,14 +32,17 @@ class NewPlotIdentitySection extends StatelessWidget {
             Expanded(
               child: NewPlotTextField(
                 controller: controllers.khatian,
-                hint: 'খতিয়ান',
+                hint: context.l10n.hintKhatian,
                 numeric: true,
               ),
             ),
           ],
         ),
         const SizedBox(height: 10),
-        NewPlotTextField(controller: controllers.owner, hint: 'মালিকের নাম'),
+        NewPlotTextField(
+          controller: controllers.owner,
+          hint: context.l10n.infoOwner,
+        ),
       ],
     );
   }

@@ -17,7 +17,7 @@ class LandConverterService {
     required LandUnit fromUnit,
   }) {
     if (value.isNaN || value.isInfinite || value < 0) {
-      throw ArgumentError('ঋণাত্মক সংখ্যা দেওয়া যাবে না।');
+      throw ArgumentError('value must be finite and not negative');
     }
 
     final squareFeet = value * squareFeetPer(fromUnit);

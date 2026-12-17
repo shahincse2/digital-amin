@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
@@ -37,7 +38,7 @@ class NewPlotLocationError extends StatelessWidget {
 
             ElevatedButton(
               onPressed: onRetry,
-              child: const Text('আবার চেষ্টা করুন'),
+              child: Text(context.l10n.commonRetry),
             ),
           ],
         ),

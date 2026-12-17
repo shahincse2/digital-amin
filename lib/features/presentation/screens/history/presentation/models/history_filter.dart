@@ -1,3 +1,5 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+
 enum HistoryFilter {
   all,
   linked,
@@ -8,13 +10,13 @@ extension HistoryFilterExtension on HistoryFilter {
   String get label {
     switch (this) {
       case HistoryFilter.all:
-        return 'সব';
+        return appL10n.commonAll;
 
       case HistoryFilter.linked:
-        return 'যুক্ত';
+        return appL10n.historyFilterLinked;
 
       case HistoryFilter.notLinked:
-        return 'যুক্ত করা হয়নি';
+        return appL10n.historyFilterNotLinked;
     }
   }
 }

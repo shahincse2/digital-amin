@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
@@ -41,7 +42,7 @@ class PlotDetailHeader extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'দাগ নং ${plot.dagNumber}'.localized,
+            context.l10n.plotDag(plot.dagNumber.localized),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 22,
@@ -63,7 +64,7 @@ class PlotDetailHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
             ),
             child: Text(
-              '${NumberFormatter.shotok(plot.shotok)} শতক',
+              context.l10n.shotokAmount(NumberFormatter.shotok(plot.shotok)),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,

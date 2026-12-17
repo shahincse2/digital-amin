@@ -32,7 +32,7 @@ class JsonListStore {
 
     final items = data is Map<String, dynamic> ? data['items'] : null;
     if (items is! List<dynamic>) {
-      _keepCorruptCopy(raw, 'items তালিকা পাওয়া যায়নি');
+      _keepCorruptCopy(raw, 'items list not found');
       return <T>[];
     }
 
@@ -41,7 +41,7 @@ class JsonListStore {
       try {
         if (item is Map<String, dynamic>) result.add(decode(item));
       } on Object catch (error) {
-        debugPrint('[$key] একটি রেকর্ড পড়া যায়নি, বাদ দেওয়া হলো: $error');
+        debugPrint('[$key] Skipped an unreadable record: $error');
       }
     }
     return result;
@@ -59,7 +59,7 @@ class JsonListStore {
   }
 
   void _keepCorruptCopy(String raw, Object reason) {
-    debugPrint('[$key] সেভ করা তথ্য নষ্ট ($reason)। কপি রাখা হলো।');
+    debugPrint('[$key] Saved data is corrupt ($reason). A copy was kept.');
     unawaited(_prefs.setString('$key.corrupt', raw));
   }
 }

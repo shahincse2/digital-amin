@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
 
@@ -30,9 +31,9 @@ class ConverterInputCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'ইউনিট এবং পরিমাণ নির্বাচন করুন:',
-              style: TextStyle(
+            Text(
+              context.l10n.converterSelectUnit,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: AppColors.blackColor,
@@ -54,7 +55,7 @@ class ConverterInputCard extends StatelessWidget {
               inputFormatters: const [DigitInputFormatter.decimal()],
               onChanged: onChanged,
               decoration: InputDecoration(
-                labelText: 'পরিমাণ ইনপুট দিন',
+                labelText: context.l10n.converterAmountLabel,
                 labelStyle: const TextStyle(fontSize: 17),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(24),

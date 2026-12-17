@@ -1,7 +1,9 @@
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
@@ -23,7 +25,7 @@ class MeasurementHistoryScreen extends ConsumerWidget {
             AppBarWidget(
               leadingIcon: Icons.arrow_back_ios_new_outlined,
               onLeadingPressed: Navigator.of(context).pop,
-              title: 'পরিমাপের ইতিহাস',
+              title: context.l10n.historyTitle,
             ),
             Expanded(
               child: isLoading
@@ -65,9 +67,8 @@ class _HistoryContent extends ConsumerWidget {
                 onTap: () {
                   // TODO: History details
                 },
-                onFavoriteTap: () => ref
-                    .read(historyProvider.notifier)
-                    .toggleFavorite(item.id),
+                onFavoriteTap: () =>
+                    ref.read(historyProvider.notifier).toggleFavorite(item.id),
               ),
             ),
       ],
@@ -80,10 +81,23 @@ class _DateHeader extends StatelessWidget {
 
   final DateTime? date;
 
-  static const _months = [
-    'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
-    'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর',
-  ];
+  String _label(AppLocalizations l10n, DateTime date) {
+    final month = switch (date.month) {
+      1 => l10n.month1,
+      2 => l10n.month2,
+      3 => l10n.month3,
+      4 => l10n.month4,
+      5 => l10n.month5,
+      6 => l10n.month6,
+      7 => l10n.month7,
+      8 => l10n.month8,
+      9 => l10n.month9,
+      10 => l10n.month10,
+      11 => l10n.month11,
+      _ => l10n.month12,
+    };
+    return l10n.dateMonthDay(month, date.day.toString().localized);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +105,7 @@ class _DateHeader extends StatelessWidget {
     if (value == null) return const SizedBox.shrink();
 
     return Text(
-      '${_months[value.month - 1]}, ${value.day}'.localized,
+      _label(context.l10n, value),
       style: const TextStyle(
         fontSize: 15,
         color: AppColors.textSecondary,
@@ -106,15 +120,18 @@ class _EmptyHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(top: 80),
+    return Padding(
+      padding: const EdgeInsets.only(top: 80),
       child: Column(
         children: [
-          Icon(Icons.history, size: 54, color: AppColors.emptyIconColor),
-          SizedBox(height: 12),
+          const Icon(Icons.history, size: 54, color: AppColors.emptyIconColor),
+          const SizedBox(height: 12),
           Text(
-            'কোনো পরিমাপের ইতিহাস নেই',
-            style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+            context.l10n.historyEmpty,
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
           ),
         ],
       ),

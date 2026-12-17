@@ -11,7 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   # State management (নতুন ফিচারগুলো Riverpod দিয়ে হবে)
   flutter_riverpod: ^3.0.0
 
@@ -26,6 +28,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/data/bangladesh/districts.json

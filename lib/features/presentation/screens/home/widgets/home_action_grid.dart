@@ -1,5 +1,5 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_colors.dart';
-import 'package:digital_amin/app/app_strings.dart';
 import 'package:flutter/material.dart';
 
 /// হোমের চারটি বড় বাটন: নতুন হিসাব, প্লট রেকর্ড, একক রূপান্তর, ইতিহাস।
@@ -27,12 +27,12 @@ class HomeActionGrid extends StatelessWidget {
         _row(
           _ActionCard(
             icon: Icons.calculate_outlined,
-            label: AppStrings.newCalculation,
+            label: context.l10n.newCalculation,
             onTap: onCalculate,
           ),
           _ActionCard(
             icon: Icons.folder_copy_outlined,
-            label: AppStrings.plotRecords,
+            label: context.l10n.plotRecords,
             onTap: onPlots,
           ),
         ),
@@ -40,12 +40,12 @@ class HomeActionGrid extends StatelessWidget {
         _row(
           _ActionCard(
             icon: Icons.import_export_outlined,
-            label: AppStrings.unitConverter,
+            label: context.l10n.unitConverter,
             onTap: onConvert,
           ),
           _ActionCard(
             icon: Icons.history,
-            label: AppStrings.history,
+            label: context.l10n.history,
             onTap: onHistory,
           ),
         ),

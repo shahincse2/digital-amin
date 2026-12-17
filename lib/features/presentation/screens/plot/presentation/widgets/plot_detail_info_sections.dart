@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/entities/plot.dart';
@@ -15,37 +16,37 @@ class PlotAdministrativeInfo extends StatelessWidget {
     return Column(
       children: [
         PlotInfoRow(
-          label: 'বিভাগ',
+          label: context.l10n.infoDivision,
           value: plot.division,
           icon: Icons.map_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'জেলা',
+          label: context.l10n.infoDistrict,
           value: plot.district,
           icon: Icons.location_city_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'উপজেলা',
+          label: context.l10n.infoUpazila,
           value: plot.upazila,
           icon: Icons.apartment_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'ইউনিয়ন',
+          label: context.l10n.infoUnion,
           value: plot.union,
           icon: Icons.account_balance_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'মৌজা / গ্রাম',
+          label: context.l10n.infoMouza,
           value: plot.mouza,
           icon: Icons.home_work_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'জে এল নাম্বার',
+          label: context.l10n.infoJl,
           value: plot.jlNumber,
           icon: Icons.tag_outlined,
         ),
@@ -65,19 +66,19 @@ class PlotIdentityInfo extends StatelessWidget {
     return Column(
       children: [
         PlotInfoRow(
-          label: 'দাগ নাম্বার',
+          label: context.l10n.infoDag,
           value: plot.dagNumber,
           icon: Icons.pin_drop_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'খতিয়ান নাম্বার',
+          label: context.l10n.infoKhatian,
           value: PlotDetailText.optional(plot.khatianNumber),
           icon: Icons.description_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
-          label: 'মালিকের নাম',
+          label: context.l10n.infoOwner,
           value: PlotDetailText.optional(plot.ownerName),
           icon: Icons.person_outline,
         ),

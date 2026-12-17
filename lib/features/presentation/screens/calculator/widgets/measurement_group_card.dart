@@ -1,4 +1,4 @@
-import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../models/measurement_input_group.dart';
@@ -25,15 +25,16 @@ class MeasurementGroupCard extends StatelessWidget {
   /// মুছতে চাওয়া ঘরের index দিয়ে ডাকা হয়।
   final ValueChanged<int> onRemove;
 
-  String get _unitLabel =>
-      method == MeasurementMethod.guniya ? 'লিংক' : method.shortLabel;
+  String get _unitLabel => method == MeasurementMethod.guniya
+      ? appL10n.measureLink
+      : method.shortLabel;
 
   @override
   Widget build(BuildContext context) {
     final lastIndex = group.inputs.length - 1;
 
     return CalculatorInputFieldCard(
-      lengthTitle: '${group.title} ($_unitLabel)'.localized,
+      lengthTitle: '${group.displayTitle} ($_unitLabel)',
       items: [
         for (var i = 0; i <= lastIndex; i++)
           Padding(

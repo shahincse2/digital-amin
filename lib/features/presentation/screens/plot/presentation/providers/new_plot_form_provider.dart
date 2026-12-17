@@ -48,7 +48,7 @@ class NewPlotFormNotifier extends AsyncNotifier<NewPlotFormState> {
     try {
       await BangladeshLocationData.load();
     } catch (error, stack) {
-      debugPrint('প্রশাসনিক তথ্য লোড করা যায়নি: $error\n$stack');
+      debugPrint('Could not load administrative data: $error\n$stack');
       rethrow;
     }
     return _fromDraft(args.startDraft);

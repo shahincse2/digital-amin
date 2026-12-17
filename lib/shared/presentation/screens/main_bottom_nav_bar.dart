@@ -1,9 +1,9 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/screens/calculator_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/app_colors.dart';
-import '../../../../app/app_strings.dart';
 import '../../../../app/app_scaffold.dart';
 import '../../../features/presentation/screens/converter/screens/unit_converter_screen.dart';
 import '../../../features/presentation/screens/home/home_screen.dart';
@@ -41,18 +41,27 @@ class MainBottomNavBar extends ConsumerWidget {
         unselectedFontSize: 13,
         iconSize: 26,
         elevation: 4,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: AppStrings.navHome),
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.calculate),
-            label: AppStrings.navCalculate,
+            icon: const Icon(Icons.home),
+            label: context.l10n.navHome,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.folder_copy), label: AppStrings.navPlot),
           BottomNavigationBarItem(
-            icon: Icon(Icons.import_export),
-            label: AppStrings.navConvert,
+            icon: const Icon(Icons.calculate),
+            label: context.l10n.navCalculate,
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.menu), label: AppStrings.navMore),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.folder_copy),
+            label: context.l10n.navPlot,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.import_export),
+            label: context.l10n.navConvert,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.menu),
+            label: context.l10n.navMore,
+          ),
         ],
       ),
     );

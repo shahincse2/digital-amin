@@ -1,47 +1,25 @@
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
-import 'package:digital_amin/app/app_strings.dart';
 import 'package:digital_amin/core/constants/land_unit_system.dart';
+import 'package:digital_amin/core/l10n/app_language.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../widgets/unit_definition_section.dart';
+import '../widgets/setting_section.dart';
 
-/// বিঘা ও কানির সংজ্ঞা বেছে নেওয়ার পাতা। এলাকাভেদে মান আলাদা হয়।
+/// ভাষা এবং বিঘা ও কানির সংজ্ঞা বেছে নেওয়ার পাতা। এলাকাভেদে মান আলাদা হয়।
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
-  static const _bighaOptions = [
-    SettingOption(
-      value: BighaDefinition.governmentNol,
-      title: 'সরকারি সূত্র (বর্গ নল)',
-      description: '1 বিঘা = 20 × 20 বর্গ নল = 14,400 বর্গফুট',
-    ),
-    SettingOption(
-      value: BighaDefinition.byShotok,
-      title: '33 শতক',
-      description: '1 বিঘা = 33 শতক = 14,374.8 বর্গফুট',
-    ),
-  ];
-
-  static const _kaniOptions = [
-    SettingOption(
-      value: KaniDefinition.governmentNol,
-      title: 'সরকারি সূত্র (বর্গ নল)',
-      description: '1 কানি = 120 বর্গ নল (8 হাতের নল) = 17,280 বর্গফুট',
-    ),
-    SettingOption(
-      value: KaniDefinition.byShotok,
-      title: '40 শতক',
-      description: '1 কানি = 40 শতক = 17,424 বর্গফুট',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
     final units = ref.watch(landUnitSystemProvider);
+    final language = ref.watch(settingsProvider.select((s) => s.language));
     final notifier = ref.read(settingsProvider.notifier);
 
     return AppScaffold(
@@ -49,7 +27,7 @@ class SettingsScreen extends ConsumerWidget {
         child: Column(
           children: [
             AppBarWidget(
-              title: AppStrings.unitSettings,
+              title: l10n.settingsTitle,
               leadingIcon: Icons.arrow_back_ios_new_outlined,
               onLeadingPressed: () => Navigator.pop(context),
             ),
@@ -57,18 +35,26 @@ class SettingsScreen extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  UnitDefinitionSection<BighaDefinition>(
-                    title: 'বিঘার হিসাব',
-                    hint: 'আপনার এলাকায় যেভাবে চলে সেটি বেছে নিন।',
-                    options: _bighaOptions,
+                  SettingSection<AppLanguage>(
+                    title: l10n.languageTitle,
+                    hint: l10n.languageHint,
+                    options: _languageOptions(l10n),
+                    selected: language,
+                    onSelected: notifier.setLanguage,
+                  ),
+                  const SizedBox(height: 14),
+                  SettingSection<BighaDefinition>(
+                    title: l10n.bighaTitle,
+                    hint: l10n.definitionHint,
+                    options: _bighaOptions(l10n),
                     selected: units.bigha,
                     onSelected: notifier.setBigha,
                   ),
                   const SizedBox(height: 14),
-                  UnitDefinitionSection<KaniDefinition>(
-                    title: 'কানির হিসাব',
-                    hint: 'আপনার এলাকায় যেভাবে চলে সেটি বেছে নিন।',
-                    options: _kaniOptions,
+                  SettingSection<KaniDefinition>(
+                    title: l10n.kaniTitle,
+                    hint: l10n.definitionHint,
+                    options: _kaniOptions(l10n),
                     selected: units.kani,
                     onSelected: notifier.setKani,
                   ),
@@ -82,6 +68,46 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  // ভাষার নাম নিজ ভাষাতেই লেখা (ARB-তে দুই ফাইলেই একই)।
+  List<SettingOption<AppLanguage>> _languageOptions(AppLocalizations l10n) => [
+    SettingOption(
+      value: AppLanguage.bangla,
+      title: l10n.languageBangla,
+      description: l10n.languageBanglaDescription,
+    ),
+    SettingOption(
+      value: AppLanguage.english,
+      title: l10n.languageEnglish,
+      description: l10n.languageEnglishDescription,
+    ),
+  ];
+
+  List<SettingOption<BighaDefinition>> _bighaOptions(AppLocalizations l10n) => [
+    SettingOption(
+      value: BighaDefinition.governmentNol,
+      title: l10n.optionGovernment,
+      description: l10n.bighaGovernmentDescription,
+    ),
+    SettingOption(
+      value: BighaDefinition.byShotok,
+      title: l10n.optionBigha33,
+      description: l10n.bighaShotokDescription,
+    ),
+  ];
+
+  List<SettingOption<KaniDefinition>> _kaniOptions(AppLocalizations l10n) => [
+    SettingOption(
+      value: KaniDefinition.governmentNol,
+      title: l10n.optionGovernment,
+      description: l10n.kaniGovernmentDescription,
+    ),
+    SettingOption(
+      value: KaniDefinition.byShotok,
+      title: l10n.optionKani40,
+      description: l10n.kaniShotokDescription,
+    ),
+  ];
 }
 
 class _Note extends StatelessWidget {
@@ -96,11 +122,9 @@ class _Note extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.noteBorder),
       ),
-      child: const Text(
-        'পরিবর্তন নতুন হিসাব ও একক রূপান্তরে প্রযোজ্য হবে। '
-        'আগে সংরক্ষিত প্লটের মান বদলাবে না। '
-        'সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।',
-        style: TextStyle(fontSize: 15, color: AppColors.blackColor),
+      child: Text(
+        context.l10n.settingsNote,
+        style: const TextStyle(fontSize: 15, color: AppColors.blackColor),
       ),
     );
   }

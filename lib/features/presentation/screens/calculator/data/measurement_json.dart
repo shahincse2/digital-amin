@@ -49,7 +49,7 @@ MeasurementValue _safeValue(MeasurementInput input) {
 LandMeasurementSection sectionFromJson(Map<String, dynamic> json) {
   final parts = json['parts'];
   if (parts is! List<dynamic>) {
-    throw const FormatException('"parts" তালিকা নেই।');
+    throw const FormatException('"parts" list is missing.');
   }
   return LandMeasurementSection(
     parts: [for (final part in parts) _partFromJson(_asMap(part))],
@@ -113,7 +113,7 @@ Map<String, dynamic> legacyInputsToJson({
 LandShapeMeasurement _partFromJson(Map<String, dynamic> json) {
   final groups = json['groups'];
   if (groups is! List<dynamic>) {
-    throw const FormatException('"groups" তালিকা নেই।');
+    throw const FormatException('"groups" list is missing.');
   }
   return LandShapeMeasurement(
     shape: LandShape.values.byName(json.reqString('shape')),
@@ -129,7 +129,7 @@ LandShapeMeasurement _partFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _asMap(Object? value) {
   if (value is Map<String, dynamic>) return value;
-  throw const FormatException('ম্যাপ আশা করা হয়েছিল।');
+  throw const FormatException('A map was expected.');
 }
 
 String _text(double value) {

@@ -1,3 +1,5 @@
+import 'package:digital_amin/l10n/app_localizations.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
@@ -19,11 +21,12 @@ class PlotFilterRow extends StatelessWidget {
   final Map<PlotFilter, int> counts;
   final ValueChanged<PlotFilter> onChanged;
 
-  static String _label(PlotFilter filter) => switch (filter) {
-    PlotFilter.all => 'সব',
-    PlotFilter.verified => 'যাচাইকৃত',
-    PlotFilter.incomplete => 'অসম্পূর্ণ',
-  };
+  static String _label(AppLocalizations l10n, PlotFilter filter) =>
+      switch (filter) {
+        PlotFilter.all => l10n.commonAll,
+        PlotFilter.verified => l10n.plotVerified,
+        PlotFilter.incomplete => l10n.plotIncomplete,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,8 @@ class PlotFilterRow extends StatelessWidget {
       children: [
         for (final filter in PlotFilter.values)
           ChoiceButton(
-            label: '${_label(filter)} (${counts[filter] ?? 0})'.localized,
+            label: '${_label(context.l10n, filter)} (${counts[filter] ?? 0})'
+                .localized,
             selected: filter == selected,
             onTap: () => onChanged(filter),
           ),

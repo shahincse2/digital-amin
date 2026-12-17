@@ -1,3 +1,7 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
+
+import '../../../calculator/models/group_title.dart';
 import '../../../calculator/models/land_shape.dart';
 import '../../../calculator/models/land_shape_measurement.dart';
 import '../../../calculator/models/measurement_input.dart';
@@ -18,14 +22,17 @@ class PlotInputSection {
   /// [part]-কে ভাগে ভাঙে।
   static List<PlotInputSection> fromPart(LandShapeMeasurement part) {
     final groups = part.groups;
-    final isTriangleSplit = part.shape == LandShape.polygon &&
+    final isTriangleSplit =
+        part.shape == LandShape.polygon &&
         groups.length > 3 &&
         groups.length % 3 == 0;
 
     if (!isTriangleSplit) {
       return [
         PlotInputSection(
-          rows: [for (final group in groups) (group.title, group.inputs)],
+          rows: [
+            for (final group in groups) (group.displayTitle, group.inputs),
+          ],
         ),
       ];
     }
@@ -33,10 +40,13 @@ class PlotInputSection {
     return [
       for (var start = 0; start < groups.length; start += 3)
         PlotInputSection(
-          heading: 'ত্রিভুজ ${start ~/ 3 + 1}',
+          heading: appL10n.triangleHeading('${start ~/ 3 + 1}'.localized),
           rows: [
             for (var side = 0; side < 3; side++)
-              ('বাহু ${side + 1}', groups[start + side].inputs),
+              (
+                GroupTitle.display('side${side + 1}'),
+                groups[start + side].inputs,
+              ),
           ],
         ),
     ];

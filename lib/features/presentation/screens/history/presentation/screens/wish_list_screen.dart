@@ -1,6 +1,7 @@
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
@@ -22,33 +23,33 @@ class WishListScreen extends ConsumerWidget {
             AppBarWidget(
               leadingIcon: Icons.arrow_back_ios_new_outlined,
               onLeadingPressed: () => Navigator.pop(context),
-              title: 'পছন্দের তালিকা',
+              title: context.l10n.favoritesTitle,
             ),
             Expanded(
               child: history.isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : favorites.isEmpty
-                      ? const _EmptyWishList()
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                          itemCount: favorites.length,
-                          itemBuilder: (context, index) {
-                            final item = favorites[index];
+                  ? const _EmptyWishList()
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                      itemCount: favorites.length,
+                      itemBuilder: (context, index) {
+                        final item = favorites[index];
 
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: MeasurementHistoryCard(
-                                item: item,
-                                onTap: () {
-                                  // TODO: History details
-                                },
-                                onFavoriteTap: () => ref
-                                    .read(historyProvider.notifier)
-                                    .toggleFavorite(item.id),
-                              ),
-                            );
-                          },
-                        ),
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: MeasurementHistoryCard(
+                            item: item,
+                            onTap: () {
+                              // TODO: History details
+                            },
+                            onFavoriteTap: () => ref
+                                .read(historyProvider.notifier)
+                                .toggleFavorite(item.id),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
@@ -62,31 +63,34 @@ class _EmptyWishList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            const Icon(
               Icons.star_border_outlined,
               size: 56,
               color: AppColors.emptyIconColor,
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             Text(
-              'কোনো পছন্দের পরিমাপ নেই',
-              style: TextStyle(
+              context.l10n.favoritesEmpty,
+              style: const TextStyle(
                 fontSize: 16,
                 color: AppColors.textSecondary,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            SizedBox(height: 6),
+            const SizedBox(height: 6),
             Text(
-              'ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।',
+              context.l10n.favoritesEmptyHint,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),

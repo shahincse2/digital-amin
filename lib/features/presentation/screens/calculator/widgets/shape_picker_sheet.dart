@@ -1,7 +1,8 @@
+import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/land_shape_chips.dart';
 import 'package:flutter/material.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 /// নতুন অংশের আকৃতি বাছাইয়ের নিচের শিট। বাতিল করলে `null` দেয়।
 Future<LandShape?> showShapePickerSheet(BuildContext context) {
@@ -18,9 +19,12 @@ Future<LandShape?> showShapePickerSheet(BuildContext context) {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'জমির আকৃতি নির্বাচন করুন',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                sheetContext.l10n.calcPickShape,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               LandShapeChips(

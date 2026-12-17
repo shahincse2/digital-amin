@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
 import 'package:digital_amin/core/utils/number_parser.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,10 +64,10 @@ class ConverterNotifier extends Notifier<ConverterState> {
 
     final value = NumberParser.tryParse(text);
     if (value == null) {
-      return _failure(unit, input, 'সঠিক সংখ্যা লিখুন।');
+      return _failure(unit, input, appL10n.converterErrorInvalid);
     }
     if (value < 0) {
-      return _failure(unit, input, 'ঋণাত্মক সংখ্যা দেওয়া যাবে না।');
+      return _failure(unit, input, appL10n.converterErrorNegative);
     }
 
     try {
@@ -76,7 +77,7 @@ class ConverterNotifier extends Notifier<ConverterState> {
         results: _service.convert(value: value, fromUnit: unit),
       );
     } on Object {
-      return _failure(unit, input, 'রূপান্তর করার সময় সমস্যা হয়েছে।');
+      return _failure(unit, input, appL10n.converterErrorFailed);
     }
   }
 

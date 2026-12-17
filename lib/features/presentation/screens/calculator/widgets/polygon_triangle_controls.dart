@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:flutter/material.dart';
 
 /// অনিয়মিত জমির নির্দেশনা: জমিকে ত্রিভুজে ভাগ করে মাপতে হয়।
 class PolygonHelpCard extends StatelessWidget {
@@ -15,16 +17,17 @@ class PolygonHelpCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.noteBorder),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lightbulb_outline, size: 20),
-          SizedBox(width: 8),
+          const ExcludeSemantics(
+            child: Icon(Icons.lightbulb_outline, size: 20),
+          ),
+          const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'অনিয়মিত জমিতে কর্ণ টেনে জমিকে ত্রিভুজে ভাগ করুন। '
-              'প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।',
-              style: TextStyle(fontSize: 14),
+              context.l10n.calcPolygonHelp,
+              style: const TextStyle(fontSize: 14),
             ),
           ),
         ],
@@ -55,7 +58,7 @@ class PolygonTriangleButtons extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: onAdd,
             icon: const Icon(Icons.add),
-            label: const Text('আরেকটি ত্রিভুজ যোগ করুন'),
+            label: Text(context.l10n.calcAddTriangle),
           ),
         ),
         if (triangleCount > 1)
@@ -64,7 +67,9 @@ class PolygonTriangleButtons extends StatelessWidget {
             child: TextButton.icon(
               onPressed: onRemove,
               icon: const Icon(Icons.delete_outline),
-              label: Text('ত্রিভুজ $triangleCount বাদ দিন'),
+              label: Text(
+                context.l10n.calcRemoveTriangle('$triangleCount'.localized),
+              ),
             ),
           ),
       ],

@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'dart:async';
 
 import 'package:digital_amin/app/app_scaffold.dart';
@@ -118,13 +119,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const AppBarWidget(title: 'জমির মাপ', centerTitle: true),
+            AppBarWidget(title: context.l10n.calcTitle, centerTitle: true),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
                 children: [
-                  const CategoryTitle(title: 'পরিমাপের মাধ্যম'),
+                  CategoryTitle(title: context.l10n.calcMethodTitle),
                   const SizedBox(height: 8),
                   CalculatorMethodSelector(
                     selected: state.method,
@@ -154,15 +155,15 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         minimumSize: const Size.fromHeight(54),
                       ),
                       icon: const Icon(Icons.add, size: 26),
-                      label: const Text(
-                        'আরেকটি অংশ যোগ করুন',
-                        style: TextStyle(fontSize: 17),
+                      label: Text(
+                        context.l10n.calcAddPart,
+                        style: const TextStyle(fontSize: 17),
                       ),
                     ),
                   ),
                   const SizedBox(height: 12),
                   ActionButtonsRow(
-                    child: 'হিসাব করুন',
+                    child: context.l10n.calcCalculate,
                     onCalculate: _calculate,
                     onReset: _reset,
                     icon: Icons.refresh,

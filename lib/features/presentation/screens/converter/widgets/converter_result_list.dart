@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
@@ -29,20 +30,20 @@ class ConverterResultList
       crossAxisAlignment:
       CrossAxisAlignment.start,
       children: [
-        const Row(
+        Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
+            const Icon(
               Icons.ads_click_outlined,
               color: AppColors.textSecondary,
               size: 18,
             ),
-            SizedBox(width: 4),
+            const SizedBox(width: 4),
 
             Expanded(
               child: Text(
-                'রূপান্তরিত ফলাফল (বিস্তারিত দেখতে ট্যাপ করুন):',
-                style: TextStyle(
+                context.l10n.converterResultsTitle,
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textSecondary,

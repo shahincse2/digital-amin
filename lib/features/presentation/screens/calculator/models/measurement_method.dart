@@ -1,51 +1,41 @@
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+
 enum MeasurementMethod { feet, guniya, nol }
 
 extension MeasurementMethodExtension on MeasurementMethod {
   String get label {
-    switch (this) {
-      case MeasurementMethod.feet:
-        return 'ফুট';
-      case MeasurementMethod.guniya:
-        return 'গুনিয়া';
-      case MeasurementMethod.nol:
-        return 'নল (৪ হাত)';
-    }
+    final l10n = appL10n;
+    return switch (this) {
+      MeasurementMethod.feet => l10n.methodFeet,
+      MeasurementMethod.guniya => l10n.methodGuniya,
+      MeasurementMethod.nol => l10n.methodNol,
+    };
   }
 
   String get shortLabel {
-    switch (this) {
-      case MeasurementMethod.feet:
-        return 'ফুট';
-      case MeasurementMethod.guniya:
-        return 'গুনিয়া';
-      case MeasurementMethod.nol:
-        return 'নল';
-    }
+    final l10n = appL10n;
+    return switch (this) {
+      MeasurementMethod.feet => l10n.methodFeet,
+      MeasurementMethod.guniya => l10n.methodGuniya,
+      MeasurementMethod.nol => l10n.methodNolShort,
+    };
   }
 
   String get inputLabel {
-    switch (this) {
-      case MeasurementMethod.feet:
-        return 'ফুট/ফিট এর মাপ';
-
-      case MeasurementMethod.guniya:
-        return 'গুনিয়া এর মাপ';
-
-      case MeasurementMethod.nol:
-        return 'নল এর মাপ';
-    }
+    final l10n = appL10n;
+    return switch (this) {
+      MeasurementMethod.feet => l10n.methodInputFeet,
+      MeasurementMethod.guniya => l10n.methodInputGuniya,
+      MeasurementMethod.nol => l10n.methodInputNol,
+    };
   }
 
   String get hintText {
-    switch (this) {
-      case MeasurementMethod.feet:
-        return 'উদাহরণঃ ৬২';
-
-      case MeasurementMethod.guniya:
-        return 'উদাহরণঃ ৩.২';
-
-      case MeasurementMethod.nol:
-        return 'উদাহরণঃ ১০';
-    }
+    final l10n = appL10n;
+    return switch (this) {
+      MeasurementMethod.feet => l10n.methodHintFeet,
+      MeasurementMethod.guniya => l10n.methodHintGuniya,
+      MeasurementMethod.nol => l10n.methodHintNol,
+    };
   }
 }

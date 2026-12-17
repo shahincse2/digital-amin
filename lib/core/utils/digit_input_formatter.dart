@@ -4,17 +4,16 @@ import 'digit_style.dart';
 import 'number_parser.dart';
 
 /// শুধু সংখ্যা লিখতে দেয়। বাংলা, ইংরেজি ও আরবি অঙ্ক নেয়,
-/// আর সবই [style]-এর অঙ্কে দেখায়। অন্য কোনো অক্ষর লেখা যায় না।
+/// আর সবই [style]-এর (না দিলে সেটিংসের) অঙ্কে দেখায়। অন্য কোনো অক্ষর লেখা যায় না।
 class DigitInputFormatter extends TextInputFormatter {
   /// শুধু পূর্ণ সংখ্যা (দাগ, খতিয়ান, জে.এল. নম্বর)।
-  const DigitInputFormatter.integer({this.style = kInputDigitStyle})
-      : allowDecimal = false;
+  const DigitInputFormatter.integer({this.style}) : allowDecimal = false;
 
   /// একটি দশমিক বিন্দু সহ সংখ্যা (মাপ)।
-  const DigitInputFormatter.decimal({this.style = kInputDigitStyle})
-      : allowDecimal = true;
+  const DigitInputFormatter.decimal({this.style}) : allowDecimal = true;
 
-  final DigitStyle style;
+  /// `null` হলে ইউজারের বেছে নেওয়া অঙ্ক ([currentDigitStyle]) চলে।
+  final DigitStyle? style;
   final bool allowDecimal;
 
   /// [text] থেকে অনুমোদিত অক্ষর রেখে [style]-এ সাজায়।
@@ -24,7 +23,7 @@ class DigitInputFormatter extends TextInputFormatter {
     for (final char in text.split('')) {
       final ascii = NumberParser.normalize(char);
       if (ascii.length == 1 && '0123456789'.contains(ascii)) {
-        buffer.write(style.apply(ascii));
+        buffer.write((style ?? currentDigitStyle).apply(ascii));
       } else if (allowDecimal && !seenDot && (char == '.' || char == '٫')) {
         seenDot = true;
         buffer.write('.');

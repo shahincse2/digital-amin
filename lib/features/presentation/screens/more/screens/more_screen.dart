@@ -1,4 +1,4 @@
-import 'package:digital_amin/app/app_strings.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:digital_amin/shared/widgets/category_title.dart';
 import 'package:digital_amin/shared/widgets/list_tile_card_view.dart';
@@ -21,12 +21,12 @@ class MoreScreen extends StatelessWidget {
     final items = [
       MenuItem(
         leading: Icons.history,
-        title: AppStrings.measurementHistory,
+        title: context.l10n.measurementHistory,
         onTap: () => _open(context, const MeasurementHistoryScreen()),
       ),
       MenuItem(
         leading: Icons.star_border_outlined,
-        title: AppStrings.favorites,
+        title: context.l10n.favorites,
         onTap: () => _open(context, const WishListScreen()),
       ),
     ];
@@ -34,23 +34,23 @@ class MoreScreen extends StatelessWidget {
     final settings = [
       MenuItem(
         leading: Icons.tune,
-        title: AppStrings.unitSettings,
+        title: context.l10n.settingsTitle,
         onTap: () => _open(context, const SettingsScreen()),
       ),
     ];
 
     return Column(
       children: [
-        const AppBarWidget(title: AppStrings.more, centerTitle: true),
+        AppBarWidget(title: context.l10n.more, centerTitle: true),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const CategoryTitle(title: AppStrings.recordsAndHistory),
+              CategoryTitle(title: context.l10n.recordsAndHistory),
               const SizedBox(height: 8),
               ListTileCardView(recordsAndHistory: items),
               const SizedBox(height: 20),
-              const CategoryTitle(title: AppStrings.settingsCategory),
+              CategoryTitle(title: context.l10n.settingsCategory),
               const SizedBox(height: 8),
               ListTileCardView(recordsAndHistory: settings),
             ],

@@ -1,4 +1,7 @@
+import 'package:digital_amin/l10n/app_localizations.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
@@ -65,81 +68,81 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildFields() {
+  List<Widget> _buildFields(AppLocalizations l10n) {
     switch (measurementMethod) {
       case MeasurementMethod.feet:
         return [
           _field(
             controller: input.primaryController,
-            hint: '৬৮',
-            unit: 'ফুট',
+            hint: '68'.localized,
+            unit: l10n.measureFeet,
             width: 85,
           ),
-          _unitText('ফুট'),
+          _unitText(l10n.measureFeet),
           _field(
             controller: input.secondaryController,
-            hint: '৩',
-            unit: 'ইঞ্চি',
+            hint: '3'.localized,
+            unit: l10n.measureInch,
             width: 75,
           ),
-          _unitText('ইঞ্চি'),
+          _unitText(l10n.measureInch),
         ];
 
       case MeasurementMethod.guniya:
         return [
           _field(
             controller: input.primaryController,
-            hint: '২.৬',
-            unit: 'লিংক',
+            hint: '2.6'.localized,
+            unit: l10n.measureLink,
             width: 95,
           ),
-          _unitText('লিংক'),
+          _unitText(l10n.measureLink),
           _field(
             controller: input.inchController,
-            hint: '৫',
-            unit: 'ইঞ্চি',
+            hint: '5'.localized,
+            unit: l10n.measureInch,
             width: 75,
           ),
-          _unitText('ইঞ্চি'),
+          _unitText(l10n.measureInch),
         ];
 
       case MeasurementMethod.nol:
         return [
           _field(
             controller: input.primaryController,
-            hint: '১',
-            unit: 'নল',
+            hint: '1'.localized,
+            unit: l10n.measureNol,
             width: 75,
           ),
-          _unitText('নল'),
+          _unitText(l10n.measureNol),
           _field(
             controller: input.secondaryController,
-            hint: '৩',
-            unit: 'হাত',
+            hint: '3'.localized,
+            unit: l10n.measureHat,
             width: 75,
           ),
-          _unitText('হাত'),
+          _unitText(l10n.measureHat),
           _field(
             controller: input.inchController,
-            hint: '৬',
-            unit: 'ইঞ্চি',
+            hint: '6'.localized,
+            unit: l10n.measureInch,
             width: 75,
           ),
-          _unitText('ইঞ্চি'),
+          _unitText(l10n.measureInch),
         ];
     }
   }
 
-  String _label() {
+  String _label(AppLocalizations l10n) {
     switch (measurementMethod) {
       case MeasurementMethod.feet:
-        return 'ফুট/ফিট এর মাপ';
+        return l10n.fieldSemanticsFeet;
 
       case MeasurementMethod.guniya:
-        return 'গুনিয়া স্কেলের মাপ';
+        return l10n.fieldSemanticsGuniya;
 
       case MeasurementMethod.nol:
-        return 'নলের মাপ';
+        return l10n.fieldSemanticsNol;
     }
   }
 
@@ -149,7 +152,7 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _label(),
+          _label(context.l10n),
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -167,7 +170,7 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: _buildFields(),
+                  children: _buildFields(context.l10n),
                 ),
               ),
             ),

@@ -1,0 +1,614 @@
+{
+  "@@locale": "en",
+  "appName": "Digital Amin",
+  "splashTagline": "Land measurement, made simple",
+  "navHome": "Home",
+  "navCalculate": "Calculate",
+  "navPlot": "Plots",
+  "navConvert": "Convert",
+  "navMore": "More",
+  "homeTagline": "Measure land easily and accurately",
+  "newCalculation": "New Calculation",
+  "plotRecords": "Plot Records",
+  "unitConverter": "Unit Converter",
+  "history": "History",
+  "recentCalculations": "Recent Calculations",
+  "seeAll": "See all",
+  "noRecentCalculations": "No calculations yet",
+  "noRecentCalculationsHint": "Tap \"New Calculation\" above to make your first one.",
+  "more": "More",
+  "recordsAndHistory": "Records & History",
+  "measurementHistory": "Measurement History",
+  "favorites": "Favorites",
+  "settingsCategory": "Settings",
+  "settingsTitle": "Language & Land Units",
+  "languageTitle": "Language",
+  "languageHint": "Choose the language of the app.",
+  "languageBangla": "বাংলা",
+  "languageBanglaDescription": "App and numbers in Bangla (e.g. ১২৩.৪৫)",
+  "languageEnglish": "English",
+  "languageEnglishDescription": "App and numbers in English (e.g. 123.45)",
+  "bighaTitle": "Bigha definition",
+  "kaniTitle": "Kani definition",
+  "definitionHint": "Choose the one used in your area.",
+  "optionGovernment": "Government formula",
+  "optionBigha33": "Exactly 33 shotok",
+  "optionKani40": "Exactly 40 shotok",
+  "bighaGovernmentDescription": "1 bigha = 14,400 sq ft (about 33.06 shotok)",
+  "bighaShotokDescription": "1 bigha = 33 shotok = 14,374.8 sq ft (33,000 sq links)",
+  "kaniGovernmentDescription": "1 kani = 120 sq nol (8-hat nol) = 17,280 sq ft (about 39.67 shotok)",
+  "kaniShotokDescription": "1 kani = 40 shotok = 17,424 sq ft",
+  "settingsNote": "Changes apply to new calculations and conversions. Values of already saved plots will not change. The government land office's record is final.",
+  "bannerHint": "Tap to open settings and change the bigha and kani values",
+  "bannerText": "1 bigha = {bigha} sq ft, 1 kani = {kani} sq ft",
+  "bannerChange": "Change",
+  "@bannerText": {
+    "placeholders": {
+      "bigha": {
+        "type": "String"
+      },
+      "kani": {
+        "type": "String"
+      }
+    }
+  },
+  "commonBack": "Back",
+  "commonAddNew": "Add new",
+  "commonButton": "Button",
+  "commonClose": "Close",
+  "commonRetry": "Try again",
+  "commonClear": "Clear",
+  "commonEdit": "Edit",
+  "commonSave": "Save",
+  "commonAll": "All",
+  "splashWait": "Please wait…",
+  "splashVersion": "Version 1.0.0",
+  "converterTitle": "Land Unit Converter",
+  "converterSelectUnit": "Select unit and amount:",
+  "converterAmountLabel": "Enter amount",
+  "converterResultsTitle": "Converted results (tap for details):",
+  "converterDetailTitle": "Detailed conversion of 1 {unit}",
+  "@converterDetailTitle": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "converterErrorInvalid": "Enter a valid number.",
+  "converterErrorNegative": "Negative numbers are not allowed.",
+  "converterErrorFailed": "Something went wrong during conversion.",
+  "unitSquareFeet": "Square Feet",
+  "unitSquareFeetShort": "sq ft",
+  "unitSquareMeter": "Square Meter",
+  "unitSquareMeterShort": "sq m",
+  "unitSquareYard": "Square Yard",
+  "unitSquareYardShort": "sq yd",
+  "unitSquareHat": "Square Hat",
+  "unitSquareHatShort": "sq hat",
+  "unitShotok": "Shotok / Decimal",
+  "unitShotokShort": "shotok",
+  "unitAcre": "Acre",
+  "unitAcreShort": "acre",
+  "unitHectare": "Hectare",
+  "unitHectareShort": "hectare",
+  "unitBigha": "Bigha",
+  "unitBighaShort": "bigha",
+  "unitKatha": "Katha",
+  "unitKathaShort": "katha",
+  "unitChotak": "Chotak",
+  "unitChotakShort": "chotak",
+  "unitKani": "Kani (120 sq nol)",
+  "unitKaniShort": "kani",
+  "unitGonda": "Gonda",
+  "unitGondaShort": "gonda",
+  "unitKora": "Kora",
+  "unitKoraShort": "kora",
+  "unitKranti": "Kranti",
+  "unitKrantiShort": "kranti",
+  "unitTil": "Til",
+  "unitTilShort": "til",
+  "unitSquareNol": "Square Nol (4-hat nol)",
+  "unitSquareNolShort": "sq nol",
+  "unitSquareNolEight": "Square Nol (8-hat nol)",
+  "unitSquareNolEightShort": "sq nol (8-hat)",
+  "historyTitle": "Measurement History",
+  "historyEmpty": "No measurement history",
+  "historyFilterLinked": "Linked",
+  "historyFilterNotLinked": "Not linked",
+  "historyLinkedTo": "Linked to plot no. {dag}",
+  "@historyLinkedTo": {
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      }
+    }
+  },
+  "historyNotLinked": "Not linked",
+  "historyFavoriteRemove": "Remove from favorites",
+  "historyFavoriteAdd": "Add to favorites",
+  "historyTitleFeet": "Feet scale - {time}",
+  "@historyTitleFeet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitleGuniya": "Guniya scale - {time}",
+  "@historyTitleGuniya": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitleNol": "Nol (4 hat) - {time}",
+  "@historyTitleNol": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timeMorning": "in the morning",
+  "timeNoon": "at noon",
+  "timeAfternoon": "in the afternoon",
+  "timeEvening": "in the evening",
+  "timeNight": "at night",
+  "timeOfDay": "{time} {period}",
+  "@timeOfDay": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dateMonthDay": "{month} {day}",
+  "@dateMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "month1": "January",
+  "month2": "February",
+  "month3": "March",
+  "month4": "April",
+  "month5": "May",
+  "month6": "June",
+  "month7": "July",
+  "month8": "August",
+  "month9": "September",
+  "month10": "October",
+  "month11": "November",
+  "month12": "December",
+  "shotokAmount": "{value} shotok",
+  "@shotokAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "No favorite measurements",
+  "favoritesEmptyHint": "Favorite measurements from History will appear here.",
+  "methodFeet": "Feet",
+  "methodGuniya": "Guniya",
+  "methodNol": "Nol (4 hat)",
+  "methodNolShort": "Nol",
+  "methodInputFeet": "Measurement in feet",
+  "methodInputGuniya": "Measurement in guniya",
+  "methodInputNol": "Measurement in nol",
+  "methodHintFeet": "Example: 62",
+  "methodHintGuniya": "Example: 3.2",
+  "methodHintNol": "Example: 10",
+  "fieldSemanticsFeet": "Measurement in feet",
+  "fieldSemanticsGuniya": "Measurement in guniya scale",
+  "fieldSemanticsNol": "Measurement in nol",
+  "measureFeet": "ft",
+  "measureInch": "in",
+  "measureLink": "link",
+  "measureNol": "nol",
+  "measureHat": "hat",
+  "feetAndInch": "{feet} ft {inches} in",
+  "@feetAndInch": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      },
+      "inches": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoteGuniya": "1 link = {feet} ft",
+  "@unitNoteGuniya": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "unitNoteNol": "1 nol = {feet} ft (4 hat)",
+  "@unitNoteNol": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeRectangle": "Rectangle",
+  "shapeSquare": "Square",
+  "shapeTriangle": "Triangle",
+  "shapeTrapezium": "Trapezium",
+  "shapeCircle": "Circle",
+  "shapePolygon": "Irregular / Polygon",
+  "fieldLength": "Length",
+  "fieldWidth": "Width",
+  "fieldSide": "One side",
+  "fieldBase": "Base",
+  "fieldHeight": "Height",
+  "fieldSide1": "Side 1",
+  "fieldSide2": "Side 2",
+  "fieldSide3": "Side 3",
+  "fieldParallel1": "First parallel side",
+  "fieldParallel2": "Second parallel side",
+  "fieldRadius": "Radius",
+  "fieldNorth": "North boundary",
+  "fieldEast": "East boundary",
+  "fieldSouth": "South boundary",
+  "fieldWest": "West boundary",
+  "fieldDiagonal": "Diagonal",
+  "fieldTriangleSide": "Triangle {number} — Side {side}",
+  "@fieldTriangleSide": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldNumbered": "{label} {number}",
+  "@fieldNumbered": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "errMissingField": "Measurement for {field} was not found.",
+  "@errMissingField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "errEnterField": "Enter the measurement for {field}.",
+  "@errEnterField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "errEmptyInput": "Measurement fields cannot be empty.",
+  "errTriangleSides": "These measurements cannot form a valid triangle. Please check them.",
+  "errAreaFailed": "The area cannot be calculated from the given measurements.",
+  "errEnterLand": "Enter the land measurements.",
+  "errEnterOnePart": "Enter measurements for at least one land part.",
+  "errInvalidArea": "Enter valid land measurements.",
+  "errTriangleInvalid": "Enter valid triangle measurements.",
+  "errRectangleMode": "Select the correct measurement mode for the rectangle.",
+  "errLengthWidth": "Enter a valid length and width.",
+  "errAtLeastOne": "Enter at least one {label}.",
+  "@errAtLeastOne": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "errBoundaryArea": "The area cannot be calculated from the given boundary and diagonal measurements.",
+  "errPolygonSides": "Enter the 3 side measurements for each triangle of the irregular land.",
+  "errTrianglePrefix": "Triangle {number}: {message}",
+  "@errTrianglePrefix": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errInvalidNumberText": "Enter a valid number: {text}",
+  "@errInvalidNumberText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "errNegativeMeasure": "Negative measurements are not allowed.",
+  "errPolygonEmpty": "Enter the side measurements of the triangles of the irregular land.",
+  "errPartEmpty": "Enter the measurements for the {shape} in part {number}.",
+  "@errPartEmpty": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "errInputInvalid": "The input is not valid.",
+  "errCalcFailed": "Something went wrong during the calculation.",
+  "calcTitle": "Land Measurement",
+  "calcMethodTitle": "Measurement method",
+  "calcAddPart": "Add another part",
+  "calcCalculate": "Calculate",
+  "calcAddField": "Add another measurement field",
+  "calcRemoveField": "Remove this measurement field",
+  "calcPickShape": "Select land shape",
+  "calcPartTitle": "Land part {number}",
+  "@calcPartTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "calcRemovePart": "Remove part",
+  "calcResetTooltip": "Clear everything and start over",
+  "calcPolygonHelp": "For irregular land, draw diagonals to split it into triangles. Enter the 3 side measurements of each triangle.",
+  "calcAddTriangle": "Add another triangle",
+  "calcRemoveTriangle": "Remove triangle {number}",
+  "@calcRemoveTriangle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "modeLengthWidth": "Length × Width",
+  "modeFourSides": "4 sides + diagonal",
+  "modeCalcType": "Calculation type",
+  "modeBaseHeight": "Base + Height",
+  "modeThreeSides": "3 sides",
+  "resultTitle": "Calculation Result",
+  "resultMethod": "Measurement method: {method}",
+  "@resultMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "resultPart": "Part {number} · {shape}",
+  "@resultPart": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "squareFeetAmount": "{value} sq ft",
+  "@squareFeetAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "resultTriangle": "Triangle {number}: {value} sq ft",
+  "@resultTriangle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTitle": "Result",
+  "summaryTotalSquareFeet": "Total square feet",
+  "summaryBigha": "Bigha",
+  "summaryKatha": "Katha",
+  "summaryShotok": "Shotok",
+  "bighaAmount": "{value} bigha",
+  "@bighaAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kathaAmount": "{value} katha",
+  "@kathaAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTotalLand": "Total land",
+  "plotLoadFailed": "Could not load plots.",
+  "plotDetailsTitle": "Plot Details",
+  "plotUpdated": "Plot details updated.",
+  "plotSectionAdmin": "Administrative location",
+  "plotSectionIdentity": "Plot identity",
+  "plotSectionMeasurement": "Measurement details",
+  "plotListNoMatch": "Nothing found",
+  "plotListEmpty": "No plot records",
+  "plotListNoMatchHint": "Try another number or name, or change the chip above.",
+  "plotListEmptyHint": "Tap the + button above to add a new plot.",
+  "plotDag": "Plot no. {number}",
+  "@plotDag": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "plotVerified": "Verified",
+  "plotIncomplete": "Incomplete",
+  "plotKhatian": "Khatian {number}",
+  "@plotKhatian": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "plotNoAddress": "No address given",
+  "plotNotGiven": "Not given",
+  "timeJustNow": "Just now",
+  "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "timeHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "timeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mouzaLabel": "Mouza {name}",
+  "@mouzaLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDivision": "Division",
+  "infoDistrict": "District",
+  "infoUpazila": "Upazila",
+  "infoUnion": "Union",
+  "infoMouza": "Mouza / Village",
+  "infoJl": "JL number",
+  "infoDag": "Plot (Dag) number",
+  "infoKhatian": "Khatian number",
+  "infoOwner": "Owner name",
+  "plotResultMissing": "No calculation result found.",
+  "valSelectDivision": "Select a division.",
+  "valSelectDistrict": "Select a district.",
+  "valSelectUpazila": "Select an upazila.",
+  "valSelectUnion": "Select a union.",
+  "valMouza": "Enter or select the mouza / village name.",
+  "valJl": "The JL number is required.",
+  "valDag": "The plot (dag) number is required.",
+  "valCalculateFirst": "First measure the land using the calculator.",
+  "valMethodMissing": "The measurement method was not found.",
+  "plotSavedUpdated": "Plot details updated successfully.",
+  "plotSavedNew": "Plot saved successfully.",
+  "plotUpdateFailed": "Could not update the plot.",
+  "plotSaveFailed": "Could not save the plot.",
+  "plotEditTitle": "Edit Plot",
+  "plotNewTitle": "Add New Plot",
+  "plotLocationLoadFailed": "Could not load administrative data.",
+  "hintDag": "Plot (dag) no. *",
+  "hintKhatian": "Khatian",
+  "formMeasureTitle": "Land measurement",
+  "formAddViaCalculator": "Add using calculator",
+  "formMeasureResult": "Measurement result",
+  "formChange": "Change",
+  "formMethod": "Method: {method}",
+  "@formMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "hintMouza": "Mouza / Village (type or pick from the list)",
+  "helperUnionFirst": "Select a union first",
+  "jlLabel": "JL {number}",
+  "@jlLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hintJlNo": "JL no.",
+  "saveChanges": "Save changes",
+  "savePlot": "Save plot",
+  "searchHintAll": "Plot no., khatian, mouza or owner",
+  "searchHintDag": "Enter plot (dag) number",
+  "searchHintKhatian": "Enter khatian number",
+  "searchHintJl": "Enter JL number",
+  "searchHintMouza": "Enter mouza name",
+  "searchHintOwner": "Enter owner name",
+  "scopeDag": "Plot no.",
+  "scopeKhatian": "Khatian",
+  "scopeJl": "JL",
+  "scopeMouza": "Mouza",
+  "scopeOwner": "Owner",
+  "plotNoMeasurement": "No measurement details",
+  "plotMeasureMethod": "Measurement method: {method}",
+  "@plotMeasureMethod": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPartTitle": "Part {number} • {shape}",
+  "@plotPartTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plotLegacyTitle": "Measurements",
+  "triangleHeading": "Triangle {number}",
+  "@triangleHeading": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

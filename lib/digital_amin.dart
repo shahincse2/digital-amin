@@ -1,18 +1,26 @@
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'app/app_strings.dart';
 import 'app/app_theme.dart';
 import 'app/router/app_router.dart';
+import 'core/settings/settings_provider.dart';
 
-class DigitalAmin extends StatelessWidget {
+class DigitalAmin extends ConsumerWidget {
   const DigitalAmin({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // সেভ করা ভাষা অ্যাপ খোলার সাথে সাথেই চালু হয়।
+    final language = ref.watch(settingsProvider.select((s) => s.language));
+
     return MaterialApp.router(
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
-      title: AppStrings.appName,
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      locale: language.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.lightTheme,
       themeMode: ThemeMode.light,
     );
