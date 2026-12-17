@@ -37,7 +37,6 @@ class MainBottomNavBar extends ConsumerWidget {
         unselectedItemColor: AppColors.onPrimaryMuted,
         showUnselectedLabels: true,
         showSelectedLabels: true,
-        selectedFontSize: 14,
         unselectedFontSize: 13,
         iconSize: 26,
         elevation: 4,

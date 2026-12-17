@@ -43,9 +43,9 @@ class PlotRecordScreen extends ConsumerWidget {
   }
 
   Future<void> _openNewPlot(BuildContext context) async {
-    await Navigator.push(
+    await Navigator.push<void>(
       context,
-      MaterialPageRoute(builder: (_) => const NewPlotScreen()),
+      MaterialPageRoute<void>(builder: (_) => const NewPlotScreen()),
     );
   }
 }

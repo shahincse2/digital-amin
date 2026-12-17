@@ -31,9 +31,11 @@ class PlotList extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 10),
           child: PlotRecordCard(
             plot: plot,
-            onTap: () => Navigator.push(
+            onTap: () => Navigator.push<void>(
               context,
-              MaterialPageRoute(builder: (_) => PlotDetailsScreen(plot: plot)),
+              MaterialPageRoute<void>(
+                builder: (_) => PlotDetailsScreen(plot: plot),
+              ),
             ),
           ),
         );

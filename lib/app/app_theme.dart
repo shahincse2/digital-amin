@@ -10,7 +10,6 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryColor,
-        brightness: Brightness.light,
         onError: AppColors.whiteColor,
       ),
       inputDecorationTheme: _inputDecorationTheme,

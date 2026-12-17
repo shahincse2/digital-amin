@@ -77,7 +77,7 @@ ProviderContainer _container(List<Plot> initial) {
 
 void main() {
   test('লোডের পর নতুন প্লট আগে আসে', () async {
-    final c = _container([_plot('a', day: 1), _plot('b', day: 5)]);
+    final c = _container([_plot('a'), _plot('b', day: 5)]);
     final plots = await c.read(plotsProvider.future);
     expect(plots.map((p) => p.id), ['b', 'a']);
   });
@@ -108,7 +108,7 @@ void main() {
 
     setUp(() async {
       c = _container([
-        _plot('p5', dag: '5', jl: '56', day: 1),
+        _plot('p5', dag: '5', jl: '56'),
         _plot('p85', dag: '85', khatian: '53', day: 2),
         _plot('own', dag: '7', owner: 'শাহিন আলম', day: 3),
       ]);

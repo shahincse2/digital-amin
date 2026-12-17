@@ -4,13 +4,16 @@ analyzer:
   language:
     strict-casts: true
     strict-raw-types: true
+    strict-inference: true
   errors:
     # ভুলে Future ফেলে দিলে বা await-এর পর context ব্যবহার করলে এরর দেখাবে।
     unawaited_futures: error
+    discarded_futures: warning
     use_build_context_synchronously: error
     cancel_subscriptions: error
     close_sinks: error
     avoid_print: error
+    avoid_dynamic_calls: error
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
@@ -24,15 +27,24 @@ analyzer:
 
 linter:
   rules:
+    # টাইপ ও নিরাপত্তা
     - always_declare_return_types
+    - type_annotate_public_apis
     - avoid_dynamic_calls
-    - prefer_final_fields
-    - prefer_final_locals
-    - prefer_const_constructors
-    - prefer_const_declarations
+    # Future ও async
     - unawaited_futures
+    - discarded_futures
     - use_build_context_synchronously
     - cancel_subscriptions
     - close_sinks
+    # final / const
+    - prefer_final_fields
+    - prefer_final_locals
+    - prefer_final_in_for_each
+    - prefer_const_constructors
+    - prefer_const_declarations
+    # পরিষ্কার কোড
     - avoid_print
+    - avoid_redundant_argument_values
+    - unnecessary_lambdas
     - sort_child_properties_last

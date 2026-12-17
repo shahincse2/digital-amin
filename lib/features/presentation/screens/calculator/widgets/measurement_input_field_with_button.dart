@@ -163,7 +163,6 @@ class MeasurementInputFieldWithButton extends StatelessWidget {
         const SizedBox(height: 8),
 
         Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: SingleChildScrollView(

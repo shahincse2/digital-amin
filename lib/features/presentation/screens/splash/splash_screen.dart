@@ -1,7 +1,9 @@
-import 'package:digital_amin/app/app_colors.dart';
+import 'dart:async';
+
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -28,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen>
     ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
     _fadeController.forward();
 
-    _initializeApp();
+    unawaited(_initializeApp());
   }
 
   Future<void> _initializeApp() async {
@@ -74,10 +76,7 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 16),
               Text(
                 context.l10n.splashWait,
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: AppColors.textSecondary,
-                ),
+                style: const TextStyle(fontSize: 18, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 64),
               Text(
