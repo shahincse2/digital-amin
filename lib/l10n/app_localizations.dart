@@ -1,0 +1,1946 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bn.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('bn'),
+    Locale('en'),
+  ];
+
+  /// অ্যাপের নাম
+  ///
+  /// In bn, this message translates to:
+  /// **'ডিজিটাল আমিন'**
+  String get appName;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপ, সহজ হিসাব'**
+  String get splashTagline;
+
+  /// No description provided for @navHome.
+  ///
+  /// In bn, this message translates to:
+  /// **'হোম'**
+  String get navHome;
+
+  /// No description provided for @navCalculate.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব'**
+  String get navCalculate;
+
+  /// No description provided for @navPlot.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট'**
+  String get navPlot;
+
+  /// No description provided for @navConvert.
+  ///
+  /// In bn, this message translates to:
+  /// **'রূপান্তর'**
+  String get navConvert;
+
+  /// No description provided for @navMore.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও'**
+  String get navMore;
+
+  /// No description provided for @homeTagline.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপ, সহজে ও নির্ভুলভাবে'**
+  String get homeTagline;
+
+  /// No description provided for @newCalculation.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন হিসাব'**
+  String get newCalculation;
+
+  /// No description provided for @plotRecords.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট রেকর্ড'**
+  String get plotRecords;
+
+  /// No description provided for @unitConverter.
+  ///
+  /// In bn, this message translates to:
+  /// **'একক রূপান্তর'**
+  String get unitConverter;
+
+  /// No description provided for @history.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইতিহাস'**
+  String get history;
+
+  /// No description provided for @recentCalculations.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাম্প্রতিক হিসাব'**
+  String get recentCalculations;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব দেখুন'**
+  String get seeAll;
+
+  /// No description provided for @noRecentCalculations.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো হিসাব করা হয়নি'**
+  String get noRecentCalculations;
+
+  /// No description provided for @noRecentCalculationsHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপরের \"নতুন হিসাব\" চেপে প্রথম হিসাব করুন।'**
+  String get noRecentCalculationsHint;
+
+  /// No description provided for @more.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও'**
+  String get more;
+
+  /// No description provided for @recordsAndHistory.
+  ///
+  /// In bn, this message translates to:
+  /// **'রেকর্ড ও ইতিহাস'**
+  String get recordsAndHistory;
+
+  /// No description provided for @measurementHistory.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের ইতিহাস'**
+  String get measurementHistory;
+
+  /// No description provided for @favorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'পছন্দের তালিকা'**
+  String get favorites;
+
+  /// No description provided for @settingsCategory.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেটিংস'**
+  String get settingsCategory;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাষা ও জমির এককের ধরন'**
+  String get settingsTitle;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাষা'**
+  String get languageTitle;
+
+  /// No description provided for @languageHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাপ কোন ভাষায় চলবে, বেছে নিন।'**
+  String get languageHint;
+
+  /// No description provided for @languageBangla.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাংলা'**
+  String get languageBangla;
+
+  /// No description provided for @languageBanglaDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাপ ও সংখ্যা বাংলায় (যেমন ১২৩.৪৫)'**
+  String get languageBanglaDescription;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In bn, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageEnglishDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাপ ও সংখ্যা ইংরেজিতে (যেমন 123.45)'**
+  String get languageEnglishDescription;
+
+  /// No description provided for @bighaTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘার হিসাব'**
+  String get bighaTitle;
+
+  /// No description provided for @kaniTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কানির হিসাব'**
+  String get kaniTitle;
+
+  /// No description provided for @definitionHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার এলাকায় যেভাবে চলে সেটি বেছে নিন।'**
+  String get definitionHint;
+
+  /// No description provided for @optionGovernment.
+  ///
+  /// In bn, this message translates to:
+  /// **'সরকারি সূত্র'**
+  String get optionGovernment;
+
+  /// No description provided for @optionBigha33.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক ৩৩ শতক'**
+  String get optionBigha33;
+
+  /// No description provided for @optionKani40.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক ৪০ শতক'**
+  String get optionKani40;
+
+  /// No description provided for @bighaGovernmentDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ বিঘা = ১৪,৪০০ বর্গফুট (প্রায় ৩৩.০৬ শতক)'**
+  String get bighaGovernmentDescription;
+
+  /// No description provided for @bighaShotokDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ বিঘা = ৩৩ শতক = ১৪,৩৭৪.৮ বর্গফুট (৩৩,০০০ বর্গ লিংক)'**
+  String get bighaShotokDescription;
+
+  /// No description provided for @kaniGovernmentDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ কানি = ১২০ বর্গ নল (৮ হাতের নল) = ১৭,২৮০ বর্গফুট (প্রায় ৩৯.৬৭ শতক)'**
+  String get kaniGovernmentDescription;
+
+  /// No description provided for @kaniShotokDescription.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ কানি = ৪০ শতক = ১৭,৪২৪ বর্গফুট'**
+  String get kaniShotokDescription;
+
+  /// No description provided for @settingsNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিবর্তন নতুন হিসাব ও একক রূপান্তরে প্রযোজ্য হবে। আগে সংরক্ষিত প্লটের মান বদলাবে না। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।'**
+  String get settingsNote;
+
+  /// No description provided for @bannerHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘা ও কানির মান বদলাতে ছুঁয়ে সেটিংস খুলুন'**
+  String get bannerHint;
+
+  /// রূপান্তর পাতার উপরের হলুদ বার। সংখ্যা আগেই ভাষার অঙ্কে সাজানো থাকে।
+  ///
+  /// In bn, this message translates to:
+  /// **'১ বিঘা = {bigha} বর্গফুট, ১ কানি = {kani} বর্গফুট'**
+  String bannerText(String bigha, String kani);
+
+  /// No description provided for @bannerChange.
+  ///
+  /// In bn, this message translates to:
+  /// **'বদলান'**
+  String get bannerChange;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেছনে যান'**
+  String get commonBack;
+
+  /// No description provided for @commonAddNew.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন যোগ করুন'**
+  String get commonAddNew;
+
+  /// No description provided for @commonButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটন'**
+  String get commonButton;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In bn, this message translates to:
+  /// **'বন্ধ করুন'**
+  String get commonClose;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার চেষ্টা করুন'**
+  String get commonRetry;
+
+  /// No description provided for @commonClear.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুছুন'**
+  String get commonClear;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In bn, this message translates to:
+  /// **'এডিট'**
+  String get commonEdit;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংরক্ষণ করুন'**
+  String get commonSave;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব'**
+  String get commonAll;
+
+  /// No description provided for @splashWait.
+  ///
+  /// In bn, this message translates to:
+  /// **'একটু অপেক্ষা করুন…'**
+  String get splashWait;
+
+  /// No description provided for @splashVersion.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্করণ ১.০.০'**
+  String get splashVersion;
+
+  /// No description provided for @converterTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভূমি একক রূপান্তরকারী'**
+  String get converterTitle;
+
+  /// No description provided for @converterSelectUnit.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইউনিট এবং পরিমাণ নির্বাচন করুন:'**
+  String get converterSelectUnit;
+
+  /// No description provided for @converterAmountLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাণ ইনপুট দিন'**
+  String get converterAmountLabel;
+
+  /// No description provided for @converterResultsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'রূপান্তরিত ফলাফল (বিস্তারিত দেখতে ট্যাপ করুন):'**
+  String get converterResultsTitle;
+
+  /// No description provided for @converterDetailTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ {unit} এর বিস্তারিত রূপান্তর'**
+  String converterDetailTitle(String unit);
+
+  /// No description provided for @converterErrorInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক সংখ্যা লিখুন।'**
+  String get converterErrorInvalid;
+
+  /// No description provided for @converterErrorNegative.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঋণাত্মক সংখ্যা দেওয়া যাবে না।'**
+  String get converterErrorNegative;
+
+  /// No description provided for @converterErrorFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'রূপান্তর করার সময় সমস্যা হয়েছে।'**
+  String get converterErrorFailed;
+
+  /// No description provided for @unitSquareFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গফুট'**
+  String get unitSquareFeet;
+
+  /// No description provided for @unitSquareFeetShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গফুট'**
+  String get unitSquareFeetShort;
+
+  /// No description provided for @unitSquareMeter.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গমিটার'**
+  String get unitSquareMeter;
+
+  /// No description provided for @unitSquareMeterShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গমিটার'**
+  String get unitSquareMeterShort;
+
+  /// No description provided for @unitSquareYard.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গগজ'**
+  String get unitSquareYard;
+
+  /// No description provided for @unitSquareYardShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গগজ'**
+  String get unitSquareYardShort;
+
+  /// No description provided for @unitSquareHat.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ হাত'**
+  String get unitSquareHat;
+
+  /// No description provided for @unitSquareHatShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ হাত'**
+  String get unitSquareHatShort;
+
+  /// No description provided for @unitShotok.
+  ///
+  /// In bn, this message translates to:
+  /// **'শতক / শতাংশ / ডেসিমেল'**
+  String get unitShotok;
+
+  /// No description provided for @unitShotokShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'শতক'**
+  String get unitShotokShort;
+
+  /// No description provided for @unitAcre.
+  ///
+  /// In bn, this message translates to:
+  /// **'একর'**
+  String get unitAcre;
+
+  /// No description provided for @unitAcreShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'একর'**
+  String get unitAcreShort;
+
+  /// No description provided for @unitHectare.
+  ///
+  /// In bn, this message translates to:
+  /// **'হেক্টর'**
+  String get unitHectare;
+
+  /// No description provided for @unitHectareShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'হেক্টর'**
+  String get unitHectareShort;
+
+  /// No description provided for @unitBigha.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘা'**
+  String get unitBigha;
+
+  /// No description provided for @unitBighaShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘা'**
+  String get unitBighaShort;
+
+  /// No description provided for @unitKatha.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাঠা'**
+  String get unitKatha;
+
+  /// No description provided for @unitKathaShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাঠা'**
+  String get unitKathaShort;
+
+  /// No description provided for @unitChotak.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছটাক'**
+  String get unitChotak;
+
+  /// No description provided for @unitChotakShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছটাক'**
+  String get unitChotakShort;
+
+  /// No description provided for @unitKani.
+  ///
+  /// In bn, this message translates to:
+  /// **'কানি (১২০ বর্গ নল)'**
+  String get unitKani;
+
+  /// No description provided for @unitKaniShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'কানি'**
+  String get unitKaniShort;
+
+  /// No description provided for @unitGonda.
+  ///
+  /// In bn, this message translates to:
+  /// **'গণ্ডা'**
+  String get unitGonda;
+
+  /// No description provided for @unitGondaShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'গণ্ডা'**
+  String get unitGondaShort;
+
+  /// No description provided for @unitKora.
+  ///
+  /// In bn, this message translates to:
+  /// **'কড়া'**
+  String get unitKora;
+
+  /// No description provided for @unitKoraShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'কড়া'**
+  String get unitKoraShort;
+
+  /// No description provided for @unitKranti.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্রান্তি'**
+  String get unitKranti;
+
+  /// No description provided for @unitKrantiShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্রান্তি'**
+  String get unitKrantiShort;
+
+  /// No description provided for @unitTil.
+  ///
+  /// In bn, this message translates to:
+  /// **'তিল'**
+  String get unitTil;
+
+  /// No description provided for @unitTilShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'তিল'**
+  String get unitTilShort;
+
+  /// No description provided for @unitSquareNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ নল (৪ হাতের নল)'**
+  String get unitSquareNol;
+
+  /// No description provided for @unitSquareNolShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ নল'**
+  String get unitSquareNolShort;
+
+  /// No description provided for @unitSquareNolEight.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ নল (৮ হাতের নল)'**
+  String get unitSquareNolEight;
+
+  /// No description provided for @unitSquareNolEightShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গ নল (৮ হাত)'**
+  String get unitSquareNolEightShort;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের ইতিহাস'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো পরিমাপের ইতিহাস নেই'**
+  String get historyEmpty;
+
+  /// No description provided for @historyFilterLinked.
+  ///
+  /// In bn, this message translates to:
+  /// **'যুক্ত'**
+  String get historyFilterLinked;
+
+  /// No description provided for @historyFilterNotLinked.
+  ///
+  /// In bn, this message translates to:
+  /// **'যুক্ত করা হয়নি'**
+  String get historyFilterNotLinked;
+
+  /// No description provided for @historyLinkedTo.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নং {dag}-এর সাথে যুক্ত'**
+  String historyLinkedTo(String dag);
+
+  /// No description provided for @historyNotLinked.
+  ///
+  /// In bn, this message translates to:
+  /// **'যুক্ত করা হয়নি'**
+  String get historyNotLinked;
+
+  /// No description provided for @historyFavoriteRemove.
+  ///
+  /// In bn, this message translates to:
+  /// **'পছন্দের তালিকা থেকে সরান'**
+  String get historyFavoriteRemove;
+
+  /// No description provided for @historyFavoriteAdd.
+  ///
+  /// In bn, this message translates to:
+  /// **'পছন্দের তালিকায় রাখুন'**
+  String get historyFavoriteAdd;
+
+  /// No description provided for @historyTitleFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট স্কেল - {time}'**
+  String historyTitleFeet(String time);
+
+  /// No description provided for @historyTitleGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুনিয়া স্কেল - {time}'**
+  String historyTitleGuniya(String time);
+
+  /// No description provided for @historyTitleNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'নল (৪ হাত) - {time}'**
+  String historyTitleNol(String time);
+
+  /// No description provided for @timeMorning.
+  ///
+  /// In bn, this message translates to:
+  /// **'সকাল'**
+  String get timeMorning;
+
+  /// No description provided for @timeNoon.
+  ///
+  /// In bn, this message translates to:
+  /// **'দুপুর'**
+  String get timeNoon;
+
+  /// No description provided for @timeAfternoon.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিকাল'**
+  String get timeAfternoon;
+
+  /// No description provided for @timeEvening.
+  ///
+  /// In bn, this message translates to:
+  /// **'সন্ধ্যা'**
+  String get timeEvening;
+
+  /// No description provided for @timeNight.
+  ///
+  /// In bn, this message translates to:
+  /// **'রাত'**
+  String get timeNight;
+
+  /// No description provided for @timeOfDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'{period} {time}'**
+  String timeOfDay(String period, String time);
+
+  /// No description provided for @dateMonthDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'{month}, {day}'**
+  String dateMonthDay(String month, String day);
+
+  /// No description provided for @month1.
+  ///
+  /// In bn, this message translates to:
+  /// **'জানুয়ারি'**
+  String get month1;
+
+  /// No description provided for @month2.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফেব্রুয়ারি'**
+  String get month2;
+
+  /// No description provided for @month3.
+  ///
+  /// In bn, this message translates to:
+  /// **'মার্চ'**
+  String get month3;
+
+  /// No description provided for @month4.
+  ///
+  /// In bn, this message translates to:
+  /// **'এপ্রিল'**
+  String get month4;
+
+  /// No description provided for @month5.
+  ///
+  /// In bn, this message translates to:
+  /// **'মে'**
+  String get month5;
+
+  /// No description provided for @month6.
+  ///
+  /// In bn, this message translates to:
+  /// **'জুন'**
+  String get month6;
+
+  /// No description provided for @month7.
+  ///
+  /// In bn, this message translates to:
+  /// **'জুলাই'**
+  String get month7;
+
+  /// No description provided for @month8.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগস্ট'**
+  String get month8;
+
+  /// No description provided for @month9.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেপ্টেম্বর'**
+  String get month9;
+
+  /// No description provided for @month10.
+  ///
+  /// In bn, this message translates to:
+  /// **'অক্টোবর'**
+  String get month10;
+
+  /// No description provided for @month11.
+  ///
+  /// In bn, this message translates to:
+  /// **'নভেম্বর'**
+  String get month11;
+
+  /// No description provided for @month12.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডিসেম্বর'**
+  String get month12;
+
+  /// No description provided for @shotokAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{value} শতক'**
+  String shotokAmount(String value);
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'পছন্দের তালিকা'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো পছন্দের পরিমাপ নেই'**
+  String get favoritesEmpty;
+
+  /// No description provided for @favoritesEmptyHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।'**
+  String get favoritesEmptyHint;
+
+  /// No description provided for @methodFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট'**
+  String get methodFeet;
+
+  /// No description provided for @methodGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুনিয়া'**
+  String get methodGuniya;
+
+  /// No description provided for @methodNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'নল (৪ হাত)'**
+  String get methodNol;
+
+  /// No description provided for @methodNolShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'নল'**
+  String get methodNolShort;
+
+  /// No description provided for @methodInputFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট/ফিট এর মাপ'**
+  String get methodInputFeet;
+
+  /// No description provided for @methodInputGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুনিয়া এর মাপ'**
+  String get methodInputGuniya;
+
+  /// No description provided for @methodInputNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'নল এর মাপ'**
+  String get methodInputNol;
+
+  /// No description provided for @methodHintFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'উদাহরণঃ ৬২'**
+  String get methodHintFeet;
+
+  /// No description provided for @methodHintGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'উদাহরণঃ ৩.২'**
+  String get methodHintGuniya;
+
+  /// No description provided for @methodHintNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'উদাহরণঃ ১০'**
+  String get methodHintNol;
+
+  /// No description provided for @fieldSemanticsFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট/ফিট এর মাপ'**
+  String get fieldSemanticsFeet;
+
+  /// No description provided for @fieldSemanticsGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুনিয়া স্কেলের মাপ'**
+  String get fieldSemanticsGuniya;
+
+  /// No description provided for @fieldSemanticsNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'নলের মাপ'**
+  String get fieldSemanticsNol;
+
+  /// No description provided for @measureFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট'**
+  String get measureFeet;
+
+  /// No description provided for @measureInch.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইঞ্চি'**
+  String get measureInch;
+
+  /// No description provided for @measureLink.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিংক'**
+  String get measureLink;
+
+  /// No description provided for @measureNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'নল'**
+  String get measureNol;
+
+  /// No description provided for @measureHat.
+  ///
+  /// In bn, this message translates to:
+  /// **'হাত'**
+  String get measureHat;
+
+  /// No description provided for @feetAndInch.
+  ///
+  /// In bn, this message translates to:
+  /// **'{feet} ফুট {inches} ইঞ্চি'**
+  String feetAndInch(String feet, String inches);
+
+  /// No description provided for @unitNoteGuniya.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ লিংক = {feet} ফুট'**
+  String unitNoteGuniya(String feet);
+
+  /// No description provided for @unitNoteNol.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ নল = {feet} ফুট (৪ হাত)'**
+  String unitNoteNol(String feet);
+
+  /// No description provided for @shapeRectangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আয়তক্ষেত্র'**
+  String get shapeRectangle;
+
+  /// No description provided for @shapeSquare.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্গক্ষেত্র'**
+  String get shapeSquare;
+
+  /// No description provided for @shapeTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ'**
+  String get shapeTriangle;
+
+  /// No description provided for @shapeTrapezium.
+  ///
+  /// In bn, this message translates to:
+  /// **'ট্রাপিজিয়াম'**
+  String get shapeTrapezium;
+
+  /// No description provided for @shapeCircle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বৃত্ত'**
+  String get shapeCircle;
+
+  /// No description provided for @shapePolygon.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনিয়মিত/বহুভুজ'**
+  String get shapePolygon;
+
+  /// No description provided for @fieldLength.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য'**
+  String get fieldLength;
+
+  /// No description provided for @fieldWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্থ'**
+  String get fieldWidth;
+
+  /// No description provided for @fieldSide.
+  ///
+  /// In bn, this message translates to:
+  /// **'এক পাশ'**
+  String get fieldSide;
+
+  /// No description provided for @fieldBase.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভূমি'**
+  String get fieldBase;
+
+  /// No description provided for @fieldHeight.
+  ///
+  /// In bn, this message translates to:
+  /// **'উচ্চতা'**
+  String get fieldHeight;
+
+  /// No description provided for @fieldSide1.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাহু ১'**
+  String get fieldSide1;
+
+  /// No description provided for @fieldSide2.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাহু ২'**
+  String get fieldSide2;
+
+  /// No description provided for @fieldSide3.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাহু ৩'**
+  String get fieldSide3;
+
+  /// No description provided for @fieldParallel1.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রথম সমান্তরাল বাহু'**
+  String get fieldParallel1;
+
+  /// No description provided for @fieldParallel2.
+  ///
+  /// In bn, this message translates to:
+  /// **'দ্বিতীয় সমান্তরাল বাহু'**
+  String get fieldParallel2;
+
+  /// No description provided for @fieldRadius.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাসার্ধ'**
+  String get fieldRadius;
+
+  /// No description provided for @fieldNorth.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর আইল'**
+  String get fieldNorth;
+
+  /// No description provided for @fieldEast.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ব আইল'**
+  String get fieldEast;
+
+  /// No description provided for @fieldSouth.
+  ///
+  /// In bn, this message translates to:
+  /// **'দক্ষিণ আইল'**
+  String get fieldSouth;
+
+  /// No description provided for @fieldWest.
+  ///
+  /// In bn, this message translates to:
+  /// **'পশ্চিম আইল'**
+  String get fieldWest;
+
+  /// No description provided for @fieldDiagonal.
+  ///
+  /// In bn, this message translates to:
+  /// **'কর্ণ'**
+  String get fieldDiagonal;
+
+  /// No description provided for @fieldTriangleSide.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ {number} — বাহু {side}'**
+  String fieldTriangleSide(String number, String side);
+
+  /// No description provided for @fieldNumbered.
+  ///
+  /// In bn, this message translates to:
+  /// **'{label} {number}'**
+  String fieldNumbered(String label, String number);
+
+  /// No description provided for @errMissingField.
+  ///
+  /// In bn, this message translates to:
+  /// **'{field}-এর মাপ পাওয়া যায়নি।'**
+  String errMissingField(String field);
+
+  /// No description provided for @errEnterField.
+  ///
+  /// In bn, this message translates to:
+  /// **'{field}-এর মাপ দিন।'**
+  String errEnterField(String field);
+
+  /// No description provided for @errEmptyInput.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপের ঘর খালি রাখা যাবে না।'**
+  String get errEmptyInput;
+
+  /// No description provided for @errTriangleSides.
+  ///
+  /// In bn, this message translates to:
+  /// **'আইল ও কর্ণের মাপ দিয়ে বৈধ ত্রিভুজ তৈরি হচ্ছে না। মাপগুলো যাচাই করুন।'**
+  String get errTriangleSides;
+
+  /// No description provided for @errAreaFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রদত্ত মাপ দিয়ে ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।'**
+  String get errAreaFailed;
+
+  /// No description provided for @errEnterLand.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপ দিন।'**
+  String get errEnterLand;
+
+  /// No description provided for @errEnterOnePart.
+  ///
+  /// In bn, this message translates to:
+  /// **'কমপক্ষে একটি জমির অংশের মাপ দিন।'**
+  String get errEnterOnePart;
+
+  /// No description provided for @errInvalidArea.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক জমির মাপ দিন।'**
+  String get errInvalidArea;
+
+  /// No description provided for @errTriangleInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজের সঠিক মাপ দিন।'**
+  String get errTriangleInvalid;
+
+  /// No description provided for @errRectangleMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'আয়তক্ষেত্রের জন্য সঠিক পরিমাপ পদ্ধতি নির্বাচন করুন।'**
+  String get errRectangleMode;
+
+  /// No description provided for @errLengthWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক দৈর্ঘ্য ও প্রস্থের মাপ দিন।'**
+  String get errLengthWidth;
+
+  /// No description provided for @errAtLeastOne.
+  ///
+  /// In bn, this message translates to:
+  /// **'কমপক্ষে একটি {label} দিন।'**
+  String errAtLeastOne(String label);
+
+  /// No description provided for @errBoundaryArea.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রদত্ত আইল ও কর্ণের মাপ দিয়ে বৈধ জমির ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।'**
+  String get errBoundaryArea;
+
+  /// No description provided for @errPolygonSides.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনিয়মিত জমির প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।'**
+  String get errPolygonSides;
+
+  /// No description provided for @errTrianglePrefix.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ {number}: {message}'**
+  String errTrianglePrefix(String number, String message);
+
+  /// No description provided for @errInvalidNumberText.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক সংখ্যা লিখুন: {text}'**
+  String errInvalidNumberText(String text);
+
+  /// No description provided for @errNegativeMeasure.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঋণাত্মক মাপ দেওয়া যাবে না।'**
+  String get errNegativeMeasure;
+
+  /// No description provided for @errPolygonEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনিয়মিত জমির ত্রিভুজগুলোর বাহুর মাপ দিন।'**
+  String get errPolygonEmpty;
+
+  /// No description provided for @errPartEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ {number}-এর {shape} এর মাপ দিন।'**
+  String errPartEmpty(String number, String shape);
+
+  /// No description provided for @errInputInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইনপুট সঠিক নয়।'**
+  String get errInputInvalid;
+
+  /// No description provided for @errCalcFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব করার সময় সমস্যা হয়েছে।'**
+  String get errCalcFailed;
+
+  /// No description provided for @calcTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপ'**
+  String get calcTitle;
+
+  /// No description provided for @calcMethodTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের মাধ্যম'**
+  String get calcMethodTitle;
+
+  /// No description provided for @calcAddPart.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরেকটি অংশ যোগ করুন'**
+  String get calcAddPart;
+
+  /// No description provided for @calcCalculate.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব করুন'**
+  String get calcCalculate;
+
+  /// No description provided for @calcAddField.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরেকটি মাপের ঘর যোগ করুন'**
+  String get calcAddField;
+
+  /// No description provided for @calcRemoveField.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই মাপের ঘরটি মুছুন'**
+  String get calcRemoveField;
+
+  /// No description provided for @calcPickShape.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির আকৃতি নির্বাচন করুন'**
+  String get calcPickShape;
+
+  /// No description provided for @calcPartTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির অংশ {number}'**
+  String calcPartTitle(String number);
+
+  /// No description provided for @calcRemovePart.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ মুছে দিন'**
+  String get calcRemovePart;
+
+  /// No description provided for @calcResetTooltip.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব মুছে নতুন করে শুরু করুন'**
+  String get calcResetTooltip;
+
+  /// No description provided for @calcPolygonHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনিয়মিত জমিতে কর্ণ টেনে জমিকে ত্রিভুজে ভাগ করুন। প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।'**
+  String get calcPolygonHelp;
+
+  /// No description provided for @calcAddTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরেকটি ত্রিভুজ যোগ করুন'**
+  String get calcAddTriangle;
+
+  /// No description provided for @calcRemoveTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ {number} বাদ দিন'**
+  String calcRemoveTriangle(String number);
+
+  /// No description provided for @modeLengthWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য × প্রস্থ'**
+  String get modeLengthWidth;
+
+  /// No description provided for @modeFourSides.
+  ///
+  /// In bn, this message translates to:
+  /// **'৪ বাহু + কর্ণ'**
+  String get modeFourSides;
+
+  /// No description provided for @modeCalcType.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের ধরন'**
+  String get modeCalcType;
+
+  /// No description provided for @modeBaseHeight.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভূমি + উচ্চতা'**
+  String get modeBaseHeight;
+
+  /// No description provided for @modeThreeSides.
+  ///
+  /// In bn, this message translates to:
+  /// **'৩ বাহু'**
+  String get modeThreeSides;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের ফলাফল'**
+  String get resultTitle;
+
+  /// No description provided for @resultMethod.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের মাধ্যম: {method}'**
+  String resultMethod(String method);
+
+  /// No description provided for @resultPart.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ {number} · {shape}'**
+  String resultPart(String number, String shape);
+
+  /// No description provided for @squareFeetAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{value} বর্গফুট'**
+  String squareFeetAmount(String value);
+
+  /// No description provided for @resultTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ {number}: {value} বর্গফুট'**
+  String resultTriangle(String number, String value);
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফলাফল'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryTotalSquareFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট বর্গফুট'**
+  String get summaryTotalSquareFeet;
+
+  /// No description provided for @summaryBigha.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিঘা'**
+  String get summaryBigha;
+
+  /// No description provided for @summaryKatha.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাঠা'**
+  String get summaryKatha;
+
+  /// No description provided for @summaryShotok.
+  ///
+  /// In bn, this message translates to:
+  /// **'শতক'**
+  String get summaryShotok;
+
+  /// No description provided for @bighaAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{value} বিঘা'**
+  String bighaAmount(String value);
+
+  /// No description provided for @kathaAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{value} কাঠা'**
+  String kathaAmount(String value);
+
+  /// No description provided for @summaryTotalLand.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি'**
+  String get summaryTotalLand;
+
+  /// No description provided for @plotLoadFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট পড়া যায়নি।'**
+  String get plotLoadFailed;
+
+  /// No description provided for @plotDetailsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লটের বিস্তারিত'**
+  String get plotDetailsTitle;
+
+  /// No description provided for @plotUpdated.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লটের তথ্য আপডেট হয়েছে।'**
+  String get plotUpdated;
+
+  /// No description provided for @plotSectionAdmin.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশাসনিক অবস্থান'**
+  String get plotSectionAdmin;
+
+  /// No description provided for @plotSectionIdentity.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট পরিচিতি'**
+  String get plotSectionIdentity;
+
+  /// No description provided for @plotSectionMeasurement.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের তথ্য'**
+  String get plotSectionMeasurement;
+
+  /// No description provided for @plotListNoMatch.
+  ///
+  /// In bn, this message translates to:
+  /// **'কিছু পাওয়া যায়নি'**
+  String get plotListNoMatch;
+
+  /// No description provided for @plotListEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো প্লট রেকর্ড নেই'**
+  String get plotListEmpty;
+
+  /// No description provided for @plotListNoMatchHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।'**
+  String get plotListNoMatchHint;
+
+  /// No description provided for @plotListEmptyHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।'**
+  String get plotListEmptyHint;
+
+  /// No description provided for @plotDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নং {number}'**
+  String plotDag(String number);
+
+  /// No description provided for @plotVerified.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইকৃত'**
+  String get plotVerified;
+
+  /// No description provided for @plotIncomplete.
+  ///
+  /// In bn, this message translates to:
+  /// **'অসম্পূর্ণ'**
+  String get plotIncomplete;
+
+  /// No description provided for @plotKhatian.
+  ///
+  /// In bn, this message translates to:
+  /// **'খতিয়ান {number}'**
+  String plotKhatian(String number);
+
+  /// No description provided for @plotNoAddress.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা দেওয়া হয়নি'**
+  String get plotNoAddress;
+
+  /// No description provided for @plotNotGiven.
+  ///
+  /// In bn, this message translates to:
+  /// **'দেওয়া হয়নি'**
+  String get plotNotGiven;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In bn, this message translates to:
+  /// **'এইমাত্র'**
+  String get timeJustNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count, plural, other{{count} মিনিট আগে}}'**
+  String timeMinutesAgo(int count);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count, plural, other{{count} ঘণ্টা আগে}}'**
+  String timeHoursAgo(int count);
+
+  /// No description provided for @timeDaysAgo.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count, plural, other{{count} দিন আগে}}'**
+  String timeDaysAgo(int count);
+
+  /// No description provided for @mouzaLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজা {name}'**
+  String mouzaLabel(String name);
+
+  /// No description provided for @infoDivision.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিভাগ'**
+  String get infoDivision;
+
+  /// No description provided for @infoDistrict.
+  ///
+  /// In bn, this message translates to:
+  /// **'জেলা'**
+  String get infoDistrict;
+
+  /// No description provided for @infoUpazila.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপজেলা'**
+  String get infoUpazila;
+
+  /// No description provided for @infoUnion.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইউনিয়ন'**
+  String get infoUnion;
+
+  /// No description provided for @infoMouza.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজা / গ্রাম'**
+  String get infoMouza;
+
+  /// No description provided for @infoJl.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে এল নাম্বার'**
+  String get infoJl;
+
+  /// No description provided for @infoDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নাম্বার'**
+  String get infoDag;
+
+  /// No description provided for @infoKhatian.
+  ///
+  /// In bn, this message translates to:
+  /// **'খতিয়ান নাম্বার'**
+  String get infoKhatian;
+
+  /// No description provided for @infoOwner.
+  ///
+  /// In bn, this message translates to:
+  /// **'মালিকের নাম'**
+  String get infoOwner;
+
+  /// No description provided for @plotResultMissing.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের ফলাফল পাওয়া যায়নি।'**
+  String get plotResultMissing;
+
+  /// No description provided for @valSelectDivision.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিভাগ নির্বাচন করুন।'**
+  String get valSelectDivision;
+
+  /// No description provided for @valSelectDistrict.
+  ///
+  /// In bn, this message translates to:
+  /// **'জেলা নির্বাচন করুন।'**
+  String get valSelectDistrict;
+
+  /// No description provided for @valSelectUpazila.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপজেলা নির্বাচন করুন।'**
+  String get valSelectUpazila;
+
+  /// No description provided for @valSelectUnion.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইউনিয়ন নির্বাচন করুন।'**
+  String get valSelectUnion;
+
+  /// No description provided for @valMouza.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।'**
+  String get valMouza;
+
+  /// No description provided for @valJl.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে এল নাম্বার দিতে হবে।'**
+  String get valJl;
+
+  /// No description provided for @valDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নম্বর অবশ্যই দিতে হবে।'**
+  String get valDag;
+
+  /// No description provided for @valCalculateFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।'**
+  String get valCalculateFirst;
+
+  /// No description provided for @valMethodMissing.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের মাধ্যম পাওয়া যায়নি।'**
+  String get valMethodMissing;
+
+  /// No description provided for @plotSavedUpdated.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লটের তথ্য সফলভাবে আপডেট করা হয়েছে।'**
+  String get plotSavedUpdated;
+
+  /// No description provided for @plotSavedNew.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট সফলভাবে সংরক্ষণ করা হয়েছে।'**
+  String get plotSavedNew;
+
+  /// No description provided for @plotUpdateFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট আপডেট করা যায়নি।'**
+  String get plotUpdateFailed;
+
+  /// No description provided for @plotSaveFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট সংরক্ষণ করা যায়নি।'**
+  String get plotSaveFailed;
+
+  /// No description provided for @plotEditTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট সম্পাদনা করুন'**
+  String get plotEditTitle;
+
+  /// No description provided for @plotNewTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন প্লট যোগ করুন'**
+  String get plotNewTitle;
+
+  /// No description provided for @plotLocationLoadFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশাসনিক তথ্য লোড করা যায়নি।'**
+  String get plotLocationLoadFailed;
+
+  /// No description provided for @hintDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নং *'**
+  String get hintDag;
+
+  /// No description provided for @hintKhatian.
+  ///
+  /// In bn, this message translates to:
+  /// **'খতিয়ান'**
+  String get hintKhatian;
+
+  /// No description provided for @formMeasureTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির পরিমাপ'**
+  String get formMeasureTitle;
+
+  /// No description provided for @formAddViaCalculator.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্যালকুলেটর দিয়ে যুক্ত করুন'**
+  String get formAddViaCalculator;
+
+  /// No description provided for @formMeasureResult.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাপের ফলাফল'**
+  String get formMeasureResult;
+
+  /// No description provided for @formChange.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিবর্তন'**
+  String get formChange;
+
+  /// No description provided for @formMethod.
+  ///
+  /// In bn, this message translates to:
+  /// **'পদ্ধতি: {method}'**
+  String formMethod(String method);
+
+  /// No description provided for @hintMouza.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজা / গ্রাম (লিখুন বা তালিকা থেকে বাছুন)'**
+  String get hintMouza;
+
+  /// No description provided for @helperUnionFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগে ইউনিয়ন বেছে নিন'**
+  String get helperUnionFirst;
+
+  /// No description provided for @jlLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে.এল. {number}'**
+  String jlLabel(String number);
+
+  /// No description provided for @hintJlNo.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে এল নং'**
+  String get hintJlNo;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিবর্তন সংরক্ষণ করুন'**
+  String get saveChanges;
+
+  /// No description provided for @savePlot.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট সংরক্ষণ করুন'**
+  String get savePlot;
+
+  /// No description provided for @searchHintAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ, খতিয়ান, মৌজা বা মালিক'**
+  String get searchHintAll;
+
+  /// No description provided for @searchHintDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নম্বর লিখুন'**
+  String get searchHintDag;
+
+  /// No description provided for @searchHintKhatian.
+  ///
+  /// In bn, this message translates to:
+  /// **'খতিয়ান নম্বর লিখুন'**
+  String get searchHintKhatian;
+
+  /// No description provided for @searchHintJl.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে.এল. নম্বর লিখুন'**
+  String get searchHintJl;
+
+  /// No description provided for @searchHintMouza.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজার নাম লিখুন'**
+  String get searchHintMouza;
+
+  /// No description provided for @searchHintOwner.
+  ///
+  /// In bn, this message translates to:
+  /// **'মালিকের নাম লিখুন'**
+  String get searchHintOwner;
+
+  /// No description provided for @scopeDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ'**
+  String get scopeDag;
+
+  /// No description provided for @scopeKhatian.
+  ///
+  /// In bn, this message translates to:
+  /// **'খতিয়ান'**
+  String get scopeKhatian;
+
+  /// No description provided for @scopeJl.
+  ///
+  /// In bn, this message translates to:
+  /// **'জে.এল.'**
+  String get scopeJl;
+
+  /// No description provided for @scopeMouza.
+  ///
+  /// In bn, this message translates to:
+  /// **'মৌজা'**
+  String get scopeMouza;
+
+  /// No description provided for @scopeOwner.
+  ///
+  /// In bn, this message translates to:
+  /// **'মালিক'**
+  String get scopeOwner;
+
+  /// No description provided for @plotNoMeasurement.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো পরিমাপের তথ্য নেই'**
+  String get plotNoMeasurement;
+
+  /// No description provided for @plotMeasureMethod.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপের পদ্ধতি: {method}'**
+  String plotMeasureMethod(String method);
+
+  /// No description provided for @plotPartTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ {number} • {shape}'**
+  String plotPartTitle(String number, String shape);
+
+  /// No description provided for @plotLegacyTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ'**
+  String get plotLegacyTitle;
+
+  /// No description provided for @triangleHeading.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ {number}'**
+  String triangleHeading(String number);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bn', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

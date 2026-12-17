@@ -1,21 +1,24 @@
+import 'package:digital_amin/core/clock/clock_provider.dart';
 import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/utils/number_formatter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../app/app_colors.dart';
 import '../../domain/entities/plot.dart';
 import '../utils/mouza_label.dart';
 
-class PlotRecordCard extends StatelessWidget {
+class PlotRecordCard extends ConsumerWidget {
   const PlotRecordCard({super.key, required this.plot, required this.onTap});
 
   final Plot plot;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.watch(clockProvider)();
     final isVerified = _isVerified;
 
     return InkWell(
@@ -120,7 +123,7 @@ class PlotRecordCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _formatDate(context.l10n),
+                    _formatDate(context.l10n, now),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -129,8 +132,7 @@ class PlotRecordCard extends StatelessWidget {
                 ),
 
                 Text(
-                  context.l10n.shotokAmount(
-                      NumberFormatter.shotok(plot.shotok)),
+                  context.l10n.shotokAmount(NumberFormatter.shotok(plot.shotok)),
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
@@ -182,8 +184,8 @@ class PlotRecordCard extends StatelessWidget {
   // Date
   // =========================================
 
-  String _formatDate(AppLocalizations l10n) {
-    final difference = DateTime.now().difference(plot.createdAt);
+  String _formatDate(AppLocalizations l10n, DateTime now) {
+    final difference = now.difference(plot.createdAt);
 
     if (difference.inMinutes < 1) {
       return l10n.timeJustNow;

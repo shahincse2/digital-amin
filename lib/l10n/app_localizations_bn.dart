@@ -1,0 +1,1037 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appName => 'ডিজিটাল আমিন';
+
+  @override
+  String get splashTagline => 'জমির মাপ, সহজ হিসাব';
+
+  @override
+  String get navHome => 'হোম';
+
+  @override
+  String get navCalculate => 'হিসাব';
+
+  @override
+  String get navPlot => 'প্লট';
+
+  @override
+  String get navConvert => 'রূপান্তর';
+
+  @override
+  String get navMore => 'আরও';
+
+  @override
+  String get homeTagline => 'জমির মাপ, সহজে ও নির্ভুলভাবে';
+
+  @override
+  String get newCalculation => 'নতুন হিসাব';
+
+  @override
+  String get plotRecords => 'প্লট রেকর্ড';
+
+  @override
+  String get unitConverter => 'একক রূপান্তর';
+
+  @override
+  String get history => 'ইতিহাস';
+
+  @override
+  String get recentCalculations => 'সাম্প্রতিক হিসাব';
+
+  @override
+  String get seeAll => 'সব দেখুন';
+
+  @override
+  String get noRecentCalculations => 'এখনো কোনো হিসাব করা হয়নি';
+
+  @override
+  String get noRecentCalculationsHint =>
+      'উপরের \"নতুন হিসাব\" চেপে প্রথম হিসাব করুন।';
+
+  @override
+  String get more => 'আরও';
+
+  @override
+  String get recordsAndHistory => 'রেকর্ড ও ইতিহাস';
+
+  @override
+  String get measurementHistory => 'পরিমাপের ইতিহাস';
+
+  @override
+  String get favorites => 'পছন্দের তালিকা';
+
+  @override
+  String get settingsCategory => 'সেটিংস';
+
+  @override
+  String get settingsTitle => 'ভাষা ও জমির এককের ধরন';
+
+  @override
+  String get languageTitle => 'ভাষা';
+
+  @override
+  String get languageHint => 'অ্যাপ কোন ভাষায় চলবে, বেছে নিন।';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaDescription =>
+      'অ্যাপ ও সংখ্যা বাংলায় (যেমন ১২৩.৪৫)';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishDescription =>
+      'অ্যাপ ও সংখ্যা ইংরেজিতে (যেমন 123.45)';
+
+  @override
+  String get bighaTitle => 'বিঘার হিসাব';
+
+  @override
+  String get kaniTitle => 'কানির হিসাব';
+
+  @override
+  String get definitionHint => 'আপনার এলাকায় যেভাবে চলে সেটি বেছে নিন।';
+
+  @override
+  String get optionGovernment => 'সরকারি সূত্র';
+
+  @override
+  String get optionBigha33 => 'ঠিক ৩৩ শতক';
+
+  @override
+  String get optionKani40 => 'ঠিক ৪০ শতক';
+
+  @override
+  String get bighaGovernmentDescription =>
+      '১ বিঘা = ১৪,৪০০ বর্গফুট (প্রায় ৩৩.০৬ শতক)';
+
+  @override
+  String get bighaShotokDescription =>
+      '১ বিঘা = ৩৩ শতক = ১৪,৩৭৪.৮ বর্গফুট (৩৩,০০০ বর্গ লিংক)';
+
+  @override
+  String get kaniGovernmentDescription =>
+      '১ কানি = ১২০ বর্গ নল (৮ হাতের নল) = ১৭,২৮০ বর্গফুট (প্রায় ৩৯.৬৭ শতক)';
+
+  @override
+  String get kaniShotokDescription => '১ কানি = ৪০ শতক = ১৭,৪২৪ বর্গফুট';
+
+  @override
+  String get settingsNote =>
+      'পরিবর্তন নতুন হিসাব ও একক রূপান্তরে প্রযোজ্য হবে। আগে সংরক্ষিত প্লটের মান বদলাবে না। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।';
+
+  @override
+  String get bannerHint => 'বিঘা ও কানির মান বদলাতে ছুঁয়ে সেটিংস খুলুন';
+
+  @override
+  String bannerText(String bigha, String kani) {
+    return '১ বিঘা = $bigha বর্গফুট, ১ কানি = $kani বর্গফুট';
+  }
+
+  @override
+  String get bannerChange => 'বদলান';
+
+  @override
+  String get commonBack => 'পেছনে যান';
+
+  @override
+  String get commonAddNew => 'নতুন যোগ করুন';
+
+  @override
+  String get commonButton => 'বাটন';
+
+  @override
+  String get commonClose => 'বন্ধ করুন';
+
+  @override
+  String get commonRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get commonClear => 'মুছুন';
+
+  @override
+  String get commonEdit => 'এডিট';
+
+  @override
+  String get commonSave => 'সংরক্ষণ করুন';
+
+  @override
+  String get commonAll => 'সব';
+
+  @override
+  String get splashWait => 'একটু অপেক্ষা করুন…';
+
+  @override
+  String get splashVersion => 'সংস্করণ ১.০.০';
+
+  @override
+  String get converterTitle => 'ভূমি একক রূপান্তরকারী';
+
+  @override
+  String get converterSelectUnit => 'ইউনিট এবং পরিমাণ নির্বাচন করুন:';
+
+  @override
+  String get converterAmountLabel => 'পরিমাণ ইনপুট দিন';
+
+  @override
+  String get converterResultsTitle =>
+      'রূপান্তরিত ফলাফল (বিস্তারিত দেখতে ট্যাপ করুন):';
+
+  @override
+  String converterDetailTitle(String unit) {
+    return '১ $unit এর বিস্তারিত রূপান্তর';
+  }
+
+  @override
+  String get converterErrorInvalid => 'সঠিক সংখ্যা লিখুন।';
+
+  @override
+  String get converterErrorNegative => 'ঋণাত্মক সংখ্যা দেওয়া যাবে না।';
+
+  @override
+  String get converterErrorFailed => 'রূপান্তর করার সময় সমস্যা হয়েছে।';
+
+  @override
+  String get unitSquareFeet => 'বর্গফুট';
+
+  @override
+  String get unitSquareFeetShort => 'বর্গফুট';
+
+  @override
+  String get unitSquareMeter => 'বর্গমিটার';
+
+  @override
+  String get unitSquareMeterShort => 'বর্গমিটার';
+
+  @override
+  String get unitSquareYard => 'বর্গগজ';
+
+  @override
+  String get unitSquareYardShort => 'বর্গগজ';
+
+  @override
+  String get unitSquareHat => 'বর্গ হাত';
+
+  @override
+  String get unitSquareHatShort => 'বর্গ হাত';
+
+  @override
+  String get unitShotok => 'শতক / শতাংশ / ডেসিমেল';
+
+  @override
+  String get unitShotokShort => 'শতক';
+
+  @override
+  String get unitAcre => 'একর';
+
+  @override
+  String get unitAcreShort => 'একর';
+
+  @override
+  String get unitHectare => 'হেক্টর';
+
+  @override
+  String get unitHectareShort => 'হেক্টর';
+
+  @override
+  String get unitBigha => 'বিঘা';
+
+  @override
+  String get unitBighaShort => 'বিঘা';
+
+  @override
+  String get unitKatha => 'কাঠা';
+
+  @override
+  String get unitKathaShort => 'কাঠা';
+
+  @override
+  String get unitChotak => 'ছটাক';
+
+  @override
+  String get unitChotakShort => 'ছটাক';
+
+  @override
+  String get unitKani => 'কানি (১২০ বর্গ নল)';
+
+  @override
+  String get unitKaniShort => 'কানি';
+
+  @override
+  String get unitGonda => 'গণ্ডা';
+
+  @override
+  String get unitGondaShort => 'গণ্ডা';
+
+  @override
+  String get unitKora => 'কড়া';
+
+  @override
+  String get unitKoraShort => 'কড়া';
+
+  @override
+  String get unitKranti => 'ক্রান্তি';
+
+  @override
+  String get unitKrantiShort => 'ক্রান্তি';
+
+  @override
+  String get unitTil => 'তিল';
+
+  @override
+  String get unitTilShort => 'তিল';
+
+  @override
+  String get unitSquareNol => 'বর্গ নল (৪ হাতের নল)';
+
+  @override
+  String get unitSquareNolShort => 'বর্গ নল';
+
+  @override
+  String get unitSquareNolEight => 'বর্গ নল (৮ হাতের নল)';
+
+  @override
+  String get unitSquareNolEightShort => 'বর্গ নল (৮ হাত)';
+
+  @override
+  String get historyTitle => 'পরিমাপের ইতিহাস';
+
+  @override
+  String get historyEmpty => 'কোনো পরিমাপের ইতিহাস নেই';
+
+  @override
+  String get historyFilterLinked => 'যুক্ত';
+
+  @override
+  String get historyFilterNotLinked => 'যুক্ত করা হয়নি';
+
+  @override
+  String historyLinkedTo(String dag) {
+    return 'দাগ নং $dag-এর সাথে যুক্ত';
+  }
+
+  @override
+  String get historyNotLinked => 'যুক্ত করা হয়নি';
+
+  @override
+  String get historyFavoriteRemove => 'পছন্দের তালিকা থেকে সরান';
+
+  @override
+  String get historyFavoriteAdd => 'পছন্দের তালিকায় রাখুন';
+
+  @override
+  String historyTitleFeet(String time) {
+    return 'ফুট স্কেল - $time';
+  }
+
+  @override
+  String historyTitleGuniya(String time) {
+    return 'গুনিয়া স্কেল - $time';
+  }
+
+  @override
+  String historyTitleNol(String time) {
+    return 'নল (৪ হাত) - $time';
+  }
+
+  @override
+  String get timeMorning => 'সকাল';
+
+  @override
+  String get timeNoon => 'দুপুর';
+
+  @override
+  String get timeAfternoon => 'বিকাল';
+
+  @override
+  String get timeEvening => 'সন্ধ্যা';
+
+  @override
+  String get timeNight => 'রাত';
+
+  @override
+  String timeOfDay(String period, String time) {
+    return '$period $time';
+  }
+
+  @override
+  String dateMonthDay(String month, String day) {
+    return '$month, $day';
+  }
+
+  @override
+  String get month1 => 'জানুয়ারি';
+
+  @override
+  String get month2 => 'ফেব্রুয়ারি';
+
+  @override
+  String get month3 => 'মার্চ';
+
+  @override
+  String get month4 => 'এপ্রিল';
+
+  @override
+  String get month5 => 'মে';
+
+  @override
+  String get month6 => 'জুন';
+
+  @override
+  String get month7 => 'জুলাই';
+
+  @override
+  String get month8 => 'আগস্ট';
+
+  @override
+  String get month9 => 'সেপ্টেম্বর';
+
+  @override
+  String get month10 => 'অক্টোবর';
+
+  @override
+  String get month11 => 'নভেম্বর';
+
+  @override
+  String get month12 => 'ডিসেম্বর';
+
+  @override
+  String shotokAmount(String value) {
+    return '$value শতক';
+  }
+
+  @override
+  String get favoritesTitle => 'পছন্দের তালিকা';
+
+  @override
+  String get favoritesEmpty => 'কোনো পছন্দের পরিমাপ নেই';
+
+  @override
+  String get favoritesEmptyHint =>
+      'ইতিহাস থেকে পছন্দের পরিমাপগুলো এখানে দেখতে পাবেন।';
+
+  @override
+  String get methodFeet => 'ফুট';
+
+  @override
+  String get methodGuniya => 'গুনিয়া';
+
+  @override
+  String get methodNol => 'নল (৪ হাত)';
+
+  @override
+  String get methodNolShort => 'নল';
+
+  @override
+  String get methodInputFeet => 'ফুট/ফিট এর মাপ';
+
+  @override
+  String get methodInputGuniya => 'গুনিয়া এর মাপ';
+
+  @override
+  String get methodInputNol => 'নল এর মাপ';
+
+  @override
+  String get methodHintFeet => 'উদাহরণঃ ৬২';
+
+  @override
+  String get methodHintGuniya => 'উদাহরণঃ ৩.২';
+
+  @override
+  String get methodHintNol => 'উদাহরণঃ ১০';
+
+  @override
+  String get fieldSemanticsFeet => 'ফুট/ফিট এর মাপ';
+
+  @override
+  String get fieldSemanticsGuniya => 'গুনিয়া স্কেলের মাপ';
+
+  @override
+  String get fieldSemanticsNol => 'নলের মাপ';
+
+  @override
+  String get measureFeet => 'ফুট';
+
+  @override
+  String get measureInch => 'ইঞ্চি';
+
+  @override
+  String get measureLink => 'লিংক';
+
+  @override
+  String get measureNol => 'নল';
+
+  @override
+  String get measureHat => 'হাত';
+
+  @override
+  String feetAndInch(String feet, String inches) {
+    return '$feet ফুট $inches ইঞ্চি';
+  }
+
+  @override
+  String unitNoteGuniya(String feet) {
+    return '১ লিংক = $feet ফুট';
+  }
+
+  @override
+  String unitNoteNol(String feet) {
+    return '১ নল = $feet ফুট (৪ হাত)';
+  }
+
+  @override
+  String get shapeRectangle => 'আয়তক্ষেত্র';
+
+  @override
+  String get shapeSquare => 'বর্গক্ষেত্র';
+
+  @override
+  String get shapeTriangle => 'ত্রিভুজ';
+
+  @override
+  String get shapeTrapezium => 'ট্রাপিজিয়াম';
+
+  @override
+  String get shapeCircle => 'বৃত্ত';
+
+  @override
+  String get shapePolygon => 'অনিয়মিত/বহুভুজ';
+
+  @override
+  String get fieldLength => 'দৈর্ঘ্য';
+
+  @override
+  String get fieldWidth => 'প্রস্থ';
+
+  @override
+  String get fieldSide => 'এক পাশ';
+
+  @override
+  String get fieldBase => 'ভূমি';
+
+  @override
+  String get fieldHeight => 'উচ্চতা';
+
+  @override
+  String get fieldSide1 => 'বাহু ১';
+
+  @override
+  String get fieldSide2 => 'বাহু ২';
+
+  @override
+  String get fieldSide3 => 'বাহু ৩';
+
+  @override
+  String get fieldParallel1 => 'প্রথম সমান্তরাল বাহু';
+
+  @override
+  String get fieldParallel2 => 'দ্বিতীয় সমান্তরাল বাহু';
+
+  @override
+  String get fieldRadius => 'ব্যাসার্ধ';
+
+  @override
+  String get fieldNorth => 'উত্তর আইল';
+
+  @override
+  String get fieldEast => 'পূর্ব আইল';
+
+  @override
+  String get fieldSouth => 'দক্ষিণ আইল';
+
+  @override
+  String get fieldWest => 'পশ্চিম আইল';
+
+  @override
+  String get fieldDiagonal => 'কর্ণ';
+
+  @override
+  String fieldTriangleSide(String number, String side) {
+    return 'ত্রিভুজ $number — বাহু $side';
+  }
+
+  @override
+  String fieldNumbered(String label, String number) {
+    return '$label $number';
+  }
+
+  @override
+  String errMissingField(String field) {
+    return '$field-এর মাপ পাওয়া যায়নি।';
+  }
+
+  @override
+  String errEnterField(String field) {
+    return '$field-এর মাপ দিন।';
+  }
+
+  @override
+  String get errEmptyInput => 'মাপের ঘর খালি রাখা যাবে না।';
+
+  @override
+  String get errTriangleSides =>
+      'আইল ও কর্ণের মাপ দিয়ে বৈধ ত্রিভুজ তৈরি হচ্ছে না। মাপগুলো যাচাই করুন।';
+
+  @override
+  String get errAreaFailed =>
+      'প্রদত্ত মাপ দিয়ে ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।';
+
+  @override
+  String get errEnterLand => 'জমির মাপ দিন।';
+
+  @override
+  String get errEnterOnePart => 'কমপক্ষে একটি জমির অংশের মাপ দিন।';
+
+  @override
+  String get errInvalidArea => 'সঠিক জমির মাপ দিন।';
+
+  @override
+  String get errTriangleInvalid => 'ত্রিভুজের সঠিক মাপ দিন।';
+
+  @override
+  String get errRectangleMode =>
+      'আয়তক্ষেত্রের জন্য সঠিক পরিমাপ পদ্ধতি নির্বাচন করুন।';
+
+  @override
+  String get errLengthWidth => 'সঠিক দৈর্ঘ্য ও প্রস্থের মাপ দিন।';
+
+  @override
+  String errAtLeastOne(String label) {
+    return 'কমপক্ষে একটি $label দিন।';
+  }
+
+  @override
+  String get errBoundaryArea =>
+      'প্রদত্ত আইল ও কর্ণের মাপ দিয়ে বৈধ জমির ক্ষেত্রফল নির্ণয় করা যাচ্ছে না।';
+
+  @override
+  String get errPolygonSides =>
+      'অনিয়মিত জমির প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।';
+
+  @override
+  String errTrianglePrefix(String number, String message) {
+    return 'ত্রিভুজ $number: $message';
+  }
+
+  @override
+  String errInvalidNumberText(String text) {
+    return 'সঠিক সংখ্যা লিখুন: $text';
+  }
+
+  @override
+  String get errNegativeMeasure => 'ঋণাত্মক মাপ দেওয়া যাবে না।';
+
+  @override
+  String get errPolygonEmpty => 'অনিয়মিত জমির ত্রিভুজগুলোর বাহুর মাপ দিন।';
+
+  @override
+  String errPartEmpty(String number, String shape) {
+    return 'অংশ $number-এর $shape এর মাপ দিন।';
+  }
+
+  @override
+  String get errInputInvalid => 'ইনপুট সঠিক নয়।';
+
+  @override
+  String get errCalcFailed => 'হিসাব করার সময় সমস্যা হয়েছে।';
+
+  @override
+  String get calcTitle => 'জমির মাপ';
+
+  @override
+  String get calcMethodTitle => 'পরিমাপের মাধ্যম';
+
+  @override
+  String get calcAddPart => 'আরেকটি অংশ যোগ করুন';
+
+  @override
+  String get calcCalculate => 'হিসাব করুন';
+
+  @override
+  String get calcAddField => 'আরেকটি মাপের ঘর যোগ করুন';
+
+  @override
+  String get calcRemoveField => 'এই মাপের ঘরটি মুছুন';
+
+  @override
+  String get calcPickShape => 'জমির আকৃতি নির্বাচন করুন';
+
+  @override
+  String calcPartTitle(String number) {
+    return 'জমির অংশ $number';
+  }
+
+  @override
+  String get calcRemovePart => 'অংশ মুছে দিন';
+
+  @override
+  String get calcResetTooltip => 'সব মুছে নতুন করে শুরু করুন';
+
+  @override
+  String get calcPolygonHelp =>
+      'অনিয়মিত জমিতে কর্ণ টেনে জমিকে ত্রিভুজে ভাগ করুন। প্রতিটি ত্রিভুজের ৩টি বাহুর মাপ দিন।';
+
+  @override
+  String get calcAddTriangle => 'আরেকটি ত্রিভুজ যোগ করুন';
+
+  @override
+  String calcRemoveTriangle(String number) {
+    return 'ত্রিভুজ $number বাদ দিন';
+  }
+
+  @override
+  String get modeLengthWidth => 'দৈর্ঘ্য × প্রস্থ';
+
+  @override
+  String get modeFourSides => '৪ বাহু + কর্ণ';
+
+  @override
+  String get modeCalcType => 'হিসাবের ধরন';
+
+  @override
+  String get modeBaseHeight => 'ভূমি + উচ্চতা';
+
+  @override
+  String get modeThreeSides => '৩ বাহু';
+
+  @override
+  String get resultTitle => 'হিসাবের ফলাফল';
+
+  @override
+  String resultMethod(String method) {
+    return 'পরিমাপের মাধ্যম: $method';
+  }
+
+  @override
+  String resultPart(String number, String shape) {
+    return 'অংশ $number · $shape';
+  }
+
+  @override
+  String squareFeetAmount(String value) {
+    return '$value বর্গফুট';
+  }
+
+  @override
+  String resultTriangle(String number, String value) {
+    return 'ত্রিভুজ $number: $value বর্গফুট';
+  }
+
+  @override
+  String get summaryTitle => 'ফলাফল';
+
+  @override
+  String get summaryTotalSquareFeet => 'মোট বর্গফুট';
+
+  @override
+  String get summaryBigha => 'বিঘা';
+
+  @override
+  String get summaryKatha => 'কাঠা';
+
+  @override
+  String get summaryShotok => 'শতক';
+
+  @override
+  String bighaAmount(String value) {
+    return '$value বিঘা';
+  }
+
+  @override
+  String kathaAmount(String value) {
+    return '$value কাঠা';
+  }
+
+  @override
+  String get summaryTotalLand => 'মোট জমি';
+
+  @override
+  String get plotLoadFailed => 'প্লট পড়া যায়নি।';
+
+  @override
+  String get plotDetailsTitle => 'প্লটের বিস্তারিত';
+
+  @override
+  String get plotUpdated => 'প্লটের তথ্য আপডেট হয়েছে।';
+
+  @override
+  String get plotSectionAdmin => 'প্রশাসনিক অবস্থান';
+
+  @override
+  String get plotSectionIdentity => 'প্লট পরিচিতি';
+
+  @override
+  String get plotSectionMeasurement => 'পরিমাপের তথ্য';
+
+  @override
+  String get plotListNoMatch => 'কিছু পাওয়া যায়নি';
+
+  @override
+  String get plotListEmpty => 'কোনো প্লট রেকর্ড নেই';
+
+  @override
+  String get plotListNoMatchHint =>
+      'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।';
+
+  @override
+  String get plotListEmptyHint => 'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।';
+
+  @override
+  String plotDag(String number) {
+    return 'দাগ নং $number';
+  }
+
+  @override
+  String get plotVerified => 'যাচাইকৃত';
+
+  @override
+  String get plotIncomplete => 'অসম্পূর্ণ';
+
+  @override
+  String plotKhatian(String number) {
+    return 'খতিয়ান $number';
+  }
+
+  @override
+  String get plotNoAddress => 'ঠিকানা দেওয়া হয়নি';
+
+  @override
+  String get plotNotGiven => 'দেওয়া হয়নি';
+
+  @override
+  String get timeJustNow => 'এইমাত্র';
+
+  @override
+  String timeMinutesAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString মিনিট আগে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString ঘণ্টা আগে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString দিন আগে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mouzaLabel(String name) {
+    return 'মৌজা $name';
+  }
+
+  @override
+  String get infoDivision => 'বিভাগ';
+
+  @override
+  String get infoDistrict => 'জেলা';
+
+  @override
+  String get infoUpazila => 'উপজেলা';
+
+  @override
+  String get infoUnion => 'ইউনিয়ন';
+
+  @override
+  String get infoMouza => 'মৌজা / গ্রাম';
+
+  @override
+  String get infoJl => 'জে এল নাম্বার';
+
+  @override
+  String get infoDag => 'দাগ নাম্বার';
+
+  @override
+  String get infoKhatian => 'খতিয়ান নাম্বার';
+
+  @override
+  String get infoOwner => 'মালিকের নাম';
+
+  @override
+  String get plotResultMissing => 'হিসাবের ফলাফল পাওয়া যায়নি।';
+
+  @override
+  String get valSelectDivision => 'বিভাগ নির্বাচন করুন।';
+
+  @override
+  String get valSelectDistrict => 'জেলা নির্বাচন করুন।';
+
+  @override
+  String get valSelectUpazila => 'উপজেলা নির্বাচন করুন।';
+
+  @override
+  String get valSelectUnion => 'ইউনিয়ন নির্বাচন করুন।';
+
+  @override
+  String get valMouza => 'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।';
+
+  @override
+  String get valJl => 'জে এল নাম্বার দিতে হবে।';
+
+  @override
+  String get valDag => 'দাগ নম্বর অবশ্যই দিতে হবে।';
+
+  @override
+  String get valCalculateFirst => 'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।';
+
+  @override
+  String get valMethodMissing => 'পরিমাপের মাধ্যম পাওয়া যায়নি।';
+
+  @override
+  String get plotSavedUpdated => 'প্লটের তথ্য সফলভাবে আপডেট করা হয়েছে।';
+
+  @override
+  String get plotSavedNew => 'প্লট সফলভাবে সংরক্ষণ করা হয়েছে।';
+
+  @override
+  String get plotUpdateFailed => 'প্লট আপডেট করা যায়নি।';
+
+  @override
+  String get plotSaveFailed => 'প্লট সংরক্ষণ করা যায়নি।';
+
+  @override
+  String get plotEditTitle => 'প্লট সম্পাদনা করুন';
+
+  @override
+  String get plotNewTitle => 'নতুন প্লট যোগ করুন';
+
+  @override
+  String get plotLocationLoadFailed => 'প্রশাসনিক তথ্য লোড করা যায়নি।';
+
+  @override
+  String get hintDag => 'দাগ নং *';
+
+  @override
+  String get hintKhatian => 'খতিয়ান';
+
+  @override
+  String get formMeasureTitle => 'জমির পরিমাপ';
+
+  @override
+  String get formAddViaCalculator => 'ক্যালকুলেটর দিয়ে যুক্ত করুন';
+
+  @override
+  String get formMeasureResult => 'পরিমাপের ফলাফল';
+
+  @override
+  String get formChange => 'পরিবর্তন';
+
+  @override
+  String formMethod(String method) {
+    return 'পদ্ধতি: $method';
+  }
+
+  @override
+  String get hintMouza => 'মৌজা / গ্রাম (লিখুন বা তালিকা থেকে বাছুন)';
+
+  @override
+  String get helperUnionFirst => 'আগে ইউনিয়ন বেছে নিন';
+
+  @override
+  String jlLabel(String number) {
+    return 'জে.এল. $number';
+  }
+
+  @override
+  String get hintJlNo => 'জে এল নং';
+
+  @override
+  String get saveChanges => 'পরিবর্তন সংরক্ষণ করুন';
+
+  @override
+  String get savePlot => 'প্লট সংরক্ষণ করুন';
+
+  @override
+  String get searchHintAll => 'দাগ, খতিয়ান, মৌজা বা মালিক';
+
+  @override
+  String get searchHintDag => 'দাগ নম্বর লিখুন';
+
+  @override
+  String get searchHintKhatian => 'খতিয়ান নম্বর লিখুন';
+
+  @override
+  String get searchHintJl => 'জে.এল. নম্বর লিখুন';
+
+  @override
+  String get searchHintMouza => 'মৌজার নাম লিখুন';
+
+  @override
+  String get searchHintOwner => 'মালিকের নাম লিখুন';
+
+  @override
+  String get scopeDag => 'দাগ';
+
+  @override
+  String get scopeKhatian => 'খতিয়ান';
+
+  @override
+  String get scopeJl => 'জে.এল.';
+
+  @override
+  String get scopeMouza => 'মৌজা';
+
+  @override
+  String get scopeOwner => 'মালিক';
+
+  @override
+  String get plotNoMeasurement => 'কোনো পরিমাপের তথ্য নেই';
+
+  @override
+  String plotMeasureMethod(String method) {
+    return 'মাপের পদ্ধতি: $method';
+  }
+
+  @override
+  String plotPartTitle(String number, String shape) {
+    return 'অংশ $number • $shape';
+  }
+
+  @override
+  String get plotLegacyTitle => 'মাপ';
+
+  @override
+  String triangleHeading(String number) {
+    return 'ত্রিভুজ $number';
+  }
+}

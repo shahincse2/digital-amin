@@ -1,0 +1,1043 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Digital Amin';
+
+  @override
+  String get splashTagline => 'Land measurement, made simple';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCalculate => 'Calculate';
+
+  @override
+  String get navPlot => 'Plots';
+
+  @override
+  String get navConvert => 'Convert';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get homeTagline => 'Measure land easily and accurately';
+
+  @override
+  String get newCalculation => 'New Calculation';
+
+  @override
+  String get plotRecords => 'Plot Records';
+
+  @override
+  String get unitConverter => 'Unit Converter';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get recentCalculations => 'Recent Calculations';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get noRecentCalculations => 'No calculations yet';
+
+  @override
+  String get noRecentCalculationsHint =>
+      'Tap \"New Calculation\" above to make your first one.';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get recordsAndHistory => 'Records & History';
+
+  @override
+  String get measurementHistory => 'Measurement History';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get settingsCategory => 'Settings';
+
+  @override
+  String get settingsTitle => 'Language & Land Units';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageHint => 'Choose the language of the app.';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaDescription =>
+      'App and numbers in Bangla (e.g. ১২৩.৪৫)';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishDescription =>
+      'App and numbers in English (e.g. 123.45)';
+
+  @override
+  String get bighaTitle => 'Bigha definition';
+
+  @override
+  String get kaniTitle => 'Kani definition';
+
+  @override
+  String get definitionHint => 'Choose the one used in your area.';
+
+  @override
+  String get optionGovernment => 'Government formula';
+
+  @override
+  String get optionBigha33 => 'Exactly 33 shotok';
+
+  @override
+  String get optionKani40 => 'Exactly 40 shotok';
+
+  @override
+  String get bighaGovernmentDescription =>
+      '1 bigha = 14,400 sq ft (about 33.06 shotok)';
+
+  @override
+  String get bighaShotokDescription =>
+      '1 bigha = 33 shotok = 14,374.8 sq ft (33,000 sq links)';
+
+  @override
+  String get kaniGovernmentDescription =>
+      '1 kani = 120 sq nol (8-hat nol) = 17,280 sq ft (about 39.67 shotok)';
+
+  @override
+  String get kaniShotokDescription => '1 kani = 40 shotok = 17,424 sq ft';
+
+  @override
+  String get settingsNote =>
+      'Changes apply to new calculations and conversions. Values of already saved plots will not change. The government land office\'s record is final.';
+
+  @override
+  String get bannerHint =>
+      'Tap to open settings and change the bigha and kani values';
+
+  @override
+  String bannerText(String bigha, String kani) {
+    return '1 bigha = $bigha sq ft, 1 kani = $kani sq ft';
+  }
+
+  @override
+  String get bannerChange => 'Change';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonAddNew => 'Add new';
+
+  @override
+  String get commonButton => 'Button';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String get commonClear => 'Clear';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get splashWait => 'Please wait…';
+
+  @override
+  String get splashVersion => 'Version 1.0.0';
+
+  @override
+  String get converterTitle => 'Land Unit Converter';
+
+  @override
+  String get converterSelectUnit => 'Select unit and amount:';
+
+  @override
+  String get converterAmountLabel => 'Enter amount';
+
+  @override
+  String get converterResultsTitle => 'Converted results (tap for details):';
+
+  @override
+  String converterDetailTitle(String unit) {
+    return 'Detailed conversion of 1 $unit';
+  }
+
+  @override
+  String get converterErrorInvalid => 'Enter a valid number.';
+
+  @override
+  String get converterErrorNegative => 'Negative numbers are not allowed.';
+
+  @override
+  String get converterErrorFailed => 'Something went wrong during conversion.';
+
+  @override
+  String get unitSquareFeet => 'Square Feet';
+
+  @override
+  String get unitSquareFeetShort => 'sq ft';
+
+  @override
+  String get unitSquareMeter => 'Square Meter';
+
+  @override
+  String get unitSquareMeterShort => 'sq m';
+
+  @override
+  String get unitSquareYard => 'Square Yard';
+
+  @override
+  String get unitSquareYardShort => 'sq yd';
+
+  @override
+  String get unitSquareHat => 'Square Hat';
+
+  @override
+  String get unitSquareHatShort => 'sq hat';
+
+  @override
+  String get unitShotok => 'Shotok / Decimal';
+
+  @override
+  String get unitShotokShort => 'shotok';
+
+  @override
+  String get unitAcre => 'Acre';
+
+  @override
+  String get unitAcreShort => 'acre';
+
+  @override
+  String get unitHectare => 'Hectare';
+
+  @override
+  String get unitHectareShort => 'hectare';
+
+  @override
+  String get unitBigha => 'Bigha';
+
+  @override
+  String get unitBighaShort => 'bigha';
+
+  @override
+  String get unitKatha => 'Katha';
+
+  @override
+  String get unitKathaShort => 'katha';
+
+  @override
+  String get unitChotak => 'Chotak';
+
+  @override
+  String get unitChotakShort => 'chotak';
+
+  @override
+  String get unitKani => 'Kani (120 sq nol)';
+
+  @override
+  String get unitKaniShort => 'kani';
+
+  @override
+  String get unitGonda => 'Gonda';
+
+  @override
+  String get unitGondaShort => 'gonda';
+
+  @override
+  String get unitKora => 'Kora';
+
+  @override
+  String get unitKoraShort => 'kora';
+
+  @override
+  String get unitKranti => 'Kranti';
+
+  @override
+  String get unitKrantiShort => 'kranti';
+
+  @override
+  String get unitTil => 'Til';
+
+  @override
+  String get unitTilShort => 'til';
+
+  @override
+  String get unitSquareNol => 'Square Nol (4-hat nol)';
+
+  @override
+  String get unitSquareNolShort => 'sq nol';
+
+  @override
+  String get unitSquareNolEight => 'Square Nol (8-hat nol)';
+
+  @override
+  String get unitSquareNolEightShort => 'sq nol (8-hat)';
+
+  @override
+  String get historyTitle => 'Measurement History';
+
+  @override
+  String get historyEmpty => 'No measurement history';
+
+  @override
+  String get historyFilterLinked => 'Linked';
+
+  @override
+  String get historyFilterNotLinked => 'Not linked';
+
+  @override
+  String historyLinkedTo(String dag) {
+    return 'Linked to plot no. $dag';
+  }
+
+  @override
+  String get historyNotLinked => 'Not linked';
+
+  @override
+  String get historyFavoriteRemove => 'Remove from favorites';
+
+  @override
+  String get historyFavoriteAdd => 'Add to favorites';
+
+  @override
+  String historyTitleFeet(String time) {
+    return 'Feet scale - $time';
+  }
+
+  @override
+  String historyTitleGuniya(String time) {
+    return 'Guniya scale - $time';
+  }
+
+  @override
+  String historyTitleNol(String time) {
+    return 'Nol (4 hat) - $time';
+  }
+
+  @override
+  String get timeMorning => 'in the morning';
+
+  @override
+  String get timeNoon => 'at noon';
+
+  @override
+  String get timeAfternoon => 'in the afternoon';
+
+  @override
+  String get timeEvening => 'in the evening';
+
+  @override
+  String get timeNight => 'at night';
+
+  @override
+  String timeOfDay(String period, String time) {
+    return '$time $period';
+  }
+
+  @override
+  String dateMonthDay(String month, String day) {
+    return '$month $day';
+  }
+
+  @override
+  String get month1 => 'January';
+
+  @override
+  String get month2 => 'February';
+
+  @override
+  String get month3 => 'March';
+
+  @override
+  String get month4 => 'April';
+
+  @override
+  String get month5 => 'May';
+
+  @override
+  String get month6 => 'June';
+
+  @override
+  String get month7 => 'July';
+
+  @override
+  String get month8 => 'August';
+
+  @override
+  String get month9 => 'September';
+
+  @override
+  String get month10 => 'October';
+
+  @override
+  String get month11 => 'November';
+
+  @override
+  String get month12 => 'December';
+
+  @override
+  String shotokAmount(String value) {
+    return '$value shotok';
+  }
+
+  @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get favoritesEmpty => 'No favorite measurements';
+
+  @override
+  String get favoritesEmptyHint =>
+      'Favorite measurements from History will appear here.';
+
+  @override
+  String get methodFeet => 'Feet';
+
+  @override
+  String get methodGuniya => 'Guniya';
+
+  @override
+  String get methodNol => 'Nol (4 hat)';
+
+  @override
+  String get methodNolShort => 'Nol';
+
+  @override
+  String get methodInputFeet => 'Measurement in feet';
+
+  @override
+  String get methodInputGuniya => 'Measurement in guniya';
+
+  @override
+  String get methodInputNol => 'Measurement in nol';
+
+  @override
+  String get methodHintFeet => 'Example: 62';
+
+  @override
+  String get methodHintGuniya => 'Example: 3.2';
+
+  @override
+  String get methodHintNol => 'Example: 10';
+
+  @override
+  String get fieldSemanticsFeet => 'Measurement in feet';
+
+  @override
+  String get fieldSemanticsGuniya => 'Measurement in guniya scale';
+
+  @override
+  String get fieldSemanticsNol => 'Measurement in nol';
+
+  @override
+  String get measureFeet => 'ft';
+
+  @override
+  String get measureInch => 'in';
+
+  @override
+  String get measureLink => 'link';
+
+  @override
+  String get measureNol => 'nol';
+
+  @override
+  String get measureHat => 'hat';
+
+  @override
+  String feetAndInch(String feet, String inches) {
+    return '$feet ft $inches in';
+  }
+
+  @override
+  String unitNoteGuniya(String feet) {
+    return '1 link = $feet ft';
+  }
+
+  @override
+  String unitNoteNol(String feet) {
+    return '1 nol = $feet ft (4 hat)';
+  }
+
+  @override
+  String get shapeRectangle => 'Rectangle';
+
+  @override
+  String get shapeSquare => 'Square';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeTrapezium => 'Trapezium';
+
+  @override
+  String get shapeCircle => 'Circle';
+
+  @override
+  String get shapePolygon => 'Irregular / Polygon';
+
+  @override
+  String get fieldLength => 'Length';
+
+  @override
+  String get fieldWidth => 'Width';
+
+  @override
+  String get fieldSide => 'One side';
+
+  @override
+  String get fieldBase => 'Base';
+
+  @override
+  String get fieldHeight => 'Height';
+
+  @override
+  String get fieldSide1 => 'Side 1';
+
+  @override
+  String get fieldSide2 => 'Side 2';
+
+  @override
+  String get fieldSide3 => 'Side 3';
+
+  @override
+  String get fieldParallel1 => 'First parallel side';
+
+  @override
+  String get fieldParallel2 => 'Second parallel side';
+
+  @override
+  String get fieldRadius => 'Radius';
+
+  @override
+  String get fieldNorth => 'North boundary';
+
+  @override
+  String get fieldEast => 'East boundary';
+
+  @override
+  String get fieldSouth => 'South boundary';
+
+  @override
+  String get fieldWest => 'West boundary';
+
+  @override
+  String get fieldDiagonal => 'Diagonal';
+
+  @override
+  String fieldTriangleSide(String number, String side) {
+    return 'Triangle $number — Side $side';
+  }
+
+  @override
+  String fieldNumbered(String label, String number) {
+    return '$label $number';
+  }
+
+  @override
+  String errMissingField(String field) {
+    return 'Measurement for $field was not found.';
+  }
+
+  @override
+  String errEnterField(String field) {
+    return 'Enter the measurement for $field.';
+  }
+
+  @override
+  String get errEmptyInput => 'Measurement fields cannot be empty.';
+
+  @override
+  String get errTriangleSides =>
+      'These measurements cannot form a valid triangle. Please check them.';
+
+  @override
+  String get errAreaFailed =>
+      'The area cannot be calculated from the given measurements.';
+
+  @override
+  String get errEnterLand => 'Enter the land measurements.';
+
+  @override
+  String get errEnterOnePart =>
+      'Enter measurements for at least one land part.';
+
+  @override
+  String get errInvalidArea => 'Enter valid land measurements.';
+
+  @override
+  String get errTriangleInvalid => 'Enter valid triangle measurements.';
+
+  @override
+  String get errRectangleMode =>
+      'Select the correct measurement mode for the rectangle.';
+
+  @override
+  String get errLengthWidth => 'Enter a valid length and width.';
+
+  @override
+  String errAtLeastOne(String label) {
+    return 'Enter at least one $label.';
+  }
+
+  @override
+  String get errBoundaryArea =>
+      'The area cannot be calculated from the given boundary and diagonal measurements.';
+
+  @override
+  String get errPolygonSides =>
+      'Enter the 3 side measurements for each triangle of the irregular land.';
+
+  @override
+  String errTrianglePrefix(String number, String message) {
+    return 'Triangle $number: $message';
+  }
+
+  @override
+  String errInvalidNumberText(String text) {
+    return 'Enter a valid number: $text';
+  }
+
+  @override
+  String get errNegativeMeasure => 'Negative measurements are not allowed.';
+
+  @override
+  String get errPolygonEmpty =>
+      'Enter the side measurements of the triangles of the irregular land.';
+
+  @override
+  String errPartEmpty(String number, String shape) {
+    return 'Enter the measurements for the $shape in part $number.';
+  }
+
+  @override
+  String get errInputInvalid => 'The input is not valid.';
+
+  @override
+  String get errCalcFailed => 'Something went wrong during the calculation.';
+
+  @override
+  String get calcTitle => 'Land Measurement';
+
+  @override
+  String get calcMethodTitle => 'Measurement method';
+
+  @override
+  String get calcAddPart => 'Add another part';
+
+  @override
+  String get calcCalculate => 'Calculate';
+
+  @override
+  String get calcAddField => 'Add another measurement field';
+
+  @override
+  String get calcRemoveField => 'Remove this measurement field';
+
+  @override
+  String get calcPickShape => 'Select land shape';
+
+  @override
+  String calcPartTitle(String number) {
+    return 'Land part $number';
+  }
+
+  @override
+  String get calcRemovePart => 'Remove part';
+
+  @override
+  String get calcResetTooltip => 'Clear everything and start over';
+
+  @override
+  String get calcPolygonHelp =>
+      'For irregular land, draw diagonals to split it into triangles. Enter the 3 side measurements of each triangle.';
+
+  @override
+  String get calcAddTriangle => 'Add another triangle';
+
+  @override
+  String calcRemoveTriangle(String number) {
+    return 'Remove triangle $number';
+  }
+
+  @override
+  String get modeLengthWidth => 'Length × Width';
+
+  @override
+  String get modeFourSides => '4 sides + diagonal';
+
+  @override
+  String get modeCalcType => 'Calculation type';
+
+  @override
+  String get modeBaseHeight => 'Base + Height';
+
+  @override
+  String get modeThreeSides => '3 sides';
+
+  @override
+  String get resultTitle => 'Calculation Result';
+
+  @override
+  String resultMethod(String method) {
+    return 'Measurement method: $method';
+  }
+
+  @override
+  String resultPart(String number, String shape) {
+    return 'Part $number · $shape';
+  }
+
+  @override
+  String squareFeetAmount(String value) {
+    return '$value sq ft';
+  }
+
+  @override
+  String resultTriangle(String number, String value) {
+    return 'Triangle $number: $value sq ft';
+  }
+
+  @override
+  String get summaryTitle => 'Result';
+
+  @override
+  String get summaryTotalSquareFeet => 'Total square feet';
+
+  @override
+  String get summaryBigha => 'Bigha';
+
+  @override
+  String get summaryKatha => 'Katha';
+
+  @override
+  String get summaryShotok => 'Shotok';
+
+  @override
+  String bighaAmount(String value) {
+    return '$value bigha';
+  }
+
+  @override
+  String kathaAmount(String value) {
+    return '$value katha';
+  }
+
+  @override
+  String get summaryTotalLand => 'Total land';
+
+  @override
+  String get plotLoadFailed => 'Could not load plots.';
+
+  @override
+  String get plotDetailsTitle => 'Plot Details';
+
+  @override
+  String get plotUpdated => 'Plot details updated.';
+
+  @override
+  String get plotSectionAdmin => 'Administrative location';
+
+  @override
+  String get plotSectionIdentity => 'Plot identity';
+
+  @override
+  String get plotSectionMeasurement => 'Measurement details';
+
+  @override
+  String get plotListNoMatch => 'Nothing found';
+
+  @override
+  String get plotListEmpty => 'No plot records';
+
+  @override
+  String get plotListNoMatchHint =>
+      'Try another number or name, or change the chip above.';
+
+  @override
+  String get plotListEmptyHint => 'Tap the + button above to add a new plot.';
+
+  @override
+  String plotDag(String number) {
+    return 'Plot no. $number';
+  }
+
+  @override
+  String get plotVerified => 'Verified';
+
+  @override
+  String get plotIncomplete => 'Incomplete';
+
+  @override
+  String plotKhatian(String number) {
+    return 'Khatian $number';
+  }
+
+  @override
+  String get plotNoAddress => 'No address given';
+
+  @override
+  String get plotNotGiven => 'Not given';
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mouzaLabel(String name) {
+    return 'Mouza $name';
+  }
+
+  @override
+  String get infoDivision => 'Division';
+
+  @override
+  String get infoDistrict => 'District';
+
+  @override
+  String get infoUpazila => 'Upazila';
+
+  @override
+  String get infoUnion => 'Union';
+
+  @override
+  String get infoMouza => 'Mouza / Village';
+
+  @override
+  String get infoJl => 'JL number';
+
+  @override
+  String get infoDag => 'Plot (Dag) number';
+
+  @override
+  String get infoKhatian => 'Khatian number';
+
+  @override
+  String get infoOwner => 'Owner name';
+
+  @override
+  String get plotResultMissing => 'No calculation result found.';
+
+  @override
+  String get valSelectDivision => 'Select a division.';
+
+  @override
+  String get valSelectDistrict => 'Select a district.';
+
+  @override
+  String get valSelectUpazila => 'Select an upazila.';
+
+  @override
+  String get valSelectUnion => 'Select a union.';
+
+  @override
+  String get valMouza => 'Enter or select the mouza / village name.';
+
+  @override
+  String get valJl => 'The JL number is required.';
+
+  @override
+  String get valDag => 'The plot (dag) number is required.';
+
+  @override
+  String get valCalculateFirst =>
+      'First measure the land using the calculator.';
+
+  @override
+  String get valMethodMissing => 'The measurement method was not found.';
+
+  @override
+  String get plotSavedUpdated => 'Plot details updated successfully.';
+
+  @override
+  String get plotSavedNew => 'Plot saved successfully.';
+
+  @override
+  String get plotUpdateFailed => 'Could not update the plot.';
+
+  @override
+  String get plotSaveFailed => 'Could not save the plot.';
+
+  @override
+  String get plotEditTitle => 'Edit Plot';
+
+  @override
+  String get plotNewTitle => 'Add New Plot';
+
+  @override
+  String get plotLocationLoadFailed => 'Could not load administrative data.';
+
+  @override
+  String get hintDag => 'Plot (dag) no. *';
+
+  @override
+  String get hintKhatian => 'Khatian';
+
+  @override
+  String get formMeasureTitle => 'Land measurement';
+
+  @override
+  String get formAddViaCalculator => 'Add using calculator';
+
+  @override
+  String get formMeasureResult => 'Measurement result';
+
+  @override
+  String get formChange => 'Change';
+
+  @override
+  String formMethod(String method) {
+    return 'Method: $method';
+  }
+
+  @override
+  String get hintMouza => 'Mouza / Village (type or pick from the list)';
+
+  @override
+  String get helperUnionFirst => 'Select a union first';
+
+  @override
+  String jlLabel(String number) {
+    return 'JL $number';
+  }
+
+  @override
+  String get hintJlNo => 'JL no.';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get savePlot => 'Save plot';
+
+  @override
+  String get searchHintAll => 'Plot no., khatian, mouza or owner';
+
+  @override
+  String get searchHintDag => 'Enter plot (dag) number';
+
+  @override
+  String get searchHintKhatian => 'Enter khatian number';
+
+  @override
+  String get searchHintJl => 'Enter JL number';
+
+  @override
+  String get searchHintMouza => 'Enter mouza name';
+
+  @override
+  String get searchHintOwner => 'Enter owner name';
+
+  @override
+  String get scopeDag => 'Plot no.';
+
+  @override
+  String get scopeKhatian => 'Khatian';
+
+  @override
+  String get scopeJl => 'JL';
+
+  @override
+  String get scopeMouza => 'Mouza';
+
+  @override
+  String get scopeOwner => 'Owner';
+
+  @override
+  String get plotNoMeasurement => 'No measurement details';
+
+  @override
+  String plotMeasureMethod(String method) {
+    return 'Measurement method: $method';
+  }
+
+  @override
+  String plotPartTitle(String number, String shape) {
+    return 'Part $number • $shape';
+  }
+
+  @override
+  String get plotLegacyTitle => 'Measurements';
+
+  @override
+  String triangleHeading(String number) {
+    return 'Triangle $number';
+  }
+}

@@ -1,3 +1,4 @@
+import 'package:digital_amin/core/clock/clock_provider.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
@@ -113,7 +114,7 @@ class CalculatorController extends Notifier<CalculatorState> {
         measurements: measurements,
         method: state.method,
       );
-      final now = DateTime.now();
+      final now = ref.read(clockProvider)();
 
       return CalculationSuccess(
         method: state.method,
