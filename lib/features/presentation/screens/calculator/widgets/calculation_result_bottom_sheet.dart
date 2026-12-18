@@ -1,17 +1,23 @@
+import 'dart:async';
+
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/core/share/share_service.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../app/app_colors.dart';
+import '../../../../../shared/utils/app_snack_bar.dart';
 import '../models/calculation_result.dart';
 import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_method.dart';
 import '../services/land_calculation_service.dart';
+import '../utils/result_share_text.dart';
 import 'result_summary_card.dart';
 
-class CalculationResultBottomSheet extends StatelessWidget {
+class CalculationResultBottomSheet extends ConsumerWidget {
   const CalculationResultBottomSheet({
     super.key,
     required this.result,
@@ -46,8 +52,33 @@ class CalculationResultBottomSheet extends StatelessWidget {
     }
   }
 
+  /// ফলাফল অন্য অ্যাপে পাঠায়; না পারলে ছোট বার্তা দেখায়।
+  Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final text = ResultShareText.build(
+      l10n,
+      method: measurementMethod,
+      parts: [
+        for (var i = 0; i < measurements.length; i++)
+          SharePart(
+            measurements[i].shape,
+            sectionAreas[i],
+            _triangleAreas(measurements[i]),
+          ),
+      ],
+      result: result,
+    );
+
+    try {
+      await ref.read(shareServiceProvider).shareText(text);
+    } on Exception {
+      if (!context.mounted) return;
+      AppSnackBar.show(context, l10n.shareFailed);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -94,10 +125,7 @@ class CalculationResultBottomSheet extends StatelessWidget {
               Center(
                 child: Text(
                   context.l10n.resultMethod(measurementMethod.label),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.textSecondary,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
                 ),
               ),
 
@@ -135,6 +163,15 @@ class CalculationResultBottomSheet extends StatelessWidget {
                     Text(context.l10n.commonSave),
                   ],
                 ),
+              ),
+
+              const SizedBox(height: 10),
+
+              OutlinedButton.icon(
+                onPressed: () => unawaited(_share(context, ref)),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                icon: const Icon(Icons.share_outlined, size: 18),
+                label: Text(context.l10n.shareButton),
               ),
             ],
           ),

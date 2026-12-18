@@ -1969,6 +1969,24 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'প্লট, ইতিহাস ও পছন্দ শুধু আপনার ফোনে জমা থাকে। অ্যাপ ইন্টারনেটে কিছু পাঠায় না, আর কোনো অ্যাকাউন্টও লাগে না।'**
   String get aboutPrivacyBody;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেয়ার করুন'**
+  String get shareButton;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেয়ার করা যায়নি। আবার চেষ্টা করুন।'**
+  String get shareFailed;
+
+  /// No description provided for @shareDisclaimer.
+  ///
+  /// In bn, this message translates to:
+  /// **'আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।'**
+  String get shareDisclaimer;
 }
 
 class _AppLocalizationsDelegate

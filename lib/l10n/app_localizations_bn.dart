@@ -1069,4 +1069,14 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get aboutPrivacyBody =>
       'প্লট, ইতিহাস ও পছন্দ শুধু আপনার ফোনে জমা থাকে। অ্যাপ ইন্টারনেটে কিছু পাঠায় না, আর কোনো অ্যাকাউন্টও লাগে না।';
+
+  @override
+  String get shareButton => 'শেয়ার করুন';
+
+  @override
+  String get shareFailed => 'শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get shareDisclaimer =>
+      'আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।';
 }

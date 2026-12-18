@@ -1075,4 +1075,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutPrivacyBody =>
       'Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account.';
+
+  @override
+  String get shareButton => 'Share';
+
+  @override
+  String get shareFailed => 'Could not share. Please try again.';
+
+  @override
+  String get shareDisclaimer =>
+      'Approximate result. The government land office record is final.';
 }

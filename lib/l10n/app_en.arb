@@ -620,5 +620,8 @@
   "aboutVariantsTitle": "Bigha and kani values",
   "aboutVariantsBody": "The value of a bigha and a kani differs from area to area. Choose your area's value in Settings and all results will use it.",
   "aboutPrivacyTitle": "Your data",
-  "aboutPrivacyBody": "Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account."
+  "aboutPrivacyBody": "Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account.",
+  "shareButton": "Share",
+  "shareFailed": "Could not share. Please try again.",
+  "shareDisclaimer": "Approximate result. The government land office record is final."
 }

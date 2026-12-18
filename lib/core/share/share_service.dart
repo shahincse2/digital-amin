@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
+
+/// অন্য অ্যাপে (হোয়াটসঅ্যাপ, মেসেজ ইত্যাদি) লেখা পাঠানোর কাজ।
+///
+/// ইন্টারফেস আলাদা রাখা হয়েছে, যাতে টেস্টে আসল শেয়ার-শিট না খুলে
+/// `shareServiceProvider.overrideWithValue(...)` দিয়ে নকল বসানো যায়।
+abstract interface class ShareService {
+  /// [text] শেয়ার-শিটে খোলে। ব্যর্থ হলে exception ছোড়ে।
+  Future<void> shareText(String text);
+}
+
+/// `share_plus` দিয়ে আসল শেয়ার।
+class SharePlusShareService implements ShareService {
+  const SharePlusShareService();
+
+  @override
+  Future<void> shareText(String text) async {
+    await SharePlus.instance.share(ShareParams(text: text));
+  }
+}
+
+final shareServiceProvider = Provider<ShareService>(
+  (ref) => const SharePlusShareService(),
+);
