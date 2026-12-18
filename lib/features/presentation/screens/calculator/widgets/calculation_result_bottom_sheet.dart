@@ -15,6 +15,7 @@ import '../models/land_shape_measurement.dart';
 import '../models/measurement_method.dart';
 import '../services/land_calculation_service.dart';
 import '../utils/result_share_text.dart';
+import '../utils/share_input_lines.dart';
 import 'result_summary_card.dart';
 
 class CalculationResultBottomSheet extends ConsumerWidget {
@@ -63,7 +64,11 @@ class CalculationResultBottomSheet extends ConsumerWidget {
           SharePart(
             measurements[i].shape,
             sectionAreas[i],
-            _triangleAreas(measurements[i]),
+            triangleAreas: _triangleAreas(measurements[i]),
+            inputs: ShareInputLines.forPart(
+              measurements[i],
+              measurementMethod,
+            ),
           ),
       ],
       result: result,

@@ -96,7 +96,11 @@ void main() {
       method: MeasurementMethod.feet,
       parts: [
         const SharePart(LandShape.rectangle, 2514.72),
-        const SharePart(LandShape.polygon, 1270.66, [656.12, 614.55]),
+        const SharePart(
+          LandShape.polygon,
+          1270.66,
+          triangleAreas: [656.12, 614.55],
+        ),
       ],
       result: _result,
     );
@@ -118,7 +122,11 @@ void main() {
       lookupAppLocalizations(AppLanguage.english.locale),
       method: MeasurementMethod.feet,
       parts: [
-        const SharePart(LandShape.polygon, 1270.66, [656.12, 614.55]),
+        const SharePart(
+          LandShape.polygon,
+          1270.66,
+          triangleAreas: [656.12, 614.55],
+        ),
       ],
       result: _result,
     );
