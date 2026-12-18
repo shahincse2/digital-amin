@@ -623,5 +623,63 @@
   "aboutPrivacyBody": "Your plots, history and favourites are stored only on your phone. The app sends nothing over the internet and needs no account.",
   "shareButton": "Share",
   "shareFailed": "Could not share. Please try again.",
-  "shareDisclaimer": "Approximate result. The government land office record is final."
+  "shareDisclaimer": "Approximate result. The government land office record is final.",
+  "backupTitle": "Backup & restore",
+  "backupIntro": "Keep all your plots and calculation history in one file. If you change phones or remove the app, you can bring everything back from that file.",
+  "backupCounts": "This phone has {plots} plots and {history} calculations.",
+  "@backupCounts": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateTitle": "Create a backup file",
+  "backupCreateHint": "Send the file to WhatsApp, email or Google Drive to keep it safe.",
+  "backupCreateButton": "Create backup and send",
+  "backupRestoreTitle": "Restore from a backup",
+  "backupRestoreHint": "Choose a backup file. Nothing on this phone is deleted. The file's records are added, and if the same plot or calculation already exists, the file's version replaces it.",
+  "backupRestoreButton": "Choose a file and restore",
+  "backupBusy": "Please wait…",
+  "backupShareText": "Digital Amin backup",
+  "backupCreated": "Backup file created ({plots} plots, {history} calculations). Keep the file somewhere safe.",
+  "@backupCreated": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "backupEmpty": "There is nothing to back up yet. Save a plot or a calculation first.",
+  "backupFailed": "Could not create the backup. Please try again.",
+  "restoreDone": "Restored: {plots} plots and {history} calculations.",
+  "@restoreDone": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreSkipped": "{count} records could not be read and were skipped.",
+  "@restoreSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreNothing": "The file has no plots or calculations.",
+  "restoreNotBackup": "This is not a Digital Amin backup file.",
+  "restoreTooNew": "This file is from a newer version of the app. Please update the app first.",
+  "restoreCorrupt": "The file is damaged or incomplete. Nothing was restored.",
+  "restoreFailed": "Could not restore. Please try again."
 }

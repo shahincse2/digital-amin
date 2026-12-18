@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -8,6 +10,13 @@ import 'package:share_plus/share_plus.dart';
 abstract interface class ShareService {
   /// [text] শেয়ার-শিটে খোলে। ব্যর্থ হলে exception ছোড়ে।
   Future<void> shareText(String text);
+
+  /// [content] দিয়ে [fileName] নামে একটি ফাইল বানিয়ে শেয়ার-শিটে খোলে।
+  Future<void> shareFile({
+    required String fileName,
+    required String content,
+    required String text,
+  });
 }
 
 /// `share_plus` দিয়ে আসল শেয়ার।
@@ -17,6 +26,23 @@ class SharePlusShareService implements ShareService {
   @override
   Future<void> shareText(String text) async {
     await SharePlus.instance.share(ShareParams(text: text));
+  }
+
+  @override
+  Future<void> shareFile({
+    required String fileName,
+    required String content,
+    required String text,
+  }) async {
+    final directory = await Directory.systemTemp.createTemp('digital_amin');
+    final file = File('${directory.path}/$fileName');
+    await file.writeAsString(content);
+    await SharePlus.instance.share(
+      ShareParams(
+        text: text,
+        files: [XFile(file.path, mimeType: 'application/json')],
+      ),
+    );
   }
 }
 

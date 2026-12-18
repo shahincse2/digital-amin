@@ -5,6 +5,7 @@ import 'package:digital_amin/shared/widgets/list_tile_card_view.dart';
 import 'package:flutter/material.dart';
 
 import '../../about/screens/about_screen.dart';
+import '../../backup/screens/backup_screen.dart';
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
 import '../../settings/screens/settings_screen.dart';
@@ -37,6 +38,11 @@ class MoreScreen extends StatelessWidget {
         leading: Icons.tune,
         title: context.l10n.settingsTitle,
         onTap: () => _open(context, const SettingsScreen()),
+      ),
+      MenuItem(
+        leading: Icons.backup_outlined,
+        title: context.l10n.backupTitle,
+        onTap: () => _open(context, const BackupScreen()),
       ),
       MenuItem(
         leading: Icons.info_outline,

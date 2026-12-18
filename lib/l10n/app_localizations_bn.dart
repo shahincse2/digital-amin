@@ -1079,4 +1079,81 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get shareDisclaimer =>
       'আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।';
+
+  @override
+  String get backupTitle => 'ব্যাকআপ ও রিস্টোর';
+
+  @override
+  String get backupIntro =>
+      'আপনার সব প্লট ও হিসাবের ইতিহাস একটি ফাইলে রেখে দিন। ফোন বদলালে বা অ্যাপ মুছে ফেললে ওই ফাইল থেকে সব ফিরিয়ে আনতে পারবেন।';
+
+  @override
+  String backupCounts(String plots, String history) {
+    return 'এই ফোনে $plots টি প্লট ও $history টি হিসাব আছে।';
+  }
+
+  @override
+  String get backupCreateTitle => 'ব্যাকআপ ফাইল বানান';
+
+  @override
+  String get backupCreateHint =>
+      'ফাইলটা হোয়াটসঅ্যাপ, ইমেইল বা গুগল ড্রাইভে পাঠিয়ে নিরাপদে রাখুন।';
+
+  @override
+  String get backupCreateButton => 'ব্যাকআপ বানিয়ে পাঠান';
+
+  @override
+  String get backupRestoreTitle => 'ব্যাকআপ থেকে ফিরিয়ে আনুন';
+
+  @override
+  String get backupRestoreHint =>
+      'ব্যাকআপ ফাইল বেছে নিন। এখনকার কিছু মুছবে না। ফাইলের তথ্য যোগ হবে, আর একই প্লট বা হিসাব থাকলে ফাইলের তথ্যটাই বসবে।';
+
+  @override
+  String get backupRestoreButton => 'ফাইল বেছে ফিরিয়ে আনুন';
+
+  @override
+  String get backupBusy => 'অপেক্ষা করুন…';
+
+  @override
+  String get backupShareText => 'ডিজিটাল আমিন ব্যাকআপ';
+
+  @override
+  String backupCreated(String plots, String history) {
+    return 'ব্যাকআপ ফাইল তৈরি হয়েছে ($plots টি প্লট, $history টি হিসাব)। ফাইলটা নিরাপদ জায়গায় রাখুন।';
+  }
+
+  @override
+  String get backupEmpty =>
+      'ব্যাকআপ করার মতো কিছু নেই। আগে একটি প্লট বা হিসাব সেভ করুন।';
+
+  @override
+  String get backupFailed => 'ব্যাকআপ বানানো যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String restoreDone(String plots, String history) {
+    return 'ফিরিয়ে আনা হয়েছে: $plots টি প্লট ও $history টি হিসাব।';
+  }
+
+  @override
+  String restoreSkipped(String count) {
+    return '$count টি রেকর্ড পড়া যায়নি, তাই বাদ দেওয়া হয়েছে।';
+  }
+
+  @override
+  String get restoreNothing => 'ফাইলে কোনো প্লট বা হিসাব নেই।';
+
+  @override
+  String get restoreNotBackup => 'এটা ডিজিটাল আমিনের ব্যাকআপ ফাইল নয়।';
+
+  @override
+  String get restoreTooNew =>
+      'ফাইলটা অ্যাপের নতুন সংস্করণের। আগে অ্যাপ আপডেট করুন।';
+
+  @override
+  String get restoreCorrupt =>
+      'ফাইলটা নষ্ট বা অসম্পূর্ণ। কিছুই ফিরিয়ে আনা হয়নি।';
+
+  @override
+  String get restoreFailed => 'ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।';
 }

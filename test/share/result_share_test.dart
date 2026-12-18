@@ -32,6 +32,13 @@ class _FakeShare implements ShareService {
     if (fail) throw Exception('no share target');
     shared.add(text);
   }
+
+  @override
+  Future<void> shareFile({
+    required String fileName,
+    required String content,
+    required String text,
+  }) async {}
 }
 
 void main() {

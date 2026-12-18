@@ -627,5 +627,63 @@
   "aboutPrivacyBody": "প্লট, ইতিহাস ও পছন্দ শুধু আপনার ফোনে জমা থাকে। অ্যাপ ইন্টারনেটে কিছু পাঠায় না, আর কোনো অ্যাকাউন্টও লাগে না।",
   "shareButton": "শেয়ার করুন",
   "shareFailed": "শেয়ার করা যায়নি। আবার চেষ্টা করুন।",
-  "shareDisclaimer": "আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।"
+  "shareDisclaimer": "আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।",
+  "backupTitle": "ব্যাকআপ ও রিস্টোর",
+  "backupIntro": "আপনার সব প্লট ও হিসাবের ইতিহাস একটি ফাইলে রেখে দিন। ফোন বদলালে বা অ্যাপ মুছে ফেললে ওই ফাইল থেকে সব ফিরিয়ে আনতে পারবেন।",
+  "backupCounts": "এই ফোনে {plots} টি প্লট ও {history} টি হিসাব আছে।",
+  "@backupCounts": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateTitle": "ব্যাকআপ ফাইল বানান",
+  "backupCreateHint": "ফাইলটা হোয়াটসঅ্যাপ, ইমেইল বা গুগল ড্রাইভে পাঠিয়ে নিরাপদে রাখুন।",
+  "backupCreateButton": "ব্যাকআপ বানিয়ে পাঠান",
+  "backupRestoreTitle": "ব্যাকআপ থেকে ফিরিয়ে আনুন",
+  "backupRestoreHint": "ব্যাকআপ ফাইল বেছে নিন। এখনকার কিছু মুছবে না। ফাইলের তথ্য যোগ হবে, আর একই প্লট বা হিসাব থাকলে ফাইলের তথ্যটাই বসবে।",
+  "backupRestoreButton": "ফাইল বেছে ফিরিয়ে আনুন",
+  "backupBusy": "অপেক্ষা করুন…",
+  "backupShareText": "ডিজিটাল আমিন ব্যাকআপ",
+  "backupCreated": "ব্যাকআপ ফাইল তৈরি হয়েছে ({plots} টি প্লট, {history} টি হিসাব)। ফাইলটা নিরাপদ জায়গায় রাখুন।",
+  "@backupCreated": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "backupEmpty": "ব্যাকআপ করার মতো কিছু নেই। আগে একটি প্লট বা হিসাব সেভ করুন।",
+  "backupFailed": "ব্যাকআপ বানানো যায়নি। আবার চেষ্টা করুন।",
+  "restoreDone": "ফিরিয়ে আনা হয়েছে: {plots} টি প্লট ও {history} টি হিসাব।",
+  "@restoreDone": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreSkipped": "{count} টি রেকর্ড পড়া যায়নি, তাই বাদ দেওয়া হয়েছে।",
+  "@restoreSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreNothing": "ফাইলে কোনো প্লট বা হিসাব নেই।",
+  "restoreNotBackup": "এটা ডিজিটাল আমিনের ব্যাকআপ ফাইল নয়।",
+  "restoreTooNew": "ফাইলটা অ্যাপের নতুন সংস্করণের। আগে অ্যাপ আপডেট করুন।",
+  "restoreCorrupt": "ফাইলটা নষ্ট বা অসম্পূর্ণ। কিছুই ফিরিয়ে আনা হয়নি।",
+  "restoreFailed": "ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।"
 }

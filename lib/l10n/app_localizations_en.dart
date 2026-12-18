@@ -1085,4 +1085,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareDisclaimer =>
       'Approximate result. The government land office record is final.';
+
+  @override
+  String get backupTitle => 'Backup & restore';
+
+  @override
+  String get backupIntro =>
+      'Keep all your plots and calculation history in one file. If you change phones or remove the app, you can bring everything back from that file.';
+
+  @override
+  String backupCounts(String plots, String history) {
+    return 'This phone has $plots plots and $history calculations.';
+  }
+
+  @override
+  String get backupCreateTitle => 'Create a backup file';
+
+  @override
+  String get backupCreateHint =>
+      'Send the file to WhatsApp, email or Google Drive to keep it safe.';
+
+  @override
+  String get backupCreateButton => 'Create backup and send';
+
+  @override
+  String get backupRestoreTitle => 'Restore from a backup';
+
+  @override
+  String get backupRestoreHint =>
+      'Choose a backup file. Nothing on this phone is deleted. The file\'s records are added, and if the same plot or calculation already exists, the file\'s version replaces it.';
+
+  @override
+  String get backupRestoreButton => 'Choose a file and restore';
+
+  @override
+  String get backupBusy => 'Please wait…';
+
+  @override
+  String get backupShareText => 'Digital Amin backup';
+
+  @override
+  String backupCreated(String plots, String history) {
+    return 'Backup file created ($plots plots, $history calculations). Keep the file somewhere safe.';
+  }
+
+  @override
+  String get backupEmpty =>
+      'There is nothing to back up yet. Save a plot or a calculation first.';
+
+  @override
+  String get backupFailed => 'Could not create the backup. Please try again.';
+
+  @override
+  String restoreDone(String plots, String history) {
+    return 'Restored: $plots plots and $history calculations.';
+  }
+
+  @override
+  String restoreSkipped(String count) {
+    return '$count records could not be read and were skipped.';
+  }
+
+  @override
+  String get restoreNothing => 'The file has no plots or calculations.';
+
+  @override
+  String get restoreNotBackup => 'This is not a Digital Amin backup file.';
+
+  @override
+  String get restoreTooNew =>
+      'This file is from a newer version of the app. Please update the app first.';
+
+  @override
+  String get restoreCorrupt =>
+      'The file is damaged or incomplete. Nothing was restored.';
+
+  @override
+  String get restoreFailed => 'Could not restore. Please try again.';
 }

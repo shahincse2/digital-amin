@@ -1987,6 +1987,132 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আনুমানিক হিসাব। সরকারি ভূমি অফিসের রেকর্ডই চূড়ান্ত।'**
   String get shareDisclaimer;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ ও রিস্টোর'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সব প্লট ও হিসাবের ইতিহাস একটি ফাইলে রেখে দিন। ফোন বদলালে বা অ্যাপ মুছে ফেললে ওই ফাইল থেকে সব ফিরিয়ে আনতে পারবেন।'**
+  String get backupIntro;
+
+  /// No description provided for @backupCounts.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ফোনে {plots} টি প্লট ও {history} টি হিসাব আছে।'**
+  String backupCounts(String plots, String history);
+
+  /// No description provided for @backupCreateTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ ফাইল বানান'**
+  String get backupCreateTitle;
+
+  /// No description provided for @backupCreateHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইলটা হোয়াটসঅ্যাপ, ইমেইল বা গুগল ড্রাইভে পাঠিয়ে নিরাপদে রাখুন।'**
+  String get backupCreateHint;
+
+  /// No description provided for @backupCreateButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ বানিয়ে পাঠান'**
+  String get backupCreateButton;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ থেকে ফিরিয়ে আনুন'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ ফাইল বেছে নিন। এখনকার কিছু মুছবে না। ফাইলের তথ্য যোগ হবে, আর একই প্লট বা হিসাব থাকলে ফাইলের তথ্যটাই বসবে।'**
+  String get backupRestoreHint;
+
+  /// No description provided for @backupRestoreButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইল বেছে ফিরিয়ে আনুন'**
+  String get backupRestoreButton;
+
+  /// No description provided for @backupBusy.
+  ///
+  /// In bn, this message translates to:
+  /// **'অপেক্ষা করুন…'**
+  String get backupBusy;
+
+  /// No description provided for @backupShareText.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডিজিটাল আমিন ব্যাকআপ'**
+  String get backupShareText;
+
+  /// No description provided for @backupCreated.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ ফাইল তৈরি হয়েছে ({plots} টি প্লট, {history} টি হিসাব)। ফাইলটা নিরাপদ জায়গায় রাখুন।'**
+  String backupCreated(String plots, String history);
+
+  /// No description provided for @backupEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ করার মতো কিছু নেই। আগে একটি প্লট বা হিসাব সেভ করুন।'**
+  String get backupEmpty;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ বানানো যায়নি। আবার চেষ্টা করুন।'**
+  String get backupFailed;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে আনা হয়েছে: {plots} টি প্লট ও {history} টি হিসাব।'**
+  String restoreDone(String plots, String history);
+
+  /// No description provided for @restoreSkipped.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count} টি রেকর্ড পড়া যায়নি, তাই বাদ দেওয়া হয়েছে।'**
+  String restoreSkipped(String count);
+
+  /// No description provided for @restoreNothing.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইলে কোনো প্লট বা হিসাব নেই।'**
+  String get restoreNothing;
+
+  /// No description provided for @restoreNotBackup.
+  ///
+  /// In bn, this message translates to:
+  /// **'এটা ডিজিটাল আমিনের ব্যাকআপ ফাইল নয়।'**
+  String get restoreNotBackup;
+
+  /// No description provided for @restoreTooNew.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইলটা অ্যাপের নতুন সংস্করণের। আগে অ্যাপ আপডেট করুন।'**
+  String get restoreTooNew;
+
+  /// No description provided for @restoreCorrupt.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইলটা নষ্ট বা অসম্পূর্ণ। কিছুই ফিরিয়ে আনা হয়নি।'**
+  String get restoreCorrupt;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।'**
+  String get restoreFailed;
 }
 
 class _AppLocalizationsDelegate
