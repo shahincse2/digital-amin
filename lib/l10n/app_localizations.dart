@@ -2257,6 +2257,36 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'না, থাক'**
   String get plotDeleteNo;
+
+  /// No description provided for @calcModeNormal.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধারণ হিসাব'**
+  String get calcModeNormal;
+
+  /// No description provided for @calcModeFill.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি থেকে মাপ'**
+  String get calcModeFill;
+
+  /// No description provided for @calcTargetTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমির পরিমাণ'**
+  String get calcTargetTitle;
+
+  /// No description provided for @calcTargetHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি লিখুন, তারপর নিচে যেকোনো এক পাশের মাপ দিন। বাকি মাপ নিজে বের হয়ে ঘরে বসবে। চাইলে সেই ঘরের মাপ নিজে বদলাতে পারবেন।'**
+  String get calcTargetHelp;
+
+  /// No description provided for @calcTargetShapes.
+  ///
+  /// In bn, this message translates to:
+  /// **'আয়তক্ষেত্র, বর্গ, বৃত্ত, ত্রিভুজ (ভূমি ও উচ্চতা) আর ট্রাপিজিয়ামে কাজ করে।'**
+  String get calcTargetShapes;
 }
 
 class _AppLocalizationsDelegate

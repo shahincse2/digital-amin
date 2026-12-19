@@ -21,7 +21,7 @@ abstract final class AppColors {
   static const Color textSecondary = Color(0xFF455A64);
 
   /// ইনপুটের hint লেখা।
-  static const Color textHint = Color(0xFF5F6D73);
+  static const Color textHint = Color(0xFF8A969B);
 
   /// প্রাইমারি রঙের উপর ম্লান লেখা/আইকন (নিচের নেভিগেশন ইত্যাদি)।
   static const Color onPrimaryMuted = Color(0xFFD0DDD9);

@@ -1237,4 +1237,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get plotDeleteNo => 'না, থাক';
+
+  @override
+  String get calcModeNormal => 'সাধারণ হিসাব';
+
+  @override
+  String get calcModeFill => 'মোট জমি থেকে মাপ';
+
+  @override
+  String get calcTargetTitle => 'মোট জমির পরিমাণ';
+
+  @override
+  String get calcTargetHelp =>
+      'মোট জমি লিখুন, তারপর নিচে যেকোনো এক পাশের মাপ দিন। বাকি মাপ নিজে বের হয়ে ঘরে বসবে। চাইলে সেই ঘরের মাপ নিজে বদলাতে পারবেন।';
+
+  @override
+  String get calcTargetShapes =>
+      'আয়তক্ষেত্র, বর্গ, বৃত্ত, ত্রিভুজ (ভূমি ও উচ্চতা) আর ট্রাপিজিয়ামে কাজ করে।';
 }

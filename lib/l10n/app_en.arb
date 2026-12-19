@@ -738,5 +738,10 @@
   "plotDeleteConfirmTitle": "Delete this plot?",
   "plotDeleteConfirmBody": "All details of this plot will be removed. If it was a mistake, you can tap \"Undo\" within a few seconds.",
   "plotDeleteYes": "Yes, delete",
-  "plotDeleteNo": "No, keep it"
+  "plotDeleteNo": "No, keep it",
+  "calcModeNormal": "Normal calculation",
+  "calcModeFill": "Find a side from total land",
+  "calcTargetTitle": "Total land area",
+  "calcTargetHelp": "Enter the total land, then type any one side below. The other side is filled in for you. You can still change that value yourself.",
+  "calcTargetShapes": "Works for rectangle, square, circle, triangle (base and height) and trapezium."
 }

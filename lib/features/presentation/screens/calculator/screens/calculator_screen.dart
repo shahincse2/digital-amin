@@ -10,7 +10,9 @@ import 'package:digital_amin/features/presentation/screens/calculator/widgets/ca
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculation_result_bottom_sheet.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculator_method_selector.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculator_part_card.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_mode_selector.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/shape_picker_sheet.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/widgets/target_area_card.dart';
 import 'package:digital_amin/features/presentation/screens/plot/models/plot_draft.dart';
 import 'package:digital_amin/features/presentation/screens/plot/presentation/models/plot_calculation_context.dart';
 import 'package:digital_amin/features/presentation/screens/plot/presentation/screens/new_plot_screen.dart';
@@ -124,6 +126,24 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               padding: const EdgeInsets.all(8),
               child: Column(
                 children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: MeasurementModeSelector(
+                      firstLabel: context.l10n.calcModeNormal,
+                      secondLabel: context.l10n.calcModeFill,
+                      secondSelected: state.fillMode,
+                      onChanged: (fill) =>
+                          _controller.setFillMode(enabled: fill),
+                    ),
+                  ),
+                  if (state.fillMode) ...[
+                    TargetAreaCard(
+                      unit: state.targetUnit,
+                      onUnitSelected: _controller.selectTargetUnit,
+                      onChanged: _controller.setTargetText,
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   CategoryTitle(title: context.l10n.calcMethodTitle),
                   const SizedBox(height: 8),
                   CalculatorMethodSelector(

@@ -1243,4 +1243,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plotDeleteNo => 'No, keep it';
+
+  @override
+  String get calcModeNormal => 'Normal calculation';
+
+  @override
+  String get calcModeFill => 'Find a side from total land';
+
+  @override
+  String get calcTargetTitle => 'Total land area';
+
+  @override
+  String get calcTargetHelp =>
+      'Enter the total land, then type any one side below. The other side is filled in for you. You can still change that value yourself.';
+
+  @override
+  String get calcTargetShapes =>
+      'Works for rectangle, square, circle, triangle (base and height) and trapezium.';
 }
