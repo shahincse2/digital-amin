@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:digital_amin/app/app_colors.dart';
-import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
+import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
@@ -41,9 +41,36 @@ class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
     AppSnackBar.show(context, context.l10n.plotUpdated);
   }
 
-  /// প্লট মুছে আগের পাতায় ফেরে। ভুল হলে কয়েক সেকেন্ডের মধ্যে "ফিরিয়ে আনুন" চেপে
-  /// আবার সেভ করা যায় (আলাদা নিশ্চিতকরণের ধাপ নেই)।
+  /// মোছার আগে একবার জিজ্ঞেস করে; বাতিল করলে `false`।
+  Future<bool> _confirmDelete() async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.plotDeleteConfirmTitle),
+        content: Text(l10n.plotDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.plotDeleteNo),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.errorTextColor,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.plotDeleteYes),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
+  /// নিশ্চিত করলে প্লট মুছে আগের পাতায় ফেরে। ভুল হলে কয়েক সেকেন্ডের মধ্যে
+  /// "ফিরিয়ে আনুন" চেপে আবার সেভ করা যায়।
   Future<void> _deletePlot() async {
+    if (!await _confirmDelete() || !mounted) return;
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);

@@ -2233,6 +2233,30 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ব্যাকআপ সেভ হয়েছে: {path} ({plots} টি প্লট, {history} টি হিসাব)।'**
   String backupSavedToDevice(String path, String plots, String history);
+
+  /// No description provided for @plotDeleteConfirmTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লটটি মুছবেন?'**
+  String get plotDeleteConfirmTitle;
+
+  /// No description provided for @plotDeleteConfirmBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্লটের সব তথ্য মুছে যাবে। ভুল হলে মোছার পরে কয়েক সেকেন্ডের মধ্যে \"ফিরিয়ে আনুন\" চাপতে পারবেন।'**
+  String get plotDeleteConfirmBody;
+
+  /// No description provided for @plotDeleteYes.
+  ///
+  /// In bn, this message translates to:
+  /// **'হ্যাঁ, মুছুন'**
+  String get plotDeleteYes;
+
+  /// No description provided for @plotDeleteNo.
+  ///
+  /// In bn, this message translates to:
+  /// **'না, থাক'**
+  String get plotDeleteNo;
 }
 
 class _AppLocalizationsDelegate

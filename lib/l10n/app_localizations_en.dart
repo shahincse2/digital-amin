@@ -1230,4 +1230,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String backupSavedToDevice(String path, String plots, String history) {
     return 'Backup saved: $path ($plots plots, $history calculations).';
   }
+
+  @override
+  String get plotDeleteConfirmTitle => 'Delete this plot?';
+
+  @override
+  String get plotDeleteConfirmBody =>
+      'All details of this plot will be removed. If it was a mistake, you can tap \"Undo\" within a few seconds.';
+
+  @override
+  String get plotDeleteYes => 'Yes, delete';
+
+  @override
+  String get plotDeleteNo => 'No, keep it';
 }

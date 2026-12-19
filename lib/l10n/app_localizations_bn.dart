@@ -1224,4 +1224,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String backupSavedToDevice(String path, String plots, String history) {
     return 'ব্যাকআপ সেভ হয়েছে: $path ($plots টি প্লট, $history টি হিসাব)।';
   }
+
+  @override
+  String get plotDeleteConfirmTitle => 'প্লটটি মুছবেন?';
+
+  @override
+  String get plotDeleteConfirmBody =>
+      'এই প্লটের সব তথ্য মুছে যাবে। ভুল হলে মোছার পরে কয়েক সেকেন্ডের মধ্যে \"ফিরিয়ে আনুন\" চাপতে পারবেন।';
+
+  @override
+  String get plotDeleteYes => 'হ্যাঁ, মুছুন';
+
+  @override
+  String get plotDeleteNo => 'না, থাক';
 }

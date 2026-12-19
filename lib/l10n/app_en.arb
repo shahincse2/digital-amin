@@ -734,5 +734,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "plotDeleteConfirmTitle": "Delete this plot?",
+  "plotDeleteConfirmBody": "All details of this plot will be removed. If it was a mistake, you can tap \"Undo\" within a few seconds.",
+  "plotDeleteYes": "Yes, delete",
+  "plotDeleteNo": "No, keep it"
 }
