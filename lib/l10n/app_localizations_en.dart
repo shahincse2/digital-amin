@@ -1162,4 +1162,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreFailed => 'Could not restore. Please try again.';
+
+  @override
+  String get plotDelete => 'Delete plot';
+
+  @override
+  String get plotDeleted => 'Plot deleted.';
+
+  @override
+  String get plotUndo => 'Undo';
+
+  @override
+  String get plotDeleteFailed => 'Could not delete the plot. Please try again.';
+
+  @override
+  String get backupTextTitle => 'Using copy and paste';
+
+  @override
+  String get backupTextHint =>
+      'Use this if choosing a file is difficult. Copy the backup text and send it to yourself on WhatsApp or save it in a note. When needed, copy that text again and restore it here.';
+
+  @override
+  String get backupCopyButton => 'Copy backup text';
+
+  @override
+  String get backupPasteButton => 'Restore from copied text';
+
+  @override
+  String backupCopied(String plots, String history) {
+    return 'Backup text copied ($plots plots, $history calculations). Now paste it into WhatsApp or a note to keep it.';
+  }
+
+  @override
+  String get restoreClipboardEmpty =>
+      'No copied text was found. Copy the backup text first.';
+
+  @override
+  String get incomingBackupTitle => 'Backup file found';
+
+  @override
+  String incomingBackupBody(String plots, String history) {
+    return 'This file has $plots plots and $history calculations. Restore them? Nothing on this phone will be deleted.';
+  }
+
+  @override
+  String get incomingBackupYes => 'Restore';
+
+  @override
+  String get incomingBackupNo => 'Not now';
+
+  @override
+  String get backupMenu => 'Backup';
+
+  @override
+  String get restoreMenu => 'Restore';
 }

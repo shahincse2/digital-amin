@@ -2113,6 +2113,102 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।'**
   String get restoreFailed;
+
+  /// No description provided for @plotDelete.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট মুছুন'**
+  String get plotDelete;
+
+  /// No description provided for @plotDeleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট মুছে ফেলা হয়েছে।'**
+  String get plotDeleted;
+
+  /// No description provided for @plotUndo.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে আনুন'**
+  String get plotUndo;
+
+  /// No description provided for @plotDeleteFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লট মোছা যায়নি। আবার চেষ্টা করুন।'**
+  String get plotDeleteFailed;
+
+  /// No description provided for @backupTextTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'লেখা কপি-পেস্ট করে'**
+  String get backupTextTitle;
+
+  /// No description provided for @backupTextHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাইল বাছতে সমস্যা হলে এটা ব্যবহার করুন। ব্যাকআপের লেখা কপি করে হোয়াটসঅ্যাপ বা নোটে নিজেকে পাঠিয়ে রাখুন। দরকারের সময় সেই লেখা কপি করে এখানে ফিরিয়ে আনুন।'**
+  String get backupTextHint;
+
+  /// No description provided for @backupCopyButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপের লেখা কপি করুন'**
+  String get backupCopyButton;
+
+  /// No description provided for @backupPasteButton.
+  ///
+  /// In bn, this message translates to:
+  /// **'কপি করা লেখা থেকে ফিরিয়ে আনুন'**
+  String get backupPasteButton;
+
+  /// No description provided for @backupCopied.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপের লেখা কপি হয়েছে ({plots} টি প্লট, {history} টি হিসাব)। এবার হোয়াটসঅ্যাপ বা নোটে পেস্ট করে রাখুন।'**
+  String backupCopied(String plots, String history);
+
+  /// No description provided for @restoreClipboardEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কপি করা কোনো লেখা পাওয়া যায়নি। আগে ব্যাকআপের লেখা কপি করুন।'**
+  String get restoreClipboardEmpty;
+
+  /// No description provided for @incomingBackupTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ ফাইল পাওয়া গেছে'**
+  String get incomingBackupTitle;
+
+  /// No description provided for @incomingBackupBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ফাইলে {plots} টি প্লট ও {history} টি হিসাব আছে। ফিরিয়ে আনবেন? এখনকার কিছু মুছবে না।'**
+  String incomingBackupBody(String plots, String history);
+
+  /// No description provided for @incomingBackupYes.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে আনুন'**
+  String get incomingBackupYes;
+
+  /// No description provided for @incomingBackupNo.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন না'**
+  String get incomingBackupNo;
+
+  /// No description provided for @backupMenu.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ'**
+  String get backupMenu;
+
+  /// No description provided for @restoreMenu.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিস্টোর'**
+  String get restoreMenu;
 }
 
 class _AppLocalizationsDelegate

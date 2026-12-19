@@ -1,3 +1,4 @@
+import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'dart:async';
 
@@ -106,9 +107,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    AppSnackBar.show(context, message);
   }
 
   @override

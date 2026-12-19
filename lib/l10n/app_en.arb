@@ -681,5 +681,41 @@
   "restoreNotBackup": "This is not a Digital Amin backup file.",
   "restoreTooNew": "This file is from a newer version of the app. Please update the app first.",
   "restoreCorrupt": "The file is damaged or incomplete. Nothing was restored.",
-  "restoreFailed": "Could not restore. Please try again."
+  "restoreFailed": "Could not restore. Please try again.",
+  "plotDelete": "Delete plot",
+  "plotDeleted": "Plot deleted.",
+  "plotUndo": "Undo",
+  "plotDeleteFailed": "Could not delete the plot. Please try again.",
+  "backupTextTitle": "Using copy and paste",
+  "backupTextHint": "Use this if choosing a file is difficult. Copy the backup text and send it to yourself on WhatsApp or save it in a note. When needed, copy that text again and restore it here.",
+  "backupCopyButton": "Copy backup text",
+  "backupPasteButton": "Restore from copied text",
+  "backupCopied": "Backup text copied ({plots} plots, {history} calculations). Now paste it into WhatsApp or a note to keep it.",
+  "@backupCopied": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreClipboardEmpty": "No copied text was found. Copy the backup text first.",
+  "incomingBackupTitle": "Backup file found",
+  "incomingBackupBody": "This file has {plots} plots and {history} calculations. Restore them? Nothing on this phone will be deleted.",
+  "@incomingBackupBody": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "incomingBackupYes": "Restore",
+  "incomingBackupNo": "Not now",
+  "backupMenu": "Backup",
+  "restoreMenu": "Restore"
 }

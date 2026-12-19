@@ -685,5 +685,41 @@
   "restoreNotBackup": "এটা ডিজিটাল আমিনের ব্যাকআপ ফাইল নয়।",
   "restoreTooNew": "ফাইলটা অ্যাপের নতুন সংস্করণের। আগে অ্যাপ আপডেট করুন।",
   "restoreCorrupt": "ফাইলটা নষ্ট বা অসম্পূর্ণ। কিছুই ফিরিয়ে আনা হয়নি।",
-  "restoreFailed": "ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।"
+  "restoreFailed": "ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।",
+  "plotDelete": "প্লট মুছুন",
+  "plotDeleted": "প্লট মুছে ফেলা হয়েছে।",
+  "plotUndo": "ফিরিয়ে আনুন",
+  "plotDeleteFailed": "প্লট মোছা যায়নি। আবার চেষ্টা করুন।",
+  "backupTextTitle": "লেখা কপি-পেস্ট করে",
+  "backupTextHint": "ফাইল বাছতে সমস্যা হলে এটা ব্যবহার করুন। ব্যাকআপের লেখা কপি করে হোয়াটসঅ্যাপ বা নোটে নিজেকে পাঠিয়ে রাখুন। দরকারের সময় সেই লেখা কপি করে এখানে ফিরিয়ে আনুন।",
+  "backupCopyButton": "ব্যাকআপের লেখা কপি করুন",
+  "backupPasteButton": "কপি করা লেখা থেকে ফিরিয়ে আনুন",
+  "backupCopied": "ব্যাকআপের লেখা কপি হয়েছে ({plots} টি প্লট, {history} টি হিসাব)। এবার হোয়াটসঅ্যাপ বা নোটে পেস্ট করে রাখুন।",
+  "@backupCopied": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreClipboardEmpty": "কপি করা কোনো লেখা পাওয়া যায়নি। আগে ব্যাকআপের লেখা কপি করুন।",
+  "incomingBackupTitle": "ব্যাকআপ ফাইল পাওয়া গেছে",
+  "incomingBackupBody": "এই ফাইলে {plots} টি প্লট ও {history} টি হিসাব আছে। ফিরিয়ে আনবেন? এখনকার কিছু মুছবে না।",
+  "@incomingBackupBody": {
+    "placeholders": {
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  },
+  "incomingBackupYes": "ফিরিয়ে আনুন",
+  "incomingBackupNo": "এখন না",
+  "backupMenu": "ব্যাকআপ",
+  "restoreMenu": "রিস্টোর"
 }

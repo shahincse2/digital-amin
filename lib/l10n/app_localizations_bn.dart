@@ -1156,4 +1156,58 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get restoreFailed => 'ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get plotDelete => 'প্লট মুছুন';
+
+  @override
+  String get plotDeleted => 'প্লট মুছে ফেলা হয়েছে।';
+
+  @override
+  String get plotUndo => 'ফিরিয়ে আনুন';
+
+  @override
+  String get plotDeleteFailed => 'প্লট মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get backupTextTitle => 'লেখা কপি-পেস্ট করে';
+
+  @override
+  String get backupTextHint =>
+      'ফাইল বাছতে সমস্যা হলে এটা ব্যবহার করুন। ব্যাকআপের লেখা কপি করে হোয়াটসঅ্যাপ বা নোটে নিজেকে পাঠিয়ে রাখুন। দরকারের সময় সেই লেখা কপি করে এখানে ফিরিয়ে আনুন।';
+
+  @override
+  String get backupCopyButton => 'ব্যাকআপের লেখা কপি করুন';
+
+  @override
+  String get backupPasteButton => 'কপি করা লেখা থেকে ফিরিয়ে আনুন';
+
+  @override
+  String backupCopied(String plots, String history) {
+    return 'ব্যাকআপের লেখা কপি হয়েছে ($plots টি প্লট, $history টি হিসাব)। এবার হোয়াটসঅ্যাপ বা নোটে পেস্ট করে রাখুন।';
+  }
+
+  @override
+  String get restoreClipboardEmpty =>
+      'কপি করা কোনো লেখা পাওয়া যায়নি। আগে ব্যাকআপের লেখা কপি করুন।';
+
+  @override
+  String get incomingBackupTitle => 'ব্যাকআপ ফাইল পাওয়া গেছে';
+
+  @override
+  String incomingBackupBody(String plots, String history) {
+    return 'এই ফাইলে $plots টি প্লট ও $history টি হিসাব আছে। ফিরিয়ে আনবেন? এখনকার কিছু মুছবে না।';
+  }
+
+  @override
+  String get incomingBackupYes => 'ফিরিয়ে আনুন';
+
+  @override
+  String get incomingBackupNo => 'এখন না';
+
+  @override
+  String get backupMenu => 'ব্যাকআপ';
+
+  @override
+  String get restoreMenu => 'রিস্টোর';
 }

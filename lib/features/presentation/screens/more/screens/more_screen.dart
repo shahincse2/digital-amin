@@ -1,18 +1,38 @@
+import 'dart:async';
+
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:digital_amin/shared/widgets/category_title.dart';
 import 'package:digital_amin/shared/widgets/list_tile_card_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../about/screens/about_screen.dart';
-import '../../backup/screens/backup_screen.dart';
+import '../../backup/utils/backup_menu_actions.dart';
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
 import '../../settings/screens/settings_screen.dart';
 import '../models/menu_item.dart';
 
-class MoreScreen extends StatelessWidget {
+class MoreScreen extends ConsumerStatefulWidget {
   const MoreScreen({super.key});
+
+  @override
+  ConsumerState<MoreScreen> createState() => _MoreScreenState();
+}
+
+class _MoreScreenState extends ConsumerState<MoreScreen> {
+  bool _busy = false;
+
+  Future<void> _run(Future<void> Function() job) async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      await job();
+    } finally {
+      _busy = false;
+    }
+  }
 
   void _open(BuildContext context, Widget screen) {
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
@@ -40,9 +60,14 @@ class MoreScreen extends StatelessWidget {
         onTap: () => _open(context, const SettingsScreen()),
       ),
       MenuItem(
-        leading: Icons.backup_outlined,
-        title: context.l10n.backupTitle,
-        onTap: () => _open(context, const BackupScreen()),
+        leading: Icons.cloud_upload_outlined,
+        title: context.l10n.backupMenu,
+        onTap: () => unawaited(_run(() => createBackup(context, ref))),
+      ),
+      MenuItem(
+        leading: Icons.cloud_download_outlined,
+        title: context.l10n.restoreMenu,
+        onTap: () => unawaited(_run(() => restoreBackup(context, ref))),
       ),
       MenuItem(
         leading: Icons.info_outline,

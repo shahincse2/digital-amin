@@ -14,6 +14,26 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: _inputDecorationTheme,
       filledButtonTheme: _filledButtonTheme,
+      snackBarTheme: _snackBarTheme,
+    );
+  }
+
+  /// অ্যাপের সবুজ রঙের স্ন্যাকবার; সাদা লেখা, হলুদ বাটন।
+  static SnackBarThemeData get _snackBarTheme {
+    return SnackBarThemeData(
+      backgroundColor: AppColors.primaryColor,
+      contentTextStyle: const TextStyle(
+        fontSize: 16,
+        height: 1.4,
+        color: AppColors.whiteColor,
+      ),
+      actionTextColor: AppColors.snackBarAction,
+      disabledActionTextColor: AppColors.onPrimaryMuted,
+      behavior: SnackBarBehavior.floating,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
     );
   }
 

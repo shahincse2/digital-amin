@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// ব্যাকআপ ফাইল বেছে নিয়ে তার লেখা পড়ে।
@@ -13,18 +11,24 @@ abstract interface class BackupFilePicker {
   Future<String?> pickText();
 }
 
-/// `file_picker` দিয়ে আসল ফাইল-বাছাই।
-class FilePickerBackupFilePicker implements BackupFilePicker {
-  const FilePickerBackupFilePicker();
+/// অ্যান্ড্রয়েডের নিজস্ব "ফাইল বেছে নিন" তালিকা (My Files সহ) খোলে।
+class SystemBackupFilePicker implements BackupFilePicker {
+  const SystemBackupFilePicker();
+
+  static const _channel = MethodChannel('digital_amin/pick_file');
 
   @override
   Future<String?> pickText() async {
-    final file = await FilePicker.pickFile();
-    if (file == null) return null;
-    return utf8.decode(await file.readAsBytes());
+    try {
+      return await _channel.invokeMethod<String>('pickText', {
+        'title': 'ফাইল বেছে নিন',
+      });
+    } on PlatformException catch (error) {
+      throw FormatException(error.message ?? 'Could not read the file');
+    }
   }
 }
 
 final backupFilePickerProvider = Provider<BackupFilePicker>(
-  (ref) => const FilePickerBackupFilePicker(),
+  (ref) => const SystemBackupFilePicker(),
 );

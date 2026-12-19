@@ -1,6 +1,7 @@
 import 'package:digital_amin/core/clock/clock_provider.dart';
 import 'package:digital_amin/core/files/backup_file_picker.dart';
 import 'package:digital_amin/core/share/share_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../history/presentation/providers/history_providers.dart';
@@ -89,23 +90,54 @@ class BackupActions {
             text: 'Digital Amin backup',
           );
       return BackupCreated(plots: plots.length, history: history.length);
-    } on Exception {
+    } on Exception catch (error, stack) {
+      debugPrint('[Backup] create failed: $error\n$stack');
       return const BackupFailed();
     }
   }
 
+  /// ব্যাকআপের লেখা (ফাইল ছাড়া কপি-পেস্টের জন্য); কিছু না থাকলে বা না পারলে `null`।
+  Future<({String text, int plots, int history})?> backupText() async {
+    try {
+      final plots = await _ref.read(plotsProvider.future);
+      final history = await _ref.read(historyProvider.future);
+      if (plots.isEmpty && history.isEmpty) return null;
+
+      final text = BackupCodec.encode(
+        plots: plots,
+        history: history,
+        now: _ref.read(clockProvider)(),
+      );
+      return (text: text, plots: plots.length, history: history.length);
+    } on Exception catch (error, stack) {
+      debugPrint('[Backup] text failed: $error\n$stack');
+      return null;
+    }
+  }
+
+  /// ফাইল বেছে নিয়ে ফিরিয়ে আনে।
   Future<RestoreOutcome> restore() async {
+    final String? text;
+    try {
+      text = await _ref.read(backupFilePickerProvider).pickText();
+    } on FormatException {
+      return const RestoreInvalid(BackupProblem.notBackup);
+    } on Exception catch (error, stack) {
+      // যেমন ফাইল-বাছাইয়ের প্লাগিন চালু না থাকলে (অ্যাপ নতুন করে বিল্ড না করলে)।
+      debugPrint('[Backup] picking the file failed: $error\n$stack');
+      return const RestoreFailed();
+    }
+    if (text == null) return const RestoreCancelled();
+    return restoreFromText(text);
+  }
+
+  /// [text] (ব্যাকআপের লেখা) পড়ে ফিরিয়ে আনে।
+  Future<RestoreOutcome> restoreFromText(String text) async {
     final BackupData data;
     try {
-      final text = await _ref.read(backupFilePickerProvider).pickText();
-      if (text == null) return const RestoreCancelled();
       data = BackupCodec.decode(text);
     } on BackupException catch (error) {
       return RestoreInvalid(error.problem);
-    } on FormatException {
-      return const RestoreInvalid(BackupProblem.notBackup);
-    } on Exception {
-      return const RestoreFailed();
     }
 
     try {
@@ -122,7 +154,8 @@ class BackupActions {
         history: data.history.length,
         skipped: data.skipped,
       );
-    } on Exception {
+    } on Exception catch (error, stack) {
+      debugPrint('[Backup] restore failed: $error\n$stack');
       return const RestoreFailed();
     }
   }

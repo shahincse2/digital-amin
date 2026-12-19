@@ -214,6 +214,41 @@ void main() {
       expect(await container.read(plotsProvider.future), hasLength(1));
     });
 
+    test('কপি-পেস্ট: লেখা কপি করে অন্য জায়গায় ফিরিয়ে আনা যায়', () async {
+      final source = await _container();
+      await source.read(plotsProvider.notifier).save(_plot('p1'));
+      await source.read(historyProvider.notifier).add(_history('h1'));
+      final backup = await source.read(backupActionsProvider).backupText();
+      expect(backup, isNotNull);
+      expect(backup!.plots, 1);
+      expect(backup.history, 1);
+
+      final target = await _container();
+      final outcome = await target
+          .read(backupActionsProvider)
+          .restoreFromText('  ${backup.text}\n');
+
+      expect(outcome, isA<RestoreDone>());
+      expect((await target.read(plotsProvider.future)).single.id, 'p1');
+      expect((await target.read(historyProvider.future)).single.id, 'h1');
+    });
+
+    test('কিছু না থাকলে কপির লেখা null', () async {
+      final container = await _container();
+
+      expect(await container.read(backupActionsProvider).backupText(), isNull);
+    });
+
+    test('ভুল লেখা পেস্ট করলে RestoreInvalid', () async {
+      final container = await _container();
+
+      final outcome = await container
+          .read(backupActionsProvider)
+          .restoreFromText('hello');
+
+      expect(outcome, isA<RestoreInvalid>());
+    });
+
     test('ভুল ফাইলে RestoreInvalid, কিছু বদলায় না', () async {
       final container = await _container(pickedText: 'not a backup');
       await container.read(plotsProvider.notifier).save(_plot('p1'));

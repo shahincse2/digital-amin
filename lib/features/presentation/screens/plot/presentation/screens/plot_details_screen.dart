@@ -1,10 +1,15 @@
+import 'dart:async';
+
+import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/entities/plot.dart';
+import '../providers/plot_providers.dart';
 import '../widgets/plot_detail_header.dart';
 import '../widgets/plot_detail_info_sections.dart';
 import '../widgets/plot_detail_result.dart';
@@ -13,16 +18,16 @@ import '../widgets/plot_measurement_info.dart';
 import 'new_plot_screen.dart';
 
 /// একটি প্লটের সম্পূর্ণ তথ্য। এডিট করলে নতুন তথ্য এখানেই দেখানো হয়।
-class PlotDetailsScreen extends StatefulWidget {
+class PlotDetailsScreen extends ConsumerStatefulWidget {
   const PlotDetailsScreen({super.key, required this.plot});
 
   final Plot plot;
 
   @override
-  State<PlotDetailsScreen> createState() => _PlotDetailsScreenState();
+  ConsumerState<PlotDetailsScreen> createState() => _PlotDetailsScreenState();
 }
 
-class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
+class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
   late Plot plot = widget.plot;
 
   Future<void> _editPlot() async {
@@ -34,6 +39,32 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
 
     setState(() => plot = updated);
     AppSnackBar.show(context, context.l10n.plotUpdated);
+  }
+
+  /// প্লট মুছে আগের পাতায় ফেরে। ভুল হলে কয়েক সেকেন্ডের মধ্যে "ফিরিয়ে আনুন" চেপে
+  /// আবার সেভ করা যায় (আলাদা নিশ্চিতকরণের ধাপ নেই)।
+  Future<void> _deletePlot() async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final notifier = ref.read(plotsProvider.notifier);
+    final deleted = plot;
+
+    try {
+      await notifier.delete(deleted.id);
+    } on Exception {
+      if (!mounted) return;
+      AppSnackBar.show(context, l10n.plotDeleteFailed);
+      return;
+    }
+
+    navigator.pop();
+    AppSnackBar.showOn(
+      messenger,
+      l10n.plotDeleted,
+      actionLabel: l10n.plotUndo,
+      onAction: () => unawaited(notifier.save(deleted)),
+    );
   }
 
   @override
@@ -99,6 +130,17 @@ class _PlotDetailsScreenState extends State<PlotDetailsScreen> {
                       title: context.l10n.resultTitle,
                       icon: Icons.calculate_outlined,
                       child: PlotCalculationResult(plot: plot),
+                    ),
+                    const SizedBox(height: 20),
+                    OutlinedButton.icon(
+                      onPressed: () => unawaited(_deletePlot()),
+                      icon: const Icon(Icons.delete_outline),
+                      label: Text(context.l10n.plotDelete),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                        foregroundColor: AppColors.errorTextColor,
+                        side: const BorderSide(color: AppColors.errorTextColor),
+                      ),
                     ),
                     const SizedBox(height: 20),
                   ],

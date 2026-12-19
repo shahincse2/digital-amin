@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app_theme.dart';
 import 'app/router/app_router.dart';
 import 'core/settings/settings_provider.dart';
+import 'features/presentation/screens/backup/widgets/incoming_backup_handler.dart';
 
 class DigitalAmin extends ConsumerWidget {
   const DigitalAmin({super.key});
@@ -16,6 +17,8 @@ class DigitalAmin extends ConsumerWidget {
 
     return MaterialApp.router(
       routerConfig: appRouter,
+      builder: (context, child) =>
+          IncomingBackupHandler(child: child ?? const SizedBox.shrink()),
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       locale: language.locale,

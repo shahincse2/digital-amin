@@ -53,6 +53,9 @@ abstract final class AppColors {
   /// গুরুত্ব দেওয়া (পছন্দের তারা, "যুক্ত" লেখা)।
   static const Color accentColor = Color(0xFFBF360C);
 
+  /// স্ন্যাকবারের বাটনের লেখা (প্রাইমারি সবুজ পটভূমিতে ৪.৫:১-এর বেশি কনট্রাস্ট)।
+  static const Color snackBarAction = Color(0xFFFFE082);
+
   static const Color noteBackground = Color(0xFFFFF8E1);
   static const Color noteBorder = Color(0xFFFFE082);
 }
