@@ -2209,6 +2209,30 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'রিস্টোর'**
   String get restoreMenu;
+
+  /// No description provided for @backupChooseTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোথায় ব্যাকআপ রাখবেন?'**
+  String get backupChooseTitle;
+
+  /// No description provided for @backupToDevice.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোনের ডাউনলোড ফোল্ডারে সেভ করুন'**
+  String get backupToDevice;
+
+  /// No description provided for @backupToShare.
+  ///
+  /// In bn, this message translates to:
+  /// **'হোয়াটসঅ্যাপ, ইমেইল বা ড্রাইভে পাঠান'**
+  String get backupToShare;
+
+  /// No description provided for @backupSavedToDevice.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ সেভ হয়েছে: {path} ({plots} টি প্লট, {history} টি হিসাব)।'**
+  String backupSavedToDevice(String path, String plots, String history);
 }
 
 class _AppLocalizationsDelegate

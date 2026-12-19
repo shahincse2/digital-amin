@@ -1,5 +1,6 @@
 import 'package:digital_amin/core/clock/clock_provider.dart';
 import 'package:digital_amin/core/files/backup_file_picker.dart';
+import 'package:digital_amin/core/files/backup_file_saver.dart';
 import 'package:digital_amin/core/share/share_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,10 +15,17 @@ sealed class BackupOutcome {
 }
 
 final class BackupCreated extends BackupOutcome {
-  const BackupCreated({required this.plots, required this.history});
+  const BackupCreated({
+    required this.plots,
+    required this.history,
+    this.savedTo,
+  });
 
   final int plots;
   final int history;
+
+  /// ফোনে সেভ করলে ফাইলের জায়গা; শেয়ার করলে `null`।
+  final String? savedTo;
 }
 
 /// ব্যাকআপ করার মতো কিছু নেই।
@@ -92,6 +100,31 @@ class BackupActions {
       return BackupCreated(plots: plots.length, history: history.length);
     } on Exception catch (error, stack) {
       debugPrint('[Backup] create failed: $error\n$stack');
+      return const BackupFailed();
+    }
+  }
+
+  /// ব্যাকআপ ফাইল ফোনের ডাউনলোড ফোল্ডারে সেভ করে।
+  Future<BackupOutcome> saveToDevice() async {
+    try {
+      final plots = await _ref.read(plotsProvider.future);
+      final history = await _ref.read(historyProvider.future);
+      if (plots.isEmpty && history.isEmpty) return const BackupNothing();
+
+      final now = _ref.read(clockProvider)();
+      final path = await _ref
+          .read(backupFileSaverProvider)
+          .saveText(
+        fileName: fileName(now),
+        content: BackupCodec.encode(plots: plots, history: history, now: now),
+      );
+      return BackupCreated(
+        plots: plots.length,
+        history: history.length,
+        savedTo: path,
+      );
+    } on Exception catch (error, stack) {
+      debugPrint('[Backup] save to device failed: $error\n$stack');
       return const BackupFailed();
     }
   }

@@ -40,6 +40,18 @@ class MainActivity : FlutterActivity() {
         if (!handled) super.onActivityResult(requestCode, resultCode, data)
     }
 
+    @Suppress("DEPRECATION")
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        val granted = grantResults.isNotEmpty() &&
+                grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED
+        val handled = pickChannel?.onPermissionResult(requestCode, granted) == true
+        if (!handled) super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -70,7 +82,6 @@ class MainActivity : FlutterActivity() {
                 } else {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
                 }
-
             else -> null
         }
     }

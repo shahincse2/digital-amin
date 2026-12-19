@@ -721,5 +721,22 @@
   "incomingBackupYes": "ফিরিয়ে আনুন",
   "incomingBackupNo": "এখন না",
   "backupMenu": "ব্যাকআপ",
-  "restoreMenu": "রিস্টোর"
+  "restoreMenu": "রিস্টোর",
+  "backupChooseTitle": "কোথায় ব্যাকআপ রাখবেন?",
+  "backupToDevice": "ফোনের ডাউনলোড ফোল্ডারে সেভ করুন",
+  "backupToShare": "হোয়াটসঅ্যাপ, ইমেইল বা ড্রাইভে পাঠান",
+  "backupSavedToDevice": "ব্যাকআপ সেভ হয়েছে: {path} ({plots} টি প্লট, {history} টি হিসাব)।",
+  "@backupSavedToDevice": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  }
 }

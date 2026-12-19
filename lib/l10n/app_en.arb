@@ -717,5 +717,22 @@
   "incomingBackupYes": "Restore",
   "incomingBackupNo": "Not now",
   "backupMenu": "Backup",
-  "restoreMenu": "Restore"
+  "restoreMenu": "Restore",
+  "backupChooseTitle": "Where do you want to keep the backup?",
+  "backupToDevice": "Save to the Downloads folder",
+  "backupToShare": "Send via WhatsApp, email or Drive",
+  "backupSavedToDevice": "Backup saved: {path} ({plots} plots, {history} calculations).",
+  "@backupSavedToDevice": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "plots": {
+        "type": "String"
+      },
+      "history": {
+        "type": "String"
+      }
+    }
+  }
 }

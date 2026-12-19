@@ -1210,4 +1210,18 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get restoreMenu => 'রিস্টোর';
+
+  @override
+  String get backupChooseTitle => 'কোথায় ব্যাকআপ রাখবেন?';
+
+  @override
+  String get backupToDevice => 'ফোনের ডাউনলোড ফোল্ডারে সেভ করুন';
+
+  @override
+  String get backupToShare => 'হোয়াটসঅ্যাপ, ইমেইল বা ড্রাইভে পাঠান';
+
+  @override
+  String backupSavedToDevice(String path, String plots, String history) {
+    return 'ব্যাকআপ সেভ হয়েছে: $path ($plots টি প্লট, $history টি হিসাব)।';
+  }
 }

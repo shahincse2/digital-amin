@@ -1216,4 +1216,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreMenu => 'Restore';
+
+  @override
+  String get backupChooseTitle => 'Where do you want to keep the backup?';
+
+  @override
+  String get backupToDevice => 'Save to the Downloads folder';
+
+  @override
+  String get backupToShare => 'Send via WhatsApp, email or Drive';
+
+  @override
+  String backupSavedToDevice(String path, String plots, String history) {
+    return 'Backup saved: $path ($plots plots, $history calculations).';
+  }
 }
