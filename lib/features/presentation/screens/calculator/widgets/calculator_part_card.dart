@@ -1,13 +1,13 @@
+import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape_measurement.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculator_state.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/land_shape_chips.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_card_section.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
-import 'package:digital_amin/app/app_colors.dart';
 
 /// একটি "জমির অংশ": আকৃতি বাছাই ও মাপের ঘর।
 class CalculatorPartCard extends StatelessWidget {
@@ -36,7 +36,7 @@ class CalculatorPartCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(16),

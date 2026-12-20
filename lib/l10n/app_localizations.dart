@@ -2425,6 +2425,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'প্রথম প্লট যুক্ত করুন'**
   String get plotAddFirst;
+
+  /// No description provided for @calcTargetHelpShow.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দেশনা দেখুন'**
+  String get calcTargetHelpShow;
+
+  /// No description provided for @calcTargetHelpHide.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দেশনা লুকান'**
+  String get calcTargetHelpHide;
 }
 
 class _AppLocalizationsDelegate

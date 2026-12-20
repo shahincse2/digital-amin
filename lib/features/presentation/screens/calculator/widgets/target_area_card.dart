@@ -29,6 +29,9 @@ class TargetAreaCard extends StatefulWidget {
 class _TargetAreaCardState extends State<TargetAreaCard> {
   final _controller = TextEditingController();
 
+  /// নির্দেশনার লেখা খোলা আছে কি না; শুরুতে বন্ধ।
+  bool _showHelp = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -87,32 +90,55 @@ class _TargetAreaCardState extends State<TargetAreaCard> {
             ),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final unit in TargetAreaUnit.values)
-                ChoiceButton(
-                  label: unit.label,
-                  selected: unit == widget.unit,
-                  onTap: () => widget.onUnitSelected(unit),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final unit in TargetAreaUnit.values)
+                      ChoiceButton(
+                        label: unit.label,
+                        selected: unit == widget.unit,
+                        onTap: () => widget.onUnitSelected(unit),
+                      ),
+                  ],
                 ),
+              ),
+              // তীর-চিহ্নের আকারই (নিচে/উপরে) অবস্থা বলে দেয়, রং নয়।
+              IconButton(
+                tooltip: _showHelp
+                    ? l10n.calcTargetHelpHide
+                    : l10n.calcTargetHelpShow,
+                onPressed: () => setState(() => _showHelp = !_showHelp),
+                icon: Icon(
+                  _showHelp
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 30,
+                ),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              ),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.calcTargetHelp,
-            style: const TextStyle(fontSize: 15, height: 1.4),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.calcTargetShapes,
-            style: const TextStyle(
-              fontSize: 14,
-              height: 1.4,
-              color: AppColors.textSecondary,
+          if (_showHelp) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.calcTargetHelp,
+              style: const TextStyle(fontSize: 15, height: 1.4),
             ),
-          ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.calcTargetShapes,
+              style: const TextStyle(
+                fontSize: 14,
+                height: 1.4,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
         ],
       ),
     );

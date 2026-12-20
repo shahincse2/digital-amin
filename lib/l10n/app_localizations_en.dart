@@ -1342,4 +1342,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plotAddFirst => 'Add your first plot';
+
+  @override
+  String get calcTargetHelpShow => 'Show instructions';
+
+  @override
+  String get calcTargetHelpHide => 'Hide instructions';
 }

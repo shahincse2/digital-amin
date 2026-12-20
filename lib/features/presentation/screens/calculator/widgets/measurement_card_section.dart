@@ -231,7 +231,7 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
             onAdd: () => _addInput(_groups[i]),
             onRemove: (index) => _removeInput(_groups[i], index),
           ),
-          if (i < _groups.length - 1) const SizedBox(height: 16),
+          if (i < _groups.length - 1) const SizedBox(height: 8),
         ],
         if (_shape == LandShape.polygon)
           PolygonTriangleButtons(

@@ -8,6 +8,7 @@ class MeasurementModeSelector extends StatelessWidget {
   const MeasurementModeSelector({
     super.key,
     required this.firstLabel,
+    this.centered = false,
     required this.secondLabel,
     required this.secondSelected,
     required this.onChanged,
@@ -17,6 +18,9 @@ class MeasurementModeSelector extends StatelessWidget {
   /// ঐচ্ছিক শিরোনাম (যেমন "হিসাবের ধরন")।
   final String? title;
   final String firstLabel;
+
+  /// `true` হলে বাটনগুলো মাঝখানে বসে।
+  final bool centered;
   final String secondLabel;
 
   /// `true` হলে দ্বিতীয় মোড বাছাই করা।
@@ -28,7 +32,9 @@ class MeasurementModeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: centered
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: [
         if (title != null) ...[
           Semantics(
@@ -41,6 +47,7 @@ class MeasurementModeSelector extends StatelessWidget {
           const SizedBox(height: 8),
         ],
         Wrap(
+          alignment: centered ? WrapAlignment.center : WrapAlignment.start,
           spacing: 8,
           runSpacing: 8,
           children: [

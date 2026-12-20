@@ -123,12 +123,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             AppBarWidget(title: context.l10n.calcTitle, centerTitle: true),
             const SizedBox(height: 16),
             Padding(
-              padding: const EdgeInsets.all(8),
+              // দুই পাশে কম ফাঁক, যাতে ভেতরের ঘরগুলো বেশি জায়গা পায়।
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
               child: Column(
                 children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
+                  Center(
                     child: MeasurementModeSelector(
+                      centered: true,
                       firstLabel: context.l10n.calcModeNormal,
                       secondLabel: context.l10n.calcModeFill,
                       secondSelected: state.fillMode,

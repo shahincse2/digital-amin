@@ -1334,4 +1334,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get plotAddFirst => 'প্রথম প্লট যুক্ত করুন';
+
+  @override
+  String get calcTargetHelpShow => 'নির্দেশনা দেখুন';
+
+  @override
+  String get calcTargetHelpHide => 'নির্দেশনা লুকান';
 }

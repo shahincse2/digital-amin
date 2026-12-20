@@ -783,5 +783,7 @@
     }
   },
   "historyEmptyHint": "After you calculate on the Calculator tab, the results are kept here.",
-  "plotAddFirst": "Add your first plot"
+  "plotAddFirst": "Add your first plot",
+  "calcTargetHelpShow": "Show instructions",
+  "calcTargetHelpHide": "Hide instructions"
 }

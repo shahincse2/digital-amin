@@ -787,5 +787,7 @@
     }
   },
   "historyEmptyHint": "হিসাব পাতায় জমির মাপ দিয়ে হিসাব করলে ফলাফল এখানে জমা হবে।",
-  "plotAddFirst": "প্রথম প্লট যুক্ত করুন"
+  "plotAddFirst": "প্রথম প্লট যুক্ত করুন",
+  "calcTargetHelpShow": "নির্দেশনা দেখুন",
+  "calcTargetHelpHide": "নির্দেশনা লুকান"
 }
