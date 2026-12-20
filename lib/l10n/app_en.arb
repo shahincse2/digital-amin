@@ -749,5 +749,30 @@
   "historyDeleteConfirmTitle": "Delete this calculation?",
   "historyDeleteConfirmBody": "This calculation will be removed from the history. A plot linked to it will not be deleted. If it was a mistake, tap \"Undo\" within a few seconds.",
   "historyDeleted": "Calculation deleted.",
-  "historyDeleteFailed": "Could not delete the calculation. Please try again."
+  "historyDeleteFailed": "Could not delete the calculation. Please try again.",
+  "onboardingTitle1": "Find your land area from measurements",
+  "onboardingBody1": "Enter the length and width to get the land area in bigha, katha, shotok and square feet. Pick the method you measure with: feet, guniya or nol.",
+  "onboardingTitle2": "Know the total land? The app finds the missing side",
+  "onboardingBody2": "For example the land is 5 shotok and the length is 68 feet, but the width is unknown. On the calculator choose \"Find a side from total land\", enter the total land and one side, and the app works out the width.",
+  "onboardingTitle3": "Keep your plots saved",
+  "onboardingBody3": "Save a plot with its dag number, owner name and measurements. Later you can find every plot in one place and send a calculation to others on WhatsApp.",
+  "onboardingTitle4": "Keep a backup so nothing is lost",
+  "onboardingBody4": "If you change your phone or delete the app, your data is gone. From the \"More\" tab make a backup and keep it in the Downloads folder, on WhatsApp or by email.",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingBack": "Back",
+  "onboardingStart": "Get started",
+  "onboardingDone": "Got it",
+  "onboardingMenu": "How to use",
+  "onboardingPageOf": "Step {current} of {total}",
+  "@onboardingPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  }
 }

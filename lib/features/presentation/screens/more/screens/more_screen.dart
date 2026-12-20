@@ -11,6 +11,7 @@ import '../../about/screens/about_screen.dart';
 import '../../backup/utils/backup_menu_actions.dart';
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
+import '../../onboarding/screens/onboarding_screen.dart';
 import '../../settings/screens/settings_screen.dart';
 import '../models/menu_item.dart';
 
@@ -68,6 +69,12 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
         leading: Icons.cloud_download_outlined,
         title: context.l10n.restoreMenu,
         onTap: () => unawaited(_run(() => restoreBackup(context, ref))),
+      ),
+      MenuItem(
+        leading: Icons.help_outline,
+        title: context.l10n.onboardingMenu,
+        onTap: () =>
+            _open(context, OnboardingScreen(onDone: Navigator.of(context).pop)),
       ),
       MenuItem(
         leading: Icons.info_outline,

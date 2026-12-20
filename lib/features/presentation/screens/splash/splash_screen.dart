@@ -1,18 +1,20 @@
 import 'dart:async';
 
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/core/settings/onboarding_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:digital_amin/app/app_colors.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
@@ -34,11 +36,13 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _initializeApp() async {
-    // ব্র্যান্ডিং দেখানোর জন্য অল্প সময় থেমে হোমে যাই।
+    // ব্র্যান্ডিং দেখানোর জন্য অল্প সময় থেমে যাই।
     await Future<void>.delayed(const Duration(milliseconds: 1500));
 
     if (!mounted) return;
-    context.goNamed('main-bottom-nav-bar');
+    // প্রথমবার গাইড, তারপর সোজা মূল পাতা।
+    final seen = ref.read(onboardingSeenProvider);
+    context.goNamed(seen ? 'main-bottom-nav-bar' : 'onboarding');
   }
 
   @override

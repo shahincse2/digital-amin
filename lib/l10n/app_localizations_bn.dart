@@ -1273,4 +1273,55 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get historyDeleteFailed => 'হিসাব মোছা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get onboardingTitle1 => 'মাপ দিয়ে জমির পরিমাণ জানুন';
+
+  @override
+  String get onboardingBody1 =>
+      'দৈর্ঘ্য আর প্রস্থ লিখলেই বিঘা, কাঠা, শতক ও বর্গফুটে জমির পরিমাণ পাবেন। ফুট, গুনিয়া বা নল, যে পদ্ধতিতে মাপেন সেটাই বেছে নিন।';
+
+  @override
+  String get onboardingTitle2 => 'মোট জমি জানা থাকলে বাকি মাপ অ্যাপ বলে দেবে';
+
+  @override
+  String get onboardingBody2 =>
+      'যেমন জমি ৫ শতক, দৈর্ঘ্য ৬৮ ফুট, কিন্তু প্রস্থ জানা নেই। হিসাব পাতার উপরে \"মোট জমি থেকে মাপ\" বেছে মোট জমি ও এক পাশের মাপ লিখুন। প্রস্থ অ্যাপ বের করে দেবে।';
+
+  @override
+  String get onboardingTitle3 => 'প্লটের হিসাব সেভ করে রাখুন';
+
+  @override
+  String get onboardingBody3 =>
+      'দাগ নম্বর, মালিকের নাম ও মাপসহ প্লট সেভ করুন। পরে সব প্লট এক জায়গায় খুঁজে পাবেন, আর হিসাব বন্ধুদের হোয়াটসঅ্যাপে পাঠাতে পারবেন।';
+
+  @override
+  String get onboardingTitle4 => 'ব্যাকআপ রাখুন, তথ্য হারাবে না';
+
+  @override
+  String get onboardingBody4 =>
+      'ফোন বদলালে বা অ্যাপ মুছলে তথ্য চলে যায়। \"আরও\" পাতা থেকে ব্যাকআপ করে ফোনের ডাউনলোড ফোল্ডারে, হোয়াটসঅ্যাপে বা ইমেইলে রেখে দিন।';
+
+  @override
+  String get onboardingSkip => 'বাদ দিন';
+
+  @override
+  String get onboardingNext => 'পরের ধাপ';
+
+  @override
+  String get onboardingBack => 'আগের ধাপ';
+
+  @override
+  String get onboardingStart => 'শুরু করুন';
+
+  @override
+  String get onboardingDone => 'বুঝেছি';
+
+  @override
+  String get onboardingMenu => 'ব্যবহারের নিয়ম';
+
+  @override
+  String onboardingPageOf(String current, String total) {
+    return 'ধাপ $current / $total';
+  }
 }

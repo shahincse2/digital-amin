@@ -1280,4 +1280,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get historyDeleteFailed =>
       'Could not delete the calculation. Please try again.';
+
+  @override
+  String get onboardingTitle1 => 'Find your land area from measurements';
+
+  @override
+  String get onboardingBody1 =>
+      'Enter the length and width to get the land area in bigha, katha, shotok and square feet. Pick the method you measure with: feet, guniya or nol.';
+
+  @override
+  String get onboardingTitle2 =>
+      'Know the total land? The app finds the missing side';
+
+  @override
+  String get onboardingBody2 =>
+      'For example the land is 5 shotok and the length is 68 feet, but the width is unknown. On the calculator choose \"Find a side from total land\", enter the total land and one side, and the app works out the width.';
+
+  @override
+  String get onboardingTitle3 => 'Keep your plots saved';
+
+  @override
+  String get onboardingBody3 =>
+      'Save a plot with its dag number, owner name and measurements. Later you can find every plot in one place and send a calculation to others on WhatsApp.';
+
+  @override
+  String get onboardingTitle4 => 'Keep a backup so nothing is lost';
+
+  @override
+  String get onboardingBody4 =>
+      'If you change your phone or delete the app, your data is gone. From the \"More\" tab make a backup and keep it in the Downloads folder, on WhatsApp or by email.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingDone => 'Got it';
+
+  @override
+  String get onboardingMenu => 'How to use';
+
+  @override
+  String onboardingPageOf(String current, String total) {
+    return 'Step $current of $total';
+  }
 }

@@ -2323,6 +2323,96 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'হিসাব মোছা যায়নি। আবার চেষ্টা করুন।'**
   String get historyDeleteFailed;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ দিয়ে জমির পরিমাণ জানুন'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingBody1.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য আর প্রস্থ লিখলেই বিঘা, কাঠা, শতক ও বর্গফুটে জমির পরিমাণ পাবেন। ফুট, গুনিয়া বা নল, যে পদ্ধতিতে মাপেন সেটাই বেছে নিন।'**
+  String get onboardingBody1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি জানা থাকলে বাকি মাপ অ্যাপ বলে দেবে'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingBody2.
+  ///
+  /// In bn, this message translates to:
+  /// **'যেমন জমি ৫ শতক, দৈর্ঘ্য ৬৮ ফুট, কিন্তু প্রস্থ জানা নেই। হিসাব পাতার উপরে \"মোট জমি থেকে মাপ\" বেছে মোট জমি ও এক পাশের মাপ লিখুন। প্রস্থ অ্যাপ বের করে দেবে।'**
+  String get onboardingBody2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লটের হিসাব সেভ করে রাখুন'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingBody3.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নম্বর, মালিকের নাম ও মাপসহ প্লট সেভ করুন। পরে সব প্লট এক জায়গায় খুঁজে পাবেন, আর হিসাব বন্ধুদের হোয়াটসঅ্যাপে পাঠাতে পারবেন।'**
+  String get onboardingBody3;
+
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাকআপ রাখুন, তথ্য হারাবে না'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingBody4.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন বদলালে বা অ্যাপ মুছলে তথ্য চলে যায়। \"আরও\" পাতা থেকে ব্যাকআপ করে ফোনের ডাউনলোড ফোল্ডারে, হোয়াটসঅ্যাপে বা ইমেইলে রেখে দিন।'**
+  String get onboardingBody4;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাদ দিন'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরের ধাপ'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের ধাপ'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু করুন'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুঝেছি'**
+  String get onboardingDone;
+
+  /// No description provided for @onboardingMenu.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যবহারের নিয়ম'**
+  String get onboardingMenu;
+
+  /// No description provided for @onboardingPageOf.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধাপ {current} / {total}'**
+  String onboardingPageOf(String current, String total);
 }
 
 class _AppLocalizationsDelegate
