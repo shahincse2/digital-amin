@@ -67,6 +67,7 @@ class NewPlotTextField extends StatelessWidget {
     required this.controller,
     required this.hint,
     this.numeric = false,
+    this.allowSlash = false,
   });
 
   final TextEditingController controller;
@@ -75,13 +76,25 @@ class NewPlotTextField extends StatelessWidget {
   /// `true` হলে শুধু সংখ্যা লেখা যায় (দাগ, খতিয়ান, জে.এল.)।
   final bool numeric;
 
+  /// `true` হলে সংখ্যার সাথে `/` ও লেখা যায় (দাগ নম্বর, যেমন ১২৩/৪৫)।
+  final bool allowSlash;
+
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
       style: const TextStyle(fontSize: _kFieldFontSize),
-      keyboardType: numeric ? TextInputType.number : null,
-      inputFormatters: numeric ? const [DigitInputFormatter.integer()] : null,
+      // `/` চিহ্ন থাকা কিবোর্ডের জন্য datetime ধরন নেওয়া হয়েছে।
+      keyboardType: numeric
+          ? (allowSlash ? TextInputType.datetime : TextInputType.number)
+          : null,
+      inputFormatters: numeric
+          ? [
+              allowSlash
+                  ? const DigitInputFormatter.serial()
+                  : const DigitInputFormatter.integer(),
+            ]
+          : null,
       decoration: _decoration(hint),
     );
   }

@@ -69,21 +69,27 @@ abstract final class PlotQuery {
 
   /// [query] (আগে [_normalize] করা) প্লটের নির্বাচিত তথ্যে মেলে কিনা।
   ///
-  /// দাগ/খতিয়ান/জে.এল. হুবহু মিলতে হবে ("5" লিখলে "85" আসবে না);
+  /// দাগ/খতিয়ান/জে.এল. হুবহু মিলতে হবে ("5" লিখলে "85" আসবে না;
+  /// দাগে "5" লিখলে "5/1" আসে);
   /// মৌজা ও মালিকের নামে যেকোনো অংশ মিললেই হবে।
   static bool matches(Plot plot, String query, PlotSearchField field) {
     bool exact(String? value) => _normalize(value ?? '') == query;
     bool part(String? value) => _normalize(value ?? '').contains(query);
+    // "১২৩" খুঁজলে "১২৩/৪৫"-ও আসে; কিন্তু "১২" লিখলে "১২৩" আসে না।
+    bool dag(String? value) {
+      final text = _normalize(value ?? '');
+      return text == query || text.split('/').first == query;
+    }
 
     return switch (field) {
-      PlotSearchField.dag => exact(plot.dagNumber),
+      PlotSearchField.dag => dag(plot.dagNumber),
       PlotSearchField.khatian => exact(plot.khatianNumber),
       PlotSearchField.jl => exact(plot.jlNumber),
       PlotSearchField.mouza => part(plot.mouza),
       PlotSearchField.owner => part(plot.ownerName),
       PlotSearchField.all =>
-        RegExp(r'^[0-9]+$').hasMatch(query)
-            ? exact(plot.dagNumber) ||
+        RegExp(r'^[0-9]+(/[0-9]+)?$').hasMatch(query)
+            ? dag(plot.dagNumber) ||
                   exact(plot.khatianNumber) ||
                   exact(plot.jlNumber)
             : part(plot.mouza) || part(plot.ownerName),

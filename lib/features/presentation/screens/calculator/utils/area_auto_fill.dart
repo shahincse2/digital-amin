@@ -1,5 +1,3 @@
-import 'package:digital_amin/core/constants/land_constants.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/widgets.dart';
 
 import '../models/land_shape_measurement.dart';
@@ -9,6 +7,7 @@ import '../models/measurement_method.dart';
 import '../services/area_fill_solver.dart';
 import '../services/land_calculation_service.dart';
 import '../services/shape_inputs.dart';
+import 'measurement_field_text.dart';
 
 /// "মোট জমি" জানা থাকলে একটি ফাঁকা মাপের ঘর নিজে ভরে দেয়।
 ///
@@ -19,7 +18,7 @@ import '../services/shape_inputs.dart';
 /// আর অ্যাপ তাতে হাত দেয় না। ইউজারের ঘর না বদলালে অ্যাপের ভরা ঘর আবার নতুন করে হিসাব হয়।
 class AreaAutoFill {
   /// অ্যাপের ভরা ঘর ও তাতে ঠিক কোন লেখাগুলো বসানো হয়েছিল।
-  final Map<MeasurementInput, _FieldText> _filled = {};
+  final Map<MeasurementInput, MeasurementFieldText> _filled = {};
 
   /// ভরা ঘরগুলোকে ইউজারের ঘর ধরে (লেখা থাকে, তবে আর বদলায় না)।
   void forget() => _filled.clear();
@@ -89,7 +88,10 @@ class AreaAutoFill {
     );
     if (feet == null) return _clear();
 
-    _write(part.groups[candidateGroup].inputs.first, _fieldText(feet, method));
+    _write(
+      part.groups[candidateGroup].inputs.first,
+      MeasurementFieldText.fromFeet(feet, method),
+    );
   }
 
   bool _isUnknown(MeasurementInputGroup group) {
@@ -112,7 +114,7 @@ class AreaAutoFill {
     }
   }
 
-  void _write(MeasurementInput input, _FieldText text) {
+  void _write(MeasurementInput input, MeasurementFieldText text) {
     _set(input.primaryController, text.primary);
     _set(input.secondaryController, text.secondary);
     _set(input.inchController, text.inch);
@@ -131,71 +133,4 @@ class AreaAutoFill {
   static void _set(TextEditingController controller, String text) {
     if (controller.text != text) controller.text = text;
   }
-
-  /// ফুটের মাপকে ঘরগুলোর লেখায় ভাঙে (০.১ ইঞ্চি পর্যন্ত)।
-  ///
-  /// - ফুট: ফুট + ইঞ্চি (যেমন ৩২ ফুট ০.৪ ইঞ্চি)
-  /// - গুনিয়া: দশমিকসহ লিংক + ১২ এর কম ইঞ্চি (যেমন ৩.২ লিংক ০.৪ ইঞ্চি)
-  /// - নল: নল + হাত + ইঞ্চি
-  static _FieldText _fieldText(double feet, MeasurementMethod method) {
-    // সব হিসাব ০.১ ইঞ্চির পূর্ণসংখ্যায়, যাতে দশমিকের ভুল না জমে।
-    final tenths = (feet * LandConstants.inchesPerFoot * 10).round();
-    const tenthsPerFoot = 120;
-
-    switch (method) {
-      case MeasurementMethod.feet:
-        return _FieldText(
-          primary: _number(tenths ~/ tenthsPerFoot),
-          secondary: _tenths(tenths % tenthsPerFoot),
-        );
-      case MeasurementMethod.guniya:
-        // ইঞ্চির ঘরে ১২ এর কম থাকে; পূর্ণ ফুট দশমিকসহ লিংকে যায় (১ ফুট = ০.১ লিংক)।
-        final wholeFeet = tenths ~/ tenthsPerFoot;
-        return _FieldText(
-          primary: _decimal(wholeFeet / LandConstants.feetPerGuniya),
-          inch: _tenths(tenths % tenthsPerFoot),
-        );
-      case MeasurementMethod.nol:
-        const tenthsPerNol = 720; // ৬ ফুট
-        const tenthsPerHat = 180; // ১৮ ইঞ্চি
-        final rest = tenths % tenthsPerNol;
-        return _FieldText(
-          primary: _number(tenths ~/ tenthsPerNol),
-          secondary: _number(rest ~/ tenthsPerHat),
-          inch: _tenths(rest % tenthsPerHat),
-        );
-    }
-  }
-
-  /// পূর্ণসংখ্যা লেখা; শূন্য হলে ফাঁকা (ঘর ফাঁকা থাকাই ভালো)।
-  static String _number(int value) => value == 0 ? '' : '$value'.localized;
-
-  /// ০.১ এককের সংখ্যা ([tenths] ÷ ১০); শূন্য হলে ফাঁকা।
-  static String _tenths(int tenths) => _decimal(tenths / 10);
-
-  /// ২ দশমিক পর্যন্ত, শেষের শূন্য ছাড়া; শূন্য হলে ফাঁকা।
-  static String _decimal(double value) {
-    var text = value.toStringAsFixed(2);
-    if (text.contains('.')) {
-      text = text
-          .replaceFirst(RegExp(r'0+$'), '')
-          .replaceFirst(RegExp(r'\.$'), '');
-    }
-    return text == '0' ? '' : text.localized;
-  }
-}
-
-/// ঘরের তিনটি লেখা (প্রথম, দ্বিতীয়, ইঞ্চি)।
-class _FieldText {
-  const _FieldText({this.primary = '', this.secondary = '', this.inch = ''});
-
-  final String primary;
-  final String secondary;
-  final String inch;
-
-  /// ঘরে এখনও ঠিক এই লেখাগুলোই আছে কি না।
-  bool matches(MeasurementInput input) =>
-      input.primaryController.text == primary &&
-      input.secondaryController.text == secondary &&
-      input.inchController.text == inch;
 }

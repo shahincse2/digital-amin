@@ -6,6 +6,7 @@ import '../models/land_shape_measurement.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_input_group.dart';
 import '../models/measurement_method.dart';
+import '../utils/measurement_field_text.dart';
 import '../utils/measurement_group_factory.dart';
 import 'measurement_group_card.dart';
 import 'measurement_mode_selector.dart';
@@ -62,13 +63,15 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
       return;
     }
 
+    // আকৃতি বা মাধ্যম বদলালেও লেখা মাপ হারায় না; নতুন ঘরে বসে।
+    final saved = _snapshot();
     _disposeGroups();
     if (shapeChanged) {
       _detailedRectangle = false;
       _heronTriangle = false;
       _polygonTriangles = 1;
     }
-    _createGroups();
+    _createGroups(restore: saved, from: oldWidget.measurementMethod);
     _notifyPostFrame();
   }
 
@@ -82,14 +85,61 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
   // Groups
   // ---------------------------------------------------------------
 
-  void _createGroups() {
+  /// [restore] দিলে আগের লেখা মাপ নতুন ঘরে বসায় ([from] = আগের মাধ্যম)।
+  void _createGroups({
+    Map<String, List<MeasurementFieldText>>? restore,
+    MeasurementMethod? from,
+  }) {
     _groups = MeasurementGroupFactory.create(
       _shape,
       detailedRectangle: _detailedRectangle,
       heronTriangle: _heronTriangle,
       polygonTriangles: _polygonTriangles,
     );
+    if (restore != null)
+      _restoreTexts(restore, from ?? widget.measurementMethod);
     _groups.forEach(_listenToGroup);
+  }
+
+  /// এখনকার সব ঘরের লেখা, ঘরের নাম (title) ধরে। ফাঁকা ঘর বাদ।
+  Map<String, List<MeasurementFieldText>> _snapshot() {
+    final saved = <String, List<MeasurementFieldText>>{};
+    for (final group in _groups) {
+      final texts = [
+        for (final input in group.inputs) MeasurementFieldText.of(input),
+      ];
+      if (texts.any((text) => !text.isBlank)) saved[group.title] = texts;
+    }
+    return saved;
+  }
+
+  /// [saved] থেকে নতুন ঘরগুলোয় মাপ বসায়; দরকারে মাধ্যম অনুযায়ী বদলে।
+  ///
+  /// listener বসার আগে ডাকা হয়, তাই বসানোর সময় হিসাব চালু হয় না।
+  void _restoreTexts(
+    Map<String, List<MeasurementFieldText>> saved,
+    MeasurementMethod from,
+  ) {
+    for (final group in _groups) {
+      final source = MeasurementGroupFactory.carryOverSources(
+        group.title,
+      ).where(saved.containsKey).firstOrNull;
+      if (source == null) continue;
+
+      final texts = [
+        for (final text in saved[source]!)
+          text.convert(from, widget.measurementMethod),
+      ];
+      while (group.inputs.length < texts.length) {
+        group.inputs.add(MeasurementInput());
+      }
+      for (var i = 0; i < texts.length; i++) {
+        final input = group.inputs[i];
+        input.primaryController.text = texts[i].primary;
+        input.secondaryController.text = texts[i].secondary;
+        input.inchController.text = texts[i].inch;
+      }
+    }
   }
 
   void _disposeGroups() {
@@ -101,12 +151,13 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
     }
   }
 
-  /// মোড বদলালে পুরোনো ইনপুট মুছে নতুন ঘর বানায়।
+  /// মোড বদলালে পুরোনো ইনপুট মুছে নতুন ঘর বানায়; লেখা মাপ নতুন ঘরে নিয়ে যায়।
   void _changeMode(VoidCallback change) {
+    final saved = _snapshot();
     _disposeGroups();
     setState(() {
       change();
-      _createGroups();
+      _createGroups(restore: saved, from: widget.measurementMethod);
     });
     _notifyPostFrame();
   }

@@ -26,6 +26,7 @@ class NewPlotIdentitySection extends StatelessWidget {
                 controller: controllers.dag,
                 hint: context.l10n.hintDag,
                 numeric: true,
+                allowSlash: true,
               ),
             ),
             const SizedBox(width: 10),

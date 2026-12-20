@@ -71,6 +71,7 @@ class _Content extends ConsumerWidget {
             value: search.query,
             hint: PlotSearchScopeChips.hintOf(context.l10n, search.field),
             numeric: PlotSearchScopeChips.isNumeric(search.field),
+            allowSlash: search.field == PlotSearchField.dag,
             onChanged: notifier.setQuery,
             onClear: notifier.clearQuery,
           ),

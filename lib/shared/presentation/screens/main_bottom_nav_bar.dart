@@ -11,9 +11,14 @@ import '../../../features/presentation/screens/more/screens/more_screen.dart';
 import '../../../features/presentation/screens/plot/presentation/screens/plot_record_screen.dart';
 import '../providers/main_nav_providers.dart';
 
-class MainBottomNavBar extends ConsumerWidget {
+class MainBottomNavBar extends ConsumerStatefulWidget {
   const MainBottomNavBar({super.key});
 
+  @override
+  ConsumerState<MainBottomNavBar> createState() => _MainBottomNavBarState();
+}
+
+class _MainBottomNavBarState extends ConsumerState<MainBottomNavBar> {
   static const List<Widget> _screens = [
     HomeScreen(),
     CalculatorScreen(),
@@ -22,12 +27,24 @@ class MainBottomNavBar extends ConsumerWidget {
     MoreScreen(),
   ];
 
+  /// যে ট্যাবগুলো অন্তত একবার খোলা হয়েছে। এগুলো বন্ধ হয় না, তাই ট্যাব বদলে
+  /// ফিরে এলে লেখা মাপ ও স্ক্রলের জায়গা যেমন ছিল তেমনই থাকে।
+  /// না-খোলা ট্যাব বানানো হয় না, তাই পুরনো ফোনে শুরুতে ধীর হয় না।
+  final Set<int> _opened = {0};
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final index = ref.watch(mainNavIndexProvider);
+    _opened.add(index);
 
     return AppScaffold(
-      body: _screens[index],
+      body: IndexedStack(
+        index: index,
+        children: [
+          for (var i = 0; i < _screens.length; i++)
+            if (_opened.contains(i)) _screens[i] else const SizedBox.shrink(),
+        ],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: index,
         onTap: ref.read(mainNavIndexProvider.notifier).changeIndex,
@@ -35,8 +52,6 @@ class MainBottomNavBar extends ConsumerWidget {
         backgroundColor: AppColors.primaryColor,
         selectedItemColor: AppColors.whiteColor,
         unselectedItemColor: AppColors.onPrimaryMuted,
-        showUnselectedLabels: true,
-        showSelectedLabels: true,
         unselectedFontSize: 13,
         iconSize: 26,
         elevation: 4,

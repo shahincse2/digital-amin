@@ -56,6 +56,48 @@ abstract final class MeasurementGroupFactory {
     ]);
   }
 
+  /// আকৃতি বা মোড বদলালে নতুন ঘর [title] আগের কোন কোন ঘরের মাপ নিতে পারে (অগ্রাধিকার ক্রমে)।
+  ///
+  /// যেমন আয়তক্ষেত্র থেকে ত্রিভুজে গেলে দৈর্ঘ্য → ভূমি, প্রস্থ → উচ্চতা।
+  static List<String> carryOverSources(String title) => switch (title) {
+    GroupTitle.length => [
+      GroupTitle.length,
+      GroupTitle.north,
+      GroupTitle.base,
+      GroupTitle.side,
+      GroupTitle.parallel1,
+    ],
+    GroupTitle.width => [GroupTitle.width, GroupTitle.east, GroupTitle.height],
+    GroupTitle.north => [
+      GroupTitle.north,
+      GroupTitle.length,
+      GroupTitle.base,
+      GroupTitle.side,
+      GroupTitle.parallel1,
+    ],
+    GroupTitle.east => [GroupTitle.east, GroupTitle.width, GroupTitle.height],
+    GroupTitle.south => [GroupTitle.south, GroupTitle.length],
+    GroupTitle.west => [GroupTitle.west, GroupTitle.width],
+    GroupTitle.side => [GroupTitle.side, GroupTitle.length, GroupTitle.north],
+    GroupTitle.base => [
+      GroupTitle.base,
+      GroupTitle.length,
+      GroupTitle.north,
+      GroupTitle.side,
+      GroupTitle.parallel1,
+    ],
+    GroupTitle.height => [GroupTitle.height, GroupTitle.width, GroupTitle.east],
+    GroupTitle.parallel1 => [
+      GroupTitle.parallel1,
+      GroupTitle.length,
+      GroupTitle.north,
+      GroupTitle.base,
+      GroupTitle.side,
+    ],
+    GroupTitle.parallel2 => [GroupTitle.parallel2, GroupTitle.south],
+    _ => [title],
+  };
+
   static List<MeasurementInputGroup> _titles(List<String> titles) => [
     for (final title in titles) MeasurementInputGroup(title: title),
   ];

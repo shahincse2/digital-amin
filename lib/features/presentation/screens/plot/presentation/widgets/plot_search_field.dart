@@ -1,5 +1,5 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/utils/digit_input_formatter.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +10,7 @@ class PlotSearchBox extends StatefulWidget {
     required this.value,
     required this.hint,
     required this.numeric,
+    this.allowSlash = false,
     required this.onChanged,
     required this.onClear,
   });
@@ -17,6 +18,9 @@ class PlotSearchBox extends StatefulWidget {
   final String value;
   final String hint;
   final bool numeric;
+
+  /// দাগ নম্বর খুঁজলে `/` ও লেখা যায়।
+  final bool allowSlash;
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
 
@@ -58,9 +62,15 @@ class _PlotSearchFieldState extends State<PlotSearchBox> {
     return TextField(
       controller: _controller,
       onChanged: widget.onChanged,
-      keyboardType: widget.numeric ? TextInputType.number : null,
+      keyboardType: widget.numeric
+          ? (widget.allowSlash ? TextInputType.datetime : TextInputType.number)
+          : null,
       inputFormatters: widget.numeric
-          ? const [DigitInputFormatter.integer()]
+          ? [
+              widget.allowSlash
+                  ? const DigitInputFormatter.serial()
+                  : const DigitInputFormatter.integer(),
+            ]
           : null,
       decoration: InputDecoration(
         hintText: widget.hint,
