@@ -1,10 +1,6 @@
 import 'package:digital_amin/core/l10n/app_l10n.dart';
 
-enum HistoryFilter {
-  all,
-  linked,
-  notLinked,
-}
+enum HistoryFilter { all, linked, notLinked }
 
 extension HistoryFilterExtension on HistoryFilter {
   String get label {

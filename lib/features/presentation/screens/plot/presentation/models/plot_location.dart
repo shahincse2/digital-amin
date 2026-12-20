@@ -44,13 +44,22 @@ class PlotLocation {
     String? union,
     String? mouza,
   }) {
-    final d = _find(BangladeshLocationData.divisions, (i) => i.bnName == division);
+    final d = _find(
+      BangladeshLocationData.divisions,
+      (i) => i.bnName == division,
+    );
     final dist = d == null
         ? null
-        : _find(BangladeshLocationData.districts(d.id), (i) => i.bnName == district);
+        : _find(
+            BangladeshLocationData.districts(d.id),
+            (i) => i.bnName == district,
+          );
     final up = dist == null
         ? null
-        : _find(BangladeshLocationData.upazilas(dist.id), (i) => i.bnName == upazila);
+        : _find(
+            BangladeshLocationData.upazilas(dist.id),
+            (i) => i.bnName == upazila,
+          );
     final un = up == null
         ? null
         : _find(BangladeshLocationData.unions(up.id), (i) => i.bnName == union);
@@ -77,7 +86,10 @@ class PlotLocation {
   PlotLocation selectDistrict(String id) {
     final parent = divisionId;
     if (parent == null) return this;
-    final item = _find(BangladeshLocationData.districts(parent), (i) => i.id == id);
+    final item = _find(
+      BangladeshLocationData.districts(parent),
+      (i) => i.id == id,
+    );
     if (item == null) return this;
     return PlotLocation(
       divisionId: divisionId,
@@ -90,7 +102,10 @@ class PlotLocation {
   PlotLocation selectUpazila(String id) {
     final parent = districtId;
     if (parent == null) return this;
-    final item = _find(BangladeshLocationData.upazilas(parent), (i) => i.id == id);
+    final item = _find(
+      BangladeshLocationData.upazilas(parent),
+      (i) => i.id == id,
+    );
     if (item == null) return this;
     return PlotLocation(
       divisionId: divisionId,
@@ -105,7 +120,10 @@ class PlotLocation {
   PlotLocation selectUnion(String id) {
     final parent = upazilaId;
     if (parent == null) return this;
-    final item = _find(BangladeshLocationData.unions(parent), (i) => i.id == id);
+    final item = _find(
+      BangladeshLocationData.unions(parent),
+      (i) => i.id == id,
+    );
     if (item == null) return this;
     return PlotLocation(
       divisionId: divisionId,

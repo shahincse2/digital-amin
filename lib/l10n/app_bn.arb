@@ -465,7 +465,7 @@
   "plotListNoMatch": "কিছু পাওয়া যায়নি",
   "plotListEmpty": "কোনো প্লট রেকর্ড নেই",
   "plotListNoMatchHint": "অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।",
-  "plotListEmptyHint": "নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।",
+  "plotListEmptyHint": "দাগ নম্বর, মালিকের নাম ও জমির মাপ লিখে রাখলে পরে সহজেই খুঁজে পাবেন।",
   "plotDag": "দাগ নং {number}",
   "@plotDag": {
     "placeholders": {
@@ -778,5 +778,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "historyEmptyHint": "হিসাব পাতায় জমির মাপ দিয়ে হিসাব করলে ফলাফল এখানে জমা হবে।",
+  "plotAddFirst": "প্রথম প্লট যুক্ত করুন"
 }

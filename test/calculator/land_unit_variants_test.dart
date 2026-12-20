@@ -27,10 +27,11 @@ void main() {
     });
 
     test('৩৩ শতক বিঘায় ঠিক ১ বিঘা, ৩৩ শতক', () {
-      final result = const LandCalculationService(units: _byShotok).calculateAll(
-        method: MeasurementMethod.feet,
-        measurements: [measurement],
-      );
+      final result = const LandCalculationService(units: _byShotok)
+          .calculateAll(
+            method: MeasurementMethod.feet,
+            measurements: [measurement],
+          );
       expect(result.bigha, closeTo(1, 1e-9));
       expect(result.katha, closeTo(20, 1e-9));
       expect(result.shotok, closeTo(33, 1e-9));
@@ -47,14 +48,26 @@ void main() {
 
     test('১ কানি = ১৭,৪২৪ বর্গফুট (শতকভিত্তিক)', () {
       const service = LandConverterService(units: _byShotok);
-      expect(convert(service, LandUnit.kani, LandUnit.squareFeet), closeTo(17424, 1e-9));
-      expect(convert(service, LandUnit.kani, LandUnit.shotok), closeTo(40, 1e-9));
+      expect(
+        convert(service, LandUnit.kani, LandUnit.squareFeet),
+        closeTo(17424, 1e-9),
+      );
+      expect(
+        convert(service, LandUnit.kani, LandUnit.shotok),
+        closeTo(40, 1e-9),
+      );
     });
 
     test('১ বিঘা = ৩৩ শতক (শতকভিত্তিক)', () {
       const service = LandConverterService(units: _byShotok);
-      expect(convert(service, LandUnit.bigha, LandUnit.shotok), closeTo(33, 1e-9));
-      expect(convert(service, LandUnit.bigha, LandUnit.katha), closeTo(20, 1e-9));
+      expect(
+        convert(service, LandUnit.bigha, LandUnit.shotok),
+        closeTo(33, 1e-9),
+      );
+      expect(
+        convert(service, LandUnit.bigha, LandUnit.katha),
+        closeTo(20, 1e-9),
+      );
     });
 
     test('ডিফল্টে ১ বিঘা = ১৪,৪০০', () {

@@ -16,10 +16,10 @@ void main() {
   CalculatorController controller() =>
       container.read(calculatorControllerProvider(scope).notifier);
   List<int> partIds() => [
-        for (final part
-            in container.read(calculatorControllerProvider(scope)).parts)
-          part.id,
-      ];
+    for (final part
+        in container.read(calculatorControllerProvider(scope)).parts)
+      part.id,
+  ];
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});

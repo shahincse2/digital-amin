@@ -54,7 +54,10 @@ class PlotDetailHeader extends StatelessWidget {
           Text(
             PlotDetailText.location(plot).localized,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
+            style: const TextStyle(
+              fontSize: 15,
+              color: AppColors.textSecondary,
+            ),
           ),
           const SizedBox(height: 14),
           Container(

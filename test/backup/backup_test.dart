@@ -123,7 +123,8 @@ void main() {
     });
 
     test('নতুন সংস্করণের ফাইল tooNew', () {
-      final map = jsonDecode(_backup([_plot('p1')], [])) as Map<String, dynamic>;
+      final map =
+          jsonDecode(_backup([_plot('p1')], [])) as Map<String, dynamic>;
       map['formatVersion'] = BackupCodec.formatVersion + 1;
 
       expect(

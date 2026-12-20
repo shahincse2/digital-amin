@@ -8,11 +8,7 @@ import 'measurement_method.dart';
 /// - গুনিয়া (লিংক স্কেল): [primary] = লিংক, [inch] = বাড়তি ইঞ্চি ([secondary] ধরা হয় না)
 /// - নল: [primary] = নল, [secondary] = হাত, [inch] = ইঞ্চি
 class MeasurementValue {
-  const MeasurementValue({
-    this.primary = 0,
-    this.secondary = 0,
-    this.inch = 0,
-  });
+  const MeasurementValue({this.primary = 0, this.secondary = 0, this.inch = 0});
 
   factory MeasurementValue.fromJson(Map<String, dynamic> json) {
     return MeasurementValue(
@@ -43,10 +39,10 @@ class MeasurementValue {
   }
 
   Map<String, dynamic> toJson() => {
-        'primary': primary,
-        'secondary': secondary,
-        'inch': inch,
-      };
+    'primary': primary,
+    'secondary': secondary,
+    'inch': inch,
+  };
 
   @override
   bool operator ==(Object other) =>

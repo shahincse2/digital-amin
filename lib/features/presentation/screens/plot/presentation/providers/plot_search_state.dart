@@ -57,8 +57,7 @@ abstract final class PlotQuery {
     final result = plots.where((plot) {
       final matchesQuery = query.isEmpty || matches(plot, query, state.field);
       return matchesQuery && _passes(plot, state.filter);
-    }).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    }).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
     return result;
   }
@@ -82,11 +81,12 @@ abstract final class PlotQuery {
       PlotSearchField.jl => exact(plot.jlNumber),
       PlotSearchField.mouza => part(plot.mouza),
       PlotSearchField.owner => part(plot.ownerName),
-      PlotSearchField.all => RegExp(r'^[0-9]+$').hasMatch(query)
-          ? exact(plot.dagNumber) ||
-              exact(plot.khatianNumber) ||
-              exact(plot.jlNumber)
-          : part(plot.mouza) || part(plot.ownerName),
+      PlotSearchField.all =>
+        RegExp(r'^[0-9]+$').hasMatch(query)
+            ? exact(plot.dagNumber) ||
+                  exact(plot.khatianNumber) ||
+                  exact(plot.jlNumber)
+            : part(plot.mouza) || part(plot.ownerName),
     };
   }
 

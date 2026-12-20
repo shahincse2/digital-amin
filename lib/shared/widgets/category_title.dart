@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/extensions/utils_extension.dart';
+
 class CategoryTitle extends StatelessWidget {
   const CategoryTitle({
     super.key,

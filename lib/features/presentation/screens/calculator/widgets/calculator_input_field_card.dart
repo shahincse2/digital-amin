@@ -21,7 +21,9 @@ class CalculatorInputFieldCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.cardColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.borderColor.withValues(alpha: 0.05)),
+          border: Border.all(
+            color: AppColors.borderColor.withValues(alpha: 0.05),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

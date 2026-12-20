@@ -31,10 +31,9 @@ class PlotRecordScreen extends ConsumerWidget {
           Expanded(
             child: plots.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, _) => _LoadError(
-                onRetry: () => ref.invalidate(plotsProvider),
-              ),
-              data: (_) => const _Content(),
+              error: (_, _) =>
+                  _LoadError(onRetry: () => ref.invalidate(plotsProvider)),
+              data: (_) => _Content(onAdd: () => _openNewPlot(context)),
             ),
           ),
         ],
@@ -51,7 +50,9 @@ class PlotRecordScreen extends ConsumerWidget {
 }
 
 class _Content extends ConsumerWidget {
-  const _Content();
+  const _Content({required this.onAdd});
+
+  final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,6 +95,7 @@ class _Content extends ConsumerWidget {
           child: PlotList(
             plots: ref.watch(visiblePlotsProvider),
             isSearching: search.isActive,
+            onAdd: onAdd,
           ),
         ),
       ],

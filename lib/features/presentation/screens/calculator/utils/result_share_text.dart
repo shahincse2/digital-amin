@@ -73,10 +73,7 @@ abstract final class ResultShareText {
     if (splitByTriangle) {
       return [
         for (var t = 0; t < triangles.length; t++) ...[
-          '  ${l10n.resultTriangle(
-            '${t + 1}'.localized,
-            triangles[t].toStringAsFixed(2).localized,
-          )}',
+          '  ${l10n.resultTriangle('${t + 1}'.localized, triangles[t].toStringAsFixed(2).localized)}',
           for (final line in part.inputs[t]) '    $line',
         ],
       ];
@@ -84,10 +81,7 @@ abstract final class ResultShareText {
 
     return [
       for (var t = 0; t < triangles.length; t++)
-        '  ${l10n.resultTriangle(
-          '${t + 1}'.localized,
-          triangles[t].toStringAsFixed(2).localized,
-        )}',
+        '  ${l10n.resultTriangle('${t + 1}'.localized, triangles[t].toStringAsFixed(2).localized)}',
       for (final lines in part.inputs)
         for (final line in lines) '  $line',
     ];

@@ -80,7 +80,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               const SizedBox(height: 16),
               Text(
                 context.l10n.splashWait,
-                style: const TextStyle(fontSize: 18, color: AppColors.textSecondary),
+                style: const TextStyle(
+                  fontSize: 18,
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 64),
               Text(

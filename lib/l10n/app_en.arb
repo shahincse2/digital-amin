@@ -461,7 +461,7 @@
   "plotListNoMatch": "Nothing found",
   "plotListEmpty": "No plot records",
   "plotListNoMatchHint": "Try another number or name, or change the chip above.",
-  "plotListEmptyHint": "Tap the + button above to add a new plot.",
+  "plotListEmptyHint": "Save the dag number, owner name and measurements so you can find them easily later.",
   "plotDag": "Plot no. {number}",
   "@plotDag": {
     "placeholders": {
@@ -774,5 +774,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "historyEmptyHint": "After you calculate on the Calculator tab, the results are kept here.",
+  "plotAddFirst": "Add your first plot"
 }

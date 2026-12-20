@@ -115,9 +115,13 @@ class BackupActions {
       final path = await _ref
           .read(backupFileSaverProvider)
           .saveText(
-        fileName: fileName(now),
-        content: BackupCodec.encode(plots: plots, history: history, now: now),
-      );
+            fileName: fileName(now),
+            content: BackupCodec.encode(
+              plots: plots,
+              history: history,
+              now: now,
+            ),
+          );
       return BackupCreated(
         plots: plots.length,
         history: history.length,

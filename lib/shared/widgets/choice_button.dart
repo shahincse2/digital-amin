@@ -29,13 +29,13 @@ class ChoiceButton extends StatelessWidget {
           // দেখতে ৪০ উচ্চতা; ছোঁয়ার জায়গা Material নিজে ৪৮ পর্যন্ত বাড়ায়।
           minimumSize: const Size(0, 40),
           backgroundColor: selected ? AppColors.primaryColor : null,
-          foregroundColor: selected ? AppColors.whiteColor : AppColors.blackColor,
+          foregroundColor: selected
+              ? AppColors.whiteColor
+              : AppColors.blackColor,
           side: BorderSide(
             color: selected ? AppColors.primaryColor : AppColors.borderStrong,
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         ),
         child: Row(
@@ -50,7 +50,10 @@ class ChoiceButton extends StatelessWidget {
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],

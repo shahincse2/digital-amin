@@ -163,7 +163,9 @@ void main() {
             body: CalculationResultBottomSheet(
               result: _result,
               measurementMethod: MeasurementMethod.feet,
-              measurements: [shape(LandShape.rectangle, ['100', '50'])],
+              measurements: [
+                shape(LandShape.rectangle, ['100', '50']),
+              ],
               sectionAreas: const [5000],
               onSave: () {},
             ),

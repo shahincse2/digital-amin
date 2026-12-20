@@ -1,13 +1,14 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/shared/widgets/empty_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
 import '../providers/history_providers.dart';
-import '../utils/history_text.dart';
 import '../widgets/history_filter.dart';
+import '../utils/history_text.dart';
 import '../widgets/measurement_history_card.dart';
 import 'history_details_screen.dart';
 
@@ -104,20 +105,12 @@ class _EmptyHistory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 80),
-      child: Column(
-        children: [
-          const Icon(Icons.history, size: 54, color: AppColors.emptyIconColor),
-          const SizedBox(height: 12),
-          Text(
-            context.l10n.historyEmpty,
-            style: const TextStyle(
-              fontSize: 16,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+    return SizedBox(
+      height: 360,
+      child: EmptyState(
+        icon: Icons.history,
+        title: context.l10n.historyEmpty,
+        hint: context.l10n.historyEmptyHint,
       ),
     );
   }

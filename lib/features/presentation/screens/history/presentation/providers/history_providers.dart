@@ -46,7 +46,10 @@ class HistoryNotifier extends AsyncNotifier<List<MeasurementHistory>> {
 
     state = AsyncData([
       for (final item in current)
-        if (item.id == id) item.copyWith(isFavorite: !item.isFavorite) else item,
+        if (item.id == id)
+          item.copyWith(isFavorite: !item.isFavorite)
+        else
+          item,
     ]);
   }
 
@@ -68,8 +71,8 @@ class HistoryNotifier extends AsyncNotifier<List<MeasurementHistory>> {
 
 final historyProvider =
     AsyncNotifierProvider<HistoryNotifier, List<MeasurementHistory>>(
-  HistoryNotifier.new,
-);
+      HistoryNotifier.new,
+    );
 
 /// ইতিহাস স্ক্রিনের ফিল্টার (সব / যুক্ত / যুক্ত করা হয়নি)।
 class HistoryFilterNotifier extends Notifier<HistoryFilter> {
@@ -81,8 +84,8 @@ class HistoryFilterNotifier extends Notifier<HistoryFilter> {
 
 final historyFilterProvider =
     NotifierProvider<HistoryFilterNotifier, HistoryFilter>(
-  HistoryFilterNotifier.new,
-);
+      HistoryFilterNotifier.new,
+    );
 
 List<MeasurementHistory> _items(Ref ref) =>
     ref.watch(historyProvider).value ?? const <MeasurementHistory>[];

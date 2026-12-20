@@ -11,10 +11,7 @@ abstract final class DecimalText {
 
   /// [fixed], তবে অপ্রয়োজনীয় শূন্য ও দশমিক বাদ (`12.5`, `100`)।
   static String trimmed(double value, {int digits = 2}) {
-    return fixed(
-      value,
-      digits: digits,
-    ).replaceFirst(RegExp(r'\.?0+$'), '');
+    return fixed(value, digits: digits).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 
   /// [trimmed], তবে হাজারের কমা সহ (`14,400`, `14,374.8`)।

@@ -16,35 +16,31 @@ Future<void> createBackup(BuildContext context, WidgetRef ref) async {
   final target = await showModalBottomSheet<_BackupTarget>(
     context: context,
     showDragHandle: true,
-    builder: (sheetContext) =>
-        SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                  l10n.backupChooseTitle,
-                  style: Theme
-                      .of(sheetContext)
-                      .textTheme
-                      .titleMedium,
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.save_alt_outlined),
-                title: Text(l10n.backupToDevice),
-                onTap: () => Navigator.pop(sheetContext, _BackupTarget.device),
-              ),
-              ListTile(
-                leading: const Icon(Icons.share_outlined),
-                title: Text(l10n.backupToShare),
-                onTap: () => Navigator.pop(sheetContext, _BackupTarget.share),
-              ),
-            ],
+    builder: (sheetContext) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(
+              l10n.backupChooseTitle,
+              style: Theme.of(sheetContext).textTheme.titleMedium,
+            ),
           ),
-        ),
+          ListTile(
+            leading: const Icon(Icons.save_alt_outlined),
+            title: Text(l10n.backupToDevice),
+            onTap: () => Navigator.pop(sheetContext, _BackupTarget.device),
+          ),
+          ListTile(
+            leading: const Icon(Icons.share_outlined),
+            title: Text(l10n.backupToShare),
+            onTap: () => Navigator.pop(sheetContext, _BackupTarget.share),
+          ),
+        ],
+      ),
+    ),
   );
   if (target == null) return;
 
@@ -55,13 +51,15 @@ Future<void> createBackup(BuildContext context, WidgetRef ref) async {
   };
   final message = switch (outcome) {
     BackupCreated(:final plots, :final history, :final savedTo?) =>
-        l10n.backupSavedToDevice(
-          savedTo,
-          '$plots'.localized,
-          '$history'.localized,
-        ),
-    BackupCreated(:final plots, :final history) =>
-        l10n.backupCreated('$plots'.localized, '$history'.localized),
+      l10n.backupSavedToDevice(
+        savedTo,
+        '$plots'.localized,
+        '$history'.localized,
+      ),
+    BackupCreated(:final plots, :final history) => l10n.backupCreated(
+      '$plots'.localized,
+      '$history'.localized,
+    ),
     BackupNothing() => l10n.backupEmpty,
     BackupFailed() => l10n.backupFailed,
   };

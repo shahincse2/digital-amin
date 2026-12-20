@@ -5,8 +5,7 @@ import '../../domain/repositories/measurement_history_repository.dart';
 import '../history_json.dart';
 
 /// হিসাবের ইতিহাস ফোনে সেভ রাখে। নতুন হিসাব তালিকার শুরুতে থাকে।
-class MeasurementHistoryRepositoryImpl
-    implements MeasurementHistoryRepository {
+class MeasurementHistoryRepositoryImpl implements MeasurementHistoryRepository {
   MeasurementHistoryRepositoryImpl(this._store);
 
   final JsonListStore _store;

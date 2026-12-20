@@ -1511,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @plotListEmptyHint.
   ///
   /// In bn, this message translates to:
-  /// **'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।'**
+  /// **'দাগ নম্বর, মালিকের নাম ও জমির মাপ লিখে রাখলে পরে সহজেই খুঁজে পাবেন।'**
   String get plotListEmptyHint;
 
   /// No description provided for @plotDag.
@@ -2413,6 +2413,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ধাপ {current} / {total}'**
   String onboardingPageOf(String current, String total);
+
+  /// No description provided for @historyEmptyHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব পাতায় জমির মাপ দিয়ে হিসাব করলে ফলাফল এখানে জমা হবে।'**
+  String get historyEmptyHint;
+
+  /// No description provided for @plotAddFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রথম প্লট যুক্ত করুন'**
+  String get plotAddFirst;
 }
 
 class _AppLocalizationsDelegate

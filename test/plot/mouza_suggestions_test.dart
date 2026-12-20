@@ -37,13 +37,10 @@ void main() {
     });
 
     test('অন্য ইউনিয়নের মৌজা আসে না', () {
-      final list = MouzaSuggestions.from(
-        [
-          _plot(mouza: 'ক', jl: '1'),
-          _plot(mouza: 'খ', jl: '2', union: 'অন্য'),
-        ],
-        union: 'আমঝুপি',
-      );
+      final list = MouzaSuggestions.from([
+        _plot(mouza: 'ক', jl: '1'),
+        _plot(mouza: 'খ', jl: '2', union: 'অন্য'),
+      ], union: 'আমঝুপি');
       expect(list.map((e) => e.name), ['ক']);
     });
 

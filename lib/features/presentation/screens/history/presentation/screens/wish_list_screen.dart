@@ -1,5 +1,5 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/shared/widgets/empty_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -67,38 +67,10 @@ class _EmptyWishList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.star_border_outlined,
-              size: 56,
-              color: AppColors.emptyIconColor,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              context.l10n.favoritesEmpty,
-              style: const TextStyle(
-                fontSize: 16,
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              context.l10n.favoritesEmptyHint,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 13,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return EmptyState(
+      icon: Icons.star_border_outlined,
+      title: context.l10n.favoritesEmpty,
+      hint: context.l10n.favoritesEmptyHint,
     );
   }
 }

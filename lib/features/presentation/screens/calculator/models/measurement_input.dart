@@ -10,9 +10,9 @@ import 'measurement_value.dart';
 /// হিসাব ও সেভের জন্য [toValue] দিয়ে UI-মুক্ত [MeasurementValue] নিন।
 class MeasurementInput {
   MeasurementInput()
-      : primaryController = TextEditingController(),
-        secondaryController = TextEditingController(),
-        inchController = TextEditingController();
+    : primaryController = TextEditingController(),
+      secondaryController = TextEditingController(),
+      inchController = TextEditingController();
 
   final TextEditingController primaryController;
   final TextEditingController secondaryController;

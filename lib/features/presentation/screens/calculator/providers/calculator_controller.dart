@@ -24,8 +24,8 @@ final class CalculatorScopeId {}
 
 final calculatorControllerProvider = NotifierProvider.autoDispose
     .family<CalculatorController, CalculatorState, CalculatorScopeId>(
-  CalculatorController.new,
-);
+      CalculatorController.new,
+    );
 
 class CalculatorController extends Notifier<CalculatorState> {
   CalculatorController(this.scope);

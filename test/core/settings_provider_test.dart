@@ -58,7 +58,9 @@ void main() {
     var changes = 0;
     container.listen(settingsProvider, (_, _) => changes++);
 
-    container.read(settingsProvider.notifier).setKani(KaniDefinition.governmentNol);
+    container
+        .read(settingsProvider.notifier)
+        .setKani(KaniDefinition.governmentNol);
 
     expect(changes, 0);
   });

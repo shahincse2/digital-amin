@@ -92,7 +92,9 @@ class PlotRecordCard extends ConsumerWidget {
                             ? Icons.check_circle_outline
                             : Icons.info_outline,
                         size: 14,
-                        color: isVerified ? AppColors.successColor : AppColors.warningColor,
+                        color: isVerified
+                            ? AppColors.successColor
+                            : AppColors.warningColor,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -132,7 +134,9 @@ class PlotRecordCard extends ConsumerWidget {
                 ),
 
                 Text(
-                  context.l10n.shotokAmount(NumberFormatter.shotok(plot.shotok)),
+                  context.l10n.shotokAmount(
+                    NumberFormatter.shotok(plot.shotok),
+                  ),
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,

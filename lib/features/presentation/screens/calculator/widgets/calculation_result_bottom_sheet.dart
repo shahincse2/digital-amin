@@ -65,10 +65,7 @@ class CalculationResultBottomSheet extends ConsumerWidget {
             measurements[i].shape,
             sectionAreas[i],
             triangleAreas: _triangleAreas(measurements[i]),
-            inputs: ShareInputLines.forPart(
-              measurements[i],
-              measurementMethod,
-            ),
+            inputs: ShareInputLines.forPart(measurements[i], measurementMethod),
           ),
       ],
       result: result,
@@ -130,7 +127,10 @@ class CalculationResultBottomSheet extends ConsumerWidget {
               Center(
                 child: Text(
                   context.l10n.resultMethod(measurementMethod.label),
-                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
 
@@ -174,7 +174,9 @@ class CalculationResultBottomSheet extends ConsumerWidget {
 
               OutlinedButton.icon(
                 onPressed: () => unawaited(_share(context, ref)),
-                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                ),
                 icon: const Icon(Icons.share_outlined, size: 18),
                 label: Text(context.l10n.shareButton),
               ),

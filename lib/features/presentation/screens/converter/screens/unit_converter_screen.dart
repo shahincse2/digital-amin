@@ -30,7 +30,8 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
 
   /// একক বদলালে ঘরের সংখ্যাও নতুন মানে বদলায়। টাইপ করার সময় কিছু করে না।
   void _syncField(String input) {
-    final same = NumberParser.normalize(_controller.text) ==
+    final same =
+        NumberParser.normalize(_controller.text) ==
         NumberParser.normalize(input);
     if (same) return;
 
@@ -54,10 +55,7 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            AppBarWidget(
-              title: context.l10n.converterTitle,
-              centerTitle: true,
-            ),
+            AppBarWidget(title: context.l10n.converterTitle, centerTitle: true),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),

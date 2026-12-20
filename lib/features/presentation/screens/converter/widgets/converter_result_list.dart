@@ -6,29 +6,25 @@ import '../models/conversion_result.dart';
 import '../models/land_unit.dart';
 import 'converter_result_card.dart';
 
-class ConverterResultList
-    extends StatelessWidget {
+class ConverterResultList extends StatelessWidget {
   const ConverterResultList({
     super.key,
     required this.results,
     required this.selectedUnit,
   });
 
-  final List<ConversionResult>
-  results;
+  final List<ConversionResult> results;
 
   final LandUnit selectedUnit;
 
   @override
-  Widget build(
-      BuildContext context) {
+  Widget build(BuildContext context) {
     if (results.isEmpty) {
       return const SizedBox.shrink();
     }
 
     return Column(
-      crossAxisAlignment:
-      CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,27 +49,17 @@ class ConverterResultList
           ],
         ),
 
-        const SizedBox(
-          height: 12,
-        ),
+        const SizedBox(height: 12),
 
-        ...results.map(
-              (result) {
-            return Padding(
-              padding:
-              const EdgeInsets.only(
-                bottom: 10,
-              ),
-              child:
-              ConverterResultCard(
-                result: result,
-                isSelected:
-                result.unit ==
-                    selectedUnit,
-              ),
-            );
-          },
-        ),
+        ...results.map((result) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: ConverterResultCard(
+              result: result,
+              isSelected: result.unit == selectedUnit,
+            ),
+          );
+        }),
       ],
     );
   }

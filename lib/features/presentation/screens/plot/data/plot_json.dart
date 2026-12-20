@@ -5,26 +5,26 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/mea
 import 'package:digital_amin/features/presentation/screens/plot/domain/entities/plot.dart';
 
 Map<String, dynamic> plotToJson(Plot plot) => {
-      'id': plot.id,
-      'division': plot.division,
-      'district': plot.district,
-      'upazila': plot.upazila,
-      'union': plot.union,
-      'mouza': plot.mouza,
-      'jlNumber': plot.jlNumber,
-      'dagNumber': plot.dagNumber,
-      'khatianNumber': plot.khatianNumber,
-      'ownerName': plot.ownerName,
-      'shotok': plot.shotok,
-      'method': plot.measurementMethod.name,
-      'createdAt': plot.createdAt.toUtc().toIso8601String(),
-      'result': _resultToJson(plot.calculationResult),
-      ...legacyInputsToJson(
-        section: plot.measurementSection,
-        length: plot.lengthInputs ?? const [],
-        width: plot.widthInputs ?? const [],
-      ),
-    };
+  'id': plot.id,
+  'division': plot.division,
+  'district': plot.district,
+  'upazila': plot.upazila,
+  'union': plot.union,
+  'mouza': plot.mouza,
+  'jlNumber': plot.jlNumber,
+  'dagNumber': plot.dagNumber,
+  'khatianNumber': plot.khatianNumber,
+  'ownerName': plot.ownerName,
+  'shotok': plot.shotok,
+  'method': plot.measurementMethod.name,
+  'createdAt': plot.createdAt.toUtc().toIso8601String(),
+  'result': _resultToJson(plot.calculationResult),
+  ...legacyInputsToJson(
+    section: plot.measurementSection,
+    length: plot.lengthInputs ?? const [],
+    width: plot.widthInputs ?? const [],
+  ),
+};
 
 Plot plotFromJson(Map<String, dynamic> json) {
   final section = optionalSectionFromJson(json);
@@ -41,7 +41,9 @@ Plot plotFromJson(Map<String, dynamic> json) {
     khatianNumber: json.optString('khatianNumber'),
     ownerName: json.optString('ownerName'),
     shotok: json.reqDouble('shotok'),
-    measurementMethod: MeasurementMethod.values.byName(json.reqString('method')),
+    measurementMethod: MeasurementMethod.values.byName(
+      json.reqString('method'),
+    ),
     createdAt: json.reqDate('createdAt'),
     calculationResult: _resultFromJson(json.optMap('result')),
     lengthInputs: legacy.length,

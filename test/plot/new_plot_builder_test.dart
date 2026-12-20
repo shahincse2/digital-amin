@@ -41,7 +41,10 @@ void main() {
       const noJl = PlotFormTexts(jl: ' ', dag: '85', khatian: '', owner: '');
       const noDag = PlotFormTexts(jl: '12', dag: '', khatian: '', owner: '');
       expect(NewPlotBuilder.validate(state, noJl), 'জে এল নাম্বার দিতে হবে।');
-      expect(NewPlotBuilder.validate(state, noDag), 'দাগ নম্বর অবশ্যই দিতে হবে।');
+      expect(
+        NewPlotBuilder.validate(state, noDag),
+        'দাগ নম্বর অবশ্যই দিতে হবে।',
+      );
     });
 
     test('পরিমাপ ছাড়া সংরক্ষণ করা যায় না', () {

@@ -17,20 +17,20 @@ typedef LegacyInputs = ({
 // ---------------------------------------------------------------
 
 Map<String, dynamic> sectionToJson(LandMeasurementSection section) => {
-      'parts': [for (final part in section.parts) _partToJson(part)],
-    };
+  'parts': [for (final part in section.parts) _partToJson(part)],
+};
 
 List<Map<String, dynamic>> inputsToJson(List<MeasurementInput> inputs) => [
-      for (final input in inputs) _safeValue(input).toJson(),
-    ];
+  for (final input in inputs) _safeValue(input).toJson(),
+];
 
 Map<String, dynamic> _partToJson(LandShapeMeasurement part) => {
-      'shape': part.shape.name,
-      'groups': [
-        for (final group in part.groups)
-          {'title': group.title, 'inputs': inputsToJson(group.inputs)},
-      ],
-    };
+  'shape': part.shape.name,
+  'groups': [
+    for (final group in part.groups)
+      {'title': group.title, 'inputs': inputsToJson(group.inputs)},
+  ],
+};
 
 /// হিসাব সফল হওয়ার পরই সেভ হয়, তাই লেখা সাধারণত ঠিক থাকে।
 /// তবু ভুল লেখা থাকলে অ্যাপ না থামিয়ে ফাঁকা মান সেভ করা হয়।

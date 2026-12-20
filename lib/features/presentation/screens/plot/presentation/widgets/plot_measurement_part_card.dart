@@ -181,7 +181,11 @@ class _EntryRow extends StatelessWidget {
           ),
           if (!sameAsFeet) ...[
             const ExcludeSemantics(
-              child: Icon(Icons.arrow_forward, size: 18, color: AppColors.textSecondary),
+              child: Icon(
+                Icons.arrow_forward,
+                size: 18,
+                color: AppColors.textSecondary,
+              ),
             ),
             Text(
               feet,

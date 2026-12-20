@@ -85,7 +85,10 @@ class PlotInfoRow extends StatelessWidget {
             flex: 4,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 15, color: AppColors.textSecondary),
+              style: const TextStyle(
+                fontSize: 15,
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -132,7 +135,9 @@ class PlotResultRow extends StatelessWidget {
               label,
               style: TextStyle(
                 fontSize: 16,
-                color: highlight ? AppColors.primaryColor : AppColors.textSecondary,
+                color: highlight
+                    ? AppColors.primaryColor
+                    : AppColors.textSecondary,
                 fontWeight: highlight ? FontWeight.w600 : FontWeight.normal,
               ),
             ),

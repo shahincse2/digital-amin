@@ -101,9 +101,7 @@ class _CalculationSummary extends StatelessWidget {
 
           const SizedBox(height: 8),
 
-          Text(
-            context.l10n.formMethod(draft.measurementMethod?.label ?? '-'),
-          ),
+          Text(context.l10n.formMethod(draft.measurementMethod?.label ?? '-')),
 
           const SizedBox(height: 6),
 

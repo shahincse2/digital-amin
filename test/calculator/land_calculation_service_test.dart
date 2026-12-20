@@ -11,8 +11,11 @@ import '../support/measurement_builders.dart';
 
 const _service = LandCalculationService();
 
-double _area(LandShape kind, List<String> values,
-    [MeasurementMethod method = MeasurementMethod.feet]) {
+double _area(
+  LandShape kind,
+  List<String> values, [
+  MeasurementMethod method = MeasurementMethod.feet,
+]) {
   return _service.calculateShapeArea(
     measurement: shape(kind, values),
     method: method,
@@ -56,11 +59,17 @@ void main() {
 
   group('মাপের মাধ্যম', () {
     test('নল: ১০ নল × ৫ নল = ৬০ ফুট × ৩০ ফুট = ১৮০০', () {
-      expect(_area(LandShape.rectangle, ['10', '5'], MeasurementMethod.nol), 1800);
+      expect(
+        _area(LandShape.rectangle, ['10', '5'], MeasurementMethod.nol),
+        1800,
+      );
     });
 
     test('গুনিয়া: ২ গুনিয়া × ১ গুনিয়া = ২০ ফুট × ১০ ফুট = ২০০', () {
-      expect(_area(LandShape.rectangle, ['2', '1'], MeasurementMethod.guniya), 200);
+      expect(
+        _area(LandShape.rectangle, ['2', '1'], MeasurementMethod.guniya),
+        200,
+      );
     });
 
     test('বাংলা অঙ্কে লেখা মাপ', () {
@@ -72,7 +81,9 @@ void main() {
     test('৭২০ বর্গফুট = ঠিক ১ কাঠা', () {
       final result = _service.calculateAll(
         method: MeasurementMethod.feet,
-        measurements: [shape(LandShape.rectangle, ['36', '20'])],
+        measurements: [
+          shape(LandShape.rectangle, ['36', '20']),
+        ],
       );
       expect(result.squareFeet, 720);
       expect(result.katha, closeTo(1, 1e-9));
@@ -116,12 +127,18 @@ void main() {
     });
 
     test('অবৈধ ত্রিভুজ (১, ২, ১০)', () {
-      expect(() => _area(LandShape.triangle, ['1', '2', '10']), throwsFormatException);
+      expect(
+        () => _area(LandShape.triangle, ['1', '2', '10']),
+        throwsFormatException,
+      );
     });
 
     test('কোনো অংশ না দিলে', () {
       expect(
-        () => _service.calculateAll(method: MeasurementMethod.feet, measurements: []),
+        () => _service.calculateAll(
+          method: MeasurementMethod.feet,
+          measurements: [],
+        ),
         throwsFormatException,
       );
     });
@@ -138,11 +155,11 @@ void main() {
     });
 
     test('নল মাধ্যমে: ৩-৪-৫ নল → ৬ × ৩৬ = ২১৬', () {
-      final area = _area(
-        LandShape.polygon,
-        ['3', '4', '5'],
-        MeasurementMethod.nol,
-      );
+      final area = _area(LandShape.polygon, [
+        '3',
+        '4',
+        '5',
+      ], MeasurementMethod.nol);
       expect(area, closeTo(216, 1e-9));
     });
 

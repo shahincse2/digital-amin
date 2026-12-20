@@ -56,7 +56,14 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(find.text(l10n.onboardingTitle4), findsOneWidget);
-      expect(find.text(l10n.onboardingSkip), findsNothing);
+      // "বাদ দিন" জায়গা ধরে রাখে কিন্তু অদৃশ্য ও চাপা যায় না।
+      final skipBox = tester.widget<Visibility>(
+        find.ancestor(
+          of: find.text(l10n.onboardingSkip),
+          matching: find.byType(Visibility),
+        ),
+      );
+      expect(skipBox.visible, isFalse);
 
       await tester.tap(find.text(l10n.onboardingStart));
       expect(done, 1);

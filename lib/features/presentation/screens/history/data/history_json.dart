@@ -4,18 +4,18 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/mea
 import 'package:digital_amin/features/presentation/screens/history/domain/entities/measurement_history.dart';
 
 Map<String, dynamic> historyToJson(MeasurementHistory history) => {
-      'id': history.id,
-      'method': history.method.name,
-      'createdAt': history.createdAt.toUtc().toIso8601String(),
-      'shotok': history.shotok,
-      'isFavorite': history.isFavorite,
-      'dagNumber': history.dagNumber,
-      ...legacyInputsToJson(
-        section: history.measurementSection,
-        length: history.lengthInputs,
-        width: history.widthInputs,
-      ),
-    };
+  'id': history.id,
+  'method': history.method.name,
+  'createdAt': history.createdAt.toUtc().toIso8601String(),
+  'shotok': history.shotok,
+  'isFavorite': history.isFavorite,
+  'dagNumber': history.dagNumber,
+  ...legacyInputsToJson(
+    section: history.measurementSection,
+    length: history.lengthInputs,
+    width: history.widthInputs,
+  ),
+};
 
 MeasurementHistory historyFromJson(Map<String, dynamic> json) {
   final section = optionalSectionFromJson(json);

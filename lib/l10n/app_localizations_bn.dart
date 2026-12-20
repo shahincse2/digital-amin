@@ -786,7 +786,8 @@ class AppLocalizationsBn extends AppLocalizations {
       'অন্য নম্বর বা নাম লিখুন, অথবা উপরের চিপ বদলে দেখুন।';
 
   @override
-  String get plotListEmptyHint => 'নতুন প্লট যুক্ত করতে উপরের + বাটনে চাপুন।';
+  String get plotListEmptyHint =>
+      'দাগ নম্বর, মালিকের নাম ও জমির মাপ লিখে রাখলে পরে সহজেই খুঁজে পাবেন।';
 
   @override
   String plotDag(String number) {
@@ -1324,4 +1325,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String onboardingPageOf(String current, String total) {
     return 'ধাপ $current / $total';
   }
+
+  @override
+  String get historyEmptyHint =>
+      'হিসাব পাতায় জমির মাপ দিয়ে হিসাব করলে ফলাফল এখানে জমা হবে।';
+
+  @override
+  String get plotAddFirst => 'প্রথম প্লট যুক্ত করুন';
 }

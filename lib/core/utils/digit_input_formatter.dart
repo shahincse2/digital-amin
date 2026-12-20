@@ -43,7 +43,9 @@ class DigitInputFormatter extends TextInputFormatter {
     final offset = newValue.selection.baseOffset;
     final cursor = offset < 0
         ? text.length
-        : clean(newValue.text.substring(0, offset)).length.clamp(0, text.length);
+        : clean(
+            newValue.text.substring(0, offset),
+          ).length.clamp(0, text.length);
 
     return TextEditingValue(
       text: text,

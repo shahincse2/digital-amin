@@ -21,12 +21,10 @@ class MeasurementFormatter {
         return value;
 
       case MeasurementMethod.guniya:
-        return value *
-            LandConstants.feetPerGuniya;
+        return value * LandConstants.feetPerGuniya;
 
       case MeasurementMethod.nol:
-        return value *
-            LandConstants.feetPerNol;
+        return value * LandConstants.feetPerNol;
     }
   }
 
@@ -44,20 +42,14 @@ class MeasurementFormatter {
       inches = 0;
     }
 
-    return appL10n.feetAndInch(
-      '$finalFeet'.localized,
-      '$inches'.localized,
-    );
+    return appL10n.feetAndInch('$finalFeet'.localized, '$inches'.localized);
   }
 
   static String inputToFeetAndInch({
     required double value,
     required MeasurementMethod method,
   }) {
-    final feet = toFeet(
-      value: value,
-      method: method,
-    );
+    final feet = toFeet(value: value, method: method);
 
     return feetAndInch(feet);
   }

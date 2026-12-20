@@ -60,7 +60,9 @@ class PlotSearchScopeChips extends StatelessWidget {
                 labelStyle: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: field == selected ? AppColors.whiteColor : AppColors.textSecondary,
+                  color: field == selected
+                      ? AppColors.whiteColor
+                      : AppColors.textSecondary,
                 ),
                 onSelected: (_) => onChanged(field),
               ),

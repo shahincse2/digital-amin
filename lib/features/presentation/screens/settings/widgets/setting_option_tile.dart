@@ -38,7 +38,9 @@ class SettingOptionTile extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: selected ? AppColors.primaryColor : AppColors.borderStrong,
+                color: selected
+                    ? AppColors.primaryColor
+                    : AppColors.borderStrong,
                 width: selected ? 2 : 1,
               ),
             ),

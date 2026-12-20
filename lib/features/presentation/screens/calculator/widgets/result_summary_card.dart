@@ -6,31 +6,19 @@ import '../models/calculation_result.dart';
 import '../utils/measurement_formatter.dart';
 
 class ResultSummaryCard extends StatelessWidget {
-  const ResultSummaryCard({
-    super.key,
-    required this.result,
-  });
+  const ResultSummaryCard({super.key, required this.result});
 
   final CalculationResult result;
 
-  Widget _resultRow({
-    required String title,
-    required String value,
-  }) {
+  Widget _resultRow({required String title, required String value}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: 7,
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(
-        mainAxisAlignment:
-        MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 15,
-              color: AppColors.blackColor,
-            ),
+            style: const TextStyle(fontSize: 15, color: AppColors.blackColor),
           ),
           Text(
             value,
@@ -48,29 +36,16 @@ class ResultSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final squareFeet =
-    MeasurementFormatter.formatNumber(
-      result.squareFeet,
-    );
+    final squareFeet = MeasurementFormatter.formatNumber(result.squareFeet);
 
-    final bigha =
-    MeasurementFormatter.formatNumber(
-      result.bigha,
-    );
+    final bigha = MeasurementFormatter.formatNumber(result.bigha);
 
-    final katha =
-    MeasurementFormatter.formatNumber(
-      result.katha,
-    );
+    final katha = MeasurementFormatter.formatNumber(result.katha);
 
-    final shotok =
-    MeasurementFormatter.formatNumber(
-      result.shotok,
-    );
+    final shotok = MeasurementFormatter.formatNumber(result.shotok);
 
     return Column(
-      crossAxisAlignment:
-      CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.summaryTitle,
@@ -90,10 +65,7 @@ class ResultSummaryCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 10,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Column(
               children: [
                 _resultRow(
@@ -125,13 +97,9 @@ class ResultSummaryCard extends StatelessWidget {
         // =========================
         // Main Result
         // =========================
-
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(
-            vertical: 20,
-            horizontal: 16,
-          ),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
           decoration: BoxDecoration(
             color: AppColors.primaryColor,
             borderRadius: BorderRadius.circular(16),

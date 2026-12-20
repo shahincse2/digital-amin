@@ -18,10 +18,7 @@ abstract final class ShareInputLines {
   ) {
     return [
       for (final section in PlotInputSection.fromPart(part))
-        [
-          for (final row in section.rows)
-            ..._rowLine(row.$1, row.$2, method),
-        ],
+        [for (final row in section.rows) ..._rowLine(row.$1, row.$2, method)],
     ];
   }
 

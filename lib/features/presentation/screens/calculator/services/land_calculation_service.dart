@@ -64,8 +64,10 @@ class LandCalculationService {
       case LandShape.circle:
         return BasicShapeAreas.circle(inputs);
       case LandShape.polygon:
-        return polygonTriangleAreas(measurement: measurement, method: method)
-            .fold<double>(0, (sum, area) => sum + area);
+        return polygonTriangleAreas(
+          measurement: measurement,
+          method: method,
+        ).fold<double>(0, (sum, area) => sum + area);
     }
   }
 

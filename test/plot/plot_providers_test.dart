@@ -115,7 +115,8 @@ void main() {
       await c.read(plotsProvider.future);
     });
 
-    List<String> ids() => c.read(visiblePlotsProvider).map((p) => p.id).toList();
+    List<String> ids() =>
+        c.read(visiblePlotsProvider).map((p) => p.id).toList();
 
     test('"5" লিখলে "85" আসে না; বাংলা "৫"-ও একই', () {
       final search = c.read(plotSearchProvider.notifier);
@@ -149,10 +150,7 @@ void main() {
   });
 
   test('ফিল্টার ও সংখ্যা: যাচাইকৃত/অসম্পূর্ণ', () async {
-    final c = _container([
-      _plot('ok'),
-      _plot('bad', complete: false, day: 2),
-    ]);
+    final c = _container([_plot('ok'), _plot('bad', complete: false, day: 2)]);
     await c.read(plotsProvider.future);
 
     expect(c.read(plotCountProvider(PlotFilter.all)), 2);

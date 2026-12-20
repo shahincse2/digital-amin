@@ -77,8 +77,8 @@ class PlotSearchNotifier extends Notifier<PlotSearchState> {
 
 final plotSearchProvider =
     NotifierProvider<PlotSearchNotifier, PlotSearchState>(
-  PlotSearchNotifier.new,
-);
+      PlotSearchNotifier.new,
+    );
 
 /// সার্চ ও ফিল্টার প্রয়োগের পরের তালিকা।
 final visiblePlotsProvider = Provider<List<Plot>>((ref) {

@@ -7,7 +7,11 @@ import 'package:digital_amin/features/presentation/screens/calculator/utils/meas
 import 'package:digital_amin/features/presentation/screens/calculator/utils/share_input_lines.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-LandShapeMeasurement _part(LandShape shape, List<String> values, {int? triangles}) {
+LandShapeMeasurement _part(
+  LandShape shape,
+  List<String> values, {
+  int? triangles,
+}) {
   final groups = MeasurementGroupFactory.create(
     shape,
     polygonTriangles: triangles ?? 1,

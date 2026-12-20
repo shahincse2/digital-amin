@@ -48,10 +48,7 @@ class MouzaSuggestions {
   }
 
   /// [query] লেখা থাকলে তা নামের অংশে আছে এমনগুলো; ফাঁকা হলে সবগুলো।
-  static List<MouzaSuggestion> filter(
-    List<MouzaSuggestion> all,
-    String query,
-  ) {
+  static List<MouzaSuggestion> filter(List<MouzaSuggestion> all, String query) {
     final q = normalize(query);
     if (q.isEmpty) return all;
     return all.where((item) => normalize(item.name).contains(q)).toList();

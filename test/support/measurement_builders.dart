@@ -4,7 +4,11 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/mea
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_input_group.dart';
 
 /// টেস্টের জন্য একটি ইনপুট ঘর বানায়।
-MeasurementInput input(String primary, {String secondary = '', String inch = ''}) {
+MeasurementInput input(
+  String primary, {
+  String secondary = '',
+  String inch = '',
+}) {
   return MeasurementInput()
     ..primaryController.text = primary
     ..secondaryController.text = secondary

@@ -1,9 +1,7 @@
 import 'land_shape_measurement.dart';
 
 class LandMeasurementSection {
-  const LandMeasurementSection({
-    this.parts = const [],
-  });
+  const LandMeasurementSection({this.parts = const []});
 
   final List<LandShapeMeasurement> parts;
 
@@ -17,45 +15,31 @@ class LandMeasurementSection {
     return parts[index];
   }
 
-  LandMeasurementSection addPart(LandShapeMeasurement part,) {
-    return LandMeasurementSection(
-      parts: [
-        ...parts,
-        part,
-      ],
-    );
+  LandMeasurementSection addPart(LandShapeMeasurement part) {
+    return LandMeasurementSection(parts: [...parts, part]);
   }
 
-  LandMeasurementSection updatePart(int index,
-      LandShapeMeasurement part,) {
+  LandMeasurementSection updatePart(int index, LandShapeMeasurement part) {
     final updated = List<LandShapeMeasurement>.from(parts);
 
     updated[index] = part;
 
-    return LandMeasurementSection(
-      parts: updated,
-    );
+    return LandMeasurementSection(parts: updated);
   }
 
-  LandMeasurementSection removePart(int index,) {
+  LandMeasurementSection removePart(int index) {
     final updated = List<LandShapeMeasurement>.from(parts);
 
     updated.removeAt(index);
 
-    return LandMeasurementSection(
-      parts: updated,
-    );
+    return LandMeasurementSection(parts: updated);
   }
 
   LandMeasurementSection clear() {
     return const LandMeasurementSection();
   }
 
-  LandMeasurementSection copyWith({
-    List<LandShapeMeasurement>? parts,
-  }) {
-    return LandMeasurementSection(
-      parts: parts ?? this.parts,
-    );
+  LandMeasurementSection copyWith({List<LandShapeMeasurement>? parts}) {
+    return LandMeasurementSection(parts: parts ?? this.parts);
   }
 }

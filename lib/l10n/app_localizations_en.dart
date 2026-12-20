@@ -788,7 +788,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try another number or name, or change the chip above.';
 
   @override
-  String get plotListEmptyHint => 'Tap the + button above to add a new plot.';
+  String get plotListEmptyHint =>
+      'Save the dag number, owner name and measurements so you can find them easily later.';
 
   @override
   String plotDag(String number) {
@@ -1332,4 +1333,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String onboardingPageOf(String current, String total) {
     return 'Step $current of $total';
   }
+
+  @override
+  String get historyEmptyHint =>
+      'After you calculate on the Calculator tab, the results are kept here.';
+
+  @override
+  String get plotAddFirst => 'Add your first plot';
 }

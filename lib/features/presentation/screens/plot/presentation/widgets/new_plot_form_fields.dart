@@ -43,7 +43,10 @@ class NewPlotDropdownField extends StatelessWidget {
     return DropdownButtonFormField<String>(
       initialValue: validValue,
       isExpanded: true,
-      style: const TextStyle(fontSize: _kFieldFontSize, color: AppColors.blackColor),
+      style: const TextStyle(
+        fontSize: _kFieldFontSize,
+        color: AppColors.blackColor,
+      ),
       decoration: _decoration(hint),
       items: items
           .map(
