@@ -8,6 +8,8 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+      // অ্যাপের সাথেই আসা বাংলা ফন্ট; পুরনো ফোনেও লেখা একই রকম ও পরিষ্কার দেখায়।
+      fontFamily: 'NotoSansBengali',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryColor,
         onError: AppColors.whiteColor,
@@ -31,7 +33,9 @@ abstract final class AppTheme {
       disabledActionTextColor: AppColors.onPrimaryMuted,
       behavior: SnackBarBehavior.floating,
       elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
     );
   }
 
