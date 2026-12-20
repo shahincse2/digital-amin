@@ -40,4 +40,12 @@ class MeasurementHistoryRepositoryImpl
     _items[index] = item.copyWith(isFavorite: !item.isFavorite);
     await _save();
   }
+
+  @override
+  Future<void> deleteHistory(String id) async {
+    final before = _items.length;
+    _items.removeWhere((item) => item.id == id);
+    if (_items.length == before) return;
+    await _save();
+  }
 }

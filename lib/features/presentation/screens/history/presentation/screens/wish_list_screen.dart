@@ -7,6 +7,7 @@ import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
 import '../providers/history_providers.dart';
 import '../widgets/measurement_history_card.dart';
+import 'history_details_screen.dart';
 
 class WishListScreen extends ConsumerWidget {
   const WishListScreen({super.key});
@@ -40,9 +41,12 @@ class WishListScreen extends ConsumerWidget {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: MeasurementHistoryCard(
                             item: item,
-                            onTap: () {
-                              // TODO: History details
-                            },
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    HistoryDetailsScreen(item: item),
+                              ),
+                            ),
                             onFavoriteTap: () => ref
                                 .read(historyProvider.notifier)
                                 .toggleFavorite(item.id),

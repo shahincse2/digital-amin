@@ -1260,4 +1260,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calcTargetShapes =>
       'Works for rectangle, square, circle, triangle (base and height) and trapezium.';
+
+  @override
+  String get historyDetailsTitle => 'Calculation details';
+
+  @override
+  String get historyDelete => 'Delete calculation';
+
+  @override
+  String get historyDeleteConfirmTitle => 'Delete this calculation?';
+
+  @override
+  String get historyDeleteConfirmBody =>
+      'This calculation will be removed from the history. A plot linked to it will not be deleted. If it was a mistake, tap \"Undo\" within a few seconds.';
+
+  @override
+  String get historyDeleted => 'Calculation deleted.';
+
+  @override
+  String get historyDeleteFailed =>
+      'Could not delete the calculation. Please try again.';
 }

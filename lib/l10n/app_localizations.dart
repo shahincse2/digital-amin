@@ -2287,6 +2287,42 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আয়তক্ষেত্র, বর্গ, বৃত্ত, ত্রিভুজ (ভূমি ও উচ্চতা) আর ট্রাপিজিয়ামে কাজ করে।'**
   String get calcTargetShapes;
+
+  /// No description provided for @historyDetailsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের বিস্তারিত'**
+  String get historyDetailsTitle;
+
+  /// No description provided for @historyDelete.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব মুছুন'**
+  String get historyDelete;
+
+  /// No description provided for @historyDeleteConfirmTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবটি মুছবেন?'**
+  String get historyDeleteConfirmTitle;
+
+  /// No description provided for @historyDeleteConfirmBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই হিসাব ইতিহাস থেকে মুছে যাবে। এর সাথে যুক্ত প্লট থাকলে সেটা মুছবে না। ভুল হলে মোছার পরে কয়েক সেকেন্ডের মধ্যে \"ফিরিয়ে আনুন\" চাপতে পারবেন।'**
+  String get historyDeleteConfirmBody;
+
+  /// No description provided for @historyDeleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব মুছে ফেলা হয়েছে।'**
+  String get historyDeleted;
+
+  /// No description provided for @historyDeleteFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব মোছা যায়নি। আবার চেষ্টা করুন।'**
+  String get historyDeleteFailed;
 }
 
 class _AppLocalizationsDelegate

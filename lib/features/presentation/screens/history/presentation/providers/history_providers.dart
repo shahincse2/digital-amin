@@ -50,6 +50,17 @@ class HistoryNotifier extends AsyncNotifier<List<MeasurementHistory>> {
     ]);
   }
 
+  /// একটি হিসাব মোছে। ভুল হলে ফেরাতে মোছা হিসাবটা আবার [add] করুন।
+  Future<void> delete(String id) async {
+    final current = await future;
+    await ref.read(historyRepositoryProvider).deleteHistory(id);
+
+    state = AsyncData([
+      for (final item in current)
+        if (item.id != id) item,
+    ]);
+  }
+
   List<MeasurementHistory> _sorted(List<MeasurementHistory> items) {
     return [...items]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }

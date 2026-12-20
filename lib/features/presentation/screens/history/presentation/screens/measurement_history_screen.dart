@@ -1,15 +1,15 @@
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
-import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../app/app_scaffold.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
 import '../providers/history_providers.dart';
+import '../utils/history_text.dart';
 import '../widgets/history_filter.dart';
 import '../widgets/measurement_history_card.dart';
+import 'history_details_screen.dart';
 
 class MeasurementHistoryScreen extends ConsumerWidget {
   const MeasurementHistoryScreen({super.key});
@@ -64,9 +64,11 @@ class _HistoryContent extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: MeasurementHistoryCard(
                 item: item,
-                onTap: () {
-                  // TODO: History details
-                },
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => HistoryDetailsScreen(item: item),
+                  ),
+                ),
                 onFavoriteTap: () =>
                     ref.read(historyProvider.notifier).toggleFavorite(item.id),
               ),
@@ -81,31 +83,13 @@ class _DateHeader extends StatelessWidget {
 
   final DateTime? date;
 
-  String _label(AppLocalizations l10n, DateTime date) {
-    final month = switch (date.month) {
-      1 => l10n.month1,
-      2 => l10n.month2,
-      3 => l10n.month3,
-      4 => l10n.month4,
-      5 => l10n.month5,
-      6 => l10n.month6,
-      7 => l10n.month7,
-      8 => l10n.month8,
-      9 => l10n.month9,
-      10 => l10n.month10,
-      11 => l10n.month11,
-      _ => l10n.month12,
-    };
-    return l10n.dateMonthDay(month, date.day.toString().localized);
-  }
-
   @override
   Widget build(BuildContext context) {
     final value = date;
     if (value == null) return const SizedBox.shrink();
 
     return Text(
-      _label(context.l10n, value),
+      HistoryText.date(context.l10n, value),
       style: const TextStyle(
         fontSize: 15,
         color: AppColors.textSecondary,

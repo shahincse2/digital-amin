@@ -1,12 +1,11 @@
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
-import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../app/app_colors.dart';
-import '../../../calculator/models/measurement_method.dart';
 import '../../domain/entities/measurement_history.dart';
+import '../utils/history_text.dart';
 
 class MeasurementHistoryCard extends StatelessWidget {
   const MeasurementHistoryCard({
@@ -39,7 +38,7 @@ class MeasurementHistoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _title(context.l10n),
+                    HistoryText.title(context.l10n, item),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -96,33 +95,6 @@ class MeasurementHistoryCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _title(AppLocalizations l10n) {
-    final time = _formatTime(l10n);
-    return switch (item.method) {
-      MeasurementMethod.feet => l10n.historyTitleFeet(time),
-      MeasurementMethod.guniya => l10n.historyTitleGuniya(time),
-      MeasurementMethod.nol => l10n.historyTitleNol(time),
-    };
-  }
-
-  String _formatTime(AppLocalizations l10n) {
-    final hour = item.createdAt.hour;
-    final minute = item.createdAt.minute;
-
-    final period = switch (hour) {
-      >= 4 && < 12 => l10n.timeMorning,
-      >= 12 && < 15 => l10n.timeNoon,
-      >= 15 && < 18 => l10n.timeAfternoon,
-      >= 18 && < 20 => l10n.timeEvening,
-      _ => l10n.timeNight,
-    };
-
-    final displayHour = hour % 12 == 0 ? 12 : hour % 12;
-
-    final clock = '$displayHour:${minute.toString().padLeft(2, '0')}'.localized;
-    return l10n.timeOfDay(period, clock);
   }
 }
 

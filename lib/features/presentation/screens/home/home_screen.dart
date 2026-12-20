@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/app_scaffold.dart';
 import '../history/presentation/providers/history_providers.dart';
+import '../history/presentation/screens/history_details_screen.dart';
 import '../history/presentation/screens/measurement_history_screen.dart';
 import '../history/presentation/widgets/measurement_history_card.dart';
 import 'widgets/home_action_grid.dart';
@@ -131,9 +132,11 @@ class _RecentList extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 10),
             child: MeasurementHistoryCard(
               item: item,
-              onTap: () {
-                // TODO: History details
-              },
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => HistoryDetailsScreen(item: item),
+                ),
+              ),
               onFavoriteTap: () =>
                   ref.read(historyProvider.notifier).toggleFavorite(item.id),
             ),

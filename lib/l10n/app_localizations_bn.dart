@@ -1254,4 +1254,23 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get calcTargetShapes =>
       'আয়তক্ষেত্র, বর্গ, বৃত্ত, ত্রিভুজ (ভূমি ও উচ্চতা) আর ট্রাপিজিয়ামে কাজ করে।';
+
+  @override
+  String get historyDetailsTitle => 'হিসাবের বিস্তারিত';
+
+  @override
+  String get historyDelete => 'হিসাব মুছুন';
+
+  @override
+  String get historyDeleteConfirmTitle => 'হিসাবটি মুছবেন?';
+
+  @override
+  String get historyDeleteConfirmBody =>
+      'এই হিসাব ইতিহাস থেকে মুছে যাবে। এর সাথে যুক্ত প্লট থাকলে সেটা মুছবে না। ভুল হলে মোছার পরে কয়েক সেকেন্ডের মধ্যে \"ফিরিয়ে আনুন\" চাপতে পারবেন।';
+
+  @override
+  String get historyDeleted => 'হিসাব মুছে ফেলা হয়েছে।';
+
+  @override
+  String get historyDeleteFailed => 'হিসাব মোছা যায়নি। আবার চেষ্টা করুন।';
 }
