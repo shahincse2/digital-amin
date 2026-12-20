@@ -413,8 +413,8 @@ abstract class AppLocalizations {
   /// No description provided for @splashVersion.
   ///
   /// In bn, this message translates to:
-  /// **'সংস্করণ ১.০.০'**
-  String get splashVersion;
+  /// **'সংস্করণ {version}'**
+  String splashVersion(String version);
 
   /// No description provided for @converterTitle.
   ///

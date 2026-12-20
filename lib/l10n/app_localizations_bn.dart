@@ -174,7 +174,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get splashWait => 'একটু অপেক্ষা করুন…';
 
   @override
-  String get splashVersion => 'সংস্করণ ১.০.০';
+  String splashVersion(String version) {
+    return 'সংস্করণ $version';
+  }
 
   @override
   String get converterTitle => 'ভূমি একক রূপান্তরকারী';

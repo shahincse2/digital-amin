@@ -33,9 +33,7 @@ abstract final class AppTheme {
       disabledActionTextColor: AppColors.onPrimaryMuted,
       behavior: SnackBarBehavior.floating,
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     );
   }
 

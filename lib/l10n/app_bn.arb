@@ -66,7 +66,14 @@
   "commonSave": "সংরক্ষণ করুন",
   "commonAll": "সব",
   "splashWait": "একটু অপেক্ষা করুন…",
-  "splashVersion": "সংস্করণ ১.০.০",
+  "splashVersion": "সংস্করণ {version}",
+  "@splashVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "converterTitle": "ভূমি একক রূপান্তরকারী",
   "converterSelectUnit": "ইউনিট এবং পরিমাণ নির্বাচন করুন:",
   "converterAmountLabel": "পরিমাণ ইনপুট দিন",

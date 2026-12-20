@@ -62,7 +62,14 @@
   "commonSave": "Save",
   "commonAll": "All",
   "splashWait": "Please wait…",
-  "splashVersion": "Version 1.0.0",
+  "splashVersion": "Version {version}",
+  "@splashVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "converterTitle": "Land Unit Converter",
   "converterSelectUnit": "Select unit and amount:",
   "converterAmountLabel": "Enter amount",

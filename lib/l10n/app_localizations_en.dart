@@ -175,7 +175,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashWait => 'Please wait…';
 
   @override
-  String get splashVersion => 'Version 1.0.0';
+  String splashVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get converterTitle => 'Land Unit Converter';

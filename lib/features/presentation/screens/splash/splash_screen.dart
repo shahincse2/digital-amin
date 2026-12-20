@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/settings/onboarding_provider.dart';
+import 'package:digital_amin/shared/widgets/app_version_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,8 +87,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                 ),
               ),
               const SizedBox(height: 64),
-              Text(
-                context.l10n.splashVersion,
+              AppVersionText(
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),

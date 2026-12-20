@@ -2,6 +2,7 @@ import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
+import 'package:digital_amin/shared/widgets/app_version_text.dart';
 import 'package:flutter/material.dart';
 
 import '../widgets/about_section_card.dart';
@@ -36,9 +37,8 @@ class AboutScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    l10n.splashVersion,
-                    style: const TextStyle(
+                  const AppVersionText(
+                    style: TextStyle(
                       fontSize: 15,
                       color: AppColors.textSecondary,
                     ),
