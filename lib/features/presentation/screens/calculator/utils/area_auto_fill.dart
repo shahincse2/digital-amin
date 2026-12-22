@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_input.dart';
 import '../models/measurement_input_group.dart';
@@ -7,6 +8,7 @@ import '../models/measurement_method.dart';
 import '../services/area_fill_solver.dart';
 import '../services/land_calculation_service.dart';
 import '../services/shape_inputs.dart';
+import 'fill_outcome.dart';
 import 'measurement_field_text.dart';
 
 /// "মোট জমি" জানা থাকলে একটি ফাঁকা মাপের ঘর নিজে ভরে দেয়।
@@ -26,7 +28,7 @@ class AreaAutoFill {
   /// সব অংশের [parts] দেখে ঘর ভরে বা আগের ভরা ঘর মোছে।
   ///
   /// [targetSquareFeet] না থাকলে (`null`) অ্যাপের ভরা সব ঘর মুছে যায়।
-  void apply({
+  FillOutcome apply({
     required List<LandShapeMeasurement> parts,
     required MeasurementMethod method,
     required LandCalculationService service,
@@ -86,12 +88,78 @@ class AreaAutoFill {
       known: known,
       squareFeet: target - others,
     );
-    if (feet == null) return _clear();
+    if (feet == null) {
+      final outcome = _misfit(part.shape, known, remaining: target - others);
+      _clear();
+      // বাহু দিয়ে এত বড় জমি না হলেও সবচেয়ে কাছের কর্ণ বসাই, ইউজার ফুট/ইঞ্চি
+      // বাড়িয়ে-কমিয়ে ঠিক করে নিতে পারবে।
+      if (outcome.status == FillStatus.tooLarge) {
+        final nearest = AreaFillSolver.peakDiagonal(known);
+        if (nearest != null) {
+          _write(
+            part.groups[candidateGroup].inputs.first,
+            MeasurementFieldText.fromFeet(nearest, method),
+          );
+        }
+      }
+      return outcome;
+    }
 
     _write(
       part.groups[candidateGroup].inputs.first,
       MeasurementFieldText.fromFeet(feet, method),
     );
+    return _filledOutcome(part.shape, known, target - others);
+  }
+
+  /// সর্বোচ্চ ক্ষেত্রফল জমির চেয়ে এত বর্গফুটের বেশি হলে সতর্ক করা হয়।
+  ///
+  /// শতাংশ নয়, নির্দিষ্ট বর্গফুট, যাতে বড় জমিতে সীমা বেড়ে না যায়। ১০ বর্গফুট ≈ ০.০২৩ শতক।
+  static const double toleranceSquareFeet = 10;
+
+  /// ঘর ভরা হয়ে গেলে ফল: বাহুগুলো মোট জমির তুলনায় অনেক বড় হলে সতর্কতাসহ।
+  static FillOutcome _filledOutcome(
+    LandShape shape,
+    List<double?> known,
+    double remaining,
+  ) {
+    if (shape == LandShape.rectangle) {
+      final max = AreaFillSolver.maxArea(known);
+      if (max != null && max - remaining > toleranceSquareFeet) {
+        return FillOutcome(
+          FillStatus.skewed,
+          limitSquareFeet: max,
+          targetSquareFeet: remaining,
+        );
+      }
+    }
+    return const FillOutcome(FillStatus.filled);
+  }
+
+  /// ঘর না ভরতে পারার কারণ: মাপ ভুল (শূন্য) হলে চুপ, নইলে মেলে না বলে।
+  static FillOutcome _misfit(
+    LandShape shape,
+    List<double?> known, {
+    required double remaining,
+  }) {
+    if (known.any((value) => value != null && value <= 0)) {
+      return FillOutcome.idle;
+    }
+    if (shape == LandShape.rectangle && remaining > 0) {
+      final max = AreaFillSolver.maxArea(known);
+      if (max != null && remaining > max) {
+        return FillOutcome(
+          FillStatus.tooLarge,
+          limitSquareFeet: max,
+          targetSquareFeet: remaining,
+        );
+      }
+      final min = AreaFillSolver.minArea(known);
+      if (min != null && remaining < min) {
+        return FillOutcome(FillStatus.tooSmall, limitSquareFeet: min);
+      }
+    }
+    return const FillOutcome(FillStatus.noFit);
   }
 
   bool _isUnknown(MeasurementInputGroup group) {
@@ -121,13 +189,14 @@ class AreaAutoFill {
     _filled[input] = text;
   }
 
-  void _clear() {
+  FillOutcome _clear([FillOutcome outcome = FillOutcome.idle]) {
     for (final input in _filled.keys) {
       _set(input.primaryController, '');
       _set(input.secondaryController, '');
       _set(input.inchController, '');
     }
     _filled.clear();
+    return outcome;
   }
 
   static void _set(TextEditingController controller, String text) {

@@ -1340,4 +1340,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get calcTargetHelpHide => 'নির্দেশনা লুকান';
+
+  @override
+  String calcFillTooLarge(String max, String unit, String target, String diff) {
+    return 'এই বাহুগুলো দিয়ে সর্বোচ্চ $max $unit হয়, কিন্তু এই অংশের জমি $target $unit (পার্থক্য প্রায় $diff বর্গফুট)। সবচেয়ে কাছের কর্ণ বসানো হয়েছে। কোনো বাহুর মাপ একটু বাড়ান অথবা জমি কমান।';
+  }
+
+  @override
+  String get calcFillNoFit =>
+      'এই মাপগুলো দিয়ে মোট জমির সাথে মেলানো যাচ্ছে না। মাপ বা মোট জমি আরেকবার দেখে নিন।';
+
+  @override
+  String calcFillTooSmall(String min, String unit) {
+    return 'এই বাহুগুলো দিয়ে কমপক্ষে $min $unit জমি হয়, কিন্তু মোট জমি তার চেয়ে কম। কোনো বাহুর মাপ একটু কমান অথবা মোট জমি বাড়ান।';
+  }
+
+  @override
+  String calcFillSkewed(String max, String unit, String target, String diff) {
+    return 'এই বাহুগুলো দিয়ে সর্বোচ্চ $max $unit হতে পারে, কিন্তু এই অংশের জমি $target $unit (পার্থক্য প্রায় $diff বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। বাহুর মাপ আরেকবার দেখে নিন।';
+  }
 }

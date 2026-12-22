@@ -4,6 +4,7 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/lan
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/services/land_calculation_service.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/utils/area_auto_fill.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/utils/fill_outcome.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/measurement_builders.dart';
@@ -187,5 +188,96 @@ void main() {
     _apply(AreaAutoFill(), [part], target: 400);
 
     expect(_text(part, 0), '');
+  });
+
+  group('৪ বাহু + কর্ণ ও মেলে না বার্তা', () {
+    FillOutcome run(LandShapeMeasurement part) {
+      return AreaAutoFill().apply(
+        parts: [part],
+        method: MeasurementMethod.feet,
+        service: const LandCalculationService(),
+        targetSquareFeet: fiveShotok,
+      );
+    }
+
+    test(
+      'পশ্চিম ৩১ হলে কর্ণ বসে (সর্বোচ্চ ≈ ২২০৯, ৩১ বর্গফুট বেশি বলে সতর্কতাসহ)',
+      () {
+        final part = shape(LandShape.rectangle, ['68', '34', '68', '31', '']);
+        final outcome = run(part);
+        expect(outcome.status, FillStatus.skewed);
+        expect(_text(part, 4), isNotEmpty);
+      },
+    );
+
+    test(
+      'পশ্চিম ৩০ হলে সর্বোচ্চ ≈ ২১৭৫: tooLarge, তবু সবচেয়ে কাছের কর্ণ বসে',
+      () {
+        final part = shape(LandShape.rectangle, ['68', '34', '68', '30', '']);
+        final outcome = run(part);
+        expect(outcome.status, FillStatus.tooLarge);
+        expect(outcome.limitSquareFeet, closeTo(2175.1, 0.5));
+        expect(outcome.targetSquareFeet, closeTo(fiveShotok, 0.01));
+        expect(_text(part, 4), isNotEmpty);
+      },
+    );
+
+    test('বাহু মোট জমির চেয়ে অনেক বড় হলে কর্ণ বসে, সাথে skewed সতর্কতা', () {
+      // ৬৮, ৩৪, ৬৮, ৪৫: সর্বোচ্চ ≈ ২৬৭৭, ৫ শতক = ২১৭৮ (১২৩%, ১১০% এর বেশি)।
+      final part = shape(LandShape.rectangle, ['68', '34', '68', '45', '']);
+      final outcome = AreaAutoFill().apply(
+        parts: [part],
+        method: MeasurementMethod.feet,
+        service: const LandCalculationService(),
+        targetSquareFeet: fiveShotok,
+      );
+      expect(outcome.status, FillStatus.skewed);
+      expect(outcome.limitSquareFeet, greaterThan(2600));
+      expect(_text(part, 4), isNotEmpty);
+    });
+
+    test('সর্বোচ্চ জমির চেয়ে ১০ বর্গফুটের বেশি হলে সতর্কতা, পার্থক্যসহ', () {
+      // ৬৮, ৩৪, ৬৮, ৩৩ → সর্বোচ্চ ≈ ২২৭৮, ৫ শতক = ২১৭৮ (১০০ বর্গফুট বেশি)।
+      final part = shape(LandShape.rectangle, ['68', '34', '68', '33', '']);
+      final outcome = AreaAutoFill().apply(
+        parts: [part],
+        method: MeasurementMethod.feet,
+        service: const LandCalculationService(),
+        targetSquareFeet: fiveShotok,
+      );
+      expect(outcome.status, FillStatus.skewed);
+      expect(outcome.limitSquareFeet, closeTo(2278, 1));
+      expect(outcome.targetSquareFeet, closeTo(fiveShotok, 0.01));
+      expect(_text(part, 4), isNotEmpty);
+    });
+
+    test('ঠিক আয়তক্ষেত্র হলে সতর্কতা নেই', () {
+      final part = shape(LandShape.rectangle, ['68', '34', '68', '34', '']);
+      final outcome = AreaAutoFill().apply(
+        parts: [part],
+        method: MeasurementMethod.feet,
+        service: const LandCalculationService(),
+        targetSquareFeet: 68 * 34.0,
+      );
+      expect(outcome.status, FillStatus.filled);
+    });
+
+    test('বাহু দিয়ে এত ছোট জমি হয় না: সর্বনিম্ন মানসহ tooSmall', () {
+      final part = shape(LandShape.rectangle, ['68', '34', '68', '31', '']);
+      final outcome = AreaAutoFill().apply(
+        parts: [part],
+        method: MeasurementMethod.feet,
+        service: const LandCalculationService(),
+        targetSquareFeet: 300,
+      );
+      expect(outcome.status, FillStatus.tooSmall);
+      expect(outcome.limitSquareFeet, closeTo(346.8, 1));
+      expect(_text(part, 4), isEmpty);
+    });
+
+    test('মাপ কম থাকলে (অপেক্ষা) কিছু বলে না', () {
+      final part = shape(LandShape.rectangle, ['68', '', '', '', '']);
+      expect(run(part).status, FillStatus.idle);
+    });
   });
 }

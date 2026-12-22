@@ -1348,4 +1348,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calcTargetHelpHide => 'Hide instructions';
+
+  @override
+  String calcFillTooLarge(String max, String unit, String target, String diff) {
+    return 'These sides can make at most $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The closest diagonal is filled. Increase a side a little or reduce the land.';
+  }
+
+  @override
+  String get calcFillNoFit =>
+      'These measurements cannot add up to the total land. Please check the measurements or the total land.';
+
+  @override
+  String calcFillTooSmall(String min, String unit) {
+    return 'These sides make at least $min $unit of land, but the total land is less than that. Reduce a side a little or increase the total land.';
+  }
+
+  @override
+  String calcFillSkewed(String max, String unit, String target, String diff) {
+    return 'These sides can make up to $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. Please check the side measurements again.';
+  }
 }

@@ -96,8 +96,9 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
       heronTriangle: _heronTriangle,
       polygonTriangles: _polygonTriangles,
     );
-    if (restore != null)
+    if (restore != null) {
       _restoreTexts(restore, from ?? widget.measurementMethod);
+    }
     _groups.forEach(_listenToGroup);
   }
 

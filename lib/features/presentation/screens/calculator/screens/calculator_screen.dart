@@ -1,15 +1,20 @@
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/core/settings/settings_provider.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'dart:async';
 
 import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/providers/calculator_controller.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/services/calculation_mapper.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculation_outcome.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/state/calculator_state.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/utils/fill_outcome.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculate_and_reset_button.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculation_result_bottom_sheet.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculator_method_selector.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/calculator_part_card.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/widgets/fill_issue_banner.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_mode_selector.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/shape_picker_sheet.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/target_area_card.dart';
@@ -108,6 +113,57 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     _controller.reset();
   }
 
+  /// "মোট জমি" মেলে না হলে কারণের লেখা; ঠিক থাকলে `null`।
+  String? _fillIssueText(CalculatorState state) {
+    final l10n = context.l10n;
+    final outcome = state.fillOutcome;
+    switch (outcome.status) {
+      case FillStatus.noFit:
+        return l10n.calcFillNoFit;
+      case FillStatus.tooLarge:
+        final units = ref.read(landUnitSystemProvider);
+        final perUnit = state.targetUnit.squareFeetPerUnit(units);
+        // নিচের দিকে ২ দশমিক পর্যন্ত, যাতে সর্বোচ্চ মান লক্ষ্যের চেয়ে বেশি দেখায় না।
+        final max =
+            ((outcome.limitSquareFeet ?? 0) / perUnit * 100).floor() / 100;
+        final targetFeet = outcome.targetSquareFeet ?? 0;
+        return l10n.calcFillTooLarge(
+          max.toStringAsFixed(2).localized,
+          state.targetUnit.label,
+          (targetFeet / perUnit).toStringAsFixed(2).localized,
+          ((outcome.limitSquareFeet ?? 0) - targetFeet)
+              .abs()
+              .round()
+              .toString()
+              .localized,
+        );
+      case FillStatus.skewed:
+        final units = ref.read(landUnitSystemProvider);
+        final perUnit = state.targetUnit.squareFeetPerUnit(units);
+        final maxFeet = outcome.limitSquareFeet ?? 0;
+        final targetFeet = outcome.targetSquareFeet ?? 0;
+        return l10n.calcFillSkewed(
+          (maxFeet / perUnit).toStringAsFixed(2).localized,
+          state.targetUnit.label,
+          (targetFeet / perUnit).toStringAsFixed(2).localized,
+          (maxFeet - targetFeet).round().toString().localized,
+        );
+      case FillStatus.tooSmall:
+        final units = ref.read(landUnitSystemProvider);
+        final perUnit = state.targetUnit.squareFeetPerUnit(units);
+        // উপরের দিকে ২ দশমিক পর্যন্ত, যাতে সর্বনিম্ন মান লক্ষ্যের চেয়ে কম দেখায় না।
+        final min =
+            ((outcome.limitSquareFeet ?? 0) / perUnit * 100).ceil() / 100;
+        return l10n.calcFillTooSmall(
+          min.toStringAsFixed(2).localized,
+          state.targetUnit.label,
+        );
+      case FillStatus.idle:
+      case FillStatus.filled:
+        return null;
+    }
+  }
+
   void _showMessage(String message) {
     AppSnackBar.show(context, message);
   }
@@ -166,6 +222,11 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                           .updateMeasurement(state.parts[i].id, measurement),
                     ),
                     const SizedBox(height: 14),
+                  ],
+                  // মেলে না বার্তা "অংশ যোগ করুন" বাটনের ঠিক ওপরে, যাতে নজরে পড়ে।
+                  if (_fillIssueText(state) case final issue?) ...[
+                    FillIssueBanner(text: issue),
+                    const SizedBox(height: 12),
                   ],
                   SizedBox(
                     width: double.infinity,

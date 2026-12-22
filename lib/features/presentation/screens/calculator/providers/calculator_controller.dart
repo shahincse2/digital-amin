@@ -9,6 +9,7 @@ import 'package:digital_amin/features/presentation/screens/calculator/models/lan
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/target_area_unit.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/utils/area_auto_fill.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/utils/fill_outcome.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/services/calculation_mapper.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/services/land_calculation_service.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculation_outcome.dart';
@@ -66,13 +67,13 @@ class CalculatorController extends Notifier<CalculatorState> {
     // মাধ্যম বদলালে সব ঘর নতুন করে তৈরি হয়; নতুন মাপ আসা পর্যন্ত পুরোনোগুলো রাখা যাবে না।
     _measurements.clear();
     _autoFill.forget();
-    state = state.copyWith(method: method);
+    state = state.copyWith(method: method, fillOutcome: FillOutcome.idle);
   }
 
   /// "মোট জমি থেকে মাপ" মোড চালু বা বন্ধ। বন্ধ করলে ভরা মাপ থেকে যায়, তবে মোট জমি ভুলে যায়।
   void setFillMode({required bool enabled}) {
     if (state.fillMode == enabled) return;
-    state = state.copyWith(fillMode: enabled);
+    state = state.copyWith(fillMode: enabled, fillOutcome: FillOutcome.idle);
     if (enabled) {
       _runFill();
     } else {
@@ -107,8 +108,9 @@ class CalculatorController extends Notifier<CalculatorState> {
     final value = _targetValue;
     final units = ref.read(landUnitSystemProvider);
     _filling = true;
+    final FillOutcome outcome;
     try {
-      _autoFill.apply(
+      outcome = _autoFill.apply(
         parts: parts,
         method: state.method,
         service: LandCalculationService(units: units),
@@ -118,6 +120,9 @@ class CalculatorController extends Notifier<CalculatorState> {
       );
     } finally {
       _filling = false;
+    }
+    if (state.fillOutcome != outcome) {
+      state = state.copyWith(fillOutcome: outcome);
     }
   }
 
@@ -154,7 +159,10 @@ class CalculatorController extends Notifier<CalculatorState> {
   void reset() {
     _measurements.clear();
     _autoFill.forget();
-    state = state.copyWith(parts: [_newPart(LandShape.rectangle)]);
+    state = state.copyWith(
+      parts: [_newPart(LandShape.rectangle)],
+      fillOutcome: FillOutcome.idle,
+    );
   }
 
   CalculationOutcome calculate() {

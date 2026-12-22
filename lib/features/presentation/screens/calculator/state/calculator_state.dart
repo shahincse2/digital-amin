@@ -1,6 +1,7 @@
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/target_area_unit.dart';
+import 'package:digital_amin/features/presentation/screens/calculator/utils/fill_outcome.dart';
 import 'package:flutter/foundation.dart';
 
 /// ক্যালকুলেটরের একটি "জমির অংশ"। [id] দিয়ে অংশটি চেনা যায়।
@@ -33,6 +34,7 @@ class CalculatorState {
     required this.parts,
     this.fillMode = false,
     this.targetUnit = TargetAreaUnit.shotok,
+    this.fillOutcome = FillOutcome.idle,
   });
 
   final MeasurementMethod method;
@@ -44,17 +46,22 @@ class CalculatorState {
   /// মোট জমি যে এককে লেখা হচ্ছে।
   final TargetAreaUnit targetUnit;
 
+  /// "মোট জমি" মোডের সর্বশেষ ফল; মেলে না হলে স্ক্রিনে কারণ দেখানো হয়।
+  final FillOutcome fillOutcome;
+
   CalculatorState copyWith({
     MeasurementMethod? method,
     List<CalculatorPart>? parts,
     bool? fillMode,
     TargetAreaUnit? targetUnit,
+    FillOutcome? fillOutcome,
   }) {
     return CalculatorState(
       method: method ?? this.method,
       parts: parts ?? this.parts,
       fillMode: fillMode ?? this.fillMode,
       targetUnit: targetUnit ?? this.targetUnit,
+      fillOutcome: fillOutcome ?? this.fillOutcome,
     );
   }
 
@@ -64,9 +71,15 @@ class CalculatorState {
       other.method == method &&
       other.fillMode == fillMode &&
       other.targetUnit == targetUnit &&
+      other.fillOutcome == fillOutcome &&
       listEquals(other.parts, parts);
 
   @override
-  int get hashCode =>
-      Object.hash(method, fillMode, targetUnit, Object.hashAll(parts));
+  int get hashCode => Object.hash(
+    method,
+    fillMode,
+    targetUnit,
+    fillOutcome,
+    Object.hashAll(parts),
+  );
 }

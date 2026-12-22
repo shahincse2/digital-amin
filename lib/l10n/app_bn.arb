@@ -789,5 +789,51 @@
   "historyEmptyHint": "হিসাব পাতায় জমির মাপ দিয়ে হিসাব করলে ফলাফল এখানে জমা হবে।",
   "plotAddFirst": "প্রথম প্লট যুক্ত করুন",
   "calcTargetHelpShow": "নির্দেশনা দেখুন",
-  "calcTargetHelpHide": "নির্দেশনা লুকান"
+  "calcTargetHelpHide": "নির্দেশনা লুকান",
+  "calcFillTooLarge": "এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হয়, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। সবচেয়ে কাছের কর্ণ বসানো হয়েছে। কোনো বাহুর মাপ একটু বাড়ান অথবা জমি কমান।",
+  "@calcFillTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "calcFillNoFit": "এই মাপগুলো দিয়ে মোট জমির সাথে মেলানো যাচ্ছে না। মাপ বা মোট জমি আরেকবার দেখে নিন।",
+  "calcFillTooSmall": "এই বাহুগুলো দিয়ে কমপক্ষে {min} {unit} জমি হয়, কিন্তু মোট জমি তার চেয়ে কম। কোনো বাহুর মাপ একটু কমান অথবা মোট জমি বাড়ান।",
+  "@calcFillTooSmall": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "calcFillSkewed": "এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হতে পারে, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। বাহুর মাপ আরেকবার দেখে নিন।",
+  "@calcFillSkewed": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -785,5 +785,51 @@
   "historyEmptyHint": "After you calculate on the Calculator tab, the results are kept here.",
   "plotAddFirst": "Add your first plot",
   "calcTargetHelpShow": "Show instructions",
-  "calcTargetHelpHide": "Hide instructions"
+  "calcTargetHelpHide": "Hide instructions",
+  "calcFillTooLarge": "These sides can make at most {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The closest diagonal is filled. Increase a side a little or reduce the land.",
+  "@calcFillTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "calcFillNoFit": "These measurements cannot add up to the total land. Please check the measurements or the total land.",
+  "calcFillTooSmall": "These sides make at least {min} {unit} of land, but the total land is less than that. Reduce a side a little or increase the total land.",
+  "@calcFillTooSmall": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "calcFillSkewed": "These sides can make up to {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. Please check the side measurements again.",
+  "@calcFillSkewed": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  }
 }
