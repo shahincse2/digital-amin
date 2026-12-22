@@ -35,6 +35,7 @@ class CalculatorState {
     this.fillMode = false,
     this.targetUnit = TargetAreaUnit.shotok,
     this.fillOutcome = FillOutcome.idle,
+    this.resetCount = 0,
   });
 
   final MeasurementMethod method;
@@ -49,12 +50,16 @@ class CalculatorState {
   /// "মোট জমি" মোডের সর্বশেষ ফল; মেলে না হলে স্ক্রিনে কারণ দেখানো হয়।
   final FillOutcome fillOutcome;
 
+  /// "রিসেট" কতবার চাপা হয়েছে; বদলালে ঘরগুলো ফাঁকা হয়, কিন্তু বেছে নেওয়া মোড থাকে।
+  final int resetCount;
+
   CalculatorState copyWith({
     MeasurementMethod? method,
     List<CalculatorPart>? parts,
     bool? fillMode,
     TargetAreaUnit? targetUnit,
     FillOutcome? fillOutcome,
+    int? resetCount,
   }) {
     return CalculatorState(
       method: method ?? this.method,
@@ -62,6 +67,7 @@ class CalculatorState {
       fillMode: fillMode ?? this.fillMode,
       targetUnit: targetUnit ?? this.targetUnit,
       fillOutcome: fillOutcome ?? this.fillOutcome,
+      resetCount: resetCount ?? this.resetCount,
     );
   }
 
@@ -72,6 +78,7 @@ class CalculatorState {
       other.fillMode == fillMode &&
       other.targetUnit == targetUnit &&
       other.fillOutcome == fillOutcome &&
+      other.resetCount == resetCount &&
       listEquals(other.parts, parts);
 
   @override
@@ -80,6 +87,7 @@ class CalculatorState {
     fillMode,
     targetUnit,
     fillOutcome,
+    resetCount,
     Object.hashAll(parts),
   );
 }

@@ -59,12 +59,18 @@ void main() {
     expect(partIds().length, 1);
   });
 
-  test('রিসেটে নতুন আইডির একটি আয়তক্ষেত্র আসে', () {
-    final oldId = partIds().first;
-    controller().addPart(LandShape.circle);
+  test('রিসেটে প্রথম অংশ ও তার আকৃতি থাকে, বাকি অংশ যায়', () {
+    final firstId = partIds().first;
+    controller().selectShape(firstId, LandShape.circle);
+    controller().addPart(LandShape.square);
+    final before = container
+        .read(calculatorControllerProvider(scope))
+        .resetCount;
     controller().reset();
-    expect(partIds().length, 1);
-    expect(partIds().first, isNot(oldId));
+    final state = container.read(calculatorControllerProvider(scope));
+    expect(partIds(), [firstId]);
+    expect(state.parts.first.shape, LandShape.circle);
+    expect(state.resetCount, before + 1);
   });
 
   test('মাপ না দিলে বার্তাসহ Failure', () {

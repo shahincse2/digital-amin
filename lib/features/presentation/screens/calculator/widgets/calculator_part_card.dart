@@ -1,13 +1,13 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape_measurement.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/state/calculator_state.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/land_shape_chips.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/widgets/measurement_card_section.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 /// একটি "জমির অংশ": আকৃতি বাছাই ও মাপের ঘর।
 class CalculatorPartCard extends StatelessWidget {
@@ -16,6 +16,7 @@ class CalculatorPartCard extends StatelessWidget {
     required this.part,
     required this.number,
     required this.method,
+    required this.resetCount,
     required this.canRemove,
     required this.onShapeSelected,
     required this.onRemove,
@@ -27,6 +28,9 @@ class CalculatorPartCard extends StatelessWidget {
   /// ব্যবহারকারীকে দেখানোর ক্রমিক নম্বর (১ থেকে)।
   final int number;
   final MeasurementMethod method;
+
+  /// বদলালে ঘরগুলো ফাঁকা হয় (রিসেট)।
+  final int resetCount;
   final bool canRemove;
   final ValueChanged<LandShape> onShapeSelected;
   final VoidCallback onRemove;
@@ -70,6 +74,7 @@ class CalculatorPartCard extends StatelessWidget {
           MeasurementCardSection(
             measurementMethod: method,
             landShape: part.shape,
+            resetCount: resetCount,
             onMeasurementChanged: onMeasurementChanged,
           ),
         ],

@@ -155,13 +155,14 @@ class CalculatorController extends Notifier<CalculatorState> {
     _runFill();
   }
 
-  /// সব মুছে একটি ফাঁকা আয়তক্ষেত্র দিয়ে নতুন করে শুরু করে।
+  /// সব ঘর ফাঁকা করে একটি অংশ রাখে। প্রথম অংশের আকৃতি ও মোড (যেমন "৪ বাহু + কর্ণ") থাকে।
   void reset() {
     _measurements.clear();
     _autoFill.forget();
     state = state.copyWith(
-      parts: [_newPart(LandShape.rectangle)],
+      parts: [state.parts.first],
       fillOutcome: FillOutcome.idle,
+      resetCount: state.resetCount + 1,
     );
   }
 

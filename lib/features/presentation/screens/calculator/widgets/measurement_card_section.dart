@@ -22,10 +22,14 @@ class MeasurementCardSection extends StatefulWidget {
     required this.measurementMethod,
     required this.landShape,
     required this.onMeasurementChanged,
+    this.resetCount = 0,
   });
 
   final MeasurementMethod measurementMethod;
   final LandShape landShape;
+
+  /// বদলালে সব ঘর ফাঁকা হয়; বেছে নেওয়া মোড (যেমন ৪ বাহু + কর্ণ) থাকে।
+  final int resetCount;
   final void Function(LandShapeMeasurement measurement) onMeasurementChanged;
 
   @override
@@ -56,6 +60,13 @@ class _MeasurementCardSectionState extends State<MeasurementCardSection> {
   @override
   void didUpdateWidget(covariant MeasurementCardSection oldWidget) {
     super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.resetCount != widget.resetCount) {
+      _disposeGroups();
+      _createGroups();
+      _notifyPostFrame();
+      return;
+    }
 
     final shapeChanged = oldWidget.landShape != _shape;
     if (!shapeChanged &&

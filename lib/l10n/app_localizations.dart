@@ -2441,7 +2441,7 @@ abstract class AppLocalizations {
   /// No description provided for @calcFillTooLarge.
   ///
   /// In bn, this message translates to:
-  /// **'এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হয়, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। সবচেয়ে কাছের কর্ণ বসানো হয়েছে। কোনো বাহুর মাপ একটু বাড়ান অথবা জমি কমান।'**
+  /// **'এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হয়, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। সবচেয়ে কাছের কর্ণ বসানো হয়েছে। কর্ণের ঘরটি অ্যাপ নিজে ভরেছে, ওটা নিজে বদলাবেন না। কোনো বাহুর মাপ একটু বাড়ান অথবা জমি কমান।'**
   String calcFillTooLarge(String max, String unit, String target, String diff);
 
   /// No description provided for @calcFillNoFit.
@@ -2459,7 +2459,7 @@ abstract class AppLocalizations {
   /// No description provided for @calcFillSkewed.
   ///
   /// In bn, this message translates to:
-  /// **'এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হতে পারে, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। বাহুর মাপ আরেকবার দেখে নিন।'**
+  /// **'এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হতে পারে, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। কর্ণের ঘরটি অ্যাপ নিজে ভরেছে, ওটা নিজে বদলাবেন না। বাহুর মাপ আরেকবার দেখে নিন।'**
   String calcFillSkewed(String max, String unit, String target, String diff);
 }
 

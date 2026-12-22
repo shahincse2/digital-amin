@@ -1351,7 +1351,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String calcFillTooLarge(String max, String unit, String target, String diff) {
-    return 'These sides can make at most $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The closest diagonal is filled. Increase a side a little or reduce the land.';
+    return 'These sides can make at most $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The closest diagonal is filled by the app, so do not edit the diagonal box. Increase a side a little or reduce the land.';
   }
 
   @override
@@ -1365,6 +1365,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String calcFillSkewed(String max, String unit, String target, String diff) {
-    return 'These sides can make up to $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. Please check the side measurements again.';
+    return 'These sides can make up to $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. The diagonal box is filled by the app, so do not edit it. Please check the side measurements again.';
   }
 }

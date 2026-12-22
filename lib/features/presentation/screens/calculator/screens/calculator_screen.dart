@@ -214,6 +214,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                       part: state.parts[i],
                       number: i + 1,
                       method: state.method,
+                      resetCount: state.resetCount,
                       canRemove: state.parts.length > 1,
                       onShapeSelected: (shape) =>
                           _controller.selectShape(state.parts[i].id, shape),

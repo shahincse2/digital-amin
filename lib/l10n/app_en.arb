@@ -786,7 +786,7 @@
   "plotAddFirst": "Add your first plot",
   "calcTargetHelpShow": "Show instructions",
   "calcTargetHelpHide": "Hide instructions",
-  "calcFillTooLarge": "These sides can make at most {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The closest diagonal is filled. Increase a side a little or reduce the land.",
+  "calcFillTooLarge": "These sides can make at most {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The closest diagonal is filled by the app, so do not edit the diagonal box. Increase a side a little or reduce the land.",
   "@calcFillTooLarge": {
     "placeholders": {
       "max": {
@@ -815,7 +815,7 @@
       }
     }
   },
-  "calcFillSkewed": "These sides can make up to {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. Please check the side measurements again.",
+  "calcFillSkewed": "These sides can make up to {max} {unit}, but this part's land is {target} {unit} (about {diff} sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. The diagonal box is filled by the app, so do not edit it. Please check the side measurements again.",
   "@calcFillSkewed": {
     "placeholders": {
       "max": {
