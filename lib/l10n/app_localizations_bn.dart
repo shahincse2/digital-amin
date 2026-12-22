@@ -1359,4 +1359,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String calcFillSkewed(String max, String unit, String target, String diff) {
     return 'এই বাহুগুলো দিয়ে সর্বোচ্চ $max $unit হতে পারে, কিন্তু এই অংশের জমি $target $unit (পার্থক্য প্রায় $diff বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। কর্ণের ঘরটি অ্যাপ নিজে ভরেছে, ওটা নিজে বদলাবেন না। বাহুর মাপ আরেকবার দেখে নিন।';
   }
+
+  @override
+  String get errorScreenTitle => 'কিছু একটা সমস্যা হয়েছে';
+
+  @override
+  String get errorScreenHint =>
+      'এই অংশটি দেখানো যায়নি। আগের পাতায় ফিরে আবার চেষ্টা করুন। আপনার সংরক্ষিত তথ্য মুছে যায়নি।';
 }

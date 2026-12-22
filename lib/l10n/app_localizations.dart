@@ -2461,6 +2461,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'এই বাহুগুলো দিয়ে সর্বোচ্চ {max} {unit} হতে পারে, কিন্তু এই অংশের জমি {target} {unit} (পার্থক্য প্রায় {diff} বর্গফুট)। কর্ণ বসানো হয়েছে, তাই আকার একটু বাঁকা ধরা হয়েছে। কর্ণের ঘরটি অ্যাপ নিজে ভরেছে, ওটা নিজে বদলাবেন না। বাহুর মাপ আরেকবার দেখে নিন।'**
   String calcFillSkewed(String max, String unit, String target, String diff);
+
+  /// No description provided for @errorScreenTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কিছু একটা সমস্যা হয়েছে'**
+  String get errorScreenTitle;
+
+  /// No description provided for @errorScreenHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অংশটি দেখানো যায়নি। আগের পাতায় ফিরে আবার চেষ্টা করুন। আপনার সংরক্ষিত তথ্য মুছে যায়নি।'**
+  String get errorScreenHint;
 }
 
 class _AppLocalizationsDelegate

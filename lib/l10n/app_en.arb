@@ -831,5 +831,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errorScreenTitle": "Something went wrong",
+  "errorScreenHint": "This part could not be shown. Go back and try again. Your saved data has not been deleted."
 }

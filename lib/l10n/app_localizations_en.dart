@@ -1367,4 +1367,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String calcFillSkewed(String max, String unit, String target, String diff) {
     return 'These sides can make up to $max $unit, but this part\'s land is $target $unit (about $diff sq ft difference). The diagonal is filled, so the plot is assumed to be a little skewed. The diagonal box is filled by the app, so do not edit it. Please check the side measurements again.';
   }
+
+  @override
+  String get errorScreenTitle => 'Something went wrong';
+
+  @override
+  String get errorScreenHint =>
+      'This part could not be shown. Go back and try again. Your saved data has not been deleted.';
 }
