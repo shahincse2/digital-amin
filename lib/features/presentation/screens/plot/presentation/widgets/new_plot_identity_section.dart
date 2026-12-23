@@ -35,6 +35,7 @@ class NewPlotIdentitySection extends StatelessWidget {
                 controller: controllers.khatian,
                 hint: context.l10n.hintKhatian,
                 numeric: true,
+                allowSlash: true,
               ),
             ),
           ],

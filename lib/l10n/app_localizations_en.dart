@@ -799,7 +799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get plotVerified => 'Verified';
+  String get plotComplete => 'Complete';
 
   @override
   String get plotIncomplete => 'Incomplete';
@@ -909,15 +909,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get valSelectUnion => 'Select a union.';
-
-  @override
-  String get valMouza => 'Enter or select the mouza / village name.';
-
-  @override
-  String get valJl => 'The JL number is required.';
-
-  @override
-  String get valDag => 'The plot (dag) number is required.';
 
   @override
   String get valCalculateFirst =>
@@ -1374,4 +1365,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorScreenHint =>
       'This part could not be shown. Go back and try again. Your saved data has not been deleted.';
+
+  @override
+  String get plotDagMissing => 'No plot number';
+
+  @override
+  String get valDag => 'The plot (dag) number is required.';
 }

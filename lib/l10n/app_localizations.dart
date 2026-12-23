@@ -1520,11 +1520,11 @@ abstract class AppLocalizations {
   /// **'দাগ নং {number}'**
   String plotDag(String number);
 
-  /// No description provided for @plotVerified.
+  /// No description provided for @plotComplete.
   ///
   /// In bn, this message translates to:
-  /// **'যাচাইকৃত'**
-  String get plotVerified;
+  /// **'সম্পূর্ণ'**
+  String get plotComplete;
 
   /// No description provided for @plotIncomplete.
   ///
@@ -1663,24 +1663,6 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ইউনিয়ন নির্বাচন করুন।'**
   String get valSelectUnion;
-
-  /// No description provided for @valMouza.
-  ///
-  /// In bn, this message translates to:
-  /// **'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।'**
-  String get valMouza;
-
-  /// No description provided for @valJl.
-  ///
-  /// In bn, this message translates to:
-  /// **'জে এল নাম্বার দিতে হবে।'**
-  String get valJl;
-
-  /// No description provided for @valDag.
-  ///
-  /// In bn, this message translates to:
-  /// **'দাগ নম্বর অবশ্যই দিতে হবে।'**
-  String get valDag;
 
   /// No description provided for @valCalculateFirst.
   ///
@@ -2473,6 +2455,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'এই অংশটি দেখানো যায়নি। আগের পাতায় ফিরে আবার চেষ্টা করুন। আপনার সংরক্ষিত তথ্য মুছে যায়নি।'**
   String get errorScreenHint;
+
+  /// No description provided for @plotDagMissing.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নম্বর নেই'**
+  String get plotDagMissing;
+
+  /// No description provided for @valDag.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নম্বর অবশ্যই দিতে হবে।'**
+  String get valDag;
 }
 
 class _AppLocalizationsDelegate

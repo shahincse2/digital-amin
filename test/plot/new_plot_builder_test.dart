@@ -21,7 +21,16 @@ void main() {
       expect(NewPlotBuilder.validate(state, _texts), 'বিভাগ নির্বাচন করুন।');
     });
 
-    test('মৌজা না থাকলে মৌজার বার্তা আসে', () {
+    test('দাগ ফাঁকা বা শুধু স্পেস হলে দাগের বার্তা আসে', () {
+      const state = NewPlotFormState(location: _full);
+      const noDag = PlotFormTexts(jl: '12', dag: ' ', khatian: '', owner: '');
+      expect(
+        NewPlotBuilder.validate(state, noDag),
+        'দাগ নম্বর অবশ্যই দিতে হবে।',
+      );
+    });
+
+    test('মৌজা, জে.এল., খতিয়ান ও মালিক ফাঁকা থাকলেও সংরক্ষণ আটকায় না', () {
       const state = NewPlotFormState(
         location: PlotLocation(
           division: 'ঢাকা',
@@ -30,20 +39,26 @@ void main() {
           union: 'তুমুলিয়া',
         ),
       );
+      const onlyDag = PlotFormTexts(jl: '', dag: '85', khatian: '', owner: '');
+      // শুধু পরিমাপ বাকি; মৌজা/জেএল/খতিয়ান/মালিকের বার্তা আসে না।
       expect(
-        NewPlotBuilder.validate(state, _texts),
-        'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।',
+        NewPlotBuilder.validate(state, onlyDag),
+        'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।',
       );
     });
 
-    test('জে.এল. ও দাগ ফাঁকা বা শুধু স্পেস হলে ধরা পড়ে', () {
-      const state = NewPlotFormState(location: _full);
-      const noJl = PlotFormTexts(jl: ' ', dag: '85', khatian: '', owner: '');
-      const noDag = PlotFormTexts(jl: '12', dag: '', khatian: '', owner: '');
-      expect(NewPlotBuilder.validate(state, noJl), 'জে এল নাম্বার দিতে হবে।');
+    test('ইউনিয়ন না থাকলে ইউনিয়নের বার্তা আসে', () {
+      const state = NewPlotFormState(
+        location: PlotLocation(
+          division: 'ঢাকা',
+          district: 'গাজীপুর',
+          upazila: 'কালীগঞ্জ',
+        ),
+      );
+      expect(NewPlotBuilder.validate(state, _texts), isNotNull);
       expect(
-        NewPlotBuilder.validate(state, noDag),
-        'দাগ নম্বর অবশ্যই দিতে হবে।',
+        NewPlotBuilder.validate(state, _texts),
+        isNot('প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।'),
       );
     });
 

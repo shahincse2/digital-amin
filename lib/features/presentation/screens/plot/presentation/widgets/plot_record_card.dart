@@ -8,7 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../app/app_colors.dart';
 import '../../domain/entities/plot.dart';
+import '../providers/plot_search_state.dart';
 import '../utils/mouza_label.dart';
+import '../utils/plot_detail_text.dart';
 
 class PlotRecordCard extends ConsumerWidget {
   const PlotRecordCard({super.key, required this.plot, required this.onTap});
@@ -19,7 +21,7 @@ class PlotRecordCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final now = ref.watch(clockProvider)();
-    final isVerified = _isVerified;
+    final isComplete = PlotQuery.isComplete(plot);
 
     return InkWell(
       splashColor: Colors.transparent,
@@ -47,7 +49,7 @@ class PlotRecordCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.l10n.plotDag(plot.dagNumber.localized),
+                        PlotDetailText.dagTitle(plot),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -79,7 +81,7 @@ class PlotRecordCard extends ConsumerWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: isVerified
+                    color: isComplete
                         ? AppColors.successBackground
                         : AppColors.warningBackground,
                     borderRadius: BorderRadius.circular(20),
@@ -88,23 +90,23 @@ class PlotRecordCard extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        isVerified
+                        isComplete
                             ? Icons.check_circle_outline
                             : Icons.info_outline,
                         size: 14,
-                        color: isVerified
+                        color: isComplete
                             ? AppColors.successColor
                             : AppColors.warningColor,
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        isVerified
-                            ? context.l10n.plotVerified
+                        isComplete
+                            ? context.l10n.plotComplete
                             : context.l10n.plotIncomplete,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: isVerified
+                          color: isComplete
                               ? AppColors.successColor
                               : AppColors.warningColor,
                         ),
@@ -149,21 +151,6 @@ class PlotRecordCard extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  // =========================================
-  // Verified
-  // =========================================
-
-  bool get _isVerified {
-    return plot.calculationResult != null &&
-        plot.division.trim().isNotEmpty &&
-        plot.district.trim().isNotEmpty &&
-        plot.upazila.trim().isNotEmpty &&
-        plot.union.trim().isNotEmpty &&
-        plot.mouza.trim().isNotEmpty &&
-        plot.jlNumber.trim().isNotEmpty &&
-        plot.dagNumber.trim().isNotEmpty;
   }
 
   // =========================================

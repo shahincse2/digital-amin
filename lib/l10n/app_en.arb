@@ -477,7 +477,7 @@
       }
     }
   },
-  "plotVerified": "Verified",
+  "plotComplete": "Complete",
   "plotIncomplete": "Incomplete",
   "plotKhatian": "Khatian {number}",
   "@plotKhatian": {
@@ -539,9 +539,6 @@
   "valSelectDistrict": "Select a district.",
   "valSelectUpazila": "Select an upazila.",
   "valSelectUnion": "Select a union.",
-  "valMouza": "Enter or select the mouza / village name.",
-  "valJl": "The JL number is required.",
-  "valDag": "The plot (dag) number is required.",
   "valCalculateFirst": "First measure the land using the calculator.",
   "valMethodMissing": "The measurement method was not found.",
   "plotSavedUpdated": "Plot details updated successfully.",
@@ -833,5 +830,7 @@
     }
   },
   "errorScreenTitle": "Something went wrong",
-  "errorScreenHint": "This part could not be shown. Go back and try again. Your saved data has not been deleted."
+  "errorScreenHint": "This part could not be shown. Go back and try again. Your saved data has not been deleted.",
+  "plotDagMissing": "No plot number",
+  "valDag": "The plot (dag) number is required."
 }

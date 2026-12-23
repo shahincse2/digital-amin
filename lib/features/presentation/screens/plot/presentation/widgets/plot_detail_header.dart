@@ -42,7 +42,7 @@ class PlotDetailHeader extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            context.l10n.plotDag(plot.dagNumber.localized),
+            PlotDetailText.dagTitle(plot),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 22,

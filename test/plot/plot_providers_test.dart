@@ -111,6 +111,7 @@ void main() {
         _plot('p5', dag: '5', jl: '56'),
         _plot('p85', dag: '85', khatian: '53', day: 2),
         _plot('own', dag: '7', owner: 'শাহিন আলম', day: 3),
+        _plot('p123', dag: '123/45', day: 4),
       ]);
       await c.read(plotsProvider.future);
     });
@@ -125,6 +126,27 @@ void main() {
       expect(ids(), ['p5']);
       search.setQuery('৫');
       expect(ids(), ['p5']);
+    });
+
+    test(
+      'দাগ "১২৩/৪৫"-কে "১২৩" ও "১২৩/৪৫" দুই ভাবেই খোঁজা যায়, "১২" দিয়ে নয়',
+      () {
+        final search = c.read(plotSearchProvider.notifier);
+        search.setField(PlotSearchField.dag);
+        search.setQuery('123');
+        expect(ids(), ['p123']);
+        search.setQuery('১২৩/৪৫');
+        expect(ids(), ['p123']);
+        search.setQuery('12');
+        expect(ids(), isEmpty);
+      },
+    );
+
+    test('খতিয়ানেও "/" থাকলে মূল অংশ দিয়ে খোঁজা যায়', () {
+      final search = c.read(plotSearchProvider.notifier);
+      search.setField(PlotSearchField.khatian);
+      search.setQuery('53');
+      expect(ids(), ['p85']);
     });
 
     test('জে.এল. চিপে শুধু জে.এল. মেলে', () {
@@ -145,19 +167,36 @@ void main() {
       final search = c.read(plotSearchProvider.notifier);
       search.setQuery('5');
       search.clearQuery();
-      expect(ids(), hasLength(3));
+      expect(ids(), hasLength(4));
     });
   });
 
-  test('ফিল্টার ও সংখ্যা: যাচাইকৃত/অসম্পূর্ণ', () async {
-    final c = _container([_plot('ok'), _plot('bad', complete: false, day: 2)]);
+  test('ফিল্টার ও সংখ্যা: সম্পূর্ণ/অসম্পূর্ণ', () async {
+    final c = _container([
+      _plot('ok', khatian: '7', owner: 'রহিম'),
+      _plot('bad', complete: false, day: 2),
+    ]);
     await c.read(plotsProvider.future);
 
     expect(c.read(plotCountProvider(PlotFilter.all)), 2);
-    expect(c.read(plotCountProvider(PlotFilter.verified)), 1);
+    expect(c.read(plotCountProvider(PlotFilter.complete)), 1);
     expect(c.read(plotCountProvider(PlotFilter.incomplete)), 1);
 
     c.read(plotSearchProvider.notifier).setFilter(PlotFilter.incomplete);
     expect(c.read(visiblePlotsProvider).single.id, 'bad');
+  });
+
+  test('মৌজা, জেএল, খতিয়ান বা মালিক ফাঁকা হলে প্লট "অসম্পূর্ণ"', () async {
+    final c = _container([
+      _plot('ok', khatian: '7', owner: 'রহিম'),
+      _plot('noMouza', mouza: ' ', khatian: '7', owner: 'রহিম', day: 2),
+      _plot('noJl', jl: '', khatian: '7', owner: 'রহিম', day: 3),
+      _plot('noKhatian', owner: 'রহিম', day: 4),
+      _plot('noOwner', khatian: '7', day: 5),
+    ]);
+    await c.read(plotsProvider.future);
+
+    expect(c.read(plotCountProvider(PlotFilter.complete)), 1);
+    expect(c.read(plotCountProvider(PlotFilter.incomplete)), 4);
   });
 }

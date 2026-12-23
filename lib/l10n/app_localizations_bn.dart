@@ -797,7 +797,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get plotVerified => 'যাচাইকৃত';
+  String get plotComplete => 'সম্পূর্ণ';
 
   @override
   String get plotIncomplete => 'অসম্পূর্ণ';
@@ -904,15 +904,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get valSelectUnion => 'ইউনিয়ন নির্বাচন করুন।';
-
-  @override
-  String get valMouza => 'মৌজা / গ্রামের নাম লিখুন বা বেছে নিন।';
-
-  @override
-  String get valJl => 'জে এল নাম্বার দিতে হবে।';
-
-  @override
-  String get valDag => 'দাগ নম্বর অবশ্যই দিতে হবে।';
 
   @override
   String get valCalculateFirst => 'প্রথমে ক্যালকুলেটর দিয়ে জমির পরিমাপ করুন।';
@@ -1366,4 +1357,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errorScreenHint =>
       'এই অংশটি দেখানো যায়নি। আগের পাতায় ফিরে আবার চেষ্টা করুন। আপনার সংরক্ষিত তথ্য মুছে যায়নি।';
+
+  @override
+  String get plotDagMissing => 'দাগ নম্বর নেই';
+
+  @override
+  String get valDag => 'দাগ নম্বর অবশ্যই দিতে হবে।';
 }

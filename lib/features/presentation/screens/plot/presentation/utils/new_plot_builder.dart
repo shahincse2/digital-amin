@@ -17,8 +17,6 @@ abstract final class NewPlotBuilder {
     if (_blank(location.district)) return appL10n.valSelectDistrict;
     if (_blank(location.upazila)) return appL10n.valSelectUpazila;
     if (_blank(location.union)) return appL10n.valSelectUnion;
-    if (_blank(location.mouza)) return appL10n.valMouza;
-    if (_blank(texts.jl)) return appL10n.valJl;
     if (_blank(texts.dag)) return appL10n.valDag;
     if (draft?.calculationResult == null) {
       return appL10n.valCalculateFirst;

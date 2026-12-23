@@ -24,7 +24,7 @@ class PlotFilterRow extends StatelessWidget {
   static String _label(AppLocalizations l10n, PlotFilter filter) =>
       switch (filter) {
         PlotFilter.all => l10n.commonAll,
-        PlotFilter.verified => l10n.plotVerified,
+        PlotFilter.complete => l10n.plotComplete,
         PlotFilter.incomplete => l10n.plotIncomplete,
       };
 

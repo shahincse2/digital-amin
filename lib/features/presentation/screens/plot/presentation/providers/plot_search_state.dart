@@ -3,7 +3,7 @@ import 'package:digital_amin/core/utils/number_parser.dart';
 import '../../domain/entities/plot.dart';
 
 /// সব / যাচাইকৃত / অসম্পূর্ণ।
-enum PlotFilter { all, verified, incomplete }
+enum PlotFilter { all, complete, incomplete }
 
 /// সার্চ কোন তথ্যে হবে।
 enum PlotSearchField { all, dag, khatian, jl, mouza, owner }
@@ -38,8 +38,9 @@ class PlotSearchState {
 
 /// প্লটের তালিকা ছাঁকা ও গোনার নিয়ম (শুধু Dart, UI ছাড়া)।
 abstract final class PlotQuery {
-  /// সব ঘর ও ঠিকানা আছে এবং হিসাব হয়েছে।
-  static bool isVerified(Plot plot) {
+  /// হিসাব হয়েছে এবং মৌজা, জে.এল., দাগ, খতিয়ান ও মালিকের নাম সব দেওয়া আছে
+  /// (ইউনিয়ন পর্যন্ত ঠিকানা ও দাগ সেভের সময়ই লাগে)।
+  static bool isComplete(Plot plot) {
     return plot.calculationResult != null &&
         plot.division.trim().isNotEmpty &&
         plot.district.trim().isNotEmpty &&
@@ -47,7 +48,9 @@ abstract final class PlotQuery {
         plot.union.trim().isNotEmpty &&
         plot.mouza.trim().isNotEmpty &&
         plot.jlNumber.trim().isNotEmpty &&
-        plot.dagNumber.trim().isNotEmpty;
+        plot.dagNumber.trim().isNotEmpty &&
+        (plot.khatianNumber ?? '').trim().isNotEmpty &&
+        (plot.ownerName ?? '').trim().isNotEmpty;
   }
 
   /// [state] অনুযায়ী ছেঁকে নতুন প্লট আগে রেখে সাজায়।
@@ -75,22 +78,22 @@ abstract final class PlotQuery {
   static bool matches(Plot plot, String query, PlotSearchField field) {
     bool exact(String? value) => _normalize(value ?? '') == query;
     bool part(String? value) => _normalize(value ?? '').contains(query);
-    // "১২৩" খুঁজলে "১২৩/৪৫"-ও আসে; কিন্তু "১২" লিখলে "১২৩" আসে না।
-    bool dag(String? value) {
+    // দাগ/খতিয়ানে "১২৩" খুঁজলে "১২৩/৪৫"-ও আসে; কিন্তু "১২" লিখলে "১২৩" আসে না।
+    bool serial(String? value) {
       final text = _normalize(value ?? '');
       return text == query || text.split('/').first == query;
     }
 
     return switch (field) {
-      PlotSearchField.dag => dag(plot.dagNumber),
-      PlotSearchField.khatian => exact(plot.khatianNumber),
+      PlotSearchField.dag => serial(plot.dagNumber),
+      PlotSearchField.khatian => serial(plot.khatianNumber),
       PlotSearchField.jl => exact(plot.jlNumber),
       PlotSearchField.mouza => part(plot.mouza),
       PlotSearchField.owner => part(plot.ownerName),
       PlotSearchField.all =>
         RegExp(r'^[0-9]+(/[0-9]+)?$').hasMatch(query)
-            ? dag(plot.dagNumber) ||
-                  exact(plot.khatianNumber) ||
+            ? serial(plot.dagNumber) ||
+                  serial(plot.khatianNumber) ||
                   exact(plot.jlNumber)
             : part(plot.mouza) || part(plot.ownerName),
     };
@@ -99,8 +102,8 @@ abstract final class PlotQuery {
   static bool _passes(Plot plot, PlotFilter filter) {
     return switch (filter) {
       PlotFilter.all => true,
-      PlotFilter.verified => isVerified(plot),
-      PlotFilter.incomplete => !isVerified(plot),
+      PlotFilter.complete => isComplete(plot),
+      PlotFilter.incomplete => !isComplete(plot),
     };
   }
 

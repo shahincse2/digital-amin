@@ -41,13 +41,13 @@ class PlotAdministrativeInfo extends StatelessWidget {
         const PlotDetailDivider(),
         PlotInfoRow(
           label: context.l10n.infoMouza,
-          value: plot.mouza,
+          value: PlotDetailText.optional(plot.mouza),
           icon: Icons.home_work_outlined,
         ),
         const PlotDetailDivider(),
         PlotInfoRow(
           label: context.l10n.infoJl,
-          value: plot.jlNumber,
+          value: PlotDetailText.optional(plot.jlNumber),
           icon: Icons.tag_outlined,
         ),
       ],
@@ -67,7 +67,7 @@ class PlotIdentityInfo extends StatelessWidget {
       children: [
         PlotInfoRow(
           label: context.l10n.infoDag,
-          value: plot.dagNumber,
+          value: PlotDetailText.optional(plot.dagNumber),
           icon: Icons.pin_drop_outlined,
         ),
         const PlotDetailDivider(),
