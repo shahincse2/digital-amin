@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../../shared/utils/app_snack_bar.dart';
 import '../../../../../../shared/widgets/app_bar_widget.dart';
 import '../../../calculator/screens/calculator_screen.dart';
+import '../../../history/presentation/providers/history_providers.dart';
 import '../../domain/entities/plot.dart';
 import '../../models/plot_draft.dart';
 import '../models/plot_form_controllers.dart';
@@ -76,6 +77,7 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
         editing: _args.editingPlot,
       );
       await ref.read(plotsProvider.notifier).save(plot);
+      await _linkHistory(state.draft?.historyId, plot.dagNumber);
       if (!mounted) return;
 
       AppSnackBar.show(
@@ -95,6 +97,16 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
             ? context.l10n.plotUpdateFailed
             : context.l10n.plotSaveFailed,
       );
+    }
+  }
+
+  /// প্লট সেভের পর হিসাবের ইতিহাসে "যুক্ত" চিহ্ন বসায়। ব্যর্থ হলেও প্লট সেভ ঠিকই থাকে।
+  Future<void> _linkHistory(String? historyId, String dagNumber) async {
+    if (historyId == null) return;
+    try {
+      await ref.read(historyProvider.notifier).linkToPlot(historyId, dagNumber);
+    } on Exception catch (error, stack) {
+      debugPrint('History link failed: $error\n$stack');
     }
   }
 

@@ -53,6 +53,15 @@ class HistoryNotifier extends AsyncNotifier<List<MeasurementHistory>> {
     ]);
   }
 
+  /// প্লট সেভ হলে ওই হিসাবকে সেই দাগের সাথে "যুক্ত" করে। হিসাব না থাকলে কিছু করে না।
+  Future<void> linkToPlot(String id, String dagNumber) async {
+    final current = await future;
+    final index = current.indexWhere((item) => item.id == id);
+    if (index == -1) return;
+
+    await add(current[index].copyWith(dagNumber: dagNumber));
+  }
+
   /// একটি হিসাব মোছে। ভুল হলে ফেরাতে মোছা হিসাবটা আবার [add] করুন।
   Future<void> delete(String id) async {
     final current = await future;
