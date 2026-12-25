@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'dart:convert';
 
 import 'package:digital_amin/core/clock/clock_provider.dart';
@@ -55,6 +57,13 @@ class _FakeShare implements ShareService {
     this.fileName = fileName;
     this.content = content;
   }
+
+  @override
+  Future<void> sharePdf({
+    required String fileName,
+    required Uint8List bytes,
+    required String text,
+  }) async {}
 }
 
 class _FakePicker implements BackupFilePicker {

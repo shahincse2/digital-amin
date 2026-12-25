@@ -1363,4 +1363,106 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get valDag => 'দাগ নম্বর অবশ্যই দিতে হবে।';
+
+  @override
+  String get aminProfileMenu => 'আমিনের তথ্য';
+
+  @override
+  String get aminProfileTitle => 'আমিনের তথ্য';
+
+  @override
+  String get aminProfileHint =>
+      'এই তথ্য রিপোর্টে \"প্রস্তুতকারক\" হিসেবে ছাপা হবে। * চিহ্নিত ঘরগুলো লিখতে হবে, বাকিগুলো ইচ্ছামতো।';
+
+  @override
+  String get aminName => 'আমিনের নাম';
+
+  @override
+  String get aminFatherName => 'পিতার নাম';
+
+  @override
+  String get aminMobile => 'মোবাইল নম্বর';
+
+  @override
+  String get aminOffice => 'অফিস বা প্রতিষ্ঠানের নাম';
+
+  @override
+  String get aminAddress => 'ঠিকানা';
+
+  @override
+  String get aminLicenseNumber => 'লাইসেন্স / নিবন্ধন নম্বর';
+
+  @override
+  String get aminLicenseAuthority => 'লাইসেন্স প্রদানকারী কর্তৃপক্ষ';
+
+  @override
+  String get aminNameRequired => 'নাম লিখুন।';
+
+  @override
+  String get aminMobileInvalid =>
+      'মোবাইল নম্বর ১১ অঙ্কের হতে হবে (যেমন ০১৭১২৩৪৫৬৭৮)।';
+
+  @override
+  String get aminSaved => 'আমিনের তথ্য সংরক্ষণ হয়েছে।';
+
+  @override
+  String get reportTitle => 'জমির তথ্য প্রতিবেদন';
+
+  @override
+  String get reportPreparedBy => 'প্রস্তুতকারক (আমিন)';
+
+  @override
+  String reportGeneratedOn(String date) {
+    return 'তৈরির তারিখ: $date';
+  }
+
+  @override
+  String plotPdfShareText(String dag) {
+    return 'দাগ নং $dag-এর জমির প্রতিবেদন (ডিজিটাল আমিন)';
+  }
+
+  @override
+  String get plotPdfFailed => 'PDF বানানো যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get aminMissingTitle => 'আমিনের তথ্য দেওয়া নেই';
+
+  @override
+  String get aminMissingBody =>
+      'রিপোর্টে আপনার নাম ও লাইসেন্সের তথ্য ছাপতে আগে \"আমিনের তথ্য\" পুরো লিখে নিন।';
+
+  @override
+  String get aminMissingFill => 'তথ্য দিন';
+
+  @override
+  String get aminMissingSkip => 'তথ্য ছাড়াই শেয়ার';
+
+  @override
+  String get aminFatherRequired => 'পিতার নাম লিখুন।';
+
+  @override
+  String get aminMobileRequired => 'মোবাইল নম্বর লিখুন।';
+
+  @override
+  String get aminAddressRequired => 'ঠিকানা লিখুন।';
+
+  @override
+  String get aminLicenseRequired => 'লাইসেন্স বা নিবন্ধন নম্বর লিখুন।';
+
+  @override
+  String get plotShareChooseTitle => 'কীভাবে শেয়ার করবেন?';
+
+  @override
+  String get plotShareAsPdf => 'PDF ফাইল হিসেবে';
+
+  @override
+  String get plotShareAsText => 'লেখা (টেক্সট) হিসেবে';
+
+  @override
+  String reportDate(String date) {
+    return 'তারিখ: $date';
+  }
+
+  @override
+  String get reportAmount => 'জমির পরিমাণ';
 }

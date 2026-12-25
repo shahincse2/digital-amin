@@ -1,14 +1,15 @@
 import 'dart:async';
 
 import 'package:digital_amin/app/app_colors.dart';
-import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
+import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/entities/plot.dart';
+import '../../report/plot_share.dart';
 import '../providers/plot_providers.dart';
 import '../widgets/plot_detail_header.dart';
 import '../widgets/plot_detail_info_sections.dart';
@@ -94,6 +95,18 @@ class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
     );
   }
 
+  bool _sharing = false;
+
+  Future<void> _share() async {
+    if (_sharing) return;
+    setState(() => _sharing = true);
+    try {
+      await sharePlot(context, ref, plot);
+    } finally {
+      if (mounted) setState(() => _sharing = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
@@ -108,6 +121,23 @@ class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
                   title: context.l10n.plotDetailsTitle,
                 ),
                 // AppBarWidget-এ action নেই, তাই এডিট বাটন উপরে বসানো।
+                Positioned(
+                  right: 52,
+                  top: 0,
+                  bottom: 0,
+                  child: IconButton(
+                    onPressed: _sharing ? null : () => unawaited(_share()),
+                    tooltip: context.l10n.shareButton,
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    icon: Icon(
+                      Icons.share_outlined,
+                      color: Theme.of(context).colorScheme.onPrimary,
+                    ),
+                  ),
+                ),
                 Positioned(
                   right: 4,
                   top: 0,

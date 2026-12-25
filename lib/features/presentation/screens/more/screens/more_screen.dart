@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../about/screens/about_screen.dart';
+import '../../amin_profile/screens/amin_profile_screen.dart';
 import '../../backup/utils/backup_menu_actions.dart';
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
@@ -55,6 +56,11 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
     ];
 
     final settings = [
+      MenuItem(
+        leading: Icons.badge_outlined,
+        title: context.l10n.aminProfileMenu,
+        onTap: () => _open(context, const AminProfileScreen()),
+      ),
       MenuItem(
         leading: Icons.tune,
         title: context.l10n.settingsTitle,

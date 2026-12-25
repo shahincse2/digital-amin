@@ -2467,6 +2467,192 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'দাগ নম্বর অবশ্যই দিতে হবে।'**
   String get valDag;
+
+  /// No description provided for @aminProfileMenu.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিনের তথ্য'**
+  String get aminProfileMenu;
+
+  /// No description provided for @aminProfileTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিনের তথ্য'**
+  String get aminProfileTitle;
+
+  /// No description provided for @aminProfileHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই তথ্য রিপোর্টে \"প্রস্তুতকারক\" হিসেবে ছাপা হবে। * চিহ্নিত ঘরগুলো লিখতে হবে, বাকিগুলো ইচ্ছামতো।'**
+  String get aminProfileHint;
+
+  /// No description provided for @aminName.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিনের নাম'**
+  String get aminName;
+
+  /// No description provided for @aminFatherName.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিতার নাম'**
+  String get aminFatherName;
+
+  /// No description provided for @aminMobile.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোবাইল নম্বর'**
+  String get aminMobile;
+
+  /// No description provided for @aminOffice.
+  ///
+  /// In bn, this message translates to:
+  /// **'অফিস বা প্রতিষ্ঠানের নাম'**
+  String get aminOffice;
+
+  /// No description provided for @aminAddress.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা'**
+  String get aminAddress;
+
+  /// No description provided for @aminLicenseNumber.
+  ///
+  /// In bn, this message translates to:
+  /// **'লাইসেন্স / নিবন্ধন নম্বর'**
+  String get aminLicenseNumber;
+
+  /// No description provided for @aminLicenseAuthority.
+  ///
+  /// In bn, this message translates to:
+  /// **'লাইসেন্স প্রদানকারী কর্তৃপক্ষ'**
+  String get aminLicenseAuthority;
+
+  /// No description provided for @aminNameRequired.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম লিখুন।'**
+  String get aminNameRequired;
+
+  /// No description provided for @aminMobileInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোবাইল নম্বর ১১ অঙ্কের হতে হবে (যেমন ০১৭১২৩৪৫৬৭৮)।'**
+  String get aminMobileInvalid;
+
+  /// No description provided for @aminSaved.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিনের তথ্য সংরক্ষণ হয়েছে।'**
+  String get aminSaved;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির তথ্য প্রতিবেদন'**
+  String get reportTitle;
+
+  /// No description provided for @reportPreparedBy.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্তুতকারক (আমিন)'**
+  String get reportPreparedBy;
+
+  /// No description provided for @reportGeneratedOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'তৈরির তারিখ: {date}'**
+  String reportGeneratedOn(String date);
+
+  /// No description provided for @plotPdfShareText.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগ নং {dag}-এর জমির প্রতিবেদন (ডিজিটাল আমিন)'**
+  String plotPdfShareText(String dag);
+
+  /// No description provided for @plotPdfFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'PDF বানানো যায়নি। আবার চেষ্টা করুন।'**
+  String get plotPdfFailed;
+
+  /// No description provided for @aminMissingTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিনের তথ্য দেওয়া নেই'**
+  String get aminMissingTitle;
+
+  /// No description provided for @aminMissingBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিপোর্টে আপনার নাম ও লাইসেন্সের তথ্য ছাপতে আগে \"আমিনের তথ্য\" পুরো লিখে নিন।'**
+  String get aminMissingBody;
+
+  /// No description provided for @aminMissingFill.
+  ///
+  /// In bn, this message translates to:
+  /// **'তথ্য দিন'**
+  String get aminMissingFill;
+
+  /// No description provided for @aminMissingSkip.
+  ///
+  /// In bn, this message translates to:
+  /// **'তথ্য ছাড়াই শেয়ার'**
+  String get aminMissingSkip;
+
+  /// No description provided for @aminFatherRequired.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিতার নাম লিখুন।'**
+  String get aminFatherRequired;
+
+  /// No description provided for @aminMobileRequired.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোবাইল নম্বর লিখুন।'**
+  String get aminMobileRequired;
+
+  /// No description provided for @aminAddressRequired.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা লিখুন।'**
+  String get aminAddressRequired;
+
+  /// No description provided for @aminLicenseRequired.
+  ///
+  /// In bn, this message translates to:
+  /// **'লাইসেন্স বা নিবন্ধন নম্বর লিখুন।'**
+  String get aminLicenseRequired;
+
+  /// No description provided for @plotShareChooseTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কীভাবে শেয়ার করবেন?'**
+  String get plotShareChooseTitle;
+
+  /// No description provided for @plotShareAsPdf.
+  ///
+  /// In bn, this message translates to:
+  /// **'PDF ফাইল হিসেবে'**
+  String get plotShareAsPdf;
+
+  /// No description provided for @plotShareAsText.
+  ///
+  /// In bn, this message translates to:
+  /// **'লেখা (টেক্সট) হিসেবে'**
+  String get plotShareAsText;
+
+  /// No description provided for @reportDate.
+  ///
+  /// In bn, this message translates to:
+  /// **'তারিখ: {date}'**
+  String reportDate(String date);
+
+  /// No description provided for @reportAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির পরিমাণ'**
+  String get reportAmount;
 }
 
 class _AppLocalizationsDelegate

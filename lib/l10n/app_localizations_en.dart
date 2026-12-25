@@ -1371,4 +1371,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get valDag => 'The plot (dag) number is required.';
+
+  @override
+  String get aminProfileMenu => 'Amin profile';
+
+  @override
+  String get aminProfileTitle => 'Amin profile';
+
+  @override
+  String get aminProfileHint =>
+      'This appears on reports as the preparer. Fields marked * are required; the rest are optional.';
+
+  @override
+  String get aminName => 'Amin name';
+
+  @override
+  String get aminFatherName => 'Father\'s name';
+
+  @override
+  String get aminMobile => 'Mobile number';
+
+  @override
+  String get aminOffice => 'Office or organisation';
+
+  @override
+  String get aminAddress => 'Address';
+
+  @override
+  String get aminLicenseNumber => 'License / registration number';
+
+  @override
+  String get aminLicenseAuthority => 'License issuing authority';
+
+  @override
+  String get aminNameRequired => 'Please enter the name.';
+
+  @override
+  String get aminMobileInvalid =>
+      'Mobile number must be 11 digits (e.g. 01712345678).';
+
+  @override
+  String get aminSaved => 'Amin profile saved.';
+
+  @override
+  String get reportTitle => 'Land plot report';
+
+  @override
+  String get reportPreparedBy => 'Prepared by (Amin)';
+
+  @override
+  String reportGeneratedOn(String date) {
+    return 'Created on: $date';
+  }
+
+  @override
+  String plotPdfShareText(String dag) {
+    return 'Land report for plot (dag) $dag (Digital Amin)';
+  }
+
+  @override
+  String get plotPdfFailed => 'Could not create the PDF. Please try again.';
+
+  @override
+  String get aminMissingTitle => 'Amin profile is empty';
+
+  @override
+  String get aminMissingBody =>
+      'To print your name and license on the report, complete your Amin profile first.';
+
+  @override
+  String get aminMissingFill => 'Fill in';
+
+  @override
+  String get aminMissingSkip => 'Share without it';
+
+  @override
+  String get aminFatherRequired => 'Please enter the father\'s name.';
+
+  @override
+  String get aminMobileRequired => 'Please enter the mobile number.';
+
+  @override
+  String get aminAddressRequired => 'Please enter the address.';
+
+  @override
+  String get aminLicenseRequired =>
+      'Please enter the license or registration number.';
+
+  @override
+  String get plotShareChooseTitle => 'How do you want to share?';
+
+  @override
+  String get plotShareAsPdf => 'As a PDF file';
+
+  @override
+  String get plotShareAsText => 'As text';
+
+  @override
+  String reportDate(String date) {
+    return 'Date: $date';
+  }
+
+  @override
+  String get reportAmount => 'Land area';
 }

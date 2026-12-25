@@ -832,5 +832,57 @@
   "errorScreenTitle": "Something went wrong",
   "errorScreenHint": "This part could not be shown. Go back and try again. Your saved data has not been deleted.",
   "plotDagMissing": "No plot number",
-  "valDag": "The plot (dag) number is required."
+  "valDag": "The plot (dag) number is required.",
+  "aminProfileMenu": "Amin profile",
+  "aminProfileTitle": "Amin profile",
+  "aminProfileHint": "This appears on reports as the preparer. Fields marked * are required; the rest are optional.",
+  "aminName": "Amin name",
+  "aminFatherName": "Father's name",
+  "aminMobile": "Mobile number",
+  "aminOffice": "Office or organisation",
+  "aminAddress": "Address",
+  "aminLicenseNumber": "License / registration number",
+  "aminLicenseAuthority": "License issuing authority",
+  "aminNameRequired": "Please enter the name.",
+  "aminMobileInvalid": "Mobile number must be 11 digits (e.g. 01712345678).",
+  "aminSaved": "Amin profile saved.",
+  "reportTitle": "Land plot report",
+  "reportPreparedBy": "Prepared by (Amin)",
+  "reportGeneratedOn": "Created on: {date}",
+  "@reportGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPdfShareText": "Land report for plot (dag) {dag} (Digital Amin)",
+  "@plotPdfShareText": {
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPdfFailed": "Could not create the PDF. Please try again.",
+  "aminMissingTitle": "Amin profile is empty",
+  "aminMissingBody": "To print your name and license on the report, complete your Amin profile first.",
+  "aminMissingFill": "Fill in",
+  "aminMissingSkip": "Share without it",
+  "aminFatherRequired": "Please enter the father's name.",
+  "aminMobileRequired": "Please enter the mobile number.",
+  "aminAddressRequired": "Please enter the address.",
+  "aminLicenseRequired": "Please enter the license or registration number.",
+  "plotShareChooseTitle": "How do you want to share?",
+  "plotShareAsPdf": "As a PDF file",
+  "plotShareAsText": "As text",
+  "reportDate": "Date: {date}",
+  "@reportDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAmount": "Land area"
 }

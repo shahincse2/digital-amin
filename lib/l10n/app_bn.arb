@@ -836,5 +836,57 @@
   "errorScreenTitle": "কিছু একটা সমস্যা হয়েছে",
   "errorScreenHint": "এই অংশটি দেখানো যায়নি। আগের পাতায় ফিরে আবার চেষ্টা করুন। আপনার সংরক্ষিত তথ্য মুছে যায়নি।",
   "plotDagMissing": "দাগ নম্বর নেই",
-  "valDag": "দাগ নম্বর অবশ্যই দিতে হবে।"
+  "valDag": "দাগ নম্বর অবশ্যই দিতে হবে।",
+  "aminProfileMenu": "আমিনের তথ্য",
+  "aminProfileTitle": "আমিনের তথ্য",
+  "aminProfileHint": "এই তথ্য রিপোর্টে \"প্রস্তুতকারক\" হিসেবে ছাপা হবে। * চিহ্নিত ঘরগুলো লিখতে হবে, বাকিগুলো ইচ্ছামতো।",
+  "aminName": "আমিনের নাম",
+  "aminFatherName": "পিতার নাম",
+  "aminMobile": "মোবাইল নম্বর",
+  "aminOffice": "অফিস বা প্রতিষ্ঠানের নাম",
+  "aminAddress": "ঠিকানা",
+  "aminLicenseNumber": "লাইসেন্স / নিবন্ধন নম্বর",
+  "aminLicenseAuthority": "লাইসেন্স প্রদানকারী কর্তৃপক্ষ",
+  "aminNameRequired": "নাম লিখুন।",
+  "aminMobileInvalid": "মোবাইল নম্বর ১১ অঙ্কের হতে হবে (যেমন ০১৭১২৩৪৫৬৭৮)।",
+  "aminSaved": "আমিনের তথ্য সংরক্ষণ হয়েছে।",
+  "reportTitle": "জমির তথ্য প্রতিবেদন",
+  "reportPreparedBy": "প্রস্তুতকারক (আমিন)",
+  "reportGeneratedOn": "তৈরির তারিখ: {date}",
+  "@reportGeneratedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPdfShareText": "দাগ নং {dag}-এর জমির প্রতিবেদন (ডিজিটাল আমিন)",
+  "@plotPdfShareText": {
+    "placeholders": {
+      "dag": {
+        "type": "String"
+      }
+    }
+  },
+  "plotPdfFailed": "PDF বানানো যায়নি। আবার চেষ্টা করুন।",
+  "aminMissingTitle": "আমিনের তথ্য দেওয়া নেই",
+  "aminMissingBody": "রিপোর্টে আপনার নাম ও লাইসেন্সের তথ্য ছাপতে আগে \"আমিনের তথ্য\" পুরো লিখে নিন।",
+  "aminMissingFill": "তথ্য দিন",
+  "aminMissingSkip": "তথ্য ছাড়াই শেয়ার",
+  "aminFatherRequired": "পিতার নাম লিখুন।",
+  "aminMobileRequired": "মোবাইল নম্বর লিখুন।",
+  "aminAddressRequired": "ঠিকানা লিখুন।",
+  "aminLicenseRequired": "লাইসেন্স বা নিবন্ধন নম্বর লিখুন।",
+  "plotShareChooseTitle": "কীভাবে শেয়ার করবেন?",
+  "plotShareAsPdf": "PDF ফাইল হিসেবে",
+  "plotShareAsText": "লেখা (টেক্সট) হিসেবে",
+  "reportDate": "তারিখ: {date}",
+  "@reportDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAmount": "জমির পরিমাণ"
 }

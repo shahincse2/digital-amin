@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -15,6 +16,13 @@ abstract interface class ShareService {
   Future<void> shareFile({
     required String fileName,
     required String content,
+    required String text,
+  });
+
+  /// [bytes] দিয়ে [fileName] নামে একটি PDF বানিয়ে শেয়ার-শিটে খোলে।
+  Future<void> sharePdf({
+    required String fileName,
+    required Uint8List bytes,
     required String text,
   });
 }
@@ -41,6 +49,23 @@ class SharePlusShareService implements ShareService {
       ShareParams(
         text: text,
         files: [XFile(file.path, mimeType: 'application/json')],
+      ),
+    );
+  }
+
+  @override
+  Future<void> sharePdf({
+    required String fileName,
+    required Uint8List bytes,
+    required String text,
+  }) async {
+    final directory = await Directory.systemTemp.createTemp('digital_amin');
+    final file = File('${directory.path}/$fileName');
+    await file.writeAsBytes(bytes);
+    await SharePlus.instance.share(
+      ShareParams(
+        text: text,
+        files: [XFile(file.path, mimeType: 'application/pdf')],
       ),
     );
   }

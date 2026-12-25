@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:digital_amin/core/l10n/app_language.dart';
 import 'package:digital_amin/core/share/share_service.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
@@ -37,6 +39,13 @@ class _FakeShare implements ShareService {
   Future<void> shareFile({
     required String fileName,
     required String content,
+    required String text,
+  }) async {}
+
+  @override
+  Future<void> sharePdf({
+    required String fileName,
+    required Uint8List bytes,
     required String text,
   }) async {}
 }
