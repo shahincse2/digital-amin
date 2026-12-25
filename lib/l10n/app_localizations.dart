@@ -2653,6 +2653,12 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'জমির পরিমাণ'**
   String get reportAmount;
+
+  /// No description provided for @reportAppIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক'**
+  String get reportAppIntro;
 }
 
 class _AppLocalizationsDelegate

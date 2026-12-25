@@ -51,3 +51,5 @@ flutter:
           weight: 600
         - asset: assets/fonts/NotoSansBengali-Bold.ttf
           weight: 700
+        - asset: assets/fonts/NotoSansBengali-ExtraBold.ttf
+          weight: 800

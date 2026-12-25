@@ -1474,4 +1474,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportAmount => 'Land area';
+
+  @override
+  String get reportAppIntro =>
+      'Digital Amin — land measurement, calculation and plot record app for Bangladesh';
 }

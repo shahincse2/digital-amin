@@ -23,14 +23,11 @@ abstract final class PlotReportBuilder {
       title: l10n.reportTitle,
       generatedOn: l10n.reportDate(date),
       letterhead: profile.isEmpty ? null : _letterhead(profile),
+      owner: ReportRow(l10n.infoOwner, PlotDetailText.optional(plot.ownerName)),
       highlights: _highlights(plot),
-      sections: [
-        _admin(plot),
-        _identity(plot),
-        _measurement(plot),
-        _result(plot),
-      ],
+      sections: [_admin(plot), _measurement(plot), _result(plot)],
       disclaimer: l10n.shareDisclaimer,
+      appIntro: l10n.reportAppIntro,
     );
   }
 
@@ -40,12 +37,12 @@ abstract final class PlotReportBuilder {
 
     return [
       ReportHighlight(l10n.infoDag, _serial(plot.dagNumber)),
-      ReportHighlight(l10n.infoKhatian, _serial(plot.khatianNumber)),
       ReportHighlight(
         l10n.reportAmount,
         result == null ? '-' : NumberFormatter.shotok(result.shotok),
         unit: result == null ? '' : l10n.summaryShotok,
       ),
+      ReportHighlight(l10n.infoKhatian, _serial(plot.khatianNumber)),
     ];
   }
 
@@ -58,15 +55,6 @@ abstract final class PlotReportBuilder {
       ReportRow(l10n.infoUnion, plot.union),
       ReportRow(l10n.infoMouza, PlotDetailText.optional(plot.mouza)),
       ReportRow(l10n.infoJl, _serial(plot.jlNumber)),
-    ]);
-  }
-
-  static ReportSection _identity(Plot plot) {
-    final l10n = appL10n;
-    return ReportSection(l10n.plotSectionIdentity, [
-      ReportRow(l10n.infoDag, _serial(plot.dagNumber)),
-      ReportRow(l10n.infoKhatian, _serial(plot.khatianNumber)),
-      ReportRow(l10n.infoOwner, PlotDetailText.optional(plot.ownerName)),
     ]);
   }
 

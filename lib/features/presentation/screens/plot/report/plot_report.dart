@@ -52,9 +52,11 @@ class PlotReport {
   const PlotReport({
     required this.title,
     required this.generatedOn,
+    required this.owner,
     required this.highlights,
     required this.sections,
     required this.disclaimer,
+    required this.appIntro,
     this.letterhead,
   });
 
@@ -66,10 +68,16 @@ class PlotReport {
   /// আমিনের তথ্য ফাঁকা হলে `null`।
   final ReportLetterhead? letterhead;
 
-  /// দাগ, খতিয়ান ও পরিমাণ; শেষটি সবচেয়ে বড় করে দেখানো হয়।
+  /// মালিকের নাম; বড় বক্সের ঠিক উপরে মাঝখানে বসে।
+  final ReportRow owner;
+
+  /// দাগ, জমির পরিমাণ ও খতিয়ান (এই ক্রমে); মাঝেরটি সবচেয়ে বড় করে দেখানো হয়।
   final List<ReportHighlight> highlights;
   final List<ReportSection> sections;
   final String disclaimer;
+
+  /// পাতার নিচে অ্যাপের পরিচিতি।
+  final String appIntro;
 
   /// একই তথ্য সাধারণ লেখা হিসেবে (মেসেজে পাঠানোর জন্য)।
   String toText() {
@@ -87,7 +95,8 @@ class PlotReport {
     buffer
       ..writeln(title)
       ..writeln(generatedOn)
-      ..writeln();
+      ..writeln()
+      ..writeln('${owner.label}: ${owner.value}');
     for (final item in highlights) {
       buffer.writeln('${item.label}: ${item.value} ${item.unit}'.trim());
     }
@@ -107,7 +116,8 @@ class PlotReport {
 
     buffer
       ..writeln()
-      ..write(disclaimer);
+      ..writeln(disclaimer)
+      ..write(appIntro);
     return buffer.toString();
   }
 }

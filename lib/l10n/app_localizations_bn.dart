@@ -1465,4 +1465,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportAmount => 'জমির পরিমাণ';
+
+  @override
+  String get reportAppIntro =>
+      'ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক';
 }

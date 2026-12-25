@@ -35,7 +35,7 @@ void main() {
     final titles = [for (final section in report.sections) section.title];
 
     expect(titles, contains(appL10n.plotSectionAdmin));
-    expect(titles, contains(appL10n.plotSectionIdentity));
+    expect(titles, isNot(contains(appL10n.plotSectionIdentity)));
     expect(titles, contains(appL10n.plotSectionMeasurement));
     expect(titles, contains(appL10n.resultTitle));
     expect(report.letterhead, isNull);
@@ -46,7 +46,9 @@ void main() {
 
     expect(report.highlights, hasLength(3));
     expect(report.highlights.first.label, appL10n.infoDag);
-    expect(report.highlights.last.unit, appL10n.summaryShotok);
+    expect(report.highlights[1].unit, appL10n.summaryShotok);
+    expect(report.highlights.last.label, appL10n.infoKhatian);
+    expect(report.owner.label, appL10n.infoOwner);
   });
 
   test('আমিনের তথ্য থাকলে শুধু ভরা ঘরগুলো আসে', () {
@@ -96,5 +98,6 @@ void main() {
     expect(text, contains('${appL10n.aminLicenseNumber}: ল-১২'));
     expect(text.indexOf('রহিম'), lessThan(text.indexOf(report.title)));
     expect(text, contains(report.disclaimer));
+    expect(text, endsWith(report.appIntro));
   });
 }

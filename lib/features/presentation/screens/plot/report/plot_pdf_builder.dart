@@ -7,11 +7,12 @@ import 'package:flutter/painting.dart' show Color;
 import 'package:pdf/pdf.dart';
 
 import 'plot_report.dart';
+import 'plot_report_layout.dart';
 
 /// [PlotReport] থেকে A4 PDF বানায়।
 ///
 /// সাজানো হয় প্রেস্ক্রিপশনের মতো: উপরে আমিনের পরিচিতি, তারপর শিরোনাম-তারিখ,
-/// মাঝখানে বড় করে দাগ-খতিয়ান-পরিমাণ, নিচে দুই কলামে বাকি তথ্য।
+/// মাঝখানে বড় করে দাগ-পরিমাণ-খতিয়ান (মালিকের নাম বক্সের উপরে), নিচে দুই কলামে বাকি তথ্য।
 ///
 /// `bangla_pdf` বাংলা যুক্তাক্ষর ও কার-চিহ্ন ঠিকভাবে বসায়; লেখা PDF-এ সিলেক্ট ও কপি করা যায়।
 /// ফন্ট প্যাকেজের নিজের (Kalpurush) ব্যবহার হয়; বদলাতে চাইলে এই ফাইলেই বদলাতে হবে।
@@ -19,8 +20,12 @@ abstract final class PlotPdfBuilder {
   static const _margin = 32.0;
   static const _columnGap = 18.0;
 
-  /// এর বেশি সারি হলে দুই কলামে পাতা ভেঙে যেতে পারে, তাই এক কলামে সাজানো হয়।
-  static const _maxRowsForTwoColumns = 30;
+  static const _pageHeight = 841.89; // A4
+  static const _footerHeight = 45.0;
+
+  /// উচ্চতার হিসাব মোটামুটি, তাই একটু জায়গা ছেড়ে রাখা হয়।
+  static const _safety = 20.0;
+  static const _labelWidth = 92.0;
 
   static PdfColor _pdfColor(Color color) => PdfColor.fromInt(color.toARGB32());
 
@@ -34,48 +39,165 @@ abstract final class PlotPdfBuilder {
 
     final document = pw.Document(title: report.title, author: 'Digital Amin');
 
-    document.addPage(
-      pw.MultiPage(
-        pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.all(_margin),
-        footer: (context) => _footer(report, context, style),
-        build: (context) => [
-          if (report.letterhead != null) _letterhead(report.letterhead!, style),
-          _titleBar(report, style),
-          pw.SizedBox(height: 12),
-          _highlights(report.highlights, style),
-          pw.SizedBox(height: 14),
-          ..._body(report.sections, style),
-        ],
-      ),
+    final head = report.letterhead;
+    final headerHeight = _headerHeight(head);
+    const bodyArea = _pageHeight - 2 * _margin - _footerHeight - _safety;
+
+    final pages = ReportLayout.paginate(
+      report.sections,
+      firstPageHeight: bodyArea - headerHeight,
+      laterPageHeight: bodyArea,
     );
+
+    for (var i = 0; i < pages.length; i++) {
+      document.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          margin: const pw.EdgeInsets.all(_margin),
+          build: (context) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              // আমিনের পরিচিতি, শিরোনাম ও বড় বক্স শুধু প্রথম পাতায়।
+              if (i == 0) ...[
+                if (head != null) _letterhead(head, style),
+                _titleBar(report, style),
+                pw.SizedBox(height: 12),
+                _owner(report.owner, style),
+                _highlights(report.highlights, style),
+                pw.SizedBox(height: 14),
+              ],
+              pw.Expanded(
+                child: pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    _column(pages[i].left, style),
+                    pw.SizedBox(width: _columnGap),
+                    _column(pages[i].right, style),
+                  ],
+                ),
+              ),
+              _footer(report, i + 1, pages.length, style),
+            ],
+          ),
+        ),
+      );
+    }
 
     return document.save();
   }
 
-  static pw.Widget _footer(
-    PlotReport report,
-    pw.Context context,
-    _Style style,
-  ) {
-    return pw.Padding(
-      padding: const pw.EdgeInsets.only(top: 8),
-      child: pw.Row(
-        mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-        children: [
-          pw.Expanded(
+  /// প্রথম পাতার উপরের অংশের (আমিনের পরিচিতি + শিরোনাম + বড় বক্স) মোটামুটি উচ্চতা।
+  static double _headerHeight(ReportLetterhead? head) {
+    const withoutLetterhead = 180.0;
+    if (head == null) return withoutLetterhead;
+
+    final lines = head.leftLines.length > head.rightLines.length
+        ? head.leftLines.length
+        : head.rightLines.length;
+    return withoutLetterhead + 53 + 14.0 * lines;
+  }
+
+  static pw.Widget _column(List<ReportAtom> atoms, _Style style) {
+    return pw.Expanded(
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [for (final atom in atoms) _atom(atom, style)],
+      ),
+    );
+  }
+
+  static pw.Widget _atom(ReportAtom atom, _Style style) {
+    switch (atom.kind) {
+      case ReportAtomKind.title:
+        return pw.Padding(
+          padding: const pw.EdgeInsets.only(top: 8),
+          child: pw.Container(
+            width: double.infinity,
+            padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            color: style.soft,
             child: pw.Text(
-              report.disclaimer,
-              style: pw.TextStyle(fontSize: 9, color: style.muted),
+              atom.label,
+              style: pw.TextStyle(fontSize: 12, color: style.primary),
             ),
           ),
-          pw.SizedBox(width: 12),
-          pw.Text(
-            '${context.pageNumber}/${context.pagesCount}'.localized,
-            style: pw.TextStyle(fontSize: 9, color: style.muted),
+        );
+      case ReportAtomKind.heading:
+        return pw.Padding(
+          padding: const pw.EdgeInsets.fromLTRB(8, 6, 8, 2),
+          child: pw.Text(
+            atom.label,
+            style: pw.TextStyle(fontSize: 11, color: style.primary),
           ),
-        ],
-      ),
+        );
+      case ReportAtomKind.row:
+        return pw.Container(
+          width: double.infinity,
+          padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: pw.BoxDecoration(
+            border: pw.Border(
+              bottom: pw.BorderSide(color: style.border, width: 0.5),
+            ),
+          ),
+          child: pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              pw.SizedBox(
+                width: _labelWidth,
+                child: pw.Text(
+                  atom.label,
+                  style: pw.TextStyle(fontSize: 10, color: style.muted),
+                ),
+              ),
+              pw.Expanded(
+                child: pw.Text(
+                  atom.value,
+                  style: const pw.TextStyle(fontSize: 11),
+                ),
+              ),
+            ],
+          ),
+        );
+    }
+  }
+
+  /// নিচে: সতর্কতা মাঝখানে, তার নিচে দাগ, তারপর অ্যাপের পরিচিতি ও পাতা নম্বর।
+  static pw.Widget _footer(
+    PlotReport report,
+    int pageNumber,
+    int pageCount,
+    _Style style,
+  ) {
+    return pw.Column(
+      children: [
+        pw.Text(
+          report.disclaimer,
+          textAlign: pw.TextAlign.center,
+          style: pw.TextStyle(fontSize: 9, color: style.muted),
+        ),
+        pw.SizedBox(height: 4),
+        pw.Container(height: 2, color: style.primary),
+        pw.SizedBox(height: 4),
+        pw.Row(
+          children: [
+            pw.SizedBox(width: 40),
+            pw.Expanded(
+              child: pw.Text(
+                report.appIntro,
+                textAlign: pw.TextAlign.center,
+                style: pw.TextStyle(fontSize: 9, color: style.muted),
+              ),
+            ),
+            pw.SizedBox(
+              width: 40,
+              child: pw.Text(
+                '$pageNumber/$pageCount'.localized,
+                textAlign: pw.TextAlign.right,
+                style: pw.TextStyle(fontSize: 9, color: style.muted),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -152,26 +274,43 @@ abstract final class PlotPdfBuilder {
     );
   }
 
-  /// দাগ, খতিয়ান ও পরিমাণ মাঝখানে বড় করে; শেষটি (পরিমাণ) সবচেয়ে বড়।
+  /// মালিকের নাম, বড় বক্সের উপরে মাঝখানে।
+  static pw.Widget _owner(ReportRow owner, _Style style) {
+    return pw.Padding(
+      padding: const pw.EdgeInsets.only(bottom: 6),
+      child: pw.Row(
+        mainAxisAlignment: pw.MainAxisAlignment.center,
+        children: [
+          pw.Text(
+            '${owner.label}: ',
+            style: pw.TextStyle(fontSize: 11, color: style.muted),
+          ),
+          pw.Text(
+            owner.value,
+            style: pw.TextStyle(fontSize: 16, color: style.primary),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// দাগ, পরিমাণ ও খতিয়ান বড় করে; মাঝের (পরিমাণ) সবচেয়ে বড়।
   static pw.Widget _highlights(List<ReportHighlight> items, _Style style) {
+    final middle = items.length ~/ 2;
     return pw.Container(
       width: double.infinity,
       padding: const pw.EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: pw.BoxDecoration(
         color: style.soft,
         borderRadius: pw.BorderRadius.circular(6),
-        border: pw.Border.all(color: style.primary, width: 1),
+        border: pw.Border.all(color: style.primary),
       ),
       child: pw.Row(
         children: [
           for (var i = 0; i < items.length; i++)
             pw.Expanded(
-              flex: i == items.length - 1 ? 3 : 2,
-              child: _highlight(
-                items[i],
-                big: i == items.length - 1,
-                style: style,
-              ),
+              flex: i == middle ? 3 : 2,
+              child: _highlight(items[i], big: i == middle, style: style),
             ),
         ],
       ),
@@ -199,96 +338,6 @@ abstract final class PlotPdfBuilder {
           pw.Text(item.unit, style: const pw.TextStyle(fontSize: 12)),
       ],
     );
-  }
-
-  /// প্রশাসনিক ও প্লট পরিচিতি বামে, মাপ ও ফলাফল ডানে। বেশি সারি হলে এক কলাম।
-  static List<pw.Widget> _body(List<ReportSection> sections, _Style style) {
-    final rowCount = sections.fold<int>(0, (sum, s) => sum + s.rows.length);
-
-    if (sections.length < 4 || rowCount > _maxRowsForTwoColumns) {
-      return [
-        for (final section in sections) ..._section(section, style, wide: true),
-      ];
-    }
-
-    pw.Widget column(List<ReportSection> items) => pw.Expanded(
-      child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          for (final section in items) ..._section(section, style, wide: false),
-        ],
-      ),
-    );
-
-    return [
-      pw.Row(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          column(sections.sublist(0, 2)),
-          pw.SizedBox(width: _columnGap),
-          column(sections.sublist(2)),
-        ],
-      ),
-    ];
-  }
-
-  /// [wide] হলে পুরো প্রস্থ (সারি আলাদা উইজেট, পাতা ভাঙতে পারে); নইলে সরু কলাম।
-  static List<pw.Widget> _section(
-    ReportSection section,
-    _Style style, {
-    required bool wide,
-  }) {
-    final labelWidth = wide ? 150.0 : 92.0;
-
-    return [
-      pw.SizedBox(height: 8),
-      pw.Container(
-        width: double.infinity,
-        padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-        color: style.soft,
-        child: pw.Text(
-          section.title,
-          style: pw.TextStyle(fontSize: 12, color: style.primary),
-        ),
-      ),
-      for (final row in section.rows)
-        if (row.isHeading)
-          pw.Padding(
-            padding: const pw.EdgeInsets.fromLTRB(8, 6, 8, 2),
-            child: pw.Text(
-              row.label,
-              style: pw.TextStyle(fontSize: 11, color: style.primary),
-            ),
-          )
-        else
-          pw.Container(
-            width: double.infinity,
-            padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: pw.BoxDecoration(
-              border: pw.Border(
-                bottom: pw.BorderSide(color: style.border, width: 0.5),
-              ),
-            ),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.SizedBox(
-                  width: labelWidth,
-                  child: pw.Text(
-                    row.label,
-                    style: pw.TextStyle(fontSize: 10, color: style.muted),
-                  ),
-                ),
-                pw.Expanded(
-                  child: pw.Text(
-                    row.value,
-                    style: const pw.TextStyle(fontSize: 11),
-                  ),
-                ),
-              ],
-            ),
-          ),
-    ];
   }
 }
 

@@ -884,5 +884,6 @@
       }
     }
   },
-  "reportAmount": "Land area"
+  "reportAmount": "Land area",
+  "reportAppIntro": "Digital Amin — land measurement, calculation and plot record app for Bangladesh"
 }
