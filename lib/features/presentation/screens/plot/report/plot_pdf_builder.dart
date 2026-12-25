@@ -54,29 +54,35 @@ abstract final class PlotPdfBuilder {
         pw.Page(
           pageFormat: PdfPageFormat.a4,
           margin: const pw.EdgeInsets.all(_margin),
-          build: (context) => pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
+          build: (context) => pw.Stack(
+            fit: pw.StackFit.expand,
             children: [
-              // আমিনের পরিচিতি, শিরোনাম ও বড় বক্স শুধু প্রথম পাতায়।
-              if (i == 0) ...[
-                if (head != null) _letterhead(head, style),
-                _titleBar(report, style),
-                pw.SizedBox(height: 12),
-                _owner(report.owner, style),
-                _highlights(report.highlights, style),
-                pw.SizedBox(height: 14),
-              ],
-              pw.Expanded(
-                child: pw.Row(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    _column(pages[i].left, style),
-                    pw.SizedBox(width: _columnGap),
-                    _column(pages[i].right, style),
+              _watermark(),
+              pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  // আমিনের পরিচিতি, শিরোনাম ও বড় বক্স শুধু প্রথম পাতায়।
+                  if (i == 0) ...[
+                    if (head != null) _letterhead(head, style),
+                    _titleBar(report, style),
+                    pw.SizedBox(height: 12),
+                    _owner(report.owner, style),
+                    _highlights(report.highlights, style),
+                    pw.SizedBox(height: 14),
                   ],
-                ),
+                  pw.Expanded(
+                    child: pw.Row(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        _column(pages[i].left, style),
+                        pw.SizedBox(width: _columnGap),
+                        _column(pages[i].right, style),
+                      ],
+                    ),
+                  ),
+                  _footer(report, i + 1, pages.length, style),
+                ],
               ),
-              _footer(report, i + 1, pages.length, style),
             ],
           ),
         ),
@@ -84,6 +90,22 @@ abstract final class PlotPdfBuilder {
     }
 
     return document.save();
+  }
+
+  /// প্রতিটি পাতার মাঝখানে হালকা তির্যক "Digital Amin" লেখা (লেখার পেছনে)।
+  static pw.Widget _watermark() {
+    return pw.Center(
+      child: pw.Transform.rotate(
+        angle: 0.6,
+        child: pw.Text(
+          'Digital Amin',
+          style: const pw.TextStyle(
+            fontSize: 72,
+            color: PdfColor(0.93, 0.93, 0.93),
+          ),
+        ),
+      ),
+    );
   }
 
   /// প্রথম পাতার উপরের অংশের (আমিনের পরিচিতি + শিরোনাম + বড় বক্স) মোটামুটি উচ্চতা।
