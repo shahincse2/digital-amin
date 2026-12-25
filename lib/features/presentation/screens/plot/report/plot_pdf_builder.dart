@@ -100,7 +100,7 @@ abstract final class PlotPdfBuilder {
         child: pw.Text(
           'Digital Amin',
           style: const pw.TextStyle(
-            fontSize: 72,
+            fontSize: 56,
             color: PdfColor(0.93, 0.93, 0.93),
           ),
         ),
@@ -110,7 +110,7 @@ abstract final class PlotPdfBuilder {
 
   /// প্রথম পাতার উপরের অংশের (আমিনের পরিচিতি + শিরোনাম + বড় বক্স) মোটামুটি উচ্চতা।
   static double _headerHeight(ReportLetterhead? head) {
-    const withoutLetterhead = 180.0;
+    const withoutLetterhead = 160.0;
     if (head == null) return withoutLetterhead;
 
     final lines = head.leftLines.length > head.rightLines.length
@@ -321,7 +321,7 @@ abstract final class PlotPdfBuilder {
     final middle = items.length ~/ 2;
     return pw.Container(
       width: double.infinity,
-      padding: const pw.EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      padding: const pw.EdgeInsets.symmetric(vertical: 8, horizontal: 8),
       decoration: pw.BoxDecoration(
         color: style.soft,
         borderRadius: pw.BorderRadius.circular(6),
@@ -347,17 +347,15 @@ abstract final class PlotPdfBuilder {
     return pw.Column(
       children: [
         pw.Text(
-          item.label,
+          item.unit.isEmpty ? item.label : '${item.label}: ${item.unit}',
           style: pw.TextStyle(fontSize: 10, color: style.muted),
         ),
-        pw.SizedBox(height: 3),
+        pw.SizedBox(height: 2),
         pw.Text(
           item.value,
           textAlign: pw.TextAlign.center,
           style: pw.TextStyle(fontSize: big ? 30 : 22, color: style.primary),
         ),
-        if (item.unit.isNotEmpty)
-          pw.Text(item.unit, style: const pw.TextStyle(fontSize: 12)),
       ],
     );
   }
