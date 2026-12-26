@@ -15,10 +15,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // Play Store-এ একবার আপলোড করলে এই ID আর বদলানো যায় না।
         applicationId = "com.digitalamin.app"
@@ -33,6 +29,12 @@ android {
             // TODO(step-10): রিলিজের আগে নিজের keystore দিয়ে সাইন করতে হবে।
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
