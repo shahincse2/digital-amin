@@ -38,7 +38,7 @@ void main() {
     expect(bytes.length, greaterThan(1000));
   });
 
-  testWidgets('অনেক বড় রিপোর্ট একাধিক পাতায় ভাগ হয়', (tester) async {
+  testWidgets('অনেক বড় রিপোর্ট থেকেও বৈধ PDF তৈরি হয়', (tester) async {
     final report = PlotReport(
       title: 'জমির তথ্য প্রতিবেদন',
       generatedOn: 'তারিখ: ২৪/১২/২০২৬',
@@ -58,10 +58,9 @@ void main() {
     );
 
     final bytes = (await tester.runAsync(() => PlotPdfBuilder.build(report)))!;
-    final pageCount = RegExp(
-      '/Type /Page[^s]',
-    ).allMatches(latin1.decode(bytes));
-
-    expect(pageCount.length, greaterThan(1));
+    // পাতা ভাগের নিয়ম plot_report_layout_test.dart-এ যাচাই হয়; এখানে শুধু দেখি
+    // বড় রিপোর্টেও বৈধ PDF তৈরি হয়।
+    expect(latin1.decode(bytes.sublist(0, 5)), '%PDF-');
+    expect(bytes.length, greaterThan(1000));
   });
 }

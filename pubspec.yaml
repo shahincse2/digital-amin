@@ -23,8 +23,9 @@ dependencies:
   share_plus: ^13.3.1
   file_picker: ^13.6.3
   package_info_plus: ^10.2.2
-  bangla_pdf: ^1.9.2
   pdf: ^3.14.0
+  bangla_pdf_fixer: ^3.1.1
+  pdf_text_shaper: ^1.1.1
 
 dev_dependencies:
   flutter_test:

@@ -1,11 +1,13 @@
 import 'dart:typed_data';
 
-import 'package:bangla_pdf/widgets.dart' as pw;
+import 'package:bangla_pdf_fixer/bangla_pdf_fixer.dart';
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/painting.dart' show Color;
 import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
 
+import 'plot_pdf_font.dart';
 import 'plot_report.dart';
 import 'plot_report_layout.dart';
 
@@ -14,8 +16,8 @@ import 'plot_report_layout.dart';
 /// সাজানো হয় প্রেস্ক্রিপশনের মতো: উপরে আমিনের পরিচিতি, তারপর শিরোনাম-তারিখ,
 /// মাঝখানে বড় করে দাগ-পরিমাণ-খতিয়ান (মালিকের নাম বক্সের উপরে), নিচে দুই কলামে বাকি তথ্য।
 ///
-/// `bangla_pdf` বাংলা যুক্তাক্ষর ও কার-চিহ্ন ঠিকভাবে বসায়; লেখা PDF-এ সিলেক্ট ও কপি করা যায়।
-/// ফন্ট প্যাকেজের নিজের (Kalpurush) ব্যবহার হয়; বদলাতে চাইলে এই ফাইলেই বদলাতে হবে।
+/// বাংলা লেখা HarfBuzz দিয়ে সাজানো হয় (`bangla_pdf_fixer`), তাই "অ্যা", যুক্তাক্ষর ও
+/// কার-চিহ্ন ঠিক আসে; লেখা PDF-এ সিলেক্ট ও কপি করা যায়। ফন্ট: NotoSansBengali।
 abstract final class PlotPdfBuilder {
   static const _margin = 32.0;
   static const _columnGap = 18.0;
@@ -31,6 +33,7 @@ abstract final class PlotPdfBuilder {
 
   static Future<Uint8List> build(PlotReport report) async {
     final style = _Style(
+      font: await PlotPdfFont.load(),
       primary: _pdfColor(AppColors.primaryColor),
       soft: _pdfColor(AppColors.cardColor),
       border: _pdfColor(AppColors.borderColor),
@@ -93,6 +96,8 @@ abstract final class PlotPdfBuilder {
   }
 
   /// প্রতিটি পাতার মাঝখানে হালকা তির্যক "Digital Amin" লেখা (লেখার পেছনে)।
+  ///
+  /// শুধু ইংরেজি অক্ষর, তাই সাধারণ `pw.Text` যথেষ্ট।
   static pw.Widget _watermark() {
     return pw.Center(
       child: pw.Transform.rotate(
@@ -137,19 +142,13 @@ abstract final class PlotPdfBuilder {
             width: double.infinity,
             padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 5),
             color: style.soft,
-            child: pw.Text(
-              atom.label,
-              style: pw.TextStyle(fontSize: 12, color: style.primary),
-            ),
+            child: style.text(atom.label, size: 12, color: style.primary),
           ),
         );
       case ReportAtomKind.heading:
         return pw.Padding(
           padding: const pw.EdgeInsets.fromLTRB(8, 6, 8, 2),
-          child: pw.Text(
-            atom.label,
-            style: pw.TextStyle(fontSize: 11, color: style.primary),
-          ),
+          child: style.text(atom.label, color: style.primary),
         );
       case ReportAtomKind.row:
         return pw.Container(
@@ -165,17 +164,9 @@ abstract final class PlotPdfBuilder {
             children: [
               pw.SizedBox(
                 width: _labelWidth,
-                child: pw.Text(
-                  atom.label,
-                  style: pw.TextStyle(fontSize: 10, color: style.muted),
-                ),
+                child: style.text(atom.label, size: 10, color: style.muted),
               ),
-              pw.Expanded(
-                child: pw.Text(
-                  atom.value,
-                  style: const pw.TextStyle(fontSize: 11),
-                ),
-              ),
+              pw.Expanded(child: style.text(atom.value)),
             ],
           ),
         );
@@ -191,10 +182,14 @@ abstract final class PlotPdfBuilder {
   ) {
     return pw.Column(
       children: [
-        pw.Text(
-          report.disclaimer,
-          textAlign: pw.TextAlign.center,
-          style: pw.TextStyle(fontSize: 9, color: style.muted),
+        pw.SizedBox(
+          width: double.infinity,
+          child: style.text(
+            report.disclaimer,
+            size: 9,
+            color: style.muted,
+            align: ShapedTextAlign.center,
+          ),
         ),
         pw.SizedBox(height: 4),
         pw.Container(height: 2, color: style.primary),
@@ -203,18 +198,20 @@ abstract final class PlotPdfBuilder {
           children: [
             pw.SizedBox(width: 40),
             pw.Expanded(
-              child: pw.Text(
+              child: style.text(
                 report.appIntro,
-                textAlign: pw.TextAlign.center,
-                style: pw.TextStyle(fontSize: 9, color: style.muted),
+                size: 9,
+                color: style.muted,
+                align: ShapedTextAlign.center,
               ),
             ),
             pw.SizedBox(
               width: 40,
-              child: pw.Text(
+              child: style.text(
                 '$pageNumber/$pageCount'.localized,
-                textAlign: pw.TextAlign.right,
-                style: pw.TextStyle(fontSize: 9, color: style.muted),
+                size: 9,
+                color: style.muted,
+                align: ShapedTextAlign.end,
               ),
             ),
           ],
@@ -225,14 +222,16 @@ abstract final class PlotPdfBuilder {
 
   /// সবার উপরে আমিনের পরিচিতি, নিচে মোটা দাগ।
   static pw.Widget _letterhead(ReportLetterhead head, _Style style) {
-    pw.Widget lines(List<String> items, pw.CrossAxisAlignment align) {
+    pw.Widget lines(List<String> items, ShapedTextAlign align) {
       return pw.Column(
-        crossAxisAlignment: align,
+        crossAxisAlignment: align == ShapedTextAlign.end
+            ? pw.CrossAxisAlignment.end
+            : pw.CrossAxisAlignment.start,
         children: [
           for (final line in items)
             pw.Padding(
               padding: const pw.EdgeInsets.only(top: 2),
-              child: pw.Text(line, style: const pw.TextStyle(fontSize: 10)),
+              child: style.text(line, size: 10, align: align),
             ),
         ],
       );
@@ -249,21 +248,22 @@ abstract final class PlotPdfBuilder {
       ),
       child: pw.Column(
         children: [
-          pw.Text(
-            head.name,
-            style: pw.TextStyle(fontSize: 22, color: style.primary),
+          pw.SizedBox(
+            width: double.infinity,
+            child: style.text(
+              head.name,
+              size: 22,
+              color: style.primary,
+              align: ShapedTextAlign.center,
+            ),
           ),
           pw.SizedBox(height: 4),
           pw.Row(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Expanded(
-                child: lines(head.leftLines, pw.CrossAxisAlignment.start),
-              ),
+              pw.Expanded(child: lines(head.leftLines, ShapedTextAlign.start)),
               pw.SizedBox(width: _columnGap),
-              pw.Expanded(
-                child: lines(head.rightLines, pw.CrossAxisAlignment.end),
-              ),
+              pw.Expanded(child: lines(head.rightLines, ShapedTextAlign.end)),
             ],
           ),
         ],
@@ -283,14 +283,8 @@ abstract final class PlotPdfBuilder {
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
-          pw.Text(
-            report.title,
-            style: const pw.TextStyle(fontSize: 17, color: PdfColors.white),
-          ),
-          pw.Text(
-            report.generatedOn,
-            style: const pw.TextStyle(fontSize: 10, color: PdfColors.white),
-          ),
+          style.text(report.title, size: 17, color: PdfColors.white),
+          style.text(report.generatedOn, size: 10, color: PdfColors.white),
         ],
       ),
     );
@@ -303,14 +297,8 @@ abstract final class PlotPdfBuilder {
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.center,
         children: [
-          pw.Text(
-            '${owner.label}: ',
-            style: pw.TextStyle(fontSize: 11, color: style.muted),
-          ),
-          pw.Text(
-            owner.value,
-            style: pw.TextStyle(fontSize: 16, color: style.primary),
-          ),
+          style.text('${owner.label}: ', color: style.muted),
+          style.text(owner.value, size: 16, color: style.primary),
         ],
       ),
     );
@@ -346,15 +334,24 @@ abstract final class PlotPdfBuilder {
   }) {
     return pw.Column(
       children: [
-        pw.Text(
-          item.unit.isEmpty ? item.label : '${item.label}: ${item.unit}',
-          style: pw.TextStyle(fontSize: 10, color: style.muted),
+        pw.SizedBox(
+          width: double.infinity,
+          child: style.text(
+            item.unit.isEmpty ? item.label : '${item.label}: ${item.unit}',
+            size: 10,
+            color: style.muted,
+            align: ShapedTextAlign.center,
+          ),
         ),
         pw.SizedBox(height: 2),
-        pw.Text(
-          item.value,
-          textAlign: pw.TextAlign.center,
-          style: pw.TextStyle(fontSize: big ? 30 : 22, color: style.primary),
+        pw.SizedBox(
+          width: double.infinity,
+          child: style.text(
+            item.value,
+            size: big ? 30 : 22,
+            color: style.primary,
+            align: ShapedTextAlign.center,
+          ),
         ),
       ],
     );
@@ -363,14 +360,32 @@ abstract final class PlotPdfBuilder {
 
 class _Style {
   const _Style({
+    required this.font,
     required this.primary,
     required this.soft,
     required this.border,
     required this.muted,
   });
 
+  final ShapedFont font;
   final PdfColor primary;
   final PdfColor soft;
   final PdfColor border;
   final PdfColor muted;
+
+  /// বাংলা লেখা (HarfBuzz দিয়ে সাজানো)। [color] না দিলে কালো।
+  pw.Widget text(
+    String value, {
+    double size = 11,
+    PdfColor color = PdfColors.black,
+    ShapedTextAlign align = ShapedTextAlign.start,
+  }) {
+    return BanglaText(
+      value,
+      font: font,
+      fontSize: size,
+      color: color,
+      align: align,
+    );
+  }
 }
