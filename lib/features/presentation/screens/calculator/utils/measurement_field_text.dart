@@ -58,37 +58,37 @@ class MeasurementFieldText {
     return MeasurementFieldText.fromFeet(feet, to);
   }
 
-  /// ফুটের মাপকে ঘরগুলোর লেখায় ভাঙে (০.১ ইঞ্চি পর্যন্ত)।
+  /// ফুটের মাপকে ঘরগুলোর লেখায় ভাঙে (০.০০১ ইঞ্চি পর্যন্ত)।
   ///
   /// - ফুট: ফুট + ইঞ্চি (যেমন ৩২ ফুট ০.৪ ইঞ্চি)
   /// - গুনিয়া: দশমিকসহ লিংক + ১২ এর কম ইঞ্চি (যেমন ৩.২ লিংক ০.৪ ইঞ্চি)
   /// - নল: নল + হাত + ইঞ্চি
   factory MeasurementFieldText.fromFeet(double feet, MeasurementMethod method) {
-    // সব হিসাব ০.১ ইঞ্চির পূর্ণসংখ্যায়, যাতে দশমিকের ভুল না জমে।
-    final tenths = (feet * LandConstants.inchesPerFoot * 10).round();
-    const tenthsPerFoot = 120;
+    // সব হিসাব ০.০০১ ইঞ্চির পূর্ণসংখ্যায়, যাতে দশমিকের ভুল না জমে।
+    final milliInches = (feet * LandConstants.inchesPerFoot * 1000).round();
+    const milliInchesPerFoot = 12000;
 
     switch (method) {
       case MeasurementMethod.feet:
         return MeasurementFieldText(
-          primary: _number(tenths ~/ tenthsPerFoot),
-          secondary: _tenths(tenths % tenthsPerFoot),
+          primary: _number(milliInches ~/ milliInchesPerFoot),
+          secondary: _milliInches(milliInches % milliInchesPerFoot),
         );
       case MeasurementMethod.guniya:
         // ইঞ্চির ঘরে ১২ এর কম থাকে; পূর্ণ ফুট দশমিকসহ লিংকে যায় (১ ফুট = ০.১ লিংক)।
-        final wholeFeet = tenths ~/ tenthsPerFoot;
+        final wholeFeet = milliInches ~/ milliInchesPerFoot;
         return MeasurementFieldText(
           primary: _decimal(wholeFeet / LandConstants.feetPerGuniya),
-          inch: _tenths(tenths % tenthsPerFoot),
+          inch: _milliInches(milliInches % milliInchesPerFoot),
         );
       case MeasurementMethod.nol:
-        const tenthsPerNol = 720; // ৬ ফুট
-        const tenthsPerHat = 180; // ১৮ ইঞ্চি
-        final rest = tenths % tenthsPerNol;
+        const milliInchesPerNol = 72000; // ৬ ফুট
+        const milliInchesPerHat = 18000; // ১৮ ইঞ্চি
+        final rest = milliInches % milliInchesPerNol;
         return MeasurementFieldText(
-          primary: _number(tenths ~/ tenthsPerNol),
-          secondary: _number(rest ~/ tenthsPerHat),
-          inch: _tenths(rest % tenthsPerHat),
+          primary: _number(milliInches ~/ milliInchesPerNol),
+          secondary: _number(rest ~/ milliInchesPerHat),
+          inch: _milliInches(rest % milliInchesPerHat),
         );
     }
   }
@@ -96,12 +96,12 @@ class MeasurementFieldText {
   /// পূর্ণসংখ্যা লেখা; শূন্য হলে ফাঁকা (ঘর ফাঁকা থাকাই ভালো)।
   static String _number(int value) => value == 0 ? '' : '$value'.localized;
 
-  /// ০.১ এককের সংখ্যা ([tenths] ÷ ১০); শূন্য হলে ফাঁকা।
-  static String _tenths(int tenths) => _decimal(tenths / 10);
+  /// ০.০০১ এককের সংখ্যা ([milliInches] ÷ ১০০০); শূন্য হলে ফাঁকা।
+  static String _milliInches(int milliInches) => _decimal(milliInches / 1000);
 
-  /// ২ দশমিক পর্যন্ত, শেষের শূন্য ছাড়া; শূন্য হলে ফাঁকা।
+  /// ৩ দশমিক পর্যন্ত, শেষের শূন্য ছাড়া; শূন্য হলে ফাঁকা।
   static String _decimal(double value) {
-    var text = value.toStringAsFixed(2);
+    var text = value.toStringAsFixed(3);
     if (text.contains('.')) {
       text = text
           .replaceFirst(RegExp(r'0+$'), '')

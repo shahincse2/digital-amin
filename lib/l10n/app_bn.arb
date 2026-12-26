@@ -889,5 +889,77 @@
     }
   },
   "reportAmount": "জমির পরিমাণ",
-  "reportAppIntro": "ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক"
+  "reportAppIntro": "ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক",
+  "converterModeConvert": "একক রূপান্তর",
+  "landPriceTab": "জমির মূল্য",
+  "landPriceSavedList": "সেভ করা মূল্য",
+  "landPriceHowMuchTitle": "জমির দাম কত?",
+  "landPriceAmountLabel": "দাম (টাকা)",
+  "landPricePerUnitTitle": "এই দাম কোন এককের?",
+  "landPricePerUnitChip": "প্রতি {unit}",
+  "@landPricePerUnitChip": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceQuantityTitle": "কতটুকু জমির মূল্য জানতে চান?",
+  "landPriceQuantityLabel": "জমির পরিমাণ",
+  "landPriceTotalTitle": "মোট মূল্য",
+  "landPriceTaka": "{amount} টাকা",
+  "@landPriceTaka": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "landPricePerShotok": "প্রতি শতকের দাম: {amount} টাকা",
+  "@landPricePerShotok": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceHint": "দাম ও জমির পরিমাণ লিখলে মোট মূল্য এখানে দেখা যাবে।",
+  "landPriceSave": "ইতিহাসে সেভ করুন",
+  "landPriceSavedDone": "সেভ হয়েছে",
+  "landPriceSavedMessage": "মূল্যের হিসাব সেভ হয়েছে।",
+  "landPriceHistoryEmpty": "এখনো কোনো মূল্য সেভ করা হয়নি",
+  "landPriceHistoryEmptyHint": "হিসাব করে \"ইতিহাসে সেভ করুন\" চাপুন।",
+  "landPriceRecordAmount": "জমি: {amount} {unit}",
+  "@landPriceRecordAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceRecordRate": "দাম: {price} টাকা প্রতি {unit}",
+  "@landPriceRecordRate": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceDelete": "মুছুন",
+  "landPriceDeleted": "হিসাব মুছে ফেলা হয়েছে।",
+  "landPriceUndo": "ফিরিয়ে আনুন",
+  "landPricePerKatha": "প্রতি কাঠার দাম: {amount} টাকা",
+  "@landPricePerKatha": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

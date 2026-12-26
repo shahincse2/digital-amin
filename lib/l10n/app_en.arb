@@ -885,5 +885,77 @@
     }
   },
   "reportAmount": "Land area",
-  "reportAppIntro": "Digital Amin — land measurement, calculation and plot record app for Bangladesh"
+  "reportAppIntro": "Digital Amin — land measurement, calculation and plot record app for Bangladesh",
+  "converterModeConvert": "Convert units",
+  "landPriceTab": "Land price",
+  "landPriceSavedList": "Saved prices",
+  "landPriceHowMuchTitle": "What is the land price?",
+  "landPriceAmountLabel": "Price (Taka)",
+  "landPricePerUnitTitle": "This price is for one:",
+  "landPricePerUnitChip": "per {unit}",
+  "@landPricePerUnitChip": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceQuantityTitle": "How much land do you want to price?",
+  "landPriceQuantityLabel": "Land amount",
+  "landPriceTotalTitle": "Total price",
+  "landPriceTaka": "{amount} Taka",
+  "@landPriceTaka": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "landPricePerShotok": "Price per shotok: {amount} Taka",
+  "@landPricePerShotok": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceHint": "Enter the price and the land amount to see the total here.",
+  "landPriceSave": "Save to history",
+  "landPriceSavedDone": "Saved",
+  "landPriceSavedMessage": "Price calculation saved.",
+  "landPriceHistoryEmpty": "No prices saved yet",
+  "landPriceHistoryEmptyHint": "Calculate a price and tap \"Save to history\".",
+  "landPriceRecordAmount": "Land: {amount} {unit}",
+  "@landPriceRecordAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceRecordRate": "Price: {price} Taka per {unit}",
+  "@landPriceRecordRate": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "landPriceDelete": "Delete",
+  "landPriceDeleted": "Calculation deleted.",
+  "landPriceUndo": "Undo",
+  "landPricePerKatha": "Price per katha: {amount} Taka",
+  "@landPricePerKatha": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

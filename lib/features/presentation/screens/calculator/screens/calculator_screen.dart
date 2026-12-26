@@ -1,6 +1,7 @@
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
+import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'dart:async';
 
@@ -123,19 +124,17 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       case FillStatus.tooLarge:
         final units = ref.read(landUnitSystemProvider);
         final perUnit = state.targetUnit.squareFeetPerUnit(units);
-        // নিচের দিকে ২ দশমিক পর্যন্ত, যাতে সর্বোচ্চ মান লক্ষ্যের চেয়ে বেশি দেখায় না।
+        // নিচের দিকে ৩ দশমিক পর্যন্ত, যাতে সর্বোচ্চ মান লক্ষ্যের চেয়ে বেশি দেখায় না।
         final max =
-            ((outcome.limitSquareFeet ?? 0) / perUnit * 100).floor() / 100;
+            ((outcome.limitSquareFeet ?? 0) / perUnit * 1000).floor() / 1000;
         final targetFeet = outcome.targetSquareFeet ?? 0;
         return l10n.calcFillTooLarge(
-          max.toStringAsFixed(2).localized,
+          DecimalText.trimmed(max).localized,
           state.targetUnit.label,
-          (targetFeet / perUnit).toStringAsFixed(2).localized,
-          ((outcome.limitSquareFeet ?? 0) - targetFeet)
-              .abs()
-              .round()
-              .toString()
-              .localized,
+          DecimalText.trimmed(targetFeet / perUnit).localized,
+          DecimalText.trimmed(
+            ((outcome.limitSquareFeet ?? 0) - targetFeet).abs(),
+          ).localized,
         );
       case FillStatus.skewed:
         final units = ref.read(landUnitSystemProvider);
@@ -143,19 +142,19 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         final maxFeet = outcome.limitSquareFeet ?? 0;
         final targetFeet = outcome.targetSquareFeet ?? 0;
         return l10n.calcFillSkewed(
-          (maxFeet / perUnit).toStringAsFixed(2).localized,
+          DecimalText.trimmed(maxFeet / perUnit).localized,
           state.targetUnit.label,
-          (targetFeet / perUnit).toStringAsFixed(2).localized,
-          (maxFeet - targetFeet).round().toString().localized,
+          DecimalText.trimmed(targetFeet / perUnit).localized,
+          DecimalText.trimmed(maxFeet - targetFeet).localized,
         );
       case FillStatus.tooSmall:
         final units = ref.read(landUnitSystemProvider);
         final perUnit = state.targetUnit.squareFeetPerUnit(units);
-        // উপরের দিকে ২ দশমিক পর্যন্ত, যাতে সর্বনিম্ন মান লক্ষ্যের চেয়ে কম দেখায় না।
+        // উপরের দিকে ৩ দশমিক পর্যন্ত, যাতে সর্বনিম্ন মান লক্ষ্যের চেয়ে কম দেখায় না।
         final min =
-            ((outcome.limitSquareFeet ?? 0) / perUnit * 100).ceil() / 100;
+            ((outcome.limitSquareFeet ?? 0) / perUnit * 1000).ceil() / 1000;
         return l10n.calcFillTooSmall(
-          min.toStringAsFixed(2).localized,
+          DecimalText.trimmed(min).localized,
           state.targetUnit.label,
         );
       case FillStatus.idle:

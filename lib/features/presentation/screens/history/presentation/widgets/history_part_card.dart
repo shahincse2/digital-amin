@@ -49,7 +49,7 @@ class HistoryPartCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            l10n.squareFeetAmount(DecimalText.fixed(squareFeet).localized),
+            l10n.squareFeetAmount(DecimalText.trimmed(squareFeet).localized),
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -62,7 +62,7 @@ class HistoryPartCard extends StatelessWidget {
               child: Text(
                 l10n.resultTriangle(
                   '${i + 1}'.localized,
-                  triangleAreas[i].toStringAsFixed(2).localized,
+                  DecimalText.trimmed(triangleAreas[i]).localized,
                 ),
                 style: const TextStyle(fontSize: 15),
               ),

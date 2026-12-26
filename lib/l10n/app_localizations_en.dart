@@ -1478,4 +1478,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportAppIntro =>
       'Digital Amin — land measurement, calculation and plot record app for Bangladesh';
+
+  @override
+  String get converterModeConvert => 'Convert units';
+
+  @override
+  String get landPriceTab => 'Land price';
+
+  @override
+  String get landPriceSavedList => 'Saved prices';
+
+  @override
+  String get landPriceHowMuchTitle => 'What is the land price?';
+
+  @override
+  String get landPriceAmountLabel => 'Price (Taka)';
+
+  @override
+  String get landPricePerUnitTitle => 'This price is for one:';
+
+  @override
+  String landPricePerUnitChip(String unit) {
+    return 'per $unit';
+  }
+
+  @override
+  String get landPriceQuantityTitle => 'How much land do you want to price?';
+
+  @override
+  String get landPriceQuantityLabel => 'Land amount';
+
+  @override
+  String get landPriceTotalTitle => 'Total price';
+
+  @override
+  String landPriceTaka(String amount) {
+    return '$amount Taka';
+  }
+
+  @override
+  String landPricePerShotok(String amount) {
+    return 'Price per shotok: $amount Taka';
+  }
+
+  @override
+  String get landPriceHint =>
+      'Enter the price and the land amount to see the total here.';
+
+  @override
+  String get landPriceSave => 'Save to history';
+
+  @override
+  String get landPriceSavedDone => 'Saved';
+
+  @override
+  String get landPriceSavedMessage => 'Price calculation saved.';
+
+  @override
+  String get landPriceHistoryEmpty => 'No prices saved yet';
+
+  @override
+  String get landPriceHistoryEmptyHint =>
+      'Calculate a price and tap \"Save to history\".';
+
+  @override
+  String landPriceRecordAmount(String amount, String unit) {
+    return 'Land: $amount $unit';
+  }
+
+  @override
+  String landPriceRecordRate(String price, String unit) {
+    return 'Price: $price Taka per $unit';
+  }
+
+  @override
+  String get landPriceDelete => 'Delete';
+
+  @override
+  String get landPriceDeleted => 'Calculation deleted.';
+
+  @override
+  String get landPriceUndo => 'Undo';
+
+  @override
+  String landPricePerKatha(String amount) {
+    return 'Price per katha: $amount Taka';
+  }
 }

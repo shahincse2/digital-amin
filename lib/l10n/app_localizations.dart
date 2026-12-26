@@ -2659,6 +2659,150 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক'**
   String get reportAppIntro;
+
+  /// No description provided for @converterModeConvert.
+  ///
+  /// In bn, this message translates to:
+  /// **'একক রূপান্তর'**
+  String get converterModeConvert;
+
+  /// No description provided for @landPriceTab.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মূল্য'**
+  String get landPriceTab;
+
+  /// No description provided for @landPriceSavedList.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেভ করা মূল্য'**
+  String get landPriceSavedList;
+
+  /// No description provided for @landPriceHowMuchTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির দাম কত?'**
+  String get landPriceHowMuchTitle;
+
+  /// No description provided for @landPriceAmountLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাম (টাকা)'**
+  String get landPriceAmountLabel;
+
+  /// No description provided for @landPricePerUnitTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই দাম কোন এককের?'**
+  String get landPricePerUnitTitle;
+
+  /// No description provided for @landPricePerUnitChip.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি {unit}'**
+  String landPricePerUnitChip(String unit);
+
+  /// No description provided for @landPriceQuantityTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কতটুকু জমির মূল্য জানতে চান?'**
+  String get landPriceQuantityTitle;
+
+  /// No description provided for @landPriceQuantityLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির পরিমাণ'**
+  String get landPriceQuantityLabel;
+
+  /// No description provided for @landPriceTotalTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট মূল্য'**
+  String get landPriceTotalTitle;
+
+  /// No description provided for @landPriceTaka.
+  ///
+  /// In bn, this message translates to:
+  /// **'{amount} টাকা'**
+  String landPriceTaka(String amount);
+
+  /// No description provided for @landPricePerShotok.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি শতকের দাম: {amount} টাকা'**
+  String landPricePerShotok(String amount);
+
+  /// No description provided for @landPriceHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাম ও জমির পরিমাণ লিখলে মোট মূল্য এখানে দেখা যাবে।'**
+  String get landPriceHint;
+
+  /// No description provided for @landPriceSave.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইতিহাসে সেভ করুন'**
+  String get landPriceSave;
+
+  /// No description provided for @landPriceSavedDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেভ হয়েছে'**
+  String get landPriceSavedDone;
+
+  /// No description provided for @landPriceSavedMessage.
+  ///
+  /// In bn, this message translates to:
+  /// **'মূল্যের হিসাব সেভ হয়েছে।'**
+  String get landPriceSavedMessage;
+
+  /// No description provided for @landPriceHistoryEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো মূল্য সেভ করা হয়নি'**
+  String get landPriceHistoryEmpty;
+
+  /// No description provided for @landPriceHistoryEmptyHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব করে \"ইতিহাসে সেভ করুন\" চাপুন।'**
+  String get landPriceHistoryEmptyHint;
+
+  /// No description provided for @landPriceRecordAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমি: {amount} {unit}'**
+  String landPriceRecordAmount(String amount, String unit);
+
+  /// No description provided for @landPriceRecordRate.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাম: {price} টাকা প্রতি {unit}'**
+  String landPriceRecordRate(String price, String unit);
+
+  /// No description provided for @landPriceDelete.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুছুন'**
+  String get landPriceDelete;
+
+  /// No description provided for @landPriceDeleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব মুছে ফেলা হয়েছে।'**
+  String get landPriceDeleted;
+
+  /// No description provided for @landPriceUndo.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে আনুন'**
+  String get landPriceUndo;
+
+  /// No description provided for @landPricePerKatha.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি কাঠার দাম: {amount} টাকা'**
+  String landPricePerKatha(String amount);
 }
 
 class _AppLocalizationsDelegate

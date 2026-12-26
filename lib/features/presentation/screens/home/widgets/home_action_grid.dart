@@ -2,7 +2,10 @@ import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/app/app_colors.dart';
 import 'package:flutter/material.dart';
 
-/// হোমের চারটি বড় বাটন: নতুন হিসাব, প্লট রেকর্ড, একক রূপান্তর, ইতিহাস।
+import '../../land_price/widgets/taka_sign.dart';
+
+/// হোমের পাঁচটি বড় বাটন: নতুন হিসাব, প্লট রেকর্ড, একক রূপান্তর, ইতিহাস
+/// এবং নিচে পুরো প্রস্থে জমির মূল্য।
 ///
 /// প্রতিটি সারির দুই বাটন সমান উচ্চতার। ফন্ট বড় হলে বাটন নিজে লম্বা হয়,
 /// লেখা কাটা পড়ে না বা overflow হয় না।
@@ -13,12 +16,14 @@ class HomeActionGrid extends StatelessWidget {
     required this.onPlots,
     required this.onConvert,
     required this.onHistory,
+    required this.onPrice,
   });
 
   final VoidCallback onCalculate;
   final VoidCallback onPlots;
   final VoidCallback onConvert;
   final VoidCallback onHistory;
+  final VoidCallback onPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +31,12 @@ class HomeActionGrid extends StatelessWidget {
       children: [
         _row(
           _ActionCard(
-            icon: Icons.calculate_outlined,
+            icon: _icon(Icons.calculate_outlined),
             label: context.l10n.newCalculation,
             onTap: onCalculate,
           ),
           _ActionCard(
-            icon: Icons.folder_copy_outlined,
+            icon: _icon(Icons.folder_copy_outlined),
             label: context.l10n.plotRecords,
             onTap: onPlots,
           ),
@@ -39,19 +44,31 @@ class HomeActionGrid extends StatelessWidget {
         const SizedBox(height: 12),
         _row(
           _ActionCard(
-            icon: Icons.import_export_outlined,
+            icon: _icon(Icons.import_export_outlined),
             label: context.l10n.unitConverter,
             onTap: onConvert,
           ),
           _ActionCard(
-            icon: Icons.history,
+            icon: _icon(Icons.history),
             label: context.l10n.history,
             onTap: onHistory,
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: _ActionCard(
+            icon: const TakaSign(color: AppColors.whiteColor, size: 44),
+            label: context.l10n.landPriceTab,
+            onTap: onPrice,
           ),
         ),
       ],
     );
   }
+
+  Widget _icon(IconData data) =>
+      Icon(data, color: AppColors.whiteColor, size: 44);
 
   Widget _row(Widget left, Widget right) {
     return IntrinsicHeight(
@@ -74,7 +91,7 @@ class _ActionCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback onTap;
 
@@ -93,9 +110,7 @@ class _ActionCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ExcludeSemantics(
-                  child: Icon(icon, color: AppColors.whiteColor, size: 44),
-                ),
+                ExcludeSemantics(child: icon),
                 const SizedBox(height: 10),
                 Text(
                   label,

@@ -8,7 +8,7 @@ import '../models/measurement_method.dart';
 class MeasurementFormatter {
   const MeasurementFormatter._();
 
-  /// সর্বোচ্চ ২ দশমিক, ইউজারের অঙ্কে।
+  /// সর্বোচ্চ ৩ দশমিক, ইউজারের অঙ্কে।
   static String formatNumber(double value) =>
       DecimalText.trimmed(value).localized;
 
@@ -28,21 +28,19 @@ class MeasurementFormatter {
     }
   }
 
+  /// ফুট ও ইঞ্চি; ইঞ্চি পূর্ণসংখ্যায় গোল না করে ৩ দশমিক পর্যন্ত দেখায়।
   static String feetAndInch(double feet) {
     final wholeFeet = feet.floor();
-
-    final decimalFeet = feet - wholeFeet;
-
-    var inches = (decimalFeet * 12).round();
-
+    var inches = DecimalText.trimmed((feet - wholeFeet) * 12);
     var finalFeet = wholeFeet;
 
-    if (inches == 12) {
+    // ১১.৯৯৯৭ ইঞ্চি দেখানোর সময় "১২" হয়ে গেলে এক ফুট যোগ করে ইঞ্চি শূন্য।
+    if (inches == '12') {
       finalFeet++;
-      inches = 0;
+      inches = '0';
     }
 
-    return appL10n.feetAndInch('$finalFeet'.localized, '$inches'.localized);
+    return appL10n.feetAndInch('$finalFeet'.localized, inches.localized);
   }
 
   static String inputToFeetAndInch({

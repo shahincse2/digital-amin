@@ -250,7 +250,7 @@ class _PartResultCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   context.l10n.squareFeetAmount(
-                    DecimalText.fixed(squareFeet).localized,
+                    DecimalText.trimmed(squareFeet).localized,
                   ),
                   style: const TextStyle(
                     fontSize: 15,
@@ -264,7 +264,7 @@ class _PartResultCard extends StatelessWidget {
                     child: Text(
                       context.l10n.resultTriangle(
                         '${i + 1}'.localized,
-                        triangleAreas[i].toStringAsFixed(2).localized,
+                        DecimalText.trimmed(triangleAreas[i]).localized,
                       ),
                       style: const TextStyle(
                         fontSize: 15,

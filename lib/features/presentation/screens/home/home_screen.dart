@@ -1,11 +1,12 @@
-import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/shared/presentation/providers/main_nav_providers.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:digital_amin/app/app_colors.dart';
 
 import '../../../../app/app_scaffold.dart';
+import '../converter/providers/converter_mode_provider.dart';
 import '../history/presentation/providers/history_providers.dart';
 import '../history/presentation/screens/history_details_screen.dart';
 import '../history/presentation/screens/measurement_history_screen.dart';
@@ -40,10 +41,21 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 HomeActionGrid(
-                  onCalculate: () => nav.changeIndex(1),
-                  onPlots: () => nav.changeIndex(2),
-                  onConvert: () => nav.changeIndex(3),
+                  onCalculate: () => nav.changeIndex(2),
+                  onPlots: () => nav.changeIndex(3),
+                  onConvert: () {
+                    ref
+                        .read(converterModeProvider.notifier)
+                        .select(ConverterMode.convert);
+                    nav.changeIndex(1);
+                  },
                   onHistory: openHistory,
+                  onPrice: () {
+                    ref
+                        .read(converterModeProvider.notifier)
+                        .select(ConverterMode.price);
+                    nav.changeIndex(1);
+                  },
                 ),
                 const SizedBox(height: 24),
                 _SectionHeader(onSeeAll: openHistory),

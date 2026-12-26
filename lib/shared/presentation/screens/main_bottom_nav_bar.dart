@@ -21,9 +21,9 @@ class MainBottomNavBar extends ConsumerStatefulWidget {
 class _MainBottomNavBarState extends ConsumerState<MainBottomNavBar> {
   static const List<Widget> _screens = [
     HomeScreen(),
+    UnitConverterScreen(),
     CalculatorScreen(),
     PlotRecordScreen(),
-    UnitConverterScreen(),
     MoreScreen(),
   ];
 
@@ -61,16 +61,16 @@ class _MainBottomNavBarState extends ConsumerState<MainBottomNavBar> {
             label: context.l10n.navHome,
           ),
           BottomNavigationBarItem(
+            icon: const Icon(Icons.import_export),
+            label: context.l10n.navConvert,
+          ),
+          BottomNavigationBarItem(
             icon: const Icon(Icons.calculate),
             label: context.l10n.navCalculate,
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.folder_copy),
             label: context.l10n.navPlot,
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.import_export),
-            label: context.l10n.navConvert,
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.menu),

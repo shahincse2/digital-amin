@@ -1469,4 +1469,90 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reportAppIntro =>
       'ডিজিটাল আমিন — বাংলাদেশের জমির মাপ, হিসাব ও প্লট রেকর্ডের ডিজিটাল সহায়ক';
+
+  @override
+  String get converterModeConvert => 'একক রূপান্তর';
+
+  @override
+  String get landPriceTab => 'জমির মূল্য';
+
+  @override
+  String get landPriceSavedList => 'সেভ করা মূল্য';
+
+  @override
+  String get landPriceHowMuchTitle => 'জমির দাম কত?';
+
+  @override
+  String get landPriceAmountLabel => 'দাম (টাকা)';
+
+  @override
+  String get landPricePerUnitTitle => 'এই দাম কোন এককের?';
+
+  @override
+  String landPricePerUnitChip(String unit) {
+    return 'প্রতি $unit';
+  }
+
+  @override
+  String get landPriceQuantityTitle => 'কতটুকু জমির মূল্য জানতে চান?';
+
+  @override
+  String get landPriceQuantityLabel => 'জমির পরিমাণ';
+
+  @override
+  String get landPriceTotalTitle => 'মোট মূল্য';
+
+  @override
+  String landPriceTaka(String amount) {
+    return '$amount টাকা';
+  }
+
+  @override
+  String landPricePerShotok(String amount) {
+    return 'প্রতি শতকের দাম: $amount টাকা';
+  }
+
+  @override
+  String get landPriceHint =>
+      'দাম ও জমির পরিমাণ লিখলে মোট মূল্য এখানে দেখা যাবে।';
+
+  @override
+  String get landPriceSave => 'ইতিহাসে সেভ করুন';
+
+  @override
+  String get landPriceSavedDone => 'সেভ হয়েছে';
+
+  @override
+  String get landPriceSavedMessage => 'মূল্যের হিসাব সেভ হয়েছে।';
+
+  @override
+  String get landPriceHistoryEmpty => 'এখনো কোনো মূল্য সেভ করা হয়নি';
+
+  @override
+  String get landPriceHistoryEmptyHint =>
+      'হিসাব করে \"ইতিহাসে সেভ করুন\" চাপুন।';
+
+  @override
+  String landPriceRecordAmount(String amount, String unit) {
+    return 'জমি: $amount $unit';
+  }
+
+  @override
+  String landPriceRecordRate(String price, String unit) {
+    return 'দাম: $price টাকা প্রতি $unit';
+  }
+
+  @override
+  String get landPriceDelete => 'মুছুন';
+
+  @override
+  String get landPriceDeleted => 'হিসাব মুছে ফেলা হয়েছে।';
+
+  @override
+  String get landPriceUndo => 'ফিরিয়ে আনুন';
+
+  @override
+  String landPricePerKatha(String amount) {
+    return 'প্রতি কাঠার দাম: $amount টাকা';
+  }
 }

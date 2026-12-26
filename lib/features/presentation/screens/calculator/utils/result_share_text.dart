@@ -48,7 +48,7 @@ abstract final class ResultShareText {
       if (showParts) ...[
         for (var i = 0; i < parts.length; i++) ...[
           '${l10n.resultPart('${i + 1}'.localized, parts[i].shape.label)}: '
-              '${l10n.squareFeetAmount(DecimalText.fixed(parts[i].squareFeet).localized)}',
+              '${l10n.squareFeetAmount(DecimalText.trimmed(parts[i].squareFeet).localized)}',
           ..._details(l10n, parts[i]),
         ],
         '',
@@ -73,7 +73,7 @@ abstract final class ResultShareText {
     if (splitByTriangle) {
       return [
         for (var t = 0; t < triangles.length; t++) ...[
-          '  ${l10n.resultTriangle('${t + 1}'.localized, triangles[t].toStringAsFixed(2).localized)}',
+          '  ${l10n.resultTriangle('${t + 1}'.localized, DecimalText.trimmed(triangles[t]).localized)}',
           for (final line in part.inputs[t]) '    $line',
         ],
       ];
@@ -81,7 +81,7 @@ abstract final class ResultShareText {
 
     return [
       for (var t = 0; t < triangles.length; t++)
-        '  ${l10n.resultTriangle('${t + 1}'.localized, triangles[t].toStringAsFixed(2).localized)}',
+        '  ${l10n.resultTriangle('${t + 1}'.localized, DecimalText.trimmed(triangles[t]).localized)}',
       for (final lines in part.inputs)
         for (final line in lines) '  $line',
     ];
