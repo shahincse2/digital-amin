@@ -5,6 +5,7 @@ import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 
 import '../../../calculator/models/land_shape.dart';
+import '../../../calculator/widgets/input_line_row.dart';
 
 /// একটি অংশের আকৃতি, ক্ষেত্রফল, ত্রিভুজ-ভাগ ও দেওয়া মাপ।
 class HistoryPartCard extends StatelessWidget {
@@ -69,17 +70,7 @@ class HistoryPartCard extends StatelessWidget {
             ),
           if (lines.isNotEmpty) ...[
             const SizedBox(height: 8),
-            for (final line in lines)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  line,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ),
+            for (final line in lines) InputLineRow(line: line),
           ],
         ],
       ),

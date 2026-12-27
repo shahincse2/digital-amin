@@ -16,6 +16,7 @@ import '../models/measurement_method.dart';
 import '../services/land_calculation_service.dart';
 import '../utils/result_share_text.dart';
 import '../utils/share_input_lines.dart';
+import 'input_line_row.dart';
 import 'result_summary_card.dart';
 
 class CalculationResultBottomSheet extends ConsumerWidget {
@@ -145,6 +146,10 @@ class CalculationResultBottomSheet extends ConsumerWidget {
                   shape: measurements[i].shape,
                   squareFeet: sectionAreas[i],
                   triangleAreas: _triangleAreas(measurements[i]),
+                  inputLines: ShareInputLines.forPart(
+                    measurements[i],
+                    measurementMethod,
+                  ),
                 ),
                 if (i < measurements.length - 1) const SizedBox(height: 10),
               ],
@@ -194,6 +199,7 @@ class _PartResultCard extends StatelessWidget {
     required this.shape,
     required this.squareFeet,
     required this.triangleAreas,
+    required this.inputLines,
   });
 
   final int index;
@@ -202,6 +208,7 @@ class _PartResultCard extends StatelessWidget {
 
   /// অনিয়মিত জমির ত্রিভুজ-ভিত্তিক ভাগ (একটিই ত্রিভুজ হলে ফাঁকা)।
   final List<double> triangleAreas;
+  final List<List<String>> inputLines;
 
   IconData get icon {
     switch (shape) {
@@ -222,6 +229,7 @@ class _PartResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final lines = [for (final section in inputLines) ...section];
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -272,6 +280,11 @@ class _PartResultCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                if (lines.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  for (final line in lines)
+                    for (final line in lines) InputLineRow(line: line),
+                ],
               ],
             ),
           ),
