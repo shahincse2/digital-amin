@@ -16,12 +16,14 @@ void main() {
       expect(TakaText.format(10000000), '1,00,00,000');
     });
 
-    test('পূর্ণ টাকায় গোল হয়', () {
-      expect(TakaText.format(8264462.81), '82,64,463');
-      expect(TakaText.format(12345.4), '12,345');
+    test('গোল হয় না: ৩ দশমিক পর্যন্ত দেখায়', () {
+      expect(TakaText.format(8264462.81), '82,64,462.81');
+      expect(TakaText.format(12345.4), '12,345.4');
+      expect(TakaText.format(8264462.8099), '82,64,462.81');
+      expect(TakaText.format(1234.5678), '1,234.568');
     });
 
-    test('১ টাকার কম হলে দশমিক থাকে', () {
+    test('১ টাকার কম হলেও দশমিক থাকে', () {
       expect(TakaText.format(0.5), '0.5');
     });
   });

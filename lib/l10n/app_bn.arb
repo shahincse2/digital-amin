@@ -961,5 +961,130 @@
         "type": "String"
       }
     }
-  }
+  },
+  "guideTitle": "হিসাব কীভাবে হয়",
+  "guideIntro": "খাতায় অঙ্ক কষার মতো ধাপে ধাপে দেখুন অ্যাপ কীভাবে হিসাব করে। নিজের সংখ্যা লিখে আপনার হাতের হিসাবের সঙ্গে মিলিয়ে নিন।",
+  "guideRoundNote": "প্রতিটি ধাপে পুরো মান ধরে হিসাব হয়; এখানে লেখার সময় ৩ দশমিক পর্যন্ত দেখানো হয়।",
+  "guideSectionLength": "মাপের একক",
+  "guideSectionShape": "আকৃতি",
+  "guideEnterNumbers": "সংখ্যা লিখলে এখানে হিসাব কষে দেখানো হবে।",
+  "guideStepTitle": "ধাপ {n}: {title}",
+  "@guideStepTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAnswer": "উত্তর",
+  "guideAmount": "পরিমাণ",
+  "guideFromUnit": "যে এককে আছে",
+  "guideToUnit": "যে এককে চাই",
+  "guideConvStep1": "প্রথমে বর্গফুটে নিই",
+  "guideConvStep2": "এবার {unit}-এ নিই",
+  "@guideConvStep2": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAlreadySqft": "মাপ আগে থেকেই বর্গফুটে আছে, তাই এখানে কিছু করার নেই।",
+  "guideNoteSplit": "1 {unit} = 1 {parent} ÷ {n} = {parentSqft} ÷ {n} = {sqft}",
+  "@guideNoteSplit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      },
+      "parentSqft": {
+        "type": "String"
+      },
+      "sqft": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteSquare": "1 {unit} = {side} ফুট × {side} ফুট = {sqft}",
+  "@guideNoteSquare": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      },
+      "sqft": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteBigha": "1 বিঘা = 20 নল × 20 নল = 400 বর্গ নল; 1 বর্গ নল = {sqNol}; 400 × {sqNol} = {total}",
+  "@guideNoteBigha": {
+    "placeholders": {
+      "sqNol": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteBighaShotok": "1 বিঘা = 33 শতক; 33 × {shotok} = {total}",
+  "@guideNoteBighaShotok": {
+    "placeholders": {
+      "shotok": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteKani": "1 কানি = 120 বর্গ নল (8 হাতের নল); 1 বর্গ নল = {sqNol}; 120 × {sqNol} = {total}",
+  "@guideNoteKani": {
+    "placeholders": {
+      "sqNol": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteKaniShotok": "1 কানি = 40 শতক; 40 × {shotok} = {total}",
+  "@guideNoteKaniShotok": {
+    "placeholders": {
+      "shotok": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideLenStep1": "প্রতিটি মাপকে ফুটে নিই",
+  "guideLenStep2": "সব যোগ করি",
+  "guideLenStep3": "ফুট ও ইঞ্চিতে লিখলে",
+  "guideShapeStep1": "সূত্র",
+  "guideShapeStep2": "সংখ্যা বসাই",
+  "guideShapeStep3": "বড় এককে নিই",
+  "guideShapeFeetNote": "সব মাপ ফুটে লিখুন।",
+  "guideFormulaRectangle": "ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ",
+  "guideFormulaSquare": "ক্ষেত্রফল = বাহু × বাহু",
+  "guideFormulaTriangle": "হেরনের সূত্র: s = (a + b + c) ÷ 2; ক্ষেত্রফল = √( s × (s − a) × (s − b) × (s − c) )",
+  "guideFormulaTrapezium": "ক্ষেত্রফল = (সমান্তরাল বাহু ১ + সমান্তরাল বাহু ২) × উচ্চতা ÷ 2",
+  "guideFormulaCircle": "ক্ষেত্রফল = π × ব্যাসার্ধ × ব্যাসার্ধ (π = 3.14159265)",
+  "guidePriceStep1": "দাম প্রতি বর্গফুটে কত",
+  "guidePriceStep2": "জমি বর্গফুটে কত",
+  "guidePriceStep3": "মোট মূল্য",
+  "guidePriceStep4": "তুলনার জন্য"
 }

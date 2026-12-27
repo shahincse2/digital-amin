@@ -1054,7 +1054,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRulesBody =>
-      'Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron\'s formula.';
+      'Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron formula.';
 
   @override
   String get aboutVariantsTitle => 'Bigha and kani values';
@@ -1564,4 +1564,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String landPricePerKatha(String amount) {
     return 'Price per katha: $amount Taka';
   }
+
+  @override
+  String get guideTitle => 'How calculations work';
+
+  @override
+  String get guideIntro =>
+      'See step by step, like working on paper, how the app calculates. Enter your own numbers and compare with your hand calculation.';
+
+  @override
+  String get guideRoundNote =>
+      'Every step uses the full value; numbers are shown here up to 3 decimals.';
+
+  @override
+  String get guideSectionLength => 'Length units';
+
+  @override
+  String get guideSectionShape => 'Shapes';
+
+  @override
+  String get guideEnterNumbers =>
+      'Enter numbers and the working will appear here.';
+
+  @override
+  String guideStepTitle(String n, String title) {
+    return 'Step $n: $title';
+  }
+
+  @override
+  String get guideAnswer => 'Answer';
+
+  @override
+  String get guideAmount => 'Amount';
+
+  @override
+  String get guideFromUnit => 'From unit';
+
+  @override
+  String get guideToUnit => 'To unit';
+
+  @override
+  String get guideConvStep1 => 'First, convert to square feet';
+
+  @override
+  String guideConvStep2(String unit) {
+    return 'Now convert to $unit';
+  }
+
+  @override
+  String get guideAlreadySqft => 'Already in square feet, nothing to do here.';
+
+  @override
+  String guideNoteSplit(
+    String unit,
+    String parent,
+    String n,
+    String parentSqft,
+    String sqft,
+  ) {
+    return '1 $unit = 1 $parent ÷ $n = $parentSqft ÷ $n = $sqft';
+  }
+
+  @override
+  String guideNoteSquare(String unit, String side, String sqft) {
+    return '1 $unit = $side ft × $side ft = $sqft';
+  }
+
+  @override
+  String guideNoteBigha(String sqNol, String total) {
+    return '1 bigha = 20 nol × 20 nol = 400 square nol; 1 square nol = $sqNol; 400 × $sqNol = $total';
+  }
+
+  @override
+  String guideNoteBighaShotok(String shotok, String total) {
+    return '1 bigha = 33 shotok; 33 × $shotok = $total';
+  }
+
+  @override
+  String guideNoteKani(String sqNol, String total) {
+    return '1 kani = 120 square nol (8-hat nol); 1 square nol = $sqNol; 120 × $sqNol = $total';
+  }
+
+  @override
+  String guideNoteKaniShotok(String shotok, String total) {
+    return '1 kani = 40 shotok; 40 × $shotok = $total';
+  }
+
+  @override
+  String get guideLenStep1 => 'Convert each part to feet';
+
+  @override
+  String get guideLenStep2 => 'Add them up';
+
+  @override
+  String get guideLenStep3 => 'In feet and inches';
+
+  @override
+  String get guideShapeStep1 => 'Formula';
+
+  @override
+  String get guideShapeStep2 => 'Put in the numbers';
+
+  @override
+  String get guideShapeStep3 => 'In larger units';
+
+  @override
+  String get guideShapeFeetNote => 'Enter all lengths in feet.';
+
+  @override
+  String get guideFormulaRectangle => 'Area = length × width';
+
+  @override
+  String get guideFormulaSquare => 'Area = side × side';
+
+  @override
+  String get guideFormulaTriangle =>
+      'Heron formula: s = (a + b + c) ÷ 2; area = √( s × (s − a) × (s − b) × (s − c) )';
+
+  @override
+  String get guideFormulaTrapezium =>
+      'Area = (parallel side 1 + parallel side 2) × height ÷ 2';
+
+  @override
+  String get guideFormulaCircle =>
+      'Area = π × radius × radius (π = 3.14159265)';
+
+  @override
+  String get guidePriceStep1 => 'Price per square foot';
+
+  @override
+  String get guidePriceStep2 => 'Land in square feet';
+
+  @override
+  String get guidePriceStep3 => 'Total price';
+
+  @override
+  String get guidePriceStep4 => 'For comparison';
 }

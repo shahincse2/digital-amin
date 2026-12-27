@@ -37,13 +37,13 @@ void main() {
     addTearDown(() => currentDigitStyle = DigitStyle.bangla);
   });
 
-  test('৫ শতক, দৈর্ঘ্য ৬৮ ফুট → প্রস্থ ৩২ ফুট ০.৪ ইঞ্চি বসে', () {
+  test('৫ শতক, দৈর্ঘ্য ৬৮ ফুট → প্রস্থ ৩২ ফুট ০.৩৫৩ ইঞ্চি বসে', () {
     final part = shape(LandShape.rectangle, ['68', '']);
 
     _apply(AreaAutoFill(), [part], target: fiveShotok);
 
     expect(_text(part, 1), '32');
-    expect(_inches(part, 1), '0.4');
+    expect(_inches(part, 1), '0.353');
     expect(_text(part, 0), '68');
   });
 
@@ -56,7 +56,7 @@ void main() {
     _apply(fill, [part], target: fiveShotok);
 
     expect(_text(part, 1), '64');
-    expect(_inches(part, 1), '0.7');
+    expect(_inches(part, 1), '0.706');
   });
 
   test('ইউজার ভরা ঘর বদলালে অ্যাপ আর তাতে হাত দেয় না', () {
@@ -141,7 +141,7 @@ void main() {
     expect(_text(part, 1), '');
   });
 
-  test('গুনিয়া: ৬.৮ লিংক = ৬৮ ফুট → প্রস্থ ৩.২ লিংক ০.৪ ইঞ্চি', () {
+  test('গুনিয়া: ৬.৮ লিংক = ৬৮ ফুট → প্রস্থ ৩.২ লিংক ০.৩৫৩ ইঞ্চি', () {
     final part = shape(LandShape.rectangle, ['6.8', '']);
 
     _apply(
@@ -152,7 +152,7 @@ void main() {
     );
 
     expect(_text(part, 1), '3.2');
-    expect(part.groups[1].inputs.first.inchController.text, '0.4');
+    expect(part.groups[1].inputs.first.inchController.text, '0.353');
   });
 
   test('নল: ফল নল + হাত + ইঞ্চিতে ভাঙে', () {
@@ -179,7 +179,7 @@ void main() {
     _apply(AreaAutoFill(), [part], target: fiveShotok);
 
     expect(_text(part, 1), '৩২');
-    expect(_inches(part, 1), '০.৪');
+    expect(_inches(part, 1), '০.৩৫৩');
   });
 
   test('বহুভুজে কিছু ভরে না', () {

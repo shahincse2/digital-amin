@@ -2803,6 +2803,228 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'প্রতি কাঠার দাম: {amount} টাকা'**
   String landPricePerKatha(String amount);
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাব কীভাবে হয়'**
+  String get guideTitle;
+
+  /// No description provided for @guideIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'খাতায় অঙ্ক কষার মতো ধাপে ধাপে দেখুন অ্যাপ কীভাবে হিসাব করে। নিজের সংখ্যা লিখে আপনার হাতের হিসাবের সঙ্গে মিলিয়ে নিন।'**
+  String get guideIntro;
+
+  /// No description provided for @guideRoundNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিটি ধাপে পুরো মান ধরে হিসাব হয়; এখানে লেখার সময় ৩ দশমিক পর্যন্ত দেখানো হয়।'**
+  String get guideRoundNote;
+
+  /// No description provided for @guideSectionLength.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপের একক'**
+  String get guideSectionLength;
+
+  /// No description provided for @guideSectionShape.
+  ///
+  /// In bn, this message translates to:
+  /// **'আকৃতি'**
+  String get guideSectionShape;
+
+  /// No description provided for @guideEnterNumbers.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংখ্যা লিখলে এখানে হিসাব কষে দেখানো হবে।'**
+  String get guideEnterNumbers;
+
+  /// No description provided for @guideStepTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধাপ {n}: {title}'**
+  String guideStepTitle(String n, String title);
+
+  /// No description provided for @guideAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর'**
+  String get guideAnswer;
+
+  /// No description provided for @guideAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাণ'**
+  String get guideAmount;
+
+  /// No description provided for @guideFromUnit.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে এককে আছে'**
+  String get guideFromUnit;
+
+  /// No description provided for @guideToUnit.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে এককে চাই'**
+  String get guideToUnit;
+
+  /// No description provided for @guideConvStep1.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রথমে বর্গফুটে নিই'**
+  String get guideConvStep1;
+
+  /// No description provided for @guideConvStep2.
+  ///
+  /// In bn, this message translates to:
+  /// **'এবার {unit}-এ নিই'**
+  String guideConvStep2(String unit);
+
+  /// No description provided for @guideAlreadySqft.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ আগে থেকেই বর্গফুটে আছে, তাই এখানে কিছু করার নেই।'**
+  String get guideAlreadySqft;
+
+  /// No description provided for @guideNoteSplit.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 {unit} = 1 {parent} ÷ {n} = {parentSqft} ÷ {n} = {sqft}'**
+  String guideNoteSplit(
+    String unit,
+    String parent,
+    String n,
+    String parentSqft,
+    String sqft,
+  );
+
+  /// No description provided for @guideNoteSquare.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 {unit} = {side} ফুট × {side} ফুট = {sqft}'**
+  String guideNoteSquare(String unit, String side, String sqft);
+
+  /// No description provided for @guideNoteBigha.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 বিঘা = 20 নল × 20 নল = 400 বর্গ নল; 1 বর্গ নল = {sqNol}; 400 × {sqNol} = {total}'**
+  String guideNoteBigha(String sqNol, String total);
+
+  /// No description provided for @guideNoteBighaShotok.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 বিঘা = 33 শতক; 33 × {shotok} = {total}'**
+  String guideNoteBighaShotok(String shotok, String total);
+
+  /// No description provided for @guideNoteKani.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 কানি = 120 বর্গ নল (8 হাতের নল); 1 বর্গ নল = {sqNol}; 120 × {sqNol} = {total}'**
+  String guideNoteKani(String sqNol, String total);
+
+  /// No description provided for @guideNoteKaniShotok.
+  ///
+  /// In bn, this message translates to:
+  /// **'1 কানি = 40 শতক; 40 × {shotok} = {total}'**
+  String guideNoteKaniShotok(String shotok, String total);
+
+  /// No description provided for @guideLenStep1.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিটি মাপকে ফুটে নিই'**
+  String get guideLenStep1;
+
+  /// No description provided for @guideLenStep2.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব যোগ করি'**
+  String get guideLenStep2;
+
+  /// No description provided for @guideLenStep3.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফুট ও ইঞ্চিতে লিখলে'**
+  String get guideLenStep3;
+
+  /// No description provided for @guideShapeStep1.
+  ///
+  /// In bn, this message translates to:
+  /// **'সূত্র'**
+  String get guideShapeStep1;
+
+  /// No description provided for @guideShapeStep2.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংখ্যা বসাই'**
+  String get guideShapeStep2;
+
+  /// No description provided for @guideShapeStep3.
+  ///
+  /// In bn, this message translates to:
+  /// **'বড় এককে নিই'**
+  String get guideShapeStep3;
+
+  /// No description provided for @guideShapeFeetNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব মাপ ফুটে লিখুন।'**
+  String get guideShapeFeetNote;
+
+  /// No description provided for @guideFormulaRectangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ'**
+  String get guideFormulaRectangle;
+
+  /// No description provided for @guideFormulaSquare.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল = বাহু × বাহু'**
+  String get guideFormulaSquare;
+
+  /// No description provided for @guideFormulaTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'হেরনের সূত্র: s = (a + b + c) ÷ 2; ক্ষেত্রফল = √( s × (s − a) × (s − b) × (s − c) )'**
+  String get guideFormulaTriangle;
+
+  /// No description provided for @guideFormulaTrapezium.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল = (সমান্তরাল বাহু ১ + সমান্তরাল বাহু ২) × উচ্চতা ÷ 2'**
+  String get guideFormulaTrapezium;
+
+  /// No description provided for @guideFormulaCircle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল = π × ব্যাসার্ধ × ব্যাসার্ধ (π = 3.14159265)'**
+  String get guideFormulaCircle;
+
+  /// No description provided for @guidePriceStep1.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাম প্রতি বর্গফুটে কত'**
+  String get guidePriceStep1;
+
+  /// No description provided for @guidePriceStep2.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমি বর্গফুটে কত'**
+  String get guidePriceStep2;
+
+  /// No description provided for @guidePriceStep3.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট মূল্য'**
+  String get guidePriceStep3;
+
+  /// No description provided for @guidePriceStep4.
+  ///
+  /// In bn, this message translates to:
+  /// **'তুলনার জন্য'**
+  String get guidePriceStep4;
 }
 
 class _AppLocalizationsDelegate

@@ -3,10 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('DecimalText.trimmed', () {
-    test('ঠিক মাঝখানের মান উপরে গোল হয় (১ একর = ৩.০২৫ বিঘা)', () {
-      expect(DecimalText.trimmed(43560 / 14400), '3.03');
-      expect(DecimalText.trimmed(0.375), '0.38');
-      expect(DecimalText.trimmed(1.005), '1.01');
+    test('ডিফল্ট ৩ দশমিক: ১ একর = ৩.০২৫ বিঘা গোল ছাড়াই দেখায়', () {
+      expect(DecimalText.trimmed(43560 / 14400), '3.025');
+      expect(DecimalText.trimmed(0.375), '0.375');
+      expect(DecimalText.trimmed(1.005), '1.005');
+    });
+
+    test('ঠিক মাঝখানের মান উপরে গোল হয় (২ ঘর চাইলে)', () {
+      expect(DecimalText.trimmed(43560 / 14400, digits: 2), '3.03');
+      expect(DecimalText.trimmed(0.375, digits: 2), '0.38');
+      expect(DecimalText.trimmed(1.0005), '1.001');
     });
 
     test('অপ্রয়োজনীয় শূন্য ও দশমিক বাদ যায়', () {
@@ -17,9 +23,10 @@ void main() {
     });
 
     test('সাধারণ গোল', () {
-      expect(DecimalText.trimmed(11.4784), '11.48');
-      expect(DecimalText.trimmed(0.0021), '0');
-      expect(DecimalText.trimmed(3.456), '3.46');
+      expect(DecimalText.trimmed(11.4784), '11.478');
+      expect(DecimalText.trimmed(0.0021), '0.002');
+      expect(DecimalText.trimmed(0.0004), '0');
+      expect(DecimalText.trimmed(3.4567), '3.457');
     });
 
     test('১০০ শতক (প্রায় ১০০.০০০…০১) পূর্ণসংখ্যা দেখায়', () {

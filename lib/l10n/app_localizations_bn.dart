@@ -1555,4 +1555,140 @@ class AppLocalizationsBn extends AppLocalizations {
   String landPricePerKatha(String amount) {
     return 'প্রতি কাঠার দাম: $amount টাকা';
   }
+
+  @override
+  String get guideTitle => 'হিসাব কীভাবে হয়';
+
+  @override
+  String get guideIntro =>
+      'খাতায় অঙ্ক কষার মতো ধাপে ধাপে দেখুন অ্যাপ কীভাবে হিসাব করে। নিজের সংখ্যা লিখে আপনার হাতের হিসাবের সঙ্গে মিলিয়ে নিন।';
+
+  @override
+  String get guideRoundNote =>
+      'প্রতিটি ধাপে পুরো মান ধরে হিসাব হয়; এখানে লেখার সময় ৩ দশমিক পর্যন্ত দেখানো হয়।';
+
+  @override
+  String get guideSectionLength => 'মাপের একক';
+
+  @override
+  String get guideSectionShape => 'আকৃতি';
+
+  @override
+  String get guideEnterNumbers => 'সংখ্যা লিখলে এখানে হিসাব কষে দেখানো হবে।';
+
+  @override
+  String guideStepTitle(String n, String title) {
+    return 'ধাপ $n: $title';
+  }
+
+  @override
+  String get guideAnswer => 'উত্তর';
+
+  @override
+  String get guideAmount => 'পরিমাণ';
+
+  @override
+  String get guideFromUnit => 'যে এককে আছে';
+
+  @override
+  String get guideToUnit => 'যে এককে চাই';
+
+  @override
+  String get guideConvStep1 => 'প্রথমে বর্গফুটে নিই';
+
+  @override
+  String guideConvStep2(String unit) {
+    return 'এবার $unit-এ নিই';
+  }
+
+  @override
+  String get guideAlreadySqft =>
+      'মাপ আগে থেকেই বর্গফুটে আছে, তাই এখানে কিছু করার নেই।';
+
+  @override
+  String guideNoteSplit(
+    String unit,
+    String parent,
+    String n,
+    String parentSqft,
+    String sqft,
+  ) {
+    return '1 $unit = 1 $parent ÷ $n = $parentSqft ÷ $n = $sqft';
+  }
+
+  @override
+  String guideNoteSquare(String unit, String side, String sqft) {
+    return '1 $unit = $side ফুট × $side ফুট = $sqft';
+  }
+
+  @override
+  String guideNoteBigha(String sqNol, String total) {
+    return '1 বিঘা = 20 নল × 20 নল = 400 বর্গ নল; 1 বর্গ নল = $sqNol; 400 × $sqNol = $total';
+  }
+
+  @override
+  String guideNoteBighaShotok(String shotok, String total) {
+    return '1 বিঘা = 33 শতক; 33 × $shotok = $total';
+  }
+
+  @override
+  String guideNoteKani(String sqNol, String total) {
+    return '1 কানি = 120 বর্গ নল (8 হাতের নল); 1 বর্গ নল = $sqNol; 120 × $sqNol = $total';
+  }
+
+  @override
+  String guideNoteKaniShotok(String shotok, String total) {
+    return '1 কানি = 40 শতক; 40 × $shotok = $total';
+  }
+
+  @override
+  String get guideLenStep1 => 'প্রতিটি মাপকে ফুটে নিই';
+
+  @override
+  String get guideLenStep2 => 'সব যোগ করি';
+
+  @override
+  String get guideLenStep3 => 'ফুট ও ইঞ্চিতে লিখলে';
+
+  @override
+  String get guideShapeStep1 => 'সূত্র';
+
+  @override
+  String get guideShapeStep2 => 'সংখ্যা বসাই';
+
+  @override
+  String get guideShapeStep3 => 'বড় এককে নিই';
+
+  @override
+  String get guideShapeFeetNote => 'সব মাপ ফুটে লিখুন।';
+
+  @override
+  String get guideFormulaRectangle => 'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ';
+
+  @override
+  String get guideFormulaSquare => 'ক্ষেত্রফল = বাহু × বাহু';
+
+  @override
+  String get guideFormulaTriangle =>
+      'হেরনের সূত্র: s = (a + b + c) ÷ 2; ক্ষেত্রফল = √( s × (s − a) × (s − b) × (s − c) )';
+
+  @override
+  String get guideFormulaTrapezium =>
+      'ক্ষেত্রফল = (সমান্তরাল বাহু ১ + সমান্তরাল বাহু ২) × উচ্চতা ÷ 2';
+
+  @override
+  String get guideFormulaCircle =>
+      'ক্ষেত্রফল = π × ব্যাসার্ধ × ব্যাসার্ধ (π = 3.14159265)';
+
+  @override
+  String get guidePriceStep1 => 'দাম প্রতি বর্গফুটে কত';
+
+  @override
+  String get guidePriceStep2 => 'জমি বর্গফুটে কত';
+
+  @override
+  String get guidePriceStep3 => 'মোট মূল্য';
+
+  @override
+  String get guidePriceStep4 => 'তুলনার জন্য';
 }

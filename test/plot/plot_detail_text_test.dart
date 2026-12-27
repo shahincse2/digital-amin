@@ -9,7 +9,7 @@ void main() {
 
     test('অপ্রয়োজনীয় শূন্য বাদ যায়', () {
       expect(PlotDetailText.number(12.5), '12.5');
-      expect(PlotDetailText.number(3.456), '3.46');
+      expect(PlotDetailText.number(3.456), '3.456');
     });
   });
 

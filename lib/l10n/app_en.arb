@@ -620,7 +620,7 @@
   "aboutNoticeTitle": "Important notice",
   "aboutNoticeBody": "The results in this app are for guidance only. The records of the government land office are final. Before buying, selling, registering or disputing land, check with the land office or an experienced surveyor (amin).",
   "aboutRulesTitle": "How we calculate",
-  "aboutRulesBody": "Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron's formula.",
+  "aboutRulesBody": "Area and unit values follow the rules published by the Ministry of Land, Government of Bangladesh (minland.gov.bd). When all three sides of a triangle are given, the area is found with Heron formula.",
   "aboutVariantsTitle": "Bigha and kani values",
   "aboutVariantsBody": "The value of a bigha and a kani differs from area to area. Choose your area's value in Settings and all results will use it.",
   "aboutPrivacyTitle": "Your data",
@@ -957,5 +957,130 @@
         "type": "String"
       }
     }
-  }
+  },
+  "guideTitle": "How calculations work",
+  "guideIntro": "See step by step, like working on paper, how the app calculates. Enter your own numbers and compare with your hand calculation.",
+  "guideRoundNote": "Every step uses the full value; numbers are shown here up to 3 decimals.",
+  "guideSectionLength": "Length units",
+  "guideSectionShape": "Shapes",
+  "guideEnterNumbers": "Enter numbers and the working will appear here.",
+  "guideStepTitle": "Step {n}: {title}",
+  "@guideStepTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAnswer": "Answer",
+  "guideAmount": "Amount",
+  "guideFromUnit": "From unit",
+  "guideToUnit": "To unit",
+  "guideConvStep1": "First, convert to square feet",
+  "guideConvStep2": "Now convert to {unit}",
+  "@guideConvStep2": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAlreadySqft": "Already in square feet, nothing to do here.",
+  "guideNoteSplit": "1 {unit} = 1 {parent} ÷ {n} = {parentSqft} ÷ {n} = {sqft}",
+  "@guideNoteSplit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "parent": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      },
+      "parentSqft": {
+        "type": "String"
+      },
+      "sqft": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteSquare": "1 {unit} = {side} ft × {side} ft = {sqft}",
+  "@guideNoteSquare": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      },
+      "sqft": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteBigha": "1 bigha = 20 nol × 20 nol = 400 square nol; 1 square nol = {sqNol}; 400 × {sqNol} = {total}",
+  "@guideNoteBigha": {
+    "placeholders": {
+      "sqNol": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteBighaShotok": "1 bigha = 33 shotok; 33 × {shotok} = {total}",
+  "@guideNoteBighaShotok": {
+    "placeholders": {
+      "shotok": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteKani": "1 kani = 120 square nol (8-hat nol); 1 square nol = {sqNol}; 120 × {sqNol} = {total}",
+  "@guideNoteKani": {
+    "placeholders": {
+      "sqNol": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideNoteKaniShotok": "1 kani = 40 shotok; 40 × {shotok} = {total}",
+  "@guideNoteKaniShotok": {
+    "placeholders": {
+      "shotok": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guideLenStep1": "Convert each part to feet",
+  "guideLenStep2": "Add them up",
+  "guideLenStep3": "In feet and inches",
+  "guideShapeStep1": "Formula",
+  "guideShapeStep2": "Put in the numbers",
+  "guideShapeStep3": "In larger units",
+  "guideShapeFeetNote": "Enter all lengths in feet.",
+  "guideFormulaRectangle": "Area = length × width",
+  "guideFormulaSquare": "Area = side × side",
+  "guideFormulaTriangle": "Heron formula: s = (a + b + c) ÷ 2; area = √( s × (s − a) × (s − b) × (s − c) )",
+  "guideFormulaTrapezium": "Area = (parallel side 1 + parallel side 2) × height ÷ 2",
+  "guideFormulaCircle": "Area = π × radius × radius (π = 3.14159265)",
+  "guidePriceStep1": "Price per square foot",
+  "guidePriceStep2": "Land in square feet",
+  "guidePriceStep3": "Total price",
+  "guidePriceStep4": "For comparison"
 }
