@@ -3025,6 +3025,48 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'তুলনার জন্য'**
   String get guidePriceStep4;
+
+  /// No description provided for @plotSectionBoundaries.
+  ///
+  /// In bn, this message translates to:
+  /// **'চৌহদ্দি'**
+  String get plotSectionBoundaries;
+
+  /// No description provided for @boundaryNorth.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর'**
+  String get boundaryNorth;
+
+  /// No description provided for @boundarySouth.
+  ///
+  /// In bn, this message translates to:
+  /// **'দক্ষিণ'**
+  String get boundarySouth;
+
+  /// No description provided for @boundaryEast.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ব'**
+  String get boundaryEast;
+
+  /// No description provided for @boundaryWest.
+  ///
+  /// In bn, this message translates to:
+  /// **'পশ্চিম'**
+  String get boundaryWest;
+
+  /// No description provided for @boundaryHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঐচ্ছিক। দলিলে যেমন লেখা হয়: রাস্তা, পুকুর, করিম মিয়ার জমি ইত্যাদি।'**
+  String get boundaryHelp;
+
+  /// No description provided for @hintBoundary.
+  ///
+  /// In bn, this message translates to:
+  /// **'{direction} দিকে কী আছে'**
+  String hintBoundary(String direction);
 }
 
 class _AppLocalizationsDelegate

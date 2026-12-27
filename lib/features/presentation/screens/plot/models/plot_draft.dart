@@ -3,6 +3,7 @@ import '../../calculator/models/land_measurement_section.dart';
 import '../../calculator/models/measurement_input.dart';
 import '../../calculator/models/measurement_method.dart';
 import '../domain/entities/plot.dart';
+import 'plot_boundaries.dart';
 
 class PlotDraft {
   const PlotDraft({
@@ -15,6 +16,7 @@ class PlotDraft {
     this.dagNumber,
     this.khatianNumber,
     this.ownerName,
+    this.boundaries = const PlotBoundaries(),
     this.measurementMethod,
     this.lengthInputs = const [],
     this.widthInputs = const [],
@@ -33,6 +35,7 @@ class PlotDraft {
   final String? dagNumber;
   final String? khatianNumber;
   final String? ownerName;
+  final PlotBoundaries boundaries;
 
   final MeasurementMethod? measurementMethod;
 
@@ -59,6 +62,7 @@ class PlotDraft {
     String? dagNumber,
     String? khatianNumber,
     String? ownerName,
+    PlotBoundaries? boundaries,
     MeasurementMethod? measurementMethod,
     List<MeasurementInput>? lengthInputs,
     List<MeasurementInput>? widthInputs,
@@ -76,6 +80,7 @@ class PlotDraft {
       dagNumber: dagNumber ?? this.dagNumber,
       khatianNumber: khatianNumber ?? this.khatianNumber,
       ownerName: ownerName ?? this.ownerName,
+      boundaries: boundaries ?? this.boundaries,
       measurementMethod: measurementMethod ?? this.measurementMethod,
       lengthInputs: lengthInputs ?? this.lengthInputs,
       widthInputs: widthInputs ?? this.widthInputs,
@@ -96,6 +101,7 @@ class PlotDraft {
       dagNumber: plot.dagNumber,
       khatianNumber: plot.khatianNumber,
       ownerName: plot.ownerName,
+      boundaries: plot.boundaries,
       measurementMethod: plot.measurementMethod,
       lengthInputs: plot.lengthInputs ?? const [],
       widthInputs: plot.widthInputs ?? const [],

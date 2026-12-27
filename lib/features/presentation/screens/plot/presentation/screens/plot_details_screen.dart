@@ -176,6 +176,14 @@ class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
                       icon: Icons.landscape_outlined,
                       child: PlotIdentityInfo(plot: plot),
                     ),
+                    if (!plot.boundaries.isEmpty) ...[
+                      const SizedBox(height: 12),
+                      PlotDetailSection(
+                        title: context.l10n.plotSectionBoundaries,
+                        icon: Icons.explore_outlined,
+                        child: PlotBoundaryInfo(plot: plot),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     PlotDetailSection(
                       title: context.l10n.plotSectionMeasurement,

@@ -1691,4 +1691,28 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get guidePriceStep4 => 'তুলনার জন্য';
+
+  @override
+  String get plotSectionBoundaries => 'চৌহদ্দি';
+
+  @override
+  String get boundaryNorth => 'উত্তর';
+
+  @override
+  String get boundarySouth => 'দক্ষিণ';
+
+  @override
+  String get boundaryEast => 'পূর্ব';
+
+  @override
+  String get boundaryWest => 'পশ্চিম';
+
+  @override
+  String get boundaryHelp =>
+      'ঐচ্ছিক। দলিলে যেমন লেখা হয়: রাস্তা, পুকুর, করিম মিয়ার জমি ইত্যাদি।';
+
+  @override
+  String hintBoundary(String direction) {
+    return '$direction দিকে কী আছে';
+  }
 }

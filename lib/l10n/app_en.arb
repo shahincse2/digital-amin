@@ -1082,5 +1082,19 @@
   "guidePriceStep1": "Price per square foot",
   "guidePriceStep2": "Land in square feet",
   "guidePriceStep3": "Total price",
-  "guidePriceStep4": "For comparison"
+  "guidePriceStep4": "For comparison",
+  "plotSectionBoundaries": "Boundaries",
+  "boundaryNorth": "North",
+  "boundarySouth": "South",
+  "boundaryEast": "East",
+  "boundaryWest": "West",
+  "boundaryHelp": "Optional. As written in a deed: road, pond, a neighbouring plot and so on.",
+  "hintBoundary": "What is on the {direction} side",
+  "@hintBoundary": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  }
 }

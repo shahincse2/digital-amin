@@ -2,6 +2,7 @@ import '../../../calculator/models/calculation_result.dart';
 import '../../../calculator/models/land_measurement_section.dart';
 import '../../../calculator/models/measurement_input.dart';
 import '../../../calculator/models/measurement_method.dart';
+import '../../models/plot_boundaries.dart';
 
 class Plot {
   const Plot({
@@ -18,6 +19,7 @@ class Plot {
     required this.createdAt,
     this.khatianNumber,
     this.ownerName,
+    this.boundaries = const PlotBoundaries(),
     this.lengthInputs,
     this.widthInputs,
     this.calculationResult,
@@ -37,6 +39,9 @@ class Plot {
 
   final String? khatianNumber;
   final String? ownerName;
+
+  /// চৌহদ্দি (চার দিক); ফাঁকা থাকতে পারে।
+  final PlotBoundaries boundaries;
 
   final double shotok;
 

@@ -3,6 +3,7 @@ import 'package:digital_amin/features/presentation/screens/calculator/data/measu
 import 'package:digital_amin/features/presentation/screens/calculator/models/calculation_result.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/measurement_method.dart';
 import 'package:digital_amin/features/presentation/screens/plot/domain/entities/plot.dart';
+import 'package:digital_amin/features/presentation/screens/plot/models/plot_boundaries.dart';
 
 Map<String, dynamic> plotToJson(Plot plot) => {
   'id': plot.id,
@@ -15,6 +16,7 @@ Map<String, dynamic> plotToJson(Plot plot) => {
   'dagNumber': plot.dagNumber,
   'khatianNumber': plot.khatianNumber,
   'ownerName': plot.ownerName,
+  if (!plot.boundaries.isEmpty) 'boundaries': plot.boundaries.toJson(),
   'shotok': plot.shotok,
   'method': plot.measurementMethod.name,
   'createdAt': plot.createdAt.toUtc().toIso8601String(),
@@ -40,6 +42,7 @@ Plot plotFromJson(Map<String, dynamic> json) {
     dagNumber: json.reqString('dagNumber'),
     khatianNumber: json.optString('khatianNumber'),
     ownerName: json.optString('ownerName'),
+    boundaries: PlotBoundaries.fromJson(json.optMap('boundaries')),
     shotok: json.reqDouble('shotok'),
     measurementMethod: MeasurementMethod.values.byName(
       json.reqString('method'),

@@ -1086,5 +1086,19 @@
   "guidePriceStep1": "দাম প্রতি বর্গফুটে কত",
   "guidePriceStep2": "জমি বর্গফুটে কত",
   "guidePriceStep3": "মোট মূল্য",
-  "guidePriceStep4": "তুলনার জন্য"
+  "guidePriceStep4": "তুলনার জন্য",
+  "plotSectionBoundaries": "চৌহদ্দি",
+  "boundaryNorth": "উত্তর",
+  "boundarySouth": "দক্ষিণ",
+  "boundaryEast": "পূর্ব",
+  "boundaryWest": "পশ্চিম",
+  "boundaryHelp": "ঐচ্ছিক। দলিলে যেমন লেখা হয়: রাস্তা, পুকুর, করিম মিয়ার জমি ইত্যাদি।",
+  "hintBoundary": "{direction} দিকে কী আছে",
+  "@hintBoundary": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  }
 }

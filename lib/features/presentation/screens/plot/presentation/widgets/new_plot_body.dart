@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../models/plot_form_controllers.dart';
 import '../providers/new_plot_form_provider.dart';
 import 'new_plot_administrative_section.dart';
+import 'new_plot_boundary_section.dart';
 import 'new_plot_form_fields.dart';
 import 'new_plot_identity_section.dart';
 import 'new_plot_measurement_section.dart';
@@ -49,6 +50,8 @@ class NewPlotBody extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           NewPlotIdentitySection(controllers: controllers),
+          const SizedBox(height: 24),
+          NewPlotBoundarySection(controllers: controllers),
           const SizedBox(height: 24),
           NewPlotMeasurementSection(
             draft: state.draft,

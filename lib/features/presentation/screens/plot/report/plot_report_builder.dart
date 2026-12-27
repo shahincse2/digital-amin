@@ -25,7 +25,12 @@ abstract final class PlotReportBuilder {
       letterhead: profile.isEmpty ? null : _letterhead(profile),
       owner: ReportRow(l10n.infoOwner, PlotDetailText.optional(plot.ownerName)),
       highlights: _highlights(plot),
-      sections: [_admin(plot), _measurement(plot), _result(plot)],
+      sections: [
+        _admin(plot),
+        if (!plot.boundaries.isEmpty) _boundaries(plot),
+        _measurement(plot),
+        _result(plot),
+      ],
       disclaimer: l10n.shareDisclaimer,
       appIntro: l10n.reportAppIntro,
     );
@@ -55,6 +60,17 @@ abstract final class PlotReportBuilder {
       ReportRow(l10n.infoUnion, plot.union),
       ReportRow(l10n.infoMouza, PlotDetailText.optional(plot.mouza)),
       ReportRow(l10n.infoJl, _serial(plot.jlNumber)),
+    ]);
+  }
+
+  static ReportSection _boundaries(Plot plot) {
+    final l10n = appL10n;
+    final b = plot.boundaries;
+    return ReportSection(l10n.plotSectionBoundaries, [
+      ReportRow(l10n.boundaryNorth, PlotDetailText.optional(b.north)),
+      ReportRow(l10n.boundarySouth, PlotDetailText.optional(b.south)),
+      ReportRow(l10n.boundaryEast, PlotDetailText.optional(b.east)),
+      ReportRow(l10n.boundaryWest, PlotDetailText.optional(b.west)),
     ]);
   }
 

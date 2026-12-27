@@ -1700,4 +1700,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePriceStep4 => 'For comparison';
+
+  @override
+  String get plotSectionBoundaries => 'Boundaries';
+
+  @override
+  String get boundaryNorth => 'North';
+
+  @override
+  String get boundarySouth => 'South';
+
+  @override
+  String get boundaryEast => 'East';
+
+  @override
+  String get boundaryWest => 'West';
+
+  @override
+  String get boundaryHelp =>
+      'Optional. As written in a deed: road, pond, a neighbouring plot and so on.';
+
+  @override
+  String hintBoundary(String direction) {
+    return 'What is on the $direction side';
+  }
 }
