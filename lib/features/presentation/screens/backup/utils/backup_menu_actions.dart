@@ -1,5 +1,6 @@
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
+import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,20 +51,27 @@ Future<void> createBackup(BuildContext context, WidgetRef ref) async {
     _BackupTarget.share => await actions.create(),
   };
   final message = switch (outcome) {
-    BackupCreated(:final plots, :final history, :final savedTo?) =>
-      l10n.backupSavedToDevice(
-        savedTo,
-        '$plots'.localized,
-        '$history'.localized,
-      ),
-    BackupCreated(:final plots, :final history) => l10n.backupCreated(
-      '$plots'.localized,
-      '$history'.localized,
-    ),
+    final BackupCreated created => _createdMessage(l10n, created),
     BackupNothing() => l10n.backupEmpty,
     BackupFailed() => l10n.backupFailed,
   };
   AppSnackBar.showOn(messenger, message);
+}
+
+/// ব্যাকআপ বানানোর পর বার্তা: প্লট ও হিসাবের সংখ্যা, সঙ্গে মূল্য ও আমিন প্রোফাইল থাকলে তাও।
+String _createdMessage(AppLocalizations l10n, BackupCreated created) {
+  final plots = '${created.plots}'.localized;
+  final history = '${created.history}'.localized;
+  final savedTo = created.savedTo;
+  return [
+    if (savedTo == null)
+      l10n.backupCreated(plots, history)
+    else
+      l10n.backupSavedToDevice(savedTo, plots, history),
+    if (created.prices > 0)
+      l10n.backupExtraPrices('${created.prices}'.localized),
+    if (created.hasProfile) l10n.backupExtraProfile,
+  ].join(' ');
 }
 
 /// "রিস্টোর" বাটন: ফাইল বাছিয়ে তথ্য ফিরিয়ে আনে।

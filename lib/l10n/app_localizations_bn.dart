@@ -1833,4 +1833,20 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get partitionRemainingTitle => 'বাকি';
+
+  @override
+  String backupExtraPrices(String count) {
+    return 'সেভ করা মূল্যের হিসাব: $countটি।';
+  }
+
+  @override
+  String get backupExtraProfile => 'আমিন প্রোফাইলও আছে।';
+
+  @override
+  String restorePrices(String count) {
+    return 'মূল্যের হিসাব ফিরেছে: $countটি।';
+  }
+
+  @override
+  String get restoreProfile => 'আমিন প্রোফাইল ফিরেছে।';
 }

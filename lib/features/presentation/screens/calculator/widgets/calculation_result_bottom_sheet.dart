@@ -282,8 +282,7 @@ class _PartResultCard extends StatelessWidget {
                   ),
                 if (lines.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  for (final line in lines)
-                    for (final line in lines) InputLineRow(line: line),
+                  for (final line in lines) InputLineRow(line: line),
                 ],
               ],
             ),

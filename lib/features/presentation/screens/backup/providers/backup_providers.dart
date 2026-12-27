@@ -5,7 +5,13 @@ import 'package:digital_amin/core/share/share_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../amin_profile/models/amin_profile.dart';
+import '../../amin_profile/providers/amin_profile_provider.dart';
+import '../../history/domain/entities/measurement_history.dart';
 import '../../history/presentation/providers/history_providers.dart';
+import '../../land_price/models/land_price_record.dart';
+import '../../land_price/providers/land_price_history_provider.dart';
+import '../../plot/domain/entities/plot.dart';
 import '../../plot/presentation/providers/plot_providers.dart';
 import '../data/backup_codec.dart';
 
@@ -18,11 +24,19 @@ final class BackupCreated extends BackupOutcome {
   const BackupCreated({
     required this.plots,
     required this.history,
+    this.prices = 0,
+    this.hasProfile = false,
     this.savedTo,
   });
 
   final int plots;
   final int history;
+
+  /// ব্যাকআপে থাকা সেভ করা মূল্যের সংখ্যা।
+  final int prices;
+
+  /// আমিন প্রোফাইল ব্যাকআপে আছে কি না।
+  final bool hasProfile;
 
   /// ফোনে সেভ করলে ফাইলের জায়গা; শেয়ার করলে `null`।
   final String? savedTo;
@@ -47,11 +61,17 @@ final class RestoreDone extends RestoreOutcome {
     required this.plots,
     required this.history,
     required this.skipped,
+    this.prices = 0,
+    this.profileRestored = false,
   });
 
   final int plots;
   final int history;
   final int skipped;
+  final int prices;
+
+  /// আমিন প্রোফাইল ফিরেছে কি না (ফোনে আগে থেকে প্রোফাইল থাকলে সেটা বদলায় না)।
+  final bool profileRestored;
 }
 
 /// ব্যবহারকারী কোনো ফাইল বাছেননি।
@@ -78,18 +98,59 @@ class BackupActions {
 
   final Ref _ref;
 
+  /// ব্যাকআপে যাওয়ার সব তথ্য; কিছুই না থাকলে `null`।
+  Future<
+    ({
+      List<Plot> plots,
+      List<MeasurementHistory> history,
+      List<LandPriceRecord> prices,
+      AminProfile? profile,
+    })?
+  >
+  _snapshot() async {
+    final plots = await _ref.read(plotsProvider.future);
+    final history = await _ref.read(historyProvider.future);
+    final prices = _ref.read(landPriceHistoryProvider);
+    final profile = _ref.read(aminProfileProvider);
+    final savedProfile = profile.isEmpty ? null : profile;
+    if (plots.isEmpty &&
+        history.isEmpty &&
+        prices.isEmpty &&
+        savedProfile == null) {
+      return null;
+    }
+    return (
+      plots: plots,
+      history: history,
+      prices: prices,
+      profile: savedProfile,
+    );
+  }
+
+  String _encode(
+    ({
+      List<Plot> plots,
+      List<MeasurementHistory> history,
+      List<LandPriceRecord> prices,
+      AminProfile? profile,
+    })
+    data,
+    DateTime now,
+  ) => BackupCodec.encode(
+    plots: data.plots,
+    history: data.history,
+    prices: data.prices,
+    aminProfile: data.profile,
+    now: now,
+  );
+
   Future<BackupOutcome> create() async {
     try {
-      final plots = await _ref.read(plotsProvider.future);
-      final history = await _ref.read(historyProvider.future);
-      if (plots.isEmpty && history.isEmpty) return const BackupNothing();
+      final data = await _snapshot();
+      if (data == null) return const BackupNothing();
 
       final now = _ref.read(clockProvider)();
-      final content = BackupCodec.encode(
-        plots: plots,
-        history: history,
-        now: now,
-      );
+      final content = _encode(data, now);
       await _ref
           .read(shareServiceProvider)
           .shareFile(
@@ -97,7 +158,12 @@ class BackupActions {
             content: content,
             text: 'Digital Amin backup',
           );
-      return BackupCreated(plots: plots.length, history: history.length);
+      return BackupCreated(
+        plots: data.plots.length,
+        history: data.history.length,
+        prices: data.prices.length,
+        hasProfile: data.profile != null,
+      );
     } on Exception catch (error, stack) {
       debugPrint('[Backup] create failed: $error\n$stack');
       return const BackupFailed();
@@ -107,24 +173,18 @@ class BackupActions {
   /// ব্যাকআপ ফাইল ফোনের ডাউনলোড ফোল্ডারে সেভ করে।
   Future<BackupOutcome> saveToDevice() async {
     try {
-      final plots = await _ref.read(plotsProvider.future);
-      final history = await _ref.read(historyProvider.future);
-      if (plots.isEmpty && history.isEmpty) return const BackupNothing();
+      final data = await _snapshot();
+      if (data == null) return const BackupNothing();
 
       final now = _ref.read(clockProvider)();
       final path = await _ref
           .read(backupFileSaverProvider)
-          .saveText(
-            fileName: fileName(now),
-            content: BackupCodec.encode(
-              plots: plots,
-              history: history,
-              now: now,
-            ),
-          );
+          .saveText(fileName: fileName(now), content: _encode(data, now));
       return BackupCreated(
-        plots: plots.length,
-        history: history.length,
+        plots: data.plots.length,
+        history: data.history.length,
+        prices: data.prices.length,
+        hasProfile: data.profile != null,
         savedTo: path,
       );
     } on Exception catch (error, stack) {
@@ -136,16 +196,15 @@ class BackupActions {
   /// ব্যাকআপের লেখা (ফাইল ছাড়া কপি-পেস্টের জন্য); কিছু না থাকলে বা না পারলে `null`।
   Future<({String text, int plots, int history})?> backupText() async {
     try {
-      final plots = await _ref.read(plotsProvider.future);
-      final history = await _ref.read(historyProvider.future);
-      if (plots.isEmpty && history.isEmpty) return null;
+      final data = await _snapshot();
+      if (data == null) return null;
 
-      final text = BackupCodec.encode(
-        plots: plots,
-        history: history,
-        now: _ref.read(clockProvider)(),
+      final text = _encode(data, _ref.read(clockProvider)());
+      return (
+        text: text,
+        plots: data.plots.length,
+        history: data.history.length,
       );
-      return (text: text, plots: plots.length, history: history.length);
     } on Exception catch (error, stack) {
       debugPrint('[Backup] text failed: $error\n$stack');
       return null;
@@ -186,10 +245,23 @@ class BackupActions {
       for (final item in data.history) {
         await history.add(item);
       }
+      final prices = _ref.read(landPriceHistoryProvider.notifier);
+      for (final item in data.prices) {
+        await prices.add(item);
+      }
+      // ফোনে আগে থেকে আমিন প্রোফাইল থাকলে সেটা বদলাই না।
+      final profile = data.aminProfile;
+      final restoreProfile =
+          profile != null && _ref.read(aminProfileProvider).isEmpty;
+      if (restoreProfile) {
+        await _ref.read(aminProfileProvider.notifier).save(profile);
+      }
       return RestoreDone(
         plots: data.plots.length,
         history: data.history.length,
         skipped: data.skipped,
+        prices: data.prices.length,
+        profileRestored: restoreProfile,
       );
     } on Exception catch (error, stack) {
       debugPrint('[Backup] restore failed: $error\n$stack');

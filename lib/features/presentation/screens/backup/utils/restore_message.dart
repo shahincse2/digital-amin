@@ -11,12 +11,21 @@ import '../providers/backup_providers.dart';
   RestoreOutcome outcome,
 ) {
   return switch (outcome) {
-    RestoreDone(:final plots, :final history, :final skipped) =>
-      plots + history == 0
+    RestoreDone(
+      :final plots,
+      :final history,
+      :final prices,
+      :final profileRestored,
+      :final skipped,
+    ) =>
+      plots + history + prices == 0 && !profileRestored
           ? (l10n.restoreNothing, true)
           : (
               [
-                l10n.restoreDone('$plots'.localized, '$history'.localized),
+                if (plots + history > 0)
+                  l10n.restoreDone('$plots'.localized, '$history'.localized),
+                if (prices > 0) l10n.restorePrices('$prices'.localized),
+                if (profileRestored) l10n.restoreProfile,
                 if (skipped > 0) l10n.restoreSkipped('$skipped'.localized),
               ].join(' '),
               false,

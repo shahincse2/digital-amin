@@ -1842,4 +1842,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partitionRemainingTitle => 'Left';
+
+  @override
+  String backupExtraPrices(String count) {
+    return 'Saved price calculations: $count.';
+  }
+
+  @override
+  String get backupExtraProfile => 'Amin profile included.';
+
+  @override
+  String restorePrices(String count) {
+    return 'Price calculations restored: $count.';
+  }
+
+  @override
+  String get restoreProfile => 'Amin profile restored.';
 }

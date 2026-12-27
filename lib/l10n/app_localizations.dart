@@ -3259,6 +3259,30 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বাকি'**
   String get partitionRemainingTitle;
+
+  /// No description provided for @backupExtraPrices.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেভ করা মূল্যের হিসাব: {count}টি।'**
+  String backupExtraPrices(String count);
+
+  /// No description provided for @backupExtraProfile.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিন প্রোফাইলও আছে।'**
+  String get backupExtraProfile;
+
+  /// No description provided for @restorePrices.
+  ///
+  /// In bn, this message translates to:
+  /// **'মূল্যের হিসাব ফিরেছে: {count}টি।'**
+  String restorePrices(String count);
+
+  /// No description provided for @restoreProfile.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমিন প্রোফাইল ফিরেছে।'**
+  String get restoreProfile;
 }
 
 class _AppLocalizationsDelegate

@@ -1201,5 +1201,23 @@
     }
   },
   "partitionPillarNote": "দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।",
-  "partitionRemainingTitle": "বাকি"
+  "partitionRemainingTitle": "বাকি",
+  "backupExtraPrices": "সেভ করা মূল্যের হিসাব: {count}টি।",
+  "@backupExtraPrices": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExtraProfile": "আমিন প্রোফাইলও আছে।",
+  "restorePrices": "মূল্যের হিসাব ফিরেছে: {count}টি।",
+  "@restorePrices": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreProfile": "আমিন প্রোফাইল ফিরেছে।"
 }

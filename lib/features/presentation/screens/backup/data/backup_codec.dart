@@ -1,7 +1,10 @@
 import 'dart:convert';
 
+import '../../amin_profile/models/amin_profile.dart';
 import '../../history/data/history_json.dart';
 import '../../history/domain/entities/measurement_history.dart';
+import '../../land_price/data/land_price_json.dart';
+import '../../land_price/models/land_price_record.dart';
 import '../../plot/data/plot_json.dart';
 import '../../plot/domain/entities/plot.dart';
 
@@ -31,16 +34,25 @@ class BackupData {
   const BackupData({
     required this.plots,
     required this.history,
+    this.prices = const [],
+    this.aminProfile,
     this.skipped = 0,
   });
 
   final List<Plot> plots;
   final List<MeasurementHistory> history;
 
+  /// সেভ করা জমির মূল্যের হিসাব (পুরোনো ফাইলে থাকে না)।
+  final List<LandPriceRecord> prices;
+
+  /// আমিনের তথ্য; ফাইলে না থাকলে `null`।
+  final AminProfile? aminProfile;
+
   /// পড়া যায়নি বলে বাদ পড়া রেকর্ডের সংখ্যা।
   final int skipped;
 
-  bool get isEmpty => plots.isEmpty && history.isEmpty;
+  bool get isEmpty =>
+      plots.isEmpty && history.isEmpty && prices.isEmpty && aminProfile == null;
 }
 
 /// ব্যাকআপ ফাইলের ফরম্যাট: একটি খামে (envelope) অ্যাপের নাম, ফরম্যাটের সংস্করণ,
@@ -57,10 +69,16 @@ abstract final class BackupCodec {
     required List<Plot> plots,
     required List<MeasurementHistory> history,
     required DateTime now,
+    List<LandPriceRecord> prices = const [],
+    AminProfile? aminProfile,
   }) {
     final payload = <String, dynamic>{
       'plots': [for (final plot in plots) plotToJson(plot)],
       'history': [for (final item in history) historyToJson(item)],
+      if (prices.isNotEmpty)
+        'prices': [for (final item in prices) landPriceToJson(item)],
+      if (aminProfile != null && !aminProfile.isEmpty)
+        'aminProfile': aminProfile.toJson(),
     };
     final envelope = <String, dynamic>{
       'app': appId,
@@ -120,7 +138,21 @@ abstract final class BackupCodec {
 
     final plots = read(payload['plots'], plotFromJson);
     final history = read(payload['history'], historyFromJson);
-    return BackupData(plots: plots, history: history, skipped: skipped);
+    // পুরোনো ফাইলে "prices"/"aminProfile" থাকে না; তখন ফাঁকা।
+    final prices = payload.containsKey('prices')
+        ? read(payload['prices'], landPriceFromJson)
+        : <LandPriceRecord>[];
+    final profileJson = payload['aminProfile'];
+    final profile = profileJson is Map<String, dynamic>
+        ? AminProfile.fromJson(profileJson)
+        : null;
+    return BackupData(
+      plots: plots,
+      history: history,
+      prices: prices,
+      aminProfile: profile == null || profile.isEmpty ? null : profile,
+      skipped: skipped,
+    );
   }
 
   /// FNV-1a (৩২ বিট), যা লেখার প্রতিটি বাইট থেকে একটি সংখ্যা বানায়।

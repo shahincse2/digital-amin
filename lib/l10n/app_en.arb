@@ -1197,5 +1197,23 @@
     }
   },
   "partitionPillarNote": "Number at a line: distance of the pillar from one end of the plot (feet). Other number: size of the box.",
-  "partitionRemainingTitle": "Left"
+  "partitionRemainingTitle": "Left",
+  "backupExtraPrices": "Saved price calculations: {count}.",
+  "@backupExtraPrices": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExtraProfile": "Amin profile included.",
+  "restorePrices": "Price calculations restored: {count}.",
+  "@restorePrices": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreProfile": "Amin profile restored."
 }
