@@ -3067,6 +3067,198 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'{direction} দিকে কী আছে'**
   String hintBoundary(String direction);
+
+  /// No description provided for @partitionTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির বাটোয়ারা'**
+  String get partitionTitle;
+
+  /// No description provided for @partitionIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি আর প্রত্যেকের ভাগ লিখুন। কার কত পড়ল, বাকি কত থাকল ও ভাগ মিলল কি না দেখাবে। প্রস্থ দিলে কত ফুট লম্বায় পিলার বসবে তাও বলবে।'**
+  String get partitionIntro;
+
+  /// No description provided for @partitionTotalTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি'**
+  String get partitionTotalTitle;
+
+  /// No description provided for @partitionTotalLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমির পরিমাণ'**
+  String get partitionTotalLabel;
+
+  /// No description provided for @partitionSharesTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রত্যেকের ভাগ'**
+  String get partitionSharesTitle;
+
+  /// No description provided for @partitionShareTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ {n}'**
+  String partitionShareTitle(String n);
+
+  /// No description provided for @partitionShareLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অংশের পরিমাণ'**
+  String get partitionShareLabel;
+
+  /// No description provided for @partitionAddShare.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরেকজন যোগ করুন'**
+  String get partitionAddShare;
+
+  /// No description provided for @partitionRemoveShare.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অংশ বাদ দিন'**
+  String get partitionRemoveShare;
+
+  /// No description provided for @partitionResultTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফল'**
+  String get partitionResultTitle;
+
+  /// No description provided for @partitionEnterTotal.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমির পরিমাণ লিখুন।'**
+  String get partitionEnterTotal;
+
+  /// No description provided for @partitionEnterShare.
+  ///
+  /// In bn, this message translates to:
+  /// **'কমপক্ষে একজনের ভাগ লিখুন।'**
+  String get partitionEnterShare;
+
+  /// No description provided for @partitionBalanced.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাগ ঠিক মিলেছে ✓'**
+  String get partitionBalanced;
+
+  /// No description provided for @partitionRemaining.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাকি জমি: {amount}'**
+  String partitionRemaining(String amount);
+
+  /// No description provided for @partitionOver.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাগ মোট জমির চেয়ে {amount} বেশি হয়ে গেছে (!)'**
+  String partitionOver(String amount);
+
+  /// No description provided for @partitionSummaryTotal.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি: {amount}'**
+  String partitionSummaryTotal(String amount);
+
+  /// No description provided for @partitionSummaryGiven.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট ভাগ: {amount}'**
+  String partitionSummaryGiven(String amount);
+
+  /// No description provided for @partitionDisclaimer.
+  ///
+  /// In bn, this message translates to:
+  /// **'এটা শুধু অঙ্কের হিসাব। আইনি হিস্যা আদালত বা আইনজীবী ঠিক করেন।'**
+  String get partitionDisclaimer;
+
+  /// No description provided for @partitionFixedTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোন পাশ ঠিক রাখবেন? (ঐচ্ছিক)'**
+  String get partitionFixedTitle;
+
+  /// No description provided for @partitionFixedHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে পাশের মাপ ঠিক রাখতে চান সেটি বাছুন ও ফুটে লিখুন। অ্যাপ দেখাবে অন্য পাশে কত ফুট কাটতে হবে ও পিলার কোথায় বসবে।'**
+  String get partitionFixedHelp;
+
+  /// No description provided for @partitionSideWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্থ ঠিক থাকবে'**
+  String get partitionSideWidth;
+
+  /// No description provided for @partitionSideLength.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য ঠিক থাকবে'**
+  String get partitionSideLength;
+
+  /// No description provided for @partitionFixedLabelWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্থ (ফুট)'**
+  String get partitionFixedLabelWidth;
+
+  /// No description provided for @partitionFixedLabelLength.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য (ফুট)'**
+  String get partitionFixedLabelLength;
+
+  /// No description provided for @partitionDiagramLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছবি: {fixed} থাকে, {cut} দিকে কেটে ভাগ হয়'**
+  String partitionDiagramLabel(String fixed, String cut);
+
+  /// No description provided for @partitionCutDirection.
+  ///
+  /// In bn, this message translates to:
+  /// **'{cut} দিকে কেটে ভাগ হয়'**
+  String partitionCutDirection(String cut);
+
+  /// No description provided for @partitionWordWidth.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্থ'**
+  String get partitionWordWidth;
+
+  /// No description provided for @partitionWordLength.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈর্ঘ্য'**
+  String get partitionWordLength;
+
+  /// No description provided for @partitionFeet.
+  ///
+  /// In bn, this message translates to:
+  /// **'{feet} ফুট'**
+  String partitionFeet(String feet);
+
+  /// No description provided for @partitionFixedValue.
+  ///
+  /// In bn, this message translates to:
+  /// **'{side} {feet} ফুট (ঠিক থাকবে)'**
+  String partitionFixedValue(String side, String feet);
+
+  /// No description provided for @partitionPillarNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।'**
+  String get partitionPillarNote;
+
+  /// No description provided for @partitionRemainingTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাকি'**
+  String get partitionRemainingTitle;
 }
 
 class _AppLocalizationsDelegate

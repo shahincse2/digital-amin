@@ -1715,4 +1715,122 @@ class AppLocalizationsBn extends AppLocalizations {
   String hintBoundary(String direction) {
     return '$direction দিকে কী আছে';
   }
+
+  @override
+  String get partitionTitle => 'জমির বাটোয়ারা';
+
+  @override
+  String get partitionIntro =>
+      'মোট জমি আর প্রত্যেকের ভাগ লিখুন। কার কত পড়ল, বাকি কত থাকল ও ভাগ মিলল কি না দেখাবে। প্রস্থ দিলে কত ফুট লম্বায় পিলার বসবে তাও বলবে।';
+
+  @override
+  String get partitionTotalTitle => 'মোট জমি';
+
+  @override
+  String get partitionTotalLabel => 'মোট জমির পরিমাণ';
+
+  @override
+  String get partitionSharesTitle => 'প্রত্যেকের ভাগ';
+
+  @override
+  String partitionShareTitle(String n) {
+    return 'অংশ $n';
+  }
+
+  @override
+  String get partitionShareLabel => 'এই অংশের পরিমাণ';
+
+  @override
+  String get partitionAddShare => 'আরেকজন যোগ করুন';
+
+  @override
+  String get partitionRemoveShare => 'এই অংশ বাদ দিন';
+
+  @override
+  String get partitionResultTitle => 'ফল';
+
+  @override
+  String get partitionEnterTotal => 'মোট জমির পরিমাণ লিখুন।';
+
+  @override
+  String get partitionEnterShare => 'কমপক্ষে একজনের ভাগ লিখুন।';
+
+  @override
+  String get partitionBalanced => 'ভাগ ঠিক মিলেছে ✓';
+
+  @override
+  String partitionRemaining(String amount) {
+    return 'বাকি জমি: $amount';
+  }
+
+  @override
+  String partitionOver(String amount) {
+    return 'ভাগ মোট জমির চেয়ে $amount বেশি হয়ে গেছে (!)';
+  }
+
+  @override
+  String partitionSummaryTotal(String amount) {
+    return 'মোট জমি: $amount';
+  }
+
+  @override
+  String partitionSummaryGiven(String amount) {
+    return 'মোট ভাগ: $amount';
+  }
+
+  @override
+  String get partitionDisclaimer =>
+      'এটা শুধু অঙ্কের হিসাব। আইনি হিস্যা আদালত বা আইনজীবী ঠিক করেন।';
+
+  @override
+  String get partitionFixedTitle => 'কোন পাশ ঠিক রাখবেন? (ঐচ্ছিক)';
+
+  @override
+  String get partitionFixedHelp =>
+      'যে পাশের মাপ ঠিক রাখতে চান সেটি বাছুন ও ফুটে লিখুন। অ্যাপ দেখাবে অন্য পাশে কত ফুট কাটতে হবে ও পিলার কোথায় বসবে।';
+
+  @override
+  String get partitionSideWidth => 'প্রস্থ ঠিক থাকবে';
+
+  @override
+  String get partitionSideLength => 'দৈর্ঘ্য ঠিক থাকবে';
+
+  @override
+  String get partitionFixedLabelWidth => 'প্রস্থ (ফুট)';
+
+  @override
+  String get partitionFixedLabelLength => 'দৈর্ঘ্য (ফুট)';
+
+  @override
+  String partitionDiagramLabel(String fixed, String cut) {
+    return 'ছবি: $fixed থাকে, $cut দিকে কেটে ভাগ হয়';
+  }
+
+  @override
+  String partitionCutDirection(String cut) {
+    return '$cut দিকে কেটে ভাগ হয়';
+  }
+
+  @override
+  String get partitionWordWidth => 'প্রস্থ';
+
+  @override
+  String get partitionWordLength => 'দৈর্ঘ্য';
+
+  @override
+  String partitionFeet(String feet) {
+    return '$feet ফুট';
+  }
+
+  @override
+  String partitionFixedValue(String side, String feet) {
+    return '$side $feet ফুট (ঠিক থাকবে)';
+  }
+
+  @override
+  String get partitionPillarNote =>
+      'দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।';
+
+  @override
+  String get partitionRemainingTitle => 'বাকি';
 }

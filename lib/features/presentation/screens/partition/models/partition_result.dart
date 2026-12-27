@@ -1,0 +1,44 @@
+/// একজনের ভাগ।
+class PartitionShare {
+  const PartitionShare({
+    required this.squareFeet,
+    this.lengthFeet,
+    this.startFeet,
+    this.endFeet,
+  });
+
+  final double squareFeet;
+
+  /// প্লটের প্রস্থ জানা থাকলে এই ভাগের লম্বা (ফুট); নইলে `null`।
+  final double? lengthFeet;
+
+  /// প্লটের এক মাথা থেকে এই ভাগ কত ফুটে শুরু ও শেষ (সীমানা পিলারের জায়গা)।
+  final double? startFeet;
+  final double? endFeet;
+}
+
+/// বাটোয়ারার ফল। সব মান বর্গফুটে (কোথাও গোল করা হয় না)।
+class PartitionResult {
+  const PartitionResult({
+    required this.totalSquareFeet,
+    required this.shares,
+    required this.remainingSquareFeet,
+    required this.widthFeet,
+  });
+
+  final double totalSquareFeet;
+  final List<PartitionShare> shares;
+
+  /// মোট জমি থেকে সব ভাগ বাদ দিলে যা থাকে; ঋণাত্মক মানে ভাগ বেশি হয়ে গেছে।
+  final double remainingSquareFeet;
+
+  final double? widthFeet;
+
+  double get usedSquareFeet =>
+      shares.fold(0, (sum, share) => sum + share.squareFeet);
+
+  /// ভাগ ও মোট জমি মিলেছে কি না (খুব ছোট ভাসমান বিন্দুর ভুল উপেক্ষা করে)।
+  bool get isBalanced => remainingSquareFeet.abs() < 1e-6;
+
+  bool get isOver => remainingSquareFeet < -1e-6;
+}

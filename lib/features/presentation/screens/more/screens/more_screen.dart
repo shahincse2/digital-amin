@@ -11,6 +11,7 @@ import '../../about/screens/about_screen.dart';
 import '../../amin_profile/screens/amin_profile_screen.dart';
 import '../../backup/utils/backup_menu_actions.dart';
 import '../../calc_guide/screens/calc_guide_screen.dart';
+import '../../partition/screens/partition_screen.dart';
 import '../../history/presentation/screens/measurement_history_screen.dart';
 import '../../history/presentation/screens/wish_list_screen.dart';
 import '../../onboarding/screens/onboarding_screen.dart';
@@ -48,6 +49,11 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
         leading: Icons.history,
         title: context.l10n.measurementHistory,
         onTap: () => _open(context, const MeasurementHistoryScreen()),
+      ),
+      MenuItem(
+        leading: Icons.call_split,
+        title: context.l10n.partitionTitle,
+        onTap: () => _open(context, const PartitionScreen()),
       ),
       MenuItem(
         leading: Icons.menu_book_outlined,

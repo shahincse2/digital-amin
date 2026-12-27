@@ -1,0 +1,23 @@
+/// ছবির একটি ঘর: একজনের ভাগ অথবা "বাকি জমি"।
+class PartitionCell {
+  const PartitionCell({
+    required this.title,
+    required this.squareFeet,
+    this.cutFeet,
+    this.startFeet,
+    this.endFeet,
+    this.isRemaining = false,
+  });
+
+  final String title;
+  final double squareFeet;
+
+  /// ঠিক-রাখা পাশ জানা থাকলে অন্য পাশের মাপ (ফুট)।
+  final double? cutFeet;
+
+  /// প্লটের এক মাথা থেকে এই ঘরের শুরু ও শেষ (পিলারের জায়গা)।
+  final double? startFeet;
+  final double? endFeet;
+
+  final bool isRemaining;
+}

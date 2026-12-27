@@ -1724,4 +1724,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String hintBoundary(String direction) {
     return 'What is on the $direction side';
   }
+
+  @override
+  String get partitionTitle => 'Land partition';
+
+  @override
+  String get partitionIntro =>
+      'Enter the total land and each share. It shows what each person gets, what is left and whether the shares add up. Give the width to see where to place the boundary pillars.';
+
+  @override
+  String get partitionTotalTitle => 'Total land';
+
+  @override
+  String get partitionTotalLabel => 'Total land amount';
+
+  @override
+  String get partitionSharesTitle => 'Each share';
+
+  @override
+  String partitionShareTitle(String n) {
+    return 'Share $n';
+  }
+
+  @override
+  String get partitionShareLabel => 'Amount of this share';
+
+  @override
+  String get partitionAddShare => 'Add another share';
+
+  @override
+  String get partitionRemoveShare => 'Remove this share';
+
+  @override
+  String get partitionResultTitle => 'Result';
+
+  @override
+  String get partitionEnterTotal => 'Enter the total land amount.';
+
+  @override
+  String get partitionEnterShare => 'Enter at least one share.';
+
+  @override
+  String get partitionBalanced => 'The shares add up exactly ✓';
+
+  @override
+  String partitionRemaining(String amount) {
+    return 'Land left over: $amount';
+  }
+
+  @override
+  String partitionOver(String amount) {
+    return 'The shares are $amount more than the total land (!)';
+  }
+
+  @override
+  String partitionSummaryTotal(String amount) {
+    return 'Total land: $amount';
+  }
+
+  @override
+  String partitionSummaryGiven(String amount) {
+    return 'Total of shares: $amount';
+  }
+
+  @override
+  String get partitionDisclaimer =>
+      'This is only arithmetic. Legal shares are decided by a court or a lawyer.';
+
+  @override
+  String get partitionFixedTitle => 'Which side stays fixed? (optional)';
+
+  @override
+  String get partitionFixedHelp =>
+      'Choose the side whose size stays the same and enter it in feet. The app shows how many feet to cut on the other side and where the pillars go.';
+
+  @override
+  String get partitionSideWidth => 'Width stays fixed';
+
+  @override
+  String get partitionSideLength => 'Length stays fixed';
+
+  @override
+  String get partitionFixedLabelWidth => 'Width (feet)';
+
+  @override
+  String get partitionFixedLabelLength => 'Length (feet)';
+
+  @override
+  String partitionDiagramLabel(String fixed, String cut) {
+    return 'Picture: $fixed stays, cut along the $cut direction';
+  }
+
+  @override
+  String partitionCutDirection(String cut) {
+    return 'Cut along the $cut direction';
+  }
+
+  @override
+  String get partitionWordWidth => 'width';
+
+  @override
+  String get partitionWordLength => 'length';
+
+  @override
+  String partitionFeet(String feet) {
+    return '$feet ft';
+  }
+
+  @override
+  String partitionFixedValue(String side, String feet) {
+    return '$side $feet ft (stays fixed)';
+  }
+
+  @override
+  String get partitionPillarNote =>
+      'Number at a line: distance of the pillar from one end of the plot (feet). Other number: size of the box.';
+
+  @override
+  String get partitionRemainingTitle => 'Left';
 }

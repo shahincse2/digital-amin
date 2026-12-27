@@ -1096,5 +1096,106 @@
         "type": "String"
       }
     }
-  }
+  },
+  "partitionTitle": "Land partition",
+  "partitionIntro": "Enter the total land and each share. It shows what each person gets, what is left and whether the shares add up. Give the width to see where to place the boundary pillars.",
+  "partitionTotalTitle": "Total land",
+  "partitionTotalLabel": "Total land amount",
+  "partitionSharesTitle": "Each share",
+  "partitionShareTitle": "Share {n}",
+  "@partitionShareTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionShareLabel": "Amount of this share",
+  "partitionAddShare": "Add another share",
+  "partitionRemoveShare": "Remove this share",
+  "partitionResultTitle": "Result",
+  "partitionEnterTotal": "Enter the total land amount.",
+  "partitionEnterShare": "Enter at least one share.",
+  "partitionBalanced": "The shares add up exactly ✓",
+  "partitionRemaining": "Land left over: {amount}",
+  "@partitionRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionOver": "The shares are {amount} more than the total land (!)",
+  "@partitionOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSummaryTotal": "Total land: {amount}",
+  "@partitionSummaryTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSummaryGiven": "Total of shares: {amount}",
+  "@partitionSummaryGiven": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionDisclaimer": "This is only arithmetic. Legal shares are decided by a court or a lawyer.",
+  "partitionFixedTitle": "Which side stays fixed? (optional)",
+  "partitionFixedHelp": "Choose the side whose size stays the same and enter it in feet. The app shows how many feet to cut on the other side and where the pillars go.",
+  "partitionSideWidth": "Width stays fixed",
+  "partitionSideLength": "Length stays fixed",
+  "partitionFixedLabelWidth": "Width (feet)",
+  "partitionFixedLabelLength": "Length (feet)",
+  "partitionDiagramLabel": "Picture: {fixed} stays, cut along the {cut} direction",
+  "@partitionDiagramLabel": {
+    "placeholders": {
+      "fixed": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionCutDirection": "Cut along the {cut} direction",
+  "@partitionCutDirection": {
+    "placeholders": {
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionWordWidth": "width",
+  "partitionWordLength": "length",
+  "partitionFeet": "{feet} ft",
+  "@partitionFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionFixedValue": "{side} {feet} ft (stays fixed)",
+  "@partitionFixedValue": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionPillarNote": "Number at a line: distance of the pillar from one end of the plot (feet). Other number: size of the box.",
+  "partitionRemainingTitle": "Left"
 }

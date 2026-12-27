@@ -1100,5 +1100,106 @@
         "type": "String"
       }
     }
-  }
+  },
+  "partitionTitle": "জমির বাটোয়ারা",
+  "partitionIntro": "মোট জমি আর প্রত্যেকের ভাগ লিখুন। কার কত পড়ল, বাকি কত থাকল ও ভাগ মিলল কি না দেখাবে। প্রস্থ দিলে কত ফুট লম্বায় পিলার বসবে তাও বলবে।",
+  "partitionTotalTitle": "মোট জমি",
+  "partitionTotalLabel": "মোট জমির পরিমাণ",
+  "partitionSharesTitle": "প্রত্যেকের ভাগ",
+  "partitionShareTitle": "অংশ {n}",
+  "@partitionShareTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionShareLabel": "এই অংশের পরিমাণ",
+  "partitionAddShare": "আরেকজন যোগ করুন",
+  "partitionRemoveShare": "এই অংশ বাদ দিন",
+  "partitionResultTitle": "ফল",
+  "partitionEnterTotal": "মোট জমির পরিমাণ লিখুন।",
+  "partitionEnterShare": "কমপক্ষে একজনের ভাগ লিখুন।",
+  "partitionBalanced": "ভাগ ঠিক মিলেছে ✓",
+  "partitionRemaining": "বাকি জমি: {amount}",
+  "@partitionRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionOver": "ভাগ মোট জমির চেয়ে {amount} বেশি হয়ে গেছে (!)",
+  "@partitionOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSummaryTotal": "মোট জমি: {amount}",
+  "@partitionSummaryTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSummaryGiven": "মোট ভাগ: {amount}",
+  "@partitionSummaryGiven": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionDisclaimer": "এটা শুধু অঙ্কের হিসাব। আইনি হিস্যা আদালত বা আইনজীবী ঠিক করেন।",
+  "partitionFixedTitle": "কোন পাশ ঠিক রাখবেন? (ঐচ্ছিক)",
+  "partitionFixedHelp": "যে পাশের মাপ ঠিক রাখতে চান সেটি বাছুন ও ফুটে লিখুন। অ্যাপ দেখাবে অন্য পাশে কত ফুট কাটতে হবে ও পিলার কোথায় বসবে।",
+  "partitionSideWidth": "প্রস্থ ঠিক থাকবে",
+  "partitionSideLength": "দৈর্ঘ্য ঠিক থাকবে",
+  "partitionFixedLabelWidth": "প্রস্থ (ফুট)",
+  "partitionFixedLabelLength": "দৈর্ঘ্য (ফুট)",
+  "partitionDiagramLabel": "ছবি: {fixed} থাকে, {cut} দিকে কেটে ভাগ হয়",
+  "@partitionDiagramLabel": {
+    "placeholders": {
+      "fixed": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionCutDirection": "{cut} দিকে কেটে ভাগ হয়",
+  "@partitionCutDirection": {
+    "placeholders": {
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionWordWidth": "প্রস্থ",
+  "partitionWordLength": "দৈর্ঘ্য",
+  "partitionFeet": "{feet} ফুট",
+  "@partitionFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionFixedValue": "{side} {feet} ফুট (ঠিক থাকবে)",
+  "@partitionFixedValue": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionPillarNote": "দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।",
+  "partitionRemainingTitle": "বাকি"
 }
