@@ -14,6 +14,28 @@ abstract final class PlotPdfFont {
     );
   }
 
+  /// মোটা (Bold) ফন্ট; পাওয়া না গেলে সাধারণ ফন্টই ফেরত দেয়।
+  static Future<ShapedFont> loadBold() async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    for (final path in manifest.listAssets()) {
+      final lower = path.toLowerCase();
+      final isBold =
+          lower.contains('notosansbengali') &&
+          lower.endsWith('.ttf') &&
+          lower.contains('bold') &&
+          !lower.contains('semi') &&
+          !lower.contains('extra') &&
+          !lower.contains('condensed');
+      if (isBold) {
+        return BanglaFontManager.instance.loadAsset(
+          path,
+          name: 'Noto Sans Bengali Bold',
+        );
+      }
+    }
+    return load();
+  }
+
   static Future<String> _findFontAsset() async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final fonts = manifest

@@ -1141,7 +1141,7 @@
       }
     }
   },
-  "partitionSummaryGiven": "Total of shares: {amount}",
+  "partitionSummaryGiven": "Shared out: {amount}",
   "@partitionSummaryGiven": {
     "placeholders": {
       "amount": {
@@ -1196,7 +1196,7 @@
       }
     }
   },
-  "partitionPillarNote": "Number at a line: distance of the pillar from one end of the plot (feet). Other number: size of the box.",
+  "partitionPillarNote": "Pillar to pillar distance (ft)",
   "partitionRemainingTitle": "Left",
   "backupExtraPrices": "Saved price calculations: {count}.",
   "@backupExtraPrices": {
@@ -1215,5 +1215,53 @@
       }
     }
   },
-  "restoreProfile": "Amin profile restored."
+  "restoreProfile": "Amin profile restored.",
+  "reportCalcTitle": "Land measurement",
+  "reportMethodLabel": "Method",
+  "reportInfoDate": "Date",
+  "reportCalcInfo": "Calculation details",
+  "reportArea": "Area",
+  "reportCalcShareText": "Land measurement (Digital Amin)",
+  "reportPartitionShareText": "Land partition (Digital Amin)",
+  "partitionSaved": "Partition saved",
+  "partitionSavedList": "Saved partitions",
+  "partitionHistoryEmpty": "No partitions saved yet",
+  "partitionHistoryEmptyHint": "Calculate on the partition page and tap Save.",
+  "partitionRecordTitle": "{count} shares",
+  "@partitionRecordTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionRecordTotal": "Total land: {amount}",
+  "@partitionRecordTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionDelete": "Delete this partition",
+  "partitionDeleted": "Partition deleted",
+  "partitionOverTitle": "Extra",
+  "partitionReportSize": "{side} {feet} ft: pillars at {start} ft and {end} ft",
+  "@partitionReportSize": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "feet": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSaveFailed": "Could not save the partition."
 }

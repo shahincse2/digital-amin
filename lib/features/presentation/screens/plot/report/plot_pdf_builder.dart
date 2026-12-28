@@ -10,6 +10,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'plot_pdf_font.dart';
 import 'plot_report.dart';
 import 'plot_report_layout.dart';
+import 'report_drawing_pdf.dart';
 
 /// [PlotReport] থেকে A4 PDF বানায়।
 ///
@@ -26,7 +27,7 @@ abstract final class PlotPdfBuilder {
   static const _footerHeight = 45.0;
 
   /// উচ্চতার হিসাব মোটামুটি, তাই একটু জায়গা ছেড়ে রাখা হয়।
-  static const _safety = 20.0;
+  static const _safety = 12.0;
   static const _labelWidth = 92.0;
 
   static PdfColor _pdfColor(Color color) => PdfColor.fromInt(color.toARGB32());
@@ -34,6 +35,7 @@ abstract final class PlotPdfBuilder {
   static Future<Uint8List> build(PlotReport report) async {
     final style = _Style(
       font: await PlotPdfFont.load(),
+      boldFont: await PlotPdfFont.loadBold(),
       primary: _pdfColor(AppColors.primaryColor),
       soft: _pdfColor(AppColors.cardColor),
       border: _pdfColor(AppColors.borderColor),
@@ -43,7 +45,15 @@ abstract final class PlotPdfBuilder {
     final document = pw.Document(title: report.title, author: 'Digital Amin');
 
     final head = report.letterhead;
-    final headerHeight = _headerHeight(head);
+    final drawing = report.drawing;
+    final headerHeight =
+        _headerHeight(head) +
+        (drawing == null
+            ? 0
+            : ReportDrawingPdf.height(
+                drawing,
+                width: PdfPageFormat.a4.width - 2 * _margin,
+              ));
     const bodyArea = _pageHeight - 2 * _margin - _footerHeight - _safety;
 
     final pages = ReportLayout.paginate(
@@ -60,7 +70,6 @@ abstract final class PlotPdfBuilder {
           build: (context) => pw.Stack(
             fit: pw.StackFit.expand,
             children: [
-              _watermark(),
               pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
@@ -72,6 +81,14 @@ abstract final class PlotPdfBuilder {
                     _owner(report.owner, style),
                     _highlights(report.highlights, style),
                     pw.SizedBox(height: 14),
+                    if (drawing != null)
+                      ReportDrawingPdf.build(
+                        drawing,
+                        width: PdfPageFormat.a4.width - 2 * _margin,
+                        text: style.text,
+                        border: PdfColors.black,
+                        muted: style.muted,
+                      ),
                   ],
                   pw.Expanded(
                     child: pw.Row(
@@ -86,6 +103,8 @@ abstract final class PlotPdfBuilder {
                   _footer(report, i + 1, pages.length, style),
                 ],
               ),
+              // সবার উপরে, খুব হালকা স্বচ্ছতায়: রঙিন ঘরের উপরেও দেখা যায়, লেখা পড়তে বাধা দেয় না।
+              _watermark(style.primary),
             ],
           ),
         ),
@@ -95,18 +114,18 @@ abstract final class PlotPdfBuilder {
     return document.save();
   }
 
-  /// প্রতিটি পাতার মাঝখানে হালকা তির্যক "Digital Amin" লেখা (লেখার পেছনে)।
+  /// প্রতিটি পাতার মাঝখানে হালকা তির্যক "Digital Amin" লেখা (সবার উপরে, স্বচ্ছ)।
   ///
   /// শুধু ইংরেজি অক্ষর, তাই সাধারণ `pw.Text` যথেষ্ট।
-  static pw.Widget _watermark() {
+  static pw.Widget _watermark(PdfColor color) {
     return pw.Center(
-      child: pw.Transform.rotate(
-        angle: 0.6,
-        child: pw.Text(
-          'Digital Amin',
-          style: const pw.TextStyle(
-            fontSize: 56,
-            color: PdfColor(0.93, 0.93, 0.93),
+      child: pw.Opacity(
+        opacity: 0.1,
+        child: pw.Transform.rotate(
+          angle: 0.6,
+          child: pw.Text(
+            'Digital Amin',
+            style: pw.TextStyle(fontSize: 64, color: color),
           ),
         ),
       ),
@@ -115,7 +134,7 @@ abstract final class PlotPdfBuilder {
 
   /// প্রথম পাতার উপরের অংশের (আমিনের পরিচিতি + শিরোনাম + বড় বক্স) মোটামুটি উচ্চতা।
   static double _headerHeight(ReportLetterhead? head) {
-    const withoutLetterhead = 160.0;
+    const withoutLetterhead = 146.0;
     if (head == null) return withoutLetterhead;
 
     final lines = head.leftLines.length > head.rightLines.length
@@ -166,11 +185,32 @@ abstract final class PlotPdfBuilder {
                 width: _labelWidth,
                 child: style.text(atom.label, size: 10, color: style.muted),
               ),
-              pw.Expanded(child: style.text(atom.value)),
+              pw.Expanded(child: _value(atom, style)),
             ],
           ),
         );
     }
+  }
+
+  /// সারির মান। [ReportAtom.emphasizeFirstLine] হলে প্রথম লাইন বড়, মোটা ও সবুজ।
+  static pw.Widget _value(ReportAtom atom, _Style style) {
+    final value = atom.value;
+    final cut = value.indexOf('\n');
+    if (!atom.emphasizeFirstLine || cut < 0) {
+      return style.text(value, bold: atom.emphasizeFirstLine);
+    }
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        style.text(
+          value.substring(0, cut),
+          size: 12.5,
+          color: style.primary,
+          bold: true,
+        ),
+        style.text(value.substring(cut + 1)),
+      ],
+    );
   }
 
   /// নিচে: সতর্কতা মাঝখানে, তার নিচে দাগ, তারপর অ্যাপের পরিচিতি ও পাতা নম্বর।
@@ -254,6 +294,7 @@ abstract final class PlotPdfBuilder {
               head.name,
               size: 22,
               color: style.primary,
+              bold: true,
               align: ShapedTextAlign.center,
             ),
           ),
@@ -283,7 +324,12 @@ abstract final class PlotPdfBuilder {
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
-          style.text(report.title, size: 17, color: PdfColors.white),
+          style.text(
+            report.title,
+            size: 17,
+            color: PdfColors.white,
+            bold: true,
+          ),
           style.text(report.generatedOn, size: 10, color: PdfColors.white),
         ],
       ),
@@ -309,7 +355,7 @@ abstract final class PlotPdfBuilder {
     final middle = items.length ~/ 2;
     return pw.Container(
       width: double.infinity,
-      padding: const pw.EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+      padding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 8),
       decoration: pw.BoxDecoration(
         color: style.soft,
         borderRadius: pw.BorderRadius.circular(6),
@@ -343,13 +389,13 @@ abstract final class PlotPdfBuilder {
             align: ShapedTextAlign.center,
           ),
         ),
-        pw.SizedBox(height: 2),
         pw.SizedBox(
           width: double.infinity,
           child: style.text(
             item.value,
-            size: big ? 30 : 22,
+            size: big ? 24 : 18,
             color: style.primary,
+            bold: true,
             align: ShapedTextAlign.center,
           ),
         ),
@@ -361,6 +407,7 @@ abstract final class PlotPdfBuilder {
 class _Style {
   const _Style({
     required this.font,
+    required this.boldFont,
     required this.primary,
     required this.soft,
     required this.border,
@@ -368,21 +415,23 @@ class _Style {
   });
 
   final ShapedFont font;
+  final ShapedFont boldFont;
   final PdfColor primary;
   final PdfColor soft;
   final PdfColor border;
   final PdfColor muted;
 
-  /// বাংলা লেখা (HarfBuzz দিয়ে সাজানো)। [color] না দিলে কালো।
+  /// বাংলা লেখা (HarfBuzz দিয়ে সাজানো)। [color] না দিলে কালো; [bold] হলে মোটা ফন্ট।
   pw.Widget text(
     String value, {
     double size = 11,
     PdfColor color = PdfColors.black,
     ShapedTextAlign align = ShapedTextAlign.start,
+    bool bold = false,
   }) {
     return BanglaText(
       value,
-      font: font,
+      font: bold ? boldFont : font,
       fontSize: size,
       color: color,
       align: align,

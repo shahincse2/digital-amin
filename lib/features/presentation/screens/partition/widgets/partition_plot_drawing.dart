@@ -72,13 +72,19 @@ class PartitionPlotDrawing extends StatelessWidget {
         header,
         if (hasCut) const SizedBox(height: 8),
         body,
-        if (hasCut) ...[
-          const SizedBox(height: 8),
-          Text(l10n.partitionPillarNote, style: const TextStyle(fontSize: 14)),
-        ],
+        // পাশাপাশি ছবিতে ক্যাপশন নিজের ভেতরেই বসে; উপর-নিচ ছবিতে নিচে।
+        if (hasCut && side != PartitionSide.width) _note(context),
       ],
     );
   }
+
+  Widget _note(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: Text(
+      context.l10n.partitionPillarNote,
+      style: const TextStyle(fontSize: 14),
+    ),
+  );
 
   /// পিলারের জায়গা: প্রথম ঘরের শুরু, তারপর প্রতিটি ঘরের শেষ।
   List<double> _marks() => [
@@ -147,39 +153,110 @@ class PartitionPlotDrawing extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (hasCut)
-                    SizedBox(
-                      height: 40,
-                      child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          for (var i = 0; i < xs.length; i++)
-                            Positioned(
-                              left: xs[i] - 30,
-                              width: 60,
-                              top: 0,
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 2,
-                                    height: 10,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface,
-                                  ),
-                                  _markLabel(context, marks[i]),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                  if (hasCut) _marksRow(context, xs, marks, total),
                 ],
               ),
             ),
           ),
         );
       },
+    );
+  }
+
+  /// ঘরের সীমায় সীমায় পিলারের দূরত্ব। প্রথমটি বাঁ ধার ঘেঁষে, শেষটি ডান ধার ঘেঁষে বসে,
+  /// যাতে কাটা না পড়ে; কাছাকাছি দুটি লেখা থাকলে একটি এক ধাপ নিচে নামে।
+  Widget _marksRow(
+    BuildContext context,
+    List<double> xs,
+    List<double> marks,
+    double total,
+  ) {
+    const labelWidth = 64.0;
+    final rows = PartitionLayout.markRows(xs, minGap: labelWidth);
+    final lowered = rows.contains(1);
+    final color = Theme.of(context).colorScheme.onSurface;
+
+    // "পিলার থেকে পিলারের দূরত্ব" ক্যাপশন সংখ্যাগুলোর সারির সবচেয়ে চওড়া ফাঁকায়; জায়গা না
+    // থাকলে সংখ্যার নিচে আলাদা লাইনে।
+    final slot = PartitionLayout.captionSlot(
+      xs,
+      rows,
+      edge: 40,
+      half: 30,
+      minWidth: 190,
+    );
+    final caption = context.l10n.partitionPillarNote;
+
+    Widget mark(int i) {
+      final isFirst = i == 0;
+      final isLast = i == xs.length - 1;
+      final left = isFirst
+          ? 0.0
+          : isLast
+          ? total - labelWidth
+          : xs[i] - labelWidth / 2;
+      final cross = isFirst
+          ? CrossAxisAlignment.start
+          : isLast
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.center;
+      final align = isFirst
+          ? TextAlign.start
+          : isLast
+          ? TextAlign.end
+          : TextAlign.center;
+
+      return Positioned(
+        left: left,
+        width: labelWidth,
+        top: 0,
+        child: Column(
+          crossAxisAlignment: cross,
+          children: [
+            Container(width: 2, height: rows[i] == 0 ? 10 : 32, color: color),
+            SizedBox(
+              width: labelWidth,
+              child: Text(
+                PartitionText.number(marks[i]),
+                textAlign: align,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final marksBox = SizedBox(
+      height: lowered ? 64 : 40,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (var i = 0; i < xs.length; i++) mark(i),
+          if (slot != null)
+            Positioned(
+              left: slot.left,
+              width: slot.width,
+              top: 10,
+              child: Text(
+                caption,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (slot != null) return marksBox;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        marksBox,
+        Text(caption, style: const TextStyle(fontSize: 13)),
+      ],
     );
   }
 

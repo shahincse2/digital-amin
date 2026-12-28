@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/partition_cell.dart';
 import '../services/partition_text.dart';
 import '../../converter/services/land_converter_service.dart';
-import '../../converter/models/land_unit.dart';
 
 /// ছবির একটি ঘর: নাম, ক্ষেত্রফল (বর্গফুট ও শতক)।
 class PartitionCellBox extends StatelessWidget {
@@ -22,7 +21,8 @@ class PartitionCellBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shotok = cell.squareFeet / converter.squareFeetPer(LandUnit.shotok);
+    final focus = cell.focusUnit;
+    final partner = PartitionText.partner(focus);
 
     return Container(
       constraints: BoxConstraints(minHeight: minHeight),
@@ -40,12 +40,12 @@ class PartitionCellBox extends StatelessWidget {
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           Text(
-            '${PartitionText.number(cell.squareFeet)} ${LandUnit.squareFeet.shortLabel}',
+            PartitionText.value(cell.squareFeet, focus, converter),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
           Text(
-            '${PartitionText.number(shotok)} ${LandUnit.shotok.shortLabel}',
+            PartitionText.value(cell.squareFeet, partner, converter),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 14),
           ),

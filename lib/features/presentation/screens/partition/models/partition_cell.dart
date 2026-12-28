@@ -1,3 +1,5 @@
+import '../../converter/models/land_unit.dart';
+
 /// ছবির একটি ঘর: একজনের ভাগ অথবা "বাকি জমি"।
 class PartitionCell {
   const PartitionCell({
@@ -7,6 +9,7 @@ class PartitionCell {
     this.startFeet,
     this.endFeet,
     this.isRemaining = false,
+    this.focusUnit = LandUnit.shotok,
   });
 
   final String title;
@@ -20,4 +23,7 @@ class PartitionCell {
   final double? endFeet;
 
   final bool isRemaining;
+
+  /// ইউজারের বাছা একক; ঘরে এটাই আগে দেখায়।
+  final LandUnit focusUnit;
 }

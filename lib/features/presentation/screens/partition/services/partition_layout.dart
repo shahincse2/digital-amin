@@ -11,4 +11,63 @@ abstract final class PartitionLayout {
     if (sum <= 0) return List.filled(areas.length, equal);
     return [for (final a in areas) 0.5 * (a / sum) + 0.5 * equal];
   }
+
+  /// সীমার দূরত্ব-লেখাগুলো কোন সারিতে বসবে (০ = উপরে, ১ = এক ধাপ নিচে)।
+  ///
+  /// [xs] সীমাগুলোর অবস্থান। আগেরটার খুব কাছে ([minGap]-এর কম) হলে এক ধাপ নিচে বসে,
+  /// যাতে দুই লেখা একটার ওপর আরেকটা না পড়ে।
+  static List<int> markRows(List<double> xs, {required double minGap}) {
+    final rows = <int>[];
+    for (var i = 0; i < xs.length; i++) {
+      final close = i > 0 && xs[i] - xs[i - 1] < minGap && rows[i - 1] == 0;
+      rows.add(close ? 1 : 0);
+    }
+    return rows;
+  }
+
+  /// সীমার সংখ্যাগুলোর সারিতে সবচেয়ে চওড়া ফাঁকা জায়গা, যেখানে ছোট একটি ক্যাপশন বসানো যায়।
+  ///
+  /// [edge] প্রথম ও শেষ লেখার প্রস্থ (প্রান্ত ঘেঁষে বসে), [half] মাঝের লেখার অর্ধেক প্রস্থ।
+  /// নিচে নামানো লেখার দাগ ওই সারি পার হয়, তাই সেটিও জায়গা আটকায়। [minWidth] জায়গা না
+  /// পেলে `null`।
+  static ({double left, double width})? captionSlot(
+    List<double> xs,
+    List<int> rows, {
+    required double edge,
+    required double half,
+    required double minWidth,
+  }) {
+    if (xs.length < 2) return null;
+    final total = xs.last;
+    final taken = <({double start, double end})>[];
+    for (var i = 0; i < xs.length; i++) {
+      if (i == 0) {
+        taken.add((start: 0, end: edge));
+      } else if (i == xs.length - 1) {
+        taken.add((start: total - edge, end: total));
+      } else if (rows[i] == 0) {
+        taken.add((start: xs[i] - half, end: xs[i] + half));
+      } else {
+        taken.add((start: xs[i] - 3, end: xs[i] + 3));
+      }
+    }
+    taken.sort((a, b) => a.start.compareTo(b.start));
+
+    const margin = 4.0;
+    ({double left, double width})? best;
+    var cursor = 0.0;
+    void consider(double from, double to) {
+      final width = to - from - 2 * margin;
+      if (width >= minWidth && (best == null || width > best!.width)) {
+        best = (left: from + margin, width: width);
+      }
+    }
+
+    for (final t in taken) {
+      if (t.start > cursor) consider(cursor, t.start);
+      if (t.end > cursor) cursor = t.end;
+    }
+    if (total > cursor) consider(cursor, total);
+    return best;
+  }
 }

@@ -1,12 +1,15 @@
 /// রিপোর্টের একটি সারি। UI বা PDF থেকে স্বাধীন, তাই সহজে টেস্ট করা যায়।
 class ReportRow {
-  const ReportRow(this.label, this.value);
+  const ReportRow(this.label, this.value, {this.emphasizeFirstLine = false});
 
   /// উপশিরোনাম (যেমন "অংশ ১ - আয়তক্ষেত্র")। শুধু [label] দেখায়।
-  const ReportRow.heading(this.label) : value = '';
+  const ReportRow.heading(this.label) : value = '', emphasizeFirstLine = false;
 
   final String label;
   final String value;
+
+  /// `true` হলে [value]-র প্রথম লাইন PDF-এ বড়, মোটা ও গাঢ় রঙে দেখানো হয়।
+  final bool emphasizeFirstLine;
 
   bool get isHeading => value.isEmpty;
 }
@@ -47,6 +50,55 @@ class ReportLetterhead {
   final List<String> rightLines;
 }
 
+/// ছবির একটি ঘর (যেমন বাটোয়ারার এক ভাগ)।
+class ReportDrawingCell {
+  const ReportDrawingCell({
+    required this.title,
+    required this.weight,
+    this.lines = const [],
+    this.cutLabel,
+    this.isRemaining = false,
+  });
+
+  final String title;
+
+  /// ছবিতে আপেক্ষিক মাপ (০–১; সব ঘরের যোগফল ১)।
+  final double weight;
+
+  /// ঘরের ভেতরের লেখা (ক্ষেত্রফল ইত্যাদি)।
+  final List<String> lines;
+
+  /// ঘরের পাশের মাপ (যেমন "১৭ ফুট"); না থাকলে `null`।
+  final String? cutLabel;
+
+  final bool isRemaining;
+}
+
+/// রিপোর্টের সঙ্গে আঁকা ছবি: পাশাপাশি বা উপর-নিচ সাজানো ঘর।
+class ReportDrawing {
+  const ReportDrawing({
+    required this.cells,
+    required this.isHorizontal,
+    this.header,
+    this.marks = const [],
+    this.note,
+  });
+
+  final List<ReportDrawingCell> cells;
+
+  /// `true` হলে ঘরগুলো বাঁ থেকে ডানে, নইলে উপর থেকে নিচে।
+  final bool isHorizontal;
+
+  /// ছবির উপরের লেখা (যেমন "প্রস্থ ১৫ ফুট (ঠিক থাকবে)")।
+  final String? header;
+
+  /// ঘরের সীমায় সীমায় দূরত্বের লেখা (পিলারের জায়গা); ফাঁকা বা `cells.length + 1`টি।
+  final List<String> marks;
+
+  /// ছবির নিচের ছোট ব্যাখ্যা।
+  final String? note;
+}
+
 /// একটি প্লটের রিপোর্টের সব লেখা।
 class PlotReport {
   const PlotReport({
@@ -58,6 +110,7 @@ class PlotReport {
     required this.disclaimer,
     required this.appIntro,
     this.letterhead,
+    this.drawing,
   });
 
   final String title;
@@ -67,6 +120,9 @@ class PlotReport {
 
   /// আমিনের তথ্য ফাঁকা হলে `null`।
   final ReportLetterhead? letterhead;
+
+  /// প্রথম পাতায় বক্সের নিচে আঁকা ছবি; না থাকলে `null`।
+  final ReportDrawing? drawing;
 
   /// মালিকের নাম; বড় বক্সের ঠিক উপরে মাঝখানে বসে।
   final ReportRow owner;

@@ -1775,7 +1775,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String partitionSummaryGiven(String amount) {
-    return 'মোট ভাগ: $amount';
+    return 'ভাগকৃত জমি: $amount';
   }
 
   @override
@@ -1828,8 +1828,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get partitionPillarNote =>
-      'দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।';
+  String get partitionPillarNote => 'পিলার থেকে পিলারের দূরত্ব (ফুট)';
 
   @override
   String get partitionRemainingTitle => 'বাকি';
@@ -1849,4 +1848,70 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get restoreProfile => 'আমিন প্রোফাইল ফিরেছে।';
+
+  @override
+  String get reportCalcTitle => 'জমির মাপের হিসাব';
+
+  @override
+  String get reportMethodLabel => 'পদ্ধতি';
+
+  @override
+  String get reportInfoDate => 'তারিখ';
+
+  @override
+  String get reportCalcInfo => 'হিসাবের তথ্য';
+
+  @override
+  String get reportArea => 'ক্ষেত্রফল';
+
+  @override
+  String get reportCalcShareText => 'জমির মাপের হিসাব (Digital Amin)';
+
+  @override
+  String get reportPartitionShareText => 'জমির বাটোয়ারা (Digital Amin)';
+
+  @override
+  String get partitionSaved => 'বাটোয়ারা সেভ হয়েছে';
+
+  @override
+  String get partitionSavedList => 'সেভ করা বাটোয়ারা';
+
+  @override
+  String get partitionHistoryEmpty => 'এখনো কোনো বাটোয়ারা সেভ করা হয়নি';
+
+  @override
+  String get partitionHistoryEmptyHint =>
+      'বাটোয়ারার পাতায় হিসাব করে \"সেভ করুন\" চাপুন।';
+
+  @override
+  String partitionRecordTitle(String count) {
+    return '$count জনের ভাগ';
+  }
+
+  @override
+  String partitionRecordTotal(String amount) {
+    return 'মোট জমি: $amount';
+  }
+
+  @override
+  String get partitionDelete => 'এই বাটোয়ারা মুছুন';
+
+  @override
+  String get partitionDeleted => 'বাটোয়ারা মোছা হয়েছে';
+
+  @override
+  String get partitionOverTitle => 'বেশি';
+
+  @override
+  String partitionReportSize(
+    String side,
+    String feet,
+    String start,
+    String end,
+  ) {
+    return '$side $feet ফুট: পিলার বসবে $start ফুটে এবং $end ফুটে';
+  }
+
+  @override
+  String get partitionSaveFailed => 'বাটোয়ারা সেভ করা যায়নি।';
 }

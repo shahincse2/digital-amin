@@ -52,4 +52,25 @@ void main() {
       }
     }
   });
+
+  test(
+    'প্রথম লাইন বড় করা সারি পাতায় ঠিকমতো পৌঁছায় ও একটু বেশি জায়গা নেয়',
+    () {
+      final pages = ReportLayout.paginate(
+        [
+          const ReportSection('ক', [
+            ReportRow('অংশ ১', 'এক\nদুই', emphasizeFirstLine: true),
+            ReportRow('অংশ ২', 'এক\nদুই'),
+          ]),
+        ],
+        firstPageHeight: 400,
+        laterPageHeight: 600,
+      );
+
+      final rows = pages.first.left.where((a) => a.kind == ReportAtomKind.row);
+      expect(rows.first.emphasizeFirstLine, isTrue);
+      expect(rows.last.emphasizeFirstLine, isFalse);
+      expect(rows.first.height, rows.last.height + 3);
+    },
+  );
 }

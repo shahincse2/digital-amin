@@ -52,4 +52,44 @@ void main() {
     expect(saved, hasLength(1));
     expect(saved.single.dagNumber, '5');
   });
+
+  test(
+    'দাগ বদলালে যুক্ত হিসাব নতুন দাগে যায়, অন্য দাগেরটা বদলায় না',
+    () async {
+      final notifier = container.read(historyProvider.notifier);
+      await notifier.add(_item('a', 1));
+      await notifier.add(_item('b', 2));
+      await notifier.linkToPlot('a', '5');
+      await notifier.linkToPlot('b', '9');
+
+      await notifier.renameDag('5', '6');
+
+      final items = await container.read(historyProvider.future);
+      expect(items.firstWhere((item) => item.id == 'a').dagNumber, '6');
+      expect(items.firstWhere((item) => item.id == 'b').dagNumber, '9');
+    },
+  );
+
+  test(
+    'প্লট মুছলে ওই দাগের হিসাব "যুক্ত নয়" হয়; ফিরিয়ে আনলে আবার যুক্ত',
+    () async {
+      final notifier = container.read(historyProvider.notifier);
+      await notifier.add(_item('a', 1));
+      await notifier.add(_item('b', 2));
+      await notifier.linkToPlot('a', '5');
+      await notifier.linkToPlot('b', '9');
+
+      final changed = await notifier.unlinkDag('5');
+
+      expect(changed, ['a']);
+      var items = await container.read(historyProvider.future);
+      expect(items.firstWhere((item) => item.id == 'a').isLinked, isFalse);
+      expect(items.firstWhere((item) => item.id == 'b').dagNumber, '9');
+
+      await notifier.linkMany(changed, '5');
+
+      items = await container.read(historyProvider.future);
+      expect(items.firstWhere((item) => item.id == 'a').dagNumber, '5');
+    },
+  );
 }

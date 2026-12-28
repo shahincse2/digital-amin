@@ -8,6 +8,7 @@ import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../history/presentation/providers/history_providers.dart';
 import '../../domain/entities/plot.dart';
 import '../../report/plot_share.dart';
 import '../providers/plot_providers.dart';
@@ -86,13 +87,46 @@ class _PlotDetailsScreenState extends ConsumerState<PlotDetailsScreen> {
       return;
     }
 
+    final history = ref.read(historyProvider.notifier);
+    final unlinked = await _unlinkHistory(deleted, history);
     navigator.pop();
     AppSnackBar.showOn(
       messenger,
       l10n.plotDeleted,
       actionLabel: l10n.plotUndo,
-      onAction: () => unawaited(notifier.save(deleted)),
+      onAction: () => unawaited(_restore(notifier, history, deleted, unlinked)),
     );
+  }
+
+  /// একই দাগের আর কোনো প্লট না থাকলে ওই দাগে যুক্ত হিসাবগুলোকে "যুক্ত নয়" করে।
+  /// ব্যর্থ হলেও প্লট মোছা বাতিল হয় না।
+  Future<List<String>> _unlinkHistory(
+    Plot deleted,
+    HistoryNotifier history,
+  ) async {
+    try {
+      final plots = ref.read(plotsProvider).value ?? const <Plot>[];
+      final stillUsed = plots.any((p) => p.dagNumber == deleted.dagNumber);
+      if (stillUsed) return const [];
+      return await history.unlinkDag(deleted.dagNumber);
+    } on Exception catch (error, stack) {
+      debugPrint('History unlink failed: $error\n$stack');
+      return const [];
+    }
+  }
+
+  /// "ফিরিয়ে আনুন": প্লট ও তার আগের যুক্ত হিসাবগুলো ফেরত আনে।
+  ///
+  /// পাতা তখন বন্ধ, তাই `ref` নয়; আগে ধরে রাখা notifier ব্যবহার হয়।
+  Future<void> _restore(
+    PlotsNotifier notifier,
+    HistoryNotifier history,
+    Plot deleted,
+    List<String> unlinked,
+  ) async {
+    await notifier.save(deleted);
+    if (unlinked.isEmpty) return;
+    await history.linkMany(unlinked, deleted.dagNumber);
   }
 
   bool _sharing = false;

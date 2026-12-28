@@ -8,14 +8,46 @@ import '../../converter/services/land_converter_service.dart';
 abstract final class PartitionText {
   static String number(double value) => DecimalText.grouped(value).localized;
 
-  /// "৫ শতক • ১০ কাঠা • ২১৭৮ বর্গফুট"।
-  static String amount(double squareFeet, LandConverterService converter) {
-    String part(LandUnit unit) =>
-        '${number(squareFeet / converter.squareFeetPer(unit))} ${unit.shortLabel}';
+  /// "৫ শতক • ১০ কাঠা • ২১৭৮ বর্গফুট"। [focus] (ইউজারের বাছা একক) সবার আগে আসে।
+  static String amount(
+    double squareFeet,
+    LandConverterService converter, {
+    LandUnit focus = LandUnit.shotok,
+  }) {
+    const usual = [LandUnit.shotok, LandUnit.katha, LandUnit.squareFeet];
     return [
-      part(LandUnit.shotok),
-      part(LandUnit.katha),
-      part(LandUnit.squareFeet),
-    ].join(' • ');
+      focus,
+      ...usual.where((unit) => unit != focus),
+    ].map((unit) => value(squareFeet, unit, converter)).join(' • ');
+  }
+
+  /// এক এককে মান, যেমন "১,০৮৮ বর্গফুট"।
+  static String value(
+    double squareFeet,
+    LandUnit unit,
+    LandConverterService converter,
+  ) =>
+      '${number(squareFeet / converter.squareFeetPer(unit))} ${unit.shortLabel}';
+
+  /// ফোকাসের পরে দেখানোর একটি বেশি-ব্যবহৃত একক।
+  static LandUnit partner(LandUnit focus) =>
+      focus == LandUnit.shotok ? LandUnit.squareFeet : LandUnit.shotok;
+
+  /// ফোকাস বাদে প্রচলিত চার এককের মান: "২.৪৯৮ শতক • ১.৫১১ কাঠা • ০.০৭৫ বিঘা"।
+  static String others(
+    double squareFeet,
+    LandUnit focus,
+    LandConverterService converter,
+  ) {
+    const usual = [
+      LandUnit.shotok,
+      LandUnit.katha,
+      LandUnit.bigha,
+      LandUnit.squareFeet,
+    ];
+    return usual
+        .where((unit) => unit != focus)
+        .map((unit) => value(squareFeet, unit, converter))
+        .join(' • ');
   }
 }

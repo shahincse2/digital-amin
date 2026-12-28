@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:digital_amin/core/l10n/app_language.dart';
 import 'package:digital_amin/core/share/share_service.dart';
+import 'package:digital_amin/core/storage/preferences_provider.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/calculation_result.dart';
 import 'package:digital_amin/features/presentation/screens/calculator/models/land_shape.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/measurement_builders.dart';
 
@@ -156,9 +158,24 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    // রিপোর্টের লেখা অ্যাপের বর্তমান ভাষায় হয়, তাই ইংরেজি ধরে নিই।
+    final previous = currentLanguage;
+    addTearDown(() {
+      currentLanguage = previous;
+      currentDigitStyle = previous.digits;
+    });
+    currentLanguage = AppLanguage.english;
+    currentDigitStyle = AppLanguage.english.digits;
+
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [shareServiceProvider.overrideWithValue(service)],
+        overrides: [
+          shareServiceProvider.overrideWithValue(service),
+          sharedPreferencesProvider.overrideWithValue(preferences),
+        ],
         child: MaterialApp(
           locale: AppLanguage.english.locale,
           localizationsDelegates: const [
@@ -184,12 +201,21 @@ void main() {
     );
   }
 
+  /// শেয়ার বাটন → "লেখা হিসেবে" → (আমিনের তথ্য ফাঁকা, তাই) "তথ্য ছাড়াই পাঠান"।
+  Future<void> shareAsText(WidgetTester tester) async {
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('As text'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share without it'));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('শেয়ার বাটনে চাপলে লেখা শেয়ার সার্ভিসে যায়', (tester) async {
     final service = _FakeShare();
     await pumpSheet(tester, service);
 
-    await tester.tap(find.text('Share'));
-    await tester.pump();
+    await shareAsText(tester);
 
     expect(service.shared, hasLength(1));
     expect(service.shared.single, contains('Digital Amin'));
@@ -198,8 +224,7 @@ void main() {
   testWidgets('শেয়ার ব্যর্থ হলে বার্তা দেখায়, ক্র্যাশ নয়', (tester) async {
     await pumpSheet(tester, _FakeShare(fail: true));
 
-    await tester.tap(find.text('Share'));
-    await tester.pump();
+    await shareAsText(tester);
 
     expect(find.text('Could not share. Please try again.'), findsOneWidget);
   });

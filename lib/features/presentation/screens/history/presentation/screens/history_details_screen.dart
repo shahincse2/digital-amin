@@ -4,15 +4,19 @@ import 'package:digital_amin/app/app_colors.dart';
 import 'package:digital_amin/app/app_scaffold.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
 import 'package:digital_amin/core/settings/settings_provider.dart';
-import 'package:digital_amin/core/share/share_service.dart';
+import 'package:digital_amin/core/l10n/app_l10n.dart';
+import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:digital_amin/shared/utils/app_snack_bar.dart';
 import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../calculator/utils/calculation_report_builder.dart';
 import '../../../calculator/utils/result_share_text.dart';
 import '../../../calculator/utils/share_input_lines.dart';
 import '../../../calculator/widgets/result_summary_card.dart';
+import '../../../plot/report/plot_report.dart';
+import '../../../plot/report/report_share.dart';
 import '../../domain/entities/measurement_history.dart';
 import '../models/history_breakdown.dart';
 import '../providers/history_providers.dart';
@@ -31,30 +35,46 @@ class HistoryDetailsScreen extends ConsumerWidget {
   List<List<String>> _inputLines(HistoryBreakdown breakdown, int index) =>
       ShareInputLines.forPart(breakdown.parts[index], item.method);
 
-  Future<void> _share(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
+  Future<void> _share(BuildContext context, WidgetRef ref) {
     final breakdown = _breakdown(ref);
-    final text = ResultShareText.build(
-      l10n,
-      method: item.method,
-      parts: [
-        for (var i = 0; i < breakdown.parts.length; i++)
-          SharePart(
-            breakdown.parts[i].shape,
-            breakdown.areas[i],
-            triangleAreas: breakdown.triangleAreas[i],
-            inputs: _inputLines(breakdown, i),
-          ),
-      ],
-      result: breakdown.result,
-    );
+    final parts = [
+      for (var i = 0; i < breakdown.parts.length; i++)
+        SharePart(
+          breakdown.parts[i].shape,
+          breakdown.areas[i],
+          triangleAreas: breakdown.triangleAreas[i],
+          inputs: _inputLines(breakdown, i),
+        ),
+    ];
 
-    try {
-      await ref.read(shareServiceProvider).shareText(text);
-    } on Exception {
-      if (!context.mounted) return;
-      AppSnackBar.show(context, l10n.shareFailed);
-    }
+    return shareReport(
+      context,
+      ref,
+      build: (profile, now) => CalculationReportBuilder.build(
+        profile: profile,
+        now: now,
+        method: item.method,
+        parts: parts,
+        result: breakdown.result,
+        infoRows: _infoRows(),
+      ),
+      pdfFileName: CalculationReportBuilder.fileName(item.createdAt),
+      pdfShareText: context.l10n.reportCalcShareText,
+    );
+  }
+
+  /// রিপোর্টের "হিসাবের তথ্য": হিসাবের তারিখ-সময় ও (যুক্ত থাকলে) দাগ।
+  List<ReportRow> _infoRows() {
+    final l10n = appL10n;
+    final dag = item.dagNumber;
+    return [
+      ReportRow(
+        l10n.reportInfoDate,
+        '${HistoryText.date(l10n, item.createdAt)}, '
+        '${HistoryText.time(l10n, item.createdAt)}',
+      ),
+      if (dag != null) ReportRow(l10n.infoDag, dag.localized),
+    ];
   }
 
   Future<bool> _confirmDelete(BuildContext context) async {

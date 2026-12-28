@@ -62,6 +62,35 @@ class HistoryNotifier extends AsyncNotifier<List<MeasurementHistory>> {
     await add(current[index].copyWith(dagNumber: dagNumber));
   }
 
+  /// প্লটের দাগ বদলালে পুরোনো দাগে যুক্ত হিসাবগুলো নতুন দাগে যুক্ত করে।
+  Future<void> renameDag(String from, String to) async {
+    if (from == to) return;
+    final current = await future;
+    for (final item in current) {
+      if (item.dagNumber == from) await add(item.copyWith(dagNumber: to));
+    }
+  }
+
+  /// প্লট মুছলে ওই দাগে যুক্ত হিসাবগুলোকে "যুক্ত নয়" করে; কোন কোন হিসাব বদলাল তার id ফেরত দেয়
+  /// (প্লট ফিরিয়ে আনলে [linkMany] দিয়ে আবার যুক্ত করা যায়)।
+  Future<List<String>> unlinkDag(String dag) async {
+    final current = await future;
+    final changed = <String>[];
+    for (final item in current) {
+      if (item.dagNumber != dag) continue;
+      await add(item.copyWith(clearDagNumber: true));
+      changed.add(item.id);
+    }
+    return changed;
+  }
+
+  /// [ids]-এর হিসাবগুলো আবার [dag]-এর সঙ্গে যুক্ত করে।
+  Future<void> linkMany(List<String> ids, String dag) async {
+    for (final id in ids) {
+      await linkToPlot(id, dag);
+    }
+  }
+
   /// একটি হিসাব মোছে। ভুল হলে ফেরাতে মোছা হিসাবটা আবার [add] করুন।
   Future<void> delete(String id) async {
     final current = await future;

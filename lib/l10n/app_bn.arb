@@ -1145,7 +1145,7 @@
       }
     }
   },
-  "partitionSummaryGiven": "মোট ভাগ: {amount}",
+  "partitionSummaryGiven": "ভাগকৃত জমি: {amount}",
   "@partitionSummaryGiven": {
     "placeholders": {
       "amount": {
@@ -1200,7 +1200,7 @@
       }
     }
   },
-  "partitionPillarNote": "দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।",
+  "partitionPillarNote": "পিলার থেকে পিলারের দূরত্ব (ফুট)",
   "partitionRemainingTitle": "বাকি",
   "backupExtraPrices": "সেভ করা মূল্যের হিসাব: {count}টি।",
   "@backupExtraPrices": {
@@ -1219,5 +1219,53 @@
       }
     }
   },
-  "restoreProfile": "আমিন প্রোফাইল ফিরেছে।"
+  "restoreProfile": "আমিন প্রোফাইল ফিরেছে।",
+  "reportCalcTitle": "জমির মাপের হিসাব",
+  "reportMethodLabel": "পদ্ধতি",
+  "reportInfoDate": "তারিখ",
+  "reportCalcInfo": "হিসাবের তথ্য",
+  "reportArea": "ক্ষেত্রফল",
+  "reportCalcShareText": "জমির মাপের হিসাব (Digital Amin)",
+  "reportPartitionShareText": "জমির বাটোয়ারা (Digital Amin)",
+  "partitionSaved": "বাটোয়ারা সেভ হয়েছে",
+  "partitionSavedList": "সেভ করা বাটোয়ারা",
+  "partitionHistoryEmpty": "এখনো কোনো বাটোয়ারা সেভ করা হয়নি",
+  "partitionHistoryEmptyHint": "বাটোয়ারার পাতায় হিসাব করে \"সেভ করুন\" চাপুন।",
+  "partitionRecordTitle": "{count} জনের ভাগ",
+  "@partitionRecordTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionRecordTotal": "মোট জমি: {amount}",
+  "@partitionRecordTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionDelete": "এই বাটোয়ারা মুছুন",
+  "partitionDeleted": "বাটোয়ারা মোছা হয়েছে",
+  "partitionOverTitle": "বেশি",
+  "partitionReportSize": "{side} {feet} ফুট: পিলার বসবে {start} ফুটে এবং {end} ফুটে",
+  "@partitionReportSize": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "feet": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionSaveFailed": "বাটোয়ারা সেভ করা যায়নি।"
 }

@@ -50,6 +50,7 @@ class MeasurementHistory {
     List<MeasurementInput>? widthInputs,
     LandMeasurementSection? measurementSection,
     String? dagNumber,
+    bool clearDagNumber = false,
   }) {
     return MeasurementHistory(
       id: id ?? this.id,
@@ -60,7 +61,7 @@ class MeasurementHistory {
       lengthInputs: lengthInputs ?? this.lengthInputs,
       widthInputs: widthInputs ?? this.widthInputs,
       measurementSection: measurementSection ?? this.measurementSection,
-      dagNumber: dagNumber ?? this.dagNumber,
+      dagNumber: clearDagNumber ? null : (dagNumber ?? this.dagNumber),
     );
   }
 }

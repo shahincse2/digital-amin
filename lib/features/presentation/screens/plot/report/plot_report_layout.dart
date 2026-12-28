@@ -2,17 +2,25 @@ import 'plot_report.dart';
 
 /// কলামে বসানোর ছোট একটি টুকরো: সেকশনের শিরোনাম, উপশিরোনাম বা একটি সারি।
 class ReportAtom {
-  const ReportAtom.title(this.label) : value = '', kind = ReportAtomKind.title;
-
+  const ReportAtom.title(this.label)
+    : value = '',
+      emphasizeFirstLine = false,
+      kind = ReportAtomKind.title;
   const ReportAtom.heading(this.label)
     : value = '',
+      emphasizeFirstLine = false,
       kind = ReportAtomKind.heading;
 
-  const ReportAtom.row(this.label, this.value) : kind = ReportAtomKind.row;
+  const ReportAtom.row(
+    this.label,
+    this.value, {
+    this.emphasizeFirstLine = false,
+  }) : kind = ReportAtomKind.row;
 
   final ReportAtomKind kind;
   final String label;
   final String value;
+  final bool emphasizeFirstLine;
 
   /// সরু কলামে এই টুকরোর মোটামুটি উচ্চতা (পয়েন্টে)।
   double get height {
@@ -27,7 +35,8 @@ class ReportAtom {
             .fold<int>(0, (sum, line) => sum + 1 + line.length ~/ 24);
         final labelLines = 1 + label.length ~/ 16;
         final lines = valueLines > labelLines ? valueLines : labelLines;
-        return 22 + 13.0 * (lines - 1);
+        // বড় করা প্রথম লাইন একটু বেশি জায়গা নেয়।
+        return 22 + 13.0 * (lines - 1) + (emphasizeFirstLine ? 3 : 0);
     }
   }
 }
@@ -57,7 +66,11 @@ abstract final class ReportLayout {
         for (final row in section.rows)
           row.isHeading
               ? ReportAtom.heading(row.label)
-              : ReportAtom.row(row.label, row.value),
+              : ReportAtom.row(
+                  row.label,
+                  row.value,
+                  emphasizeFirstLine: row.emphasizeFirstLine,
+                ),
       ],
     ];
 

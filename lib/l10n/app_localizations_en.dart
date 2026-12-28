@@ -1784,7 +1784,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String partitionSummaryGiven(String amount) {
-    return 'Total of shares: $amount';
+    return 'Shared out: $amount';
   }
 
   @override
@@ -1837,8 +1837,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get partitionPillarNote =>
-      'Number at a line: distance of the pillar from one end of the plot (feet). Other number: size of the box.';
+  String get partitionPillarNote => 'Pillar to pillar distance (ft)';
 
   @override
   String get partitionRemainingTitle => 'Left';
@@ -1858,4 +1857,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreProfile => 'Amin profile restored.';
+
+  @override
+  String get reportCalcTitle => 'Land measurement';
+
+  @override
+  String get reportMethodLabel => 'Method';
+
+  @override
+  String get reportInfoDate => 'Date';
+
+  @override
+  String get reportCalcInfo => 'Calculation details';
+
+  @override
+  String get reportArea => 'Area';
+
+  @override
+  String get reportCalcShareText => 'Land measurement (Digital Amin)';
+
+  @override
+  String get reportPartitionShareText => 'Land partition (Digital Amin)';
+
+  @override
+  String get partitionSaved => 'Partition saved';
+
+  @override
+  String get partitionSavedList => 'Saved partitions';
+
+  @override
+  String get partitionHistoryEmpty => 'No partitions saved yet';
+
+  @override
+  String get partitionHistoryEmptyHint =>
+      'Calculate on the partition page and tap Save.';
+
+  @override
+  String partitionRecordTitle(String count) {
+    return '$count shares';
+  }
+
+  @override
+  String partitionRecordTotal(String amount) {
+    return 'Total land: $amount';
+  }
+
+  @override
+  String get partitionDelete => 'Delete this partition';
+
+  @override
+  String get partitionDeleted => 'Partition deleted';
+
+  @override
+  String get partitionOverTitle => 'Extra';
+
+  @override
+  String partitionReportSize(
+    String side,
+    String feet,
+    String start,
+    String end,
+  ) {
+    return '$side $feet ft: pillars at $start ft and $end ft';
+  }
+
+  @override
+  String get partitionSaveFailed => 'Could not save the partition.';
 }

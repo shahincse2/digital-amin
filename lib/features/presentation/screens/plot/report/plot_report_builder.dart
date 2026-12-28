@@ -12,6 +12,7 @@ import '../domain/entities/plot.dart';
 import '../presentation/utils/plot_detail_text.dart';
 import '../presentation/widgets/plot_input_section.dart';
 import 'plot_report.dart';
+import 'report_letterhead.dart';
 
 /// প্লট ও আমিনের তথ্য থেকে রিপোর্টের লেখা বানায় (বিস্তারিত পাতার মতো একই তথ্য)।
 abstract final class PlotReportBuilder {
@@ -22,7 +23,7 @@ abstract final class PlotReportBuilder {
     return PlotReport(
       title: l10n.reportTitle,
       generatedOn: l10n.reportDate(date),
-      letterhead: profile.isEmpty ? null : _letterhead(profile),
+      letterhead: ReportLetterheadBuilder.from(profile),
       owner: ReportRow(l10n.infoOwner, PlotDetailText.optional(plot.ownerName)),
       highlights: _highlights(plot),
       sections: [
@@ -173,28 +174,5 @@ abstract final class PlotReportBuilder {
     }
     if (texts.isEmpty) return const [];
     return [ReportRow(name.localized, texts.join('\n'))];
-  }
-
-  static ReportLetterhead _letterhead(AminProfile profile) {
-    final l10n = appL10n;
-
-    List<String> lines(List<(String, String)> fields) => [
-      for (final field in fields)
-        if (field.$2.trim().isNotEmpty) '${field.$1}: ${field.$2.trim()}',
-    ];
-
-    return ReportLetterhead(
-      name: profile.name.trim(),
-      leftLines: lines([
-        (l10n.aminFatherName, profile.fatherName),
-        (l10n.aminOffice, profile.officeName),
-        (l10n.aminAddress, profile.address),
-      ]),
-      rightLines: lines([
-        (l10n.aminLicenseNumber, profile.licenseNumber),
-        (l10n.aminLicenseAuthority, profile.licenseAuthority),
-        (l10n.aminMobile, profile.mobile.trim().localized),
-      ]),
-    );
   }
 }

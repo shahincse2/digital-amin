@@ -1,19 +1,20 @@
 import 'dart:async';
 
+import 'package:digital_amin/core/clock/clock_provider.dart';
 import 'package:digital_amin/core/l10n/l10n_context.dart';
-import 'package:digital_amin/core/share/share_service.dart';
 import 'package:digital_amin/core/utils/decimal_text.dart';
 import 'package:digital_amin/core/utils/digit_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../app/app_colors.dart';
-import '../../../../../shared/utils/app_snack_bar.dart';
+import '../../plot/report/report_share.dart';
 import '../models/calculation_result.dart';
 import '../models/land_shape.dart';
 import '../models/land_shape_measurement.dart';
 import '../models/measurement_method.dart';
 import '../services/land_calculation_service.dart';
+import '../utils/calculation_report_builder.dart';
 import '../utils/result_share_text.dart';
 import '../utils/share_input_lines.dart';
 import 'input_line_row.dart';
@@ -55,29 +56,31 @@ class CalculationResultBottomSheet extends ConsumerWidget {
   }
 
   /// ফলাফল অন্য অ্যাপে পাঠায়; না পারলে ছোট বার্তা দেখায়।
-  Future<void> _share(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final text = ResultShareText.build(
-      l10n,
-      method: measurementMethod,
-      parts: [
-        for (var i = 0; i < measurements.length; i++)
-          SharePart(
-            measurements[i].shape,
-            sectionAreas[i],
-            triangleAreas: _triangleAreas(measurements[i]),
-            inputs: ShareInputLines.forPart(measurements[i], measurementMethod),
-          ),
-      ],
-      result: result,
-    );
+  /// ফলাফল PDF বা লেখা হিসেবে পাঠায় (আমিনের তথ্যসহ)।
+  Future<void> _share(BuildContext context, WidgetRef ref) {
+    final parts = [
+      for (var i = 0; i < measurements.length; i++)
+        SharePart(
+          measurements[i].shape,
+          sectionAreas[i],
+          triangleAreas: _triangleAreas(measurements[i]),
+          inputs: ShareInputLines.forPart(measurements[i], measurementMethod),
+        ),
+    ];
 
-    try {
-      await ref.read(shareServiceProvider).shareText(text);
-    } on Exception {
-      if (!context.mounted) return;
-      AppSnackBar.show(context, l10n.shareFailed);
-    }
+    return shareReport(
+      context,
+      ref,
+      build: (profile, now) => CalculationReportBuilder.build(
+        profile: profile,
+        now: now,
+        method: measurementMethod,
+        parts: parts,
+        result: result,
+      ),
+      pdfFileName: CalculationReportBuilder.fileName(ref.read(clockProvider)()),
+      pdfShareText: context.l10n.reportCalcShareText,
+    );
   }
 
   @override

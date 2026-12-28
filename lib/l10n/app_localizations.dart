@@ -3167,7 +3167,7 @@ abstract class AppLocalizations {
   /// No description provided for @partitionSummaryGiven.
   ///
   /// In bn, this message translates to:
-  /// **'মোট ভাগ: {amount}'**
+  /// **'ভাগকৃত জমি: {amount}'**
   String partitionSummaryGiven(String amount);
 
   /// No description provided for @partitionDisclaimer.
@@ -3251,7 +3251,7 @@ abstract class AppLocalizations {
   /// No description provided for @partitionPillarNote.
   ///
   /// In bn, this message translates to:
-  /// **'দাগের পাশের সংখ্যা: প্লটের এক মাথা থেকে পিলারের দূরত্ব (ফুট)। অন্য সংখ্যা: ঘরের মাপ।'**
+  /// **'পিলার থেকে পিলারের দূরত্ব (ফুট)'**
   String get partitionPillarNote;
 
   /// No description provided for @partitionRemainingTitle.
@@ -3283,6 +3283,119 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আমিন প্রোফাইল ফিরেছে।'**
   String get restoreProfile;
+
+  /// No description provided for @reportCalcTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপের হিসাব'**
+  String get reportCalcTitle;
+
+  /// No description provided for @reportMethodLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'পদ্ধতি'**
+  String get reportMethodLabel;
+
+  /// No description provided for @reportInfoDate.
+  ///
+  /// In bn, this message translates to:
+  /// **'তারিখ'**
+  String get reportInfoDate;
+
+  /// No description provided for @reportCalcInfo.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিসাবের তথ্য'**
+  String get reportCalcInfo;
+
+  /// No description provided for @reportArea.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্ষেত্রফল'**
+  String get reportArea;
+
+  /// No description provided for @reportCalcShareText.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির মাপের হিসাব (Digital Amin)'**
+  String get reportCalcShareText;
+
+  /// No description provided for @reportPartitionShareText.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির বাটোয়ারা (Digital Amin)'**
+  String get reportPartitionShareText;
+
+  /// No description provided for @partitionSaved.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটোয়ারা সেভ হয়েছে'**
+  String get partitionSaved;
+
+  /// No description provided for @partitionSavedList.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেভ করা বাটোয়ারা'**
+  String get partitionSavedList;
+
+  /// No description provided for @partitionHistoryEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো বাটোয়ারা সেভ করা হয়নি'**
+  String get partitionHistoryEmpty;
+
+  /// No description provided for @partitionHistoryEmptyHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটোয়ারার পাতায় হিসাব করে \"সেভ করুন\" চাপুন।'**
+  String get partitionHistoryEmptyHint;
+
+  /// No description provided for @partitionRecordTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count} জনের ভাগ'**
+  String partitionRecordTitle(String count);
+
+  /// No description provided for @partitionRecordTotal.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট জমি: {amount}'**
+  String partitionRecordTotal(String amount);
+
+  /// No description provided for @partitionDelete.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বাটোয়ারা মুছুন'**
+  String get partitionDelete;
+
+  /// No description provided for @partitionDeleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটোয়ারা মোছা হয়েছে'**
+  String get partitionDeleted;
+
+  /// No description provided for @partitionOverTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বেশি'**
+  String get partitionOverTitle;
+
+  /// No description provided for @partitionReportSize.
+  ///
+  /// In bn, this message translates to:
+  /// **'{side} {feet} ফুট: পিলার বসবে {start} ফুটে এবং {end} ফুটে'**
+  String partitionReportSize(
+    String side,
+    String feet,
+    String start,
+    String end,
+  );
+
+  /// No description provided for @partitionSaveFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটোয়ারা সেভ করা যায়নি।'**
+  String get partitionSaveFailed;
 }
 
 class _AppLocalizationsDelegate

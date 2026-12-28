@@ -1,13 +1,12 @@
 import 'package:digital_amin/core/l10n/l10n_context.dart';
-import 'package:digital_amin/core/utils/digit_style.dart';
-import 'package:digital_amin/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../converter/services/land_converter_service.dart';
 import '../../land_price/widgets/land_price_card.dart';
-import '../models/partition_cell.dart';
+import '../models/partition_focus.dart';
 import '../models/partition_result.dart';
 import '../models/partition_side.dart';
+import '../services/partition_cells.dart';
 import '../services/partition_text.dart';
 import 'partition_plot_drawing.dart';
 
@@ -18,47 +17,21 @@ class PartitionResultCard extends StatelessWidget {
     required this.result,
     required this.converter,
     required this.side,
+    this.focus = const PartitionFocus(),
   });
 
   final PartitionResult result;
   final LandConverterService converter;
   final PartitionSide side;
 
-  /// প্রতিটি ভাগ একটি ঘর; কিছু জমি বাকি থাকলে শেষে "বাকি" ঘর।
-  List<PartitionCell> _cells(AppLocalizations l10n) {
-    final fixed = result.widthFeet;
-    final cells = <PartitionCell>[
-      for (var i = 0; i < result.shares.length; i++)
-        PartitionCell(
-          title: l10n.partitionShareTitle('${i + 1}'.localized),
-          squareFeet: result.shares[i].squareFeet,
-          cutFeet: result.shares[i].lengthFeet,
-          startFeet: result.shares[i].startFeet,
-          endFeet: result.shares[i].endFeet,
-        ),
-    ];
-    final rest = result.remainingSquareFeet;
-    if (!result.isBalanced && !result.isOver) {
-      final cut = fixed == null ? null : rest / fixed;
-      final start = cells.isEmpty ? null : cells.last.endFeet;
-      cells.add(
-        PartitionCell(
-          title: l10n.partitionRemainingTitle,
-          squareFeet: rest,
-          cutFeet: cut,
-          startFeet: start,
-          endFeet: start == null || cut == null ? null : start + cut,
-          isRemaining: true,
-        ),
-      );
-    }
-    return cells;
-  }
+  /// ইউজারের বাছা এককগুলো; লেখায় এগুলো আগে আসে।
+  final PartitionFocus focus;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    String amount(double sqft) => PartitionText.amount(sqft, converter);
+    String amount(double sqft) =>
+        PartitionText.amount(sqft, converter, focus: focus.total);
 
     final status = result.isBalanced
         ? (l10n.partitionBalanced, Icons.check_circle_outline)
@@ -75,11 +48,6 @@ class PartitionResultCard extends StatelessWidget {
     return LandPriceCard(
       title: l10n.partitionResultTitle,
       children: [
-        Text(
-          l10n.partitionSummaryTotal(amount(result.totalSquareFeet)),
-          style: const TextStyle(fontSize: 16),
-        ),
-        const SizedBox(height: 4),
         Text(
           l10n.partitionSummaryGiven(amount(result.usedSquareFeet)),
           style: const TextStyle(fontSize: 16),
@@ -103,7 +71,7 @@ class PartitionResultCard extends StatelessWidget {
         ),
         const Divider(height: 28),
         PartitionPlotDrawing(
-          cells: _cells(l10n),
+          cells: PartitionCells.build(l10n, result, focus),
           converter: converter,
           side: side,
           fixedFeet: result.widthFeet,

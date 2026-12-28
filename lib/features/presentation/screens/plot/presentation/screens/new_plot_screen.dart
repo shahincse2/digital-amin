@@ -77,6 +77,7 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
         editing: _args.editingPlot,
       );
       await ref.read(plotsProvider.notifier).save(plot);
+      await _keepHistoryLinks(_args.editingPlot, plot.dagNumber);
       await _linkHistory(state.draft?.historyId, plot.dagNumber);
       if (!mounted) return;
 
@@ -97,6 +98,18 @@ class _NewPlotScreenState extends ConsumerState<NewPlotScreen> {
             ? context.l10n.plotUpdateFailed
             : context.l10n.plotSaveFailed,
       );
+    }
+  }
+
+  /// দাগ বদলানো হলে পুরোনো দাগে যুক্ত হিসাবগুলো নতুন দাগে সরিয়ে নেয়।
+  Future<void> _keepHistoryLinks(Plot? before, String newDag) async {
+    if (before == null || before.dagNumber == newDag) return;
+    try {
+      await ref
+          .read(historyProvider.notifier)
+          .renameDag(before.dagNumber, newDag);
+    } on Exception catch (error, stack) {
+      debugPrint('History relink failed: $error\n$stack');
     }
   }
 
