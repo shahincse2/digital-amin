@@ -1267,5 +1267,43 @@
       }
     }
   },
-  "partitionSaveFailed": "বাটোয়ারা সেভ করা যায়নি।"
+  "partitionSaveFailed": "বাটোয়ারা সেভ করা যায়নি।",
+  "partitionShapeTitle": "জমির আকার ও মাপ",
+  "partitionShapeRectangle": "আয়তক্ষেত্র",
+  "partitionShapeTrapezoid": "ট্রাপিজিয়াম",
+  "partitionShapeTriangle": "ত্রিভুজ",
+  "partitionShapeHelpTrapezoid": "যে দুই বাহু মুখোমুখি, পাশাপাশি চলেছে কিন্তু কখনো মিলবে না, সেই দুই বাহুর মাপ দিন। প্রত্যেকের ভাগ দুই বাহুতেই একই অনুপাতে কাটা হবে।",
+  "partitionShapeHelpTriangle": "যে বাহুর ওপর ভাগগুলো পাশাপাশি বসবে সেই বাহুর (ভূমি) মাপ দিন। ভূমির প্রতিটি ভাগ থেকে বিপরীত কোণ পর্যন্ত রেখা টানা হবে।",
+  "partitionSideFirstLabel": "১ম সমান্তরাল বাহুর মাপ (ফুট)",
+  "partitionSideSecondLabel": "২য় সমান্তরাল বাহুর মাপ (ফুট)",
+  "partitionBaseLabel": "ভূমির মাপ (ফুট)",
+  "partitionTaperSideFirst": "১ম বাহু",
+  "partitionTaperSideSecond": "২য় বাহু",
+  "partitionTaperBase": "ভূমি",
+  "partitionTaperLine": "{side} {length} ফুট: পিলার {start}–{end}",
+  "@partitionTaperLine": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionGivenTitle": "ভাগকৃত জমি",
+  "partitionPartners": "অংশীদার: {count} জন",
+  "@partitionPartners": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

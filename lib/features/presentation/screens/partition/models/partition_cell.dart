@@ -10,6 +10,9 @@ class PartitionCell {
     this.endFeet,
     this.isRemaining = false,
     this.focusUnit = LandUnit.shotok,
+    this.cutBFeet,
+    this.startBFeet,
+    this.endBFeet,
   });
 
   final String title;
@@ -21,6 +24,11 @@ class PartitionCell {
   /// প্লটের এক মাথা থেকে এই ঘরের শুরু ও শেষ (পিলারের জায়গা)।
   final double? startFeet;
   final double? endFeet;
+
+  /// ট্রাপিজিয়াম/ত্রিভুজে ২য় বাহুতে (ত্রিভুজে ভূমিতে) এই ঘরের মাপ ও পিলারের জায়গা।
+  final double? cutBFeet;
+  final double? startBFeet;
+  final double? endBFeet;
 
   final bool isRemaining;
 

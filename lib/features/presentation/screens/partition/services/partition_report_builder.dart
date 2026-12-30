@@ -8,9 +8,11 @@ import '../../plot/report/report_letterhead.dart';
 import '../models/partition_cell.dart';
 import '../models/partition_focus.dart';
 import '../models/partition_result.dart';
+import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
 import 'partition_cells.dart';
 import 'partition_layout.dart';
+import 'partition_taper_text.dart';
 import 'partition_text.dart';
 
 /// বাটোয়ারার ফল থেকে PDF/লেখার রিপোর্ট বানায়। লেখায় ইউজারের বাছা একক ([focus]) আগে আসে।
@@ -38,17 +40,12 @@ abstract final class PartitionReportBuilder {
         ? l10n.partitionOverTitle
         : l10n.partitionRemainingTitle;
 
-    final status = result.isBalanced
-        ? l10n.partitionBalanced
-        : result.isOver
-        ? l10n.partitionOver(amount(-rest))
-        : l10n.partitionRemaining(amount(rest));
-
     final cells = PartitionCells.build(l10n, result, focus);
 
     return PlotReport(
       title: l10n.partitionTitle,
       generatedOn: l10n.reportDate(date),
+      subtitle: l10n.partitionPartners('${result.shares.length}'.localized),
       letterhead: ReportLetterheadBuilder.from(profile),
       owner: ReportRow(
         l10n.partitionTotalTitle,
@@ -56,8 +53,9 @@ abstract final class PartitionReportBuilder {
       ),
       highlights: [
         ReportHighlight(
-          l10n.partitionSharesTitle,
-          '${result.shares.length}'.localized,
+          l10n.partitionGivenTitle,
+          inTotalUnit(result.usedSquareFeet),
+          unit: totalUnit.shortLabel,
         ),
         ReportHighlight(
           l10n.partitionTotalTitle,
@@ -75,20 +73,16 @@ abstract final class PartitionReportBuilder {
           for (final cell in cells)
             ReportRow(
               cell.title,
-              _cellText(cell, side, converter),
+              _cellText(cell, side, converter, result.shape),
               emphasizeFirstLine: true,
             ),
-        ]),
-        ReportSection(l10n.partitionResultTitle, [
-          ReportRow.heading(
-            l10n.partitionSummaryGiven(amount(result.usedSquareFeet)),
-          ),
-          ReportRow.heading(status),
         ]),
       ],
       disclaimer: l10n.partitionDisclaimer,
       appIntro: l10n.reportAppIntro,
-      drawing: _drawing(cells, result, converter, side),
+      drawing: result.shape == PartitionShape.rectangle
+          ? _drawing(cells, result, converter, side)
+          : _taperDrawing(cells, result, converter),
     );
   }
 
@@ -102,11 +96,19 @@ abstract final class PartitionReportBuilder {
     PartitionCell cell,
     PartitionSide side,
     LandConverterService converter,
+    PartitionShape shape,
   ) {
     final l10n = appL10n;
     final lines = [
       PartitionText.value(cell.squareFeet, cell.focusUnit, converter),
     ];
+
+    if (shape != PartitionShape.rectangle) {
+      lines
+        ..addAll(PartitionTaperText.lines(l10n, cell, shape))
+        ..add(PartitionText.others(cell.squareFeet, cell.focusUnit, converter));
+      return lines.join('\n');
+    }
 
     final cut = cell.cutFeet;
     final start = cell.startFeet;
@@ -127,6 +129,64 @@ abstract final class PartitionReportBuilder {
 
     lines.add(PartitionText.others(cell.squareFeet, cell.focusUnit, converter));
     return lines.join('\n');
+  }
+
+  /// ট্রাপিজিয়াম/ত্রিভুজের ছবি: উপরে ১ম বাহু, নিচে ২য় বাহু (বা ভূমি), মাঝে টুকরো।
+  static ReportDrawing _taperDrawing(
+    List<PartitionCell> cells,
+    PartitionResult result,
+    LandConverterService converter,
+  ) {
+    final l10n = appL10n;
+    final a = result.sideAFeet;
+    final b = result.sideBFeet ?? 0;
+    final shape = result.shape;
+
+    List<String> marks(bool first) {
+      final values = first
+          ? [cells.first.startFeet, for (final c in cells) c.endFeet]
+          : [cells.first.startBFeet, for (final c in cells) c.endBFeet];
+      if (cells.isEmpty || values.any((v) => v == null)) return const [];
+      return [for (final v in values) PartitionText.number(v!)];
+    }
+
+    return ReportDrawing(
+      isHorizontal: true,
+      taper: ReportTaper(
+        topLength: a ?? 0,
+        bottomLength: b,
+        topMarks: a == null ? const [] : marks(true),
+        bottomMarks: marks(false),
+        topLabel: a == null
+            ? null
+            : PartitionTaperText.sideLabel(
+                l10n,
+                PartitionTaperText.firstName(l10n),
+                a,
+              ),
+        bottomLabel: PartitionTaperText.sideLabel(
+          l10n,
+          PartitionTaperText.secondName(l10n, shape),
+          b,
+        ),
+      ),
+      cells: [
+        for (final cell in cells)
+          ReportDrawingCell(
+            title: cell.title,
+            weight: cell.squareFeet,
+            isRemaining: cell.isRemaining,
+            lines: [
+              PartitionText.value(cell.squareFeet, cell.focusUnit, converter),
+              PartitionText.value(
+                cell.squareFeet,
+                PartitionText.partner(cell.focusUnit),
+                converter,
+              ),
+            ],
+          ),
+      ],
+    );
   }
 
   /// স্ক্রিনের মতোই ছবি: অনুপাতে ঘর, ভেতরে ক্ষেত্রফল, মাপ জানা থাকলে কাটার মাপ ও পিলারের দূরত্ব।

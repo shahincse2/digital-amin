@@ -53,4 +53,32 @@ void main() {
       );
     });
   });
+
+  group('taperMarkRows', () {
+    test('দূরে দূরে থাকলে সব উপরের সারিতে', () {
+      expect(PartitionLayout.taperMarkRows([0, 100, 200, 300], minGap: 60), [
+        0,
+        0,
+        0,
+        0,
+      ]);
+    });
+
+    test(
+      'কাছাকাছি সংখ্যা আলাদা সারিতে; একই সারির দুটো কখনো minGap-এর কাছে নয়',
+      () {
+        final xs = <double>[0, 40, 70, 100, 130, 160, 400];
+        final rows = PartitionLayout.taperMarkRows(xs, minGap: 60);
+
+        for (var i = 0; i < xs.length; i++) {
+          for (var k = 0; k < i; k++) {
+            if (rows[i] == rows[k]) {
+              expect(xs[i] - xs[k], greaterThanOrEqualTo(60));
+            }
+          }
+        }
+        expect(rows.reduce((a, b) => a > b ? a : b), lessThan(3));
+      },
+    );
+  });
 }

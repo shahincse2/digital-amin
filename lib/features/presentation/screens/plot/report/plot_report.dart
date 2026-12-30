@@ -74,6 +74,32 @@ class ReportDrawingCell {
   final bool isRemaining;
 }
 
+/// ট্রাপিজিয়াম/ত্রিভুজের ছবির তথ্য: উপর ও নিচের বাহু এবং প্রতিটির পিলারের দূরত্ব।
+///
+/// ঘরগুলো ([ReportDrawing.cells]) উপর-নিচের বাহুকে একই অনুপাতে কেটে বাঁ থেকে ডানে বসে।
+class ReportTaper {
+  const ReportTaper({
+    required this.topLength,
+    required this.bottomLength,
+    this.topMarks = const [],
+    this.bottomMarks = const [],
+    this.topLabel,
+    this.bottomLabel,
+  });
+
+  /// দুই বাহুর আপেক্ষিক মাপ (ফুট); ত্রিভুজের উপরের বাহু ০।
+  final double topLength;
+  final double bottomLength;
+
+  /// প্রতিটি সীমার দূরত্বের লেখা (ঘর + ১টি); না থাকলে ফাঁকা।
+  final List<String> topMarks;
+  final List<String> bottomMarks;
+
+  /// বাহুর শিরোনাম (যেমন "১ম বাহু: ৩৪ ফুট"); না থাকলে `null`।
+  final String? topLabel;
+  final String? bottomLabel;
+}
+
 /// রিপোর্টের সঙ্গে আঁকা ছবি: পাশাপাশি বা উপর-নিচ সাজানো ঘর।
 class ReportDrawing {
   const ReportDrawing({
@@ -82,7 +108,11 @@ class ReportDrawing {
     this.header,
     this.marks = const [],
     this.note,
+    this.taper,
   });
+
+  /// `null` না হলে ছবি ট্রাপিজিয়াম/ত্রিভুজ আকারে আঁকা হয় (তখন [marks], [note] ব্যবহার হয় না)।
+  final ReportTaper? taper;
 
   final List<ReportDrawingCell> cells;
 
@@ -111,9 +141,13 @@ class PlotReport {
     required this.appIntro,
     this.letterhead,
     this.drawing,
+    this.subtitle,
   });
 
   final String title;
+
+  /// শিরোনামের বারের মাঝখানের ছোট লেখা (যেমন "অংশীদার: ৫ জন"); না থাকলে `null`।
+  final String? subtitle;
 
   /// যেমন "তারিখ: ২৪/১২/২০২৬"।
   final String generatedOn;

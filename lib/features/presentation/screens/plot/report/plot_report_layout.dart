@@ -30,9 +30,11 @@ class ReportAtom {
       case ReportAtomKind.heading:
         return 24;
       case ReportAtomKind.row:
+        // বড় করা সারিতে নামের ঘর সরু, তাই মানের লাইনে বেশি অক্ষর ধরে।
+        final perLine = emphasizeFirstLine ? 40 : 24;
         final valueLines = value
             .split('\n')
-            .fold<int>(0, (sum, line) => sum + 1 + line.length ~/ 24);
+            .fold<int>(0, (sum, line) => sum + 1 + line.length ~/ perLine);
         final labelLines = 1 + label.length ~/ 16;
         final lines = valueLines > labelLines ? valueLines : labelLines;
         // বড় করা প্রথম লাইন একটু বেশি জায়গা নেয়।
@@ -47,6 +49,7 @@ enum ReportAtomKind { title, heading, row }
 class ReportPageColumns {
   final left = <ReportAtom>[];
   final right = <ReportAtom>[];
+  double rightInset = 0;
 }
 
 /// সেকশনগুলো খবরের কাগজের মতো সাজায়: বাম কলাম ভরে → ডান কলাম → পরের পাতার বাম কলাম …
@@ -90,6 +93,18 @@ abstract final class ReportLayout {
       used = 0;
     }
 
+    // ডান কলামের প্রথম সারি বামের প্রথম সারির সমান উচ্চতায় বসাতে যতটা ফাঁক লাগে।
+    double insetFor(ReportAtom atom) {
+      final page = pages.last;
+      final continuesSection =
+          !onLeft &&
+          page.right.isEmpty &&
+          atom.kind != ReportAtomKind.title &&
+          page.left.isNotEmpty &&
+          page.left.first.kind == ReportAtomKind.title;
+      return continuesSection ? page.left.first.height : 0;
+    }
+
     for (var i = 0; i < atoms.length; i++) {
       final atom = atoms[i];
       final isLast = i == atoms.length - 1;
@@ -99,7 +114,15 @@ abstract final class ReportLayout {
               ? atoms[i + 1].height
               : 0);
 
-      if (used > 0 && used + need > limit) nextColumn();
+      var inset = insetFor(atom);
+      if ((used > 0 || inset > 0) && used + inset + need > limit) {
+        nextColumn();
+        inset = insetFor(atom);
+      }
+      if (inset > 0) {
+        pages.last.rightInset = inset;
+        used += inset;
+      }
 
       (onLeft ? pages.last.left : pages.last.right).add(atom);
       used += atom.height;

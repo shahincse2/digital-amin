@@ -1914,4 +1914,60 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get partitionSaveFailed => 'বাটোয়ারা সেভ করা যায়নি।';
+
+  @override
+  String get partitionShapeTitle => 'জমির আকার ও মাপ';
+
+  @override
+  String get partitionShapeRectangle => 'আয়তক্ষেত্র';
+
+  @override
+  String get partitionShapeTrapezoid => 'ট্রাপিজিয়াম';
+
+  @override
+  String get partitionShapeTriangle => 'ত্রিভুজ';
+
+  @override
+  String get partitionShapeHelpTrapezoid =>
+      'যে দুই বাহু মুখোমুখি, পাশাপাশি চলেছে কিন্তু কখনো মিলবে না, সেই দুই বাহুর মাপ দিন। প্রত্যেকের ভাগ দুই বাহুতেই একই অনুপাতে কাটা হবে।';
+
+  @override
+  String get partitionShapeHelpTriangle =>
+      'যে বাহুর ওপর ভাগগুলো পাশাপাশি বসবে সেই বাহুর (ভূমি) মাপ দিন। ভূমির প্রতিটি ভাগ থেকে বিপরীত কোণ পর্যন্ত রেখা টানা হবে।';
+
+  @override
+  String get partitionSideFirstLabel => '১ম সমান্তরাল বাহুর মাপ (ফুট)';
+
+  @override
+  String get partitionSideSecondLabel => '২য় সমান্তরাল বাহুর মাপ (ফুট)';
+
+  @override
+  String get partitionBaseLabel => 'ভূমির মাপ (ফুট)';
+
+  @override
+  String get partitionTaperSideFirst => '১ম বাহু';
+
+  @override
+  String get partitionTaperSideSecond => '২য় বাহু';
+
+  @override
+  String get partitionTaperBase => 'ভূমি';
+
+  @override
+  String partitionTaperLine(
+    String side,
+    String length,
+    String start,
+    String end,
+  ) {
+    return '$side $length ফুট: পিলার $start–$end';
+  }
+
+  @override
+  String get partitionGivenTitle => 'ভাগকৃত জমি';
+
+  @override
+  String partitionPartners(String count) {
+    return 'অংশীদার: $count জন';
+  }
 }

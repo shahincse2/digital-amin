@@ -25,6 +25,44 @@ abstract final class PartitionLayout {
     return rows;
   }
 
+  /// ট্রাপিজিয়াম/ত্রিভুজের সীমার সংখ্যার সারি (০ থেকে [maxRows] - ১)।
+  ///
+  /// প্রতিটি সংখ্যা সবচেয়ে উপরের (০) সারিতে বসতে চায়। বসতে হলে একই সারির আগের সংখ্যা থেকে
+  /// [minGap] দূরে থাকতে হবে, আর অন্য সারির আগের সংখ্যার দাগ (টিক) যেন তার লেখার ওপর না
+  /// পড়ে। কোথাও না বসলে অন্তত একই সারির শর্ত মানে এমন সারিতে, তাও না হলে শেষ সারিতে।
+  static List<int> taperMarkRows(
+    List<double> xs, {
+    required double minGap,
+    int maxRows = 4,
+  }) {
+    final half = minGap / 2;
+    final rows = <int>[];
+
+    bool fits(int i, int row, {required bool strict}) {
+      for (var k = 0; k < i; k++) {
+        final gap = xs[i] - xs[k];
+        if (rows[k] == row) {
+          if (gap < minGap) return false;
+        } else if (strict && gap < half) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    for (var i = 0; i < xs.length; i++) {
+      var chosen = -1;
+      for (final strict in [true, false]) {
+        for (var r = 0; r < maxRows && chosen < 0; r++) {
+          if (fits(i, r, strict: strict)) chosen = r;
+        }
+        if (chosen >= 0) break;
+      }
+      rows.add(chosen < 0 ? maxRows - 1 : chosen);
+    }
+    return rows;
+  }
+
   /// সীমার সংখ্যাগুলোর সারিতে সবচেয়ে চওড়া ফাঁকা জায়গা, যেখানে ছোট একটি ক্যাপশন বসানো যায়।
   ///
   /// [edge] প্রথম ও শেষ লেখার প্রস্থ (প্রান্ত ঘেঁষে বসে), [half] মাঝের লেখার অর্ধেক প্রস্থ।

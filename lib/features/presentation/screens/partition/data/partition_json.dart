@@ -2,6 +2,7 @@ import 'package:digital_amin/core/storage/json_fields.dart';
 
 import '../../converter/models/land_unit.dart';
 import '../models/partition_record.dart';
+import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
 
 Map<String, dynamic> partitionToJson(PartitionRecord record) => {
@@ -11,6 +12,9 @@ Map<String, dynamic> partitionToJson(PartitionRecord record) => {
   'totalUnit': record.totalUnit.name,
   'side': record.side.name,
   'fixedFeet': record.fixedFeet,
+  'shape': record.shape.name,
+  'sideAFeet': record.sideAFeet,
+  'sideBFeet': record.sideBFeet,
   'shares': [
     for (final share in record.shares)
       {'value': share.value, 'unit': share.unit.name},
@@ -30,6 +34,9 @@ PartitionRecord partitionFromJson(Map<String, dynamic> json) {
     fixedFeet: json['fixedFeet'] is num
         ? (json['fixedFeet'] as num).toDouble()
         : null,
+    shape: _shape(json['shape']),
+    sideAFeet: _optDouble(json['sideAFeet']),
+    sideBFeet: _optDouble(json['sideBFeet']),
     shares: [
       for (final item in rawShares)
         if (item is Map<String, dynamic>)
@@ -39,4 +46,14 @@ PartitionRecord partitionFromJson(Map<String, dynamic> json) {
           ),
     ],
   );
+}
+
+double? _optDouble(Object? value) => value is num ? value.toDouble() : null;
+
+/// পুরোনো সেভ-করা রেকর্ডে `shape` থাকে না; তখন আয়তক্ষেত্র।
+PartitionShape _shape(Object? value) {
+  for (final shape in PartitionShape.values) {
+    if (shape.name == value) return shape;
+  }
+  return PartitionShape.rectangle;
 }

@@ -1923,4 +1923,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partitionSaveFailed => 'Could not save the partition.';
+
+  @override
+  String get partitionShapeTitle => 'Shape and size of the plot';
+
+  @override
+  String get partitionShapeRectangle => 'Rectangle';
+
+  @override
+  String get partitionShapeTrapezoid => 'Trapezoid';
+
+  @override
+  String get partitionShapeTriangle => 'Triangle';
+
+  @override
+  String get partitionShapeHelpTrapezoid =>
+      'Enter the two sides that face each other and run side by side without ever meeting. Each share is cut in the same proportion on both sides.';
+
+  @override
+  String get partitionShapeHelpTriangle =>
+      'Enter the length of the side the shares sit along (the base). A line is drawn from each cut on the base to the opposite corner.';
+
+  @override
+  String get partitionSideFirstLabel =>
+      'Length of the 1st parallel side (feet)';
+
+  @override
+  String get partitionSideSecondLabel =>
+      'Length of the 2nd parallel side (feet)';
+
+  @override
+  String get partitionBaseLabel => 'Length of the base (feet)';
+
+  @override
+  String get partitionTaperSideFirst => 'Side 1';
+
+  @override
+  String get partitionTaperSideSecond => 'Side 2';
+
+  @override
+  String get partitionTaperBase => 'Base';
+
+  @override
+  String partitionTaperLine(
+    String side,
+    String length,
+    String start,
+    String end,
+  ) {
+    return '$side $length ft: pillars $start–$end';
+  }
+
+  @override
+  String get partitionGivenTitle => 'Shared out';
+
+  @override
+  String partitionPartners(String count) {
+    return 'Partners: $count';
+  }
 }

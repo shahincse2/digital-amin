@@ -1,4 +1,5 @@
 import '../../converter/models/land_unit.dart';
+import 'partition_shape.dart';
 import 'partition_side.dart';
 
 /// একজনের ভাগের ইনপুট: যা লেখা হয়েছে ও তার একক।
@@ -19,6 +20,9 @@ class PartitionRecord {
     required this.side,
     required this.shares,
     this.fixedFeet,
+    this.shape = PartitionShape.rectangle,
+    this.sideAFeet,
+    this.sideBFeet,
   });
 
   final String id;
@@ -33,4 +37,10 @@ class PartitionRecord {
   final double? fixedFeet;
 
   final List<PartitionShareInput> shares;
+
+  /// জমির আকার; আয়তক্ষেত্র না হলে [sideAFeet] (ট্রাপিজিয়ামের ১ম বাহু) ও [sideBFeet]
+  /// (২য় বাহু বা ত্রিভুজের ভূমি) ব্যবহার হয়।
+  final PartitionShape shape;
+  final double? sideAFeet;
+  final double? sideBFeet;
 }

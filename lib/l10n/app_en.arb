@@ -1263,5 +1263,43 @@
       }
     }
   },
-  "partitionSaveFailed": "Could not save the partition."
+  "partitionSaveFailed": "Could not save the partition.",
+  "partitionShapeTitle": "Shape and size of the plot",
+  "partitionShapeRectangle": "Rectangle",
+  "partitionShapeTrapezoid": "Trapezoid",
+  "partitionShapeTriangle": "Triangle",
+  "partitionShapeHelpTrapezoid": "Enter the two sides that face each other and run side by side without ever meeting. Each share is cut in the same proportion on both sides.",
+  "partitionShapeHelpTriangle": "Enter the length of the side the shares sit along (the base). A line is drawn from each cut on the base to the opposite corner.",
+  "partitionSideFirstLabel": "Length of the 1st parallel side (feet)",
+  "partitionSideSecondLabel": "Length of the 2nd parallel side (feet)",
+  "partitionBaseLabel": "Length of the base (feet)",
+  "partitionTaperSideFirst": "Side 1",
+  "partitionTaperSideSecond": "Side 2",
+  "partitionTaperBase": "Base",
+  "partitionTaperLine": "{side} {length} ft: pillars {start}–{end}",
+  "@partitionTaperLine": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionGivenTitle": "Shared out",
+  "partitionPartners": "Partners: {count}",
+  "@partitionPartners": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }

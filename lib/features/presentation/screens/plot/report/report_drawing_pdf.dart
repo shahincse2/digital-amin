@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../partition/services/partition_layout.dart';
 import 'plot_report.dart';
+import 'report_taper_pdf.dart';
 
 /// PDF-এ বাংলা লেখা বসানোর কাজ (রিপোর্টের নিজস্ব `_Style.text` এখানে পাঠানো হয়)।
 typedef PdfTextBuilder =
@@ -31,7 +32,6 @@ abstract final class ReportDrawingPdf {
 
   static bool _hasCut(ReportDrawing d) =>
       d.cells.any((cell) => cell.cutLabel != null);
-
   static bool _hasMarks(ReportDrawing d) =>
       d.marks.length == d.cells.length + 1;
 
@@ -77,6 +77,8 @@ abstract final class ReportDrawingPdf {
 
   /// ছবির মোটামুটি উচ্চতা (পয়েন্টে), নিচের নোটসহ।
   static double height(ReportDrawing d, {required double width}) {
+    final taper = d.taper;
+    if (taper != null) return ReportTaperPdf.height(d, taper, width);
     var total = 14.0;
     if (d.header != null) total += 20;
     if (d.note != null && !_noteInRow(d, width)) total += 22;
@@ -97,6 +99,20 @@ abstract final class ReportDrawingPdf {
     required PdfColor border,
     required PdfColor muted,
   }) {
+    final taper = d.taper;
+    if (taper != null) {
+      return pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 14),
+        child: ReportTaperPdf.build(
+          d,
+          taper,
+          width: width,
+          text: text,
+          border: border,
+          muted: muted,
+        ),
+      );
+    }
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 14),
       child: pw.Column(
@@ -121,7 +137,8 @@ abstract final class ReportDrawingPdf {
     );
   }
 
-  static PdfColor _color(int index, ReportDrawingCell cell) =>
+  /// ঘরের রং (সব আকারের ছবিতে একই)।
+  static PdfColor cellColor(int index, ReportDrawingCell cell) =>
       cell.isRemaining ? _remaining : _palette[index % _palette.length];
 
   static pw.Widget _box(
@@ -136,7 +153,7 @@ abstract final class ReportDrawingPdf {
       width: double.infinity,
       padding: const pw.EdgeInsets.all(3),
       decoration: pw.BoxDecoration(
-        color: _color(index, cell),
+        color: cellColor(index, cell),
         border: pw.Border.all(
           color: border,
           width: cell.isRemaining ? 0.8 : 1.6,

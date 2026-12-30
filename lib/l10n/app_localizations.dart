@@ -3396,6 +3396,101 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বাটোয়ারা সেভ করা যায়নি।'**
   String get partitionSaveFailed;
+
+  /// No description provided for @partitionShapeTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমির আকার ও মাপ'**
+  String get partitionShapeTitle;
+
+  /// No description provided for @partitionShapeRectangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আয়তক্ষেত্র'**
+  String get partitionShapeRectangle;
+
+  /// No description provided for @partitionShapeTrapezoid.
+  ///
+  /// In bn, this message translates to:
+  /// **'ট্রাপিজিয়াম'**
+  String get partitionShapeTrapezoid;
+
+  /// No description provided for @partitionShapeTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ত্রিভুজ'**
+  String get partitionShapeTriangle;
+
+  /// No description provided for @partitionShapeHelpTrapezoid.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে দুই বাহু মুখোমুখি, পাশাপাশি চলেছে কিন্তু কখনো মিলবে না, সেই দুই বাহুর মাপ দিন। প্রত্যেকের ভাগ দুই বাহুতেই একই অনুপাতে কাটা হবে।'**
+  String get partitionShapeHelpTrapezoid;
+
+  /// No description provided for @partitionShapeHelpTriangle.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে বাহুর ওপর ভাগগুলো পাশাপাশি বসবে সেই বাহুর (ভূমি) মাপ দিন। ভূমির প্রতিটি ভাগ থেকে বিপরীত কোণ পর্যন্ত রেখা টানা হবে।'**
+  String get partitionShapeHelpTriangle;
+
+  /// No description provided for @partitionSideFirstLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ম সমান্তরাল বাহুর মাপ (ফুট)'**
+  String get partitionSideFirstLabel;
+
+  /// No description provided for @partitionSideSecondLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'২য় সমান্তরাল বাহুর মাপ (ফুট)'**
+  String get partitionSideSecondLabel;
+
+  /// No description provided for @partitionBaseLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভূমির মাপ (ফুট)'**
+  String get partitionBaseLabel;
+
+  /// No description provided for @partitionTaperSideFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ম বাহু'**
+  String get partitionTaperSideFirst;
+
+  /// No description provided for @partitionTaperSideSecond.
+  ///
+  /// In bn, this message translates to:
+  /// **'২য় বাহু'**
+  String get partitionTaperSideSecond;
+
+  /// No description provided for @partitionTaperBase.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভূমি'**
+  String get partitionTaperBase;
+
+  /// No description provided for @partitionTaperLine.
+  ///
+  /// In bn, this message translates to:
+  /// **'{side} {length} ফুট: পিলার {start}–{end}'**
+  String partitionTaperLine(
+    String side,
+    String length,
+    String start,
+    String end,
+  );
+
+  /// No description provided for @partitionGivenTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাগকৃত জমি'**
+  String get partitionGivenTitle;
+
+  /// No description provided for @partitionPartners.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশীদার: {count} জন'**
+  String partitionPartners(String count);
 }
 
 class _AppLocalizationsDelegate

@@ -29,6 +29,7 @@ abstract final class PlotPdfBuilder {
   /// উচ্চতার হিসাব মোটামুটি, তাই একটু জায়গা ছেড়ে রাখা হয়।
   static const _safety = 12.0;
   static const _labelWidth = 92.0;
+  static const _narrowLabelWidth = 46.0;
 
   static PdfColor _pdfColor(Color color) => PdfColor.fromInt(color.toARGB32());
 
@@ -96,7 +97,11 @@ abstract final class PlotPdfBuilder {
                       children: [
                         _column(pages[i].left, style),
                         pw.SizedBox(width: _columnGap),
-                        _column(pages[i].right, style),
+                        _column(
+                          pages[i].right,
+                          style,
+                          topInset: pages[i].rightInset,
+                        ),
                       ],
                     ),
                   ),
@@ -143,11 +148,18 @@ abstract final class PlotPdfBuilder {
     return withoutLetterhead + 53 + 14.0 * lines;
   }
 
-  static pw.Widget _column(List<ReportAtom> atoms, _Style style) {
+  static pw.Widget _column(
+    List<ReportAtom> atoms,
+    _Style style, {
+    double topInset = 0,
+  }) {
     return pw.Expanded(
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [for (final atom in atoms) _atom(atom, style)],
+        children: [
+          if (topInset > 0) pw.SizedBox(height: topInset),
+          for (final atom in atoms) _atom(atom, style),
+        ],
       ),
     );
   }
@@ -182,7 +194,10 @@ abstract final class PlotPdfBuilder {
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.SizedBox(
-                width: _labelWidth,
+                // বড় করা সারিতে (ভাগের তালিকা) নামের ঘর সরু, মানের জন্য বেশি জায়গা।
+                width: atom.emphasizeFirstLine
+                    ? _narrowLabelWidth
+                    : _labelWidth,
                 child: style.text(atom.label, size: 10, color: style.muted),
               ),
               pw.Expanded(child: _value(atom, style)),
@@ -330,6 +345,13 @@ abstract final class PlotPdfBuilder {
             color: PdfColors.white,
             bold: true,
           ),
+          if (report.subtitle != null)
+            style.text(
+              report.subtitle!,
+              size: 12,
+              color: PdfColors.white,
+              bold: true,
+            ),
           style.text(report.generatedOn, size: 10, color: PdfColors.white),
         ],
       ),

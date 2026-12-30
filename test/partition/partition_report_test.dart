@@ -49,8 +49,8 @@ void main() {
       converter: converter,
       side: PartitionSide.width,
     );
-
-    expect(report.sections.first.rows.first.value, isNot(contains('\n')));
+    // মাপ না দিলে পিলারের লাইন নেই: শুধু ফোকাস এককের লাইন ও অন্য এককের লাইন।
+    expect(report.sections.first.rows.first.value.split('\n'), hasLength(2));
     expect(report.highlights.last.label, appL10n.partitionOverTitle);
   });
 

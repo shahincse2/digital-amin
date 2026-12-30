@@ -5,10 +5,13 @@ import '../../converter/services/land_converter_service.dart';
 import '../../land_price/widgets/land_price_card.dart';
 import '../models/partition_focus.dart';
 import '../models/partition_result.dart';
+import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
 import '../services/partition_cells.dart';
 import '../services/partition_text.dart';
 import 'partition_plot_drawing.dart';
+import 'partition_taper_drawing.dart';
+import 'partition_taper_list.dart';
 
 /// বাটোয়ারার ফল: প্রত্যেকের ভাগ, বাকি জমি ও মিলল কি না।
 class PartitionResultCard extends StatelessWidget {
@@ -45,6 +48,8 @@ class PartitionResultCard extends StatelessWidget {
             Icons.info_outline,
           );
 
+    final cells = PartitionCells.build(l10n, result, focus);
+
     return LandPriceCard(
       title: l10n.partitionResultTitle,
       children: [
@@ -70,12 +75,27 @@ class PartitionResultCard extends StatelessWidget {
           ],
         ),
         const Divider(height: 28),
-        PartitionPlotDrawing(
-          cells: PartitionCells.build(l10n, result, focus),
-          converter: converter,
-          side: side,
-          fixedFeet: result.widthFeet,
-        ),
+        if (result.shape == PartitionShape.rectangle)
+          PartitionPlotDrawing(
+            cells: cells,
+            converter: converter,
+            side: side,
+            fixedFeet: result.widthFeet,
+          )
+        else ...[
+          PartitionTaperDrawing(
+            cells: cells,
+            shape: result.shape,
+            sideAFeet: result.sideAFeet,
+            sideBFeet: result.sideBFeet ?? 0,
+          ),
+          const SizedBox(height: 16),
+          PartitionTaperList(
+            cells: cells,
+            shape: result.shape,
+            converter: converter,
+          ),
+        ],
         const SizedBox(height: 16),
         Text(l10n.partitionDisclaimer, style: const TextStyle(fontSize: 14)),
       ],

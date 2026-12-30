@@ -73,4 +73,26 @@ void main() {
       expect(rows.first.height, rows.last.height + 3);
     },
   );
+  test('ডান কলামের সারি বামের প্রথম সারির সঙ্গে এক লাইনে শুরু হয়', () {
+    final pages = ReportLayout.paginate(
+      [_section('ক', 8)],
+      firstPageHeight: 200,
+      laterPageHeight: 200,
+    );
+
+    expect(pages.first.left.first.kind, ReportAtomKind.title);
+    expect(pages.first.right.first.kind, ReportAtomKind.row);
+    expect(pages.first.rightInset, pages.first.left.first.height);
+  });
+
+  test('ডানে নতুন সেকশন শুরু হলে ফাঁক রাখা হয় না', () {
+    final pages = ReportLayout.paginate(
+      [_section('ক', 3), _section('খ', 2)],
+      firstPageHeight: 120,
+      laterPageHeight: 120,
+    );
+
+    expect(pages.first.right.first.kind, ReportAtomKind.title);
+    expect(pages.first.rightInset, 0);
+  });
 }

@@ -20,14 +20,15 @@ import '../../plot/report/report_share.dart';
 import '../models/partition_focus.dart';
 import '../models/partition_record.dart';
 import '../models/partition_result.dart';
+import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
 import '../models/share_entry.dart';
 import '../providers/partition_history_provider.dart';
 import '../services/partition_report_builder.dart';
 import '../services/partition_service.dart';
 import '../widgets/partition_result_card.dart';
+import '../widgets/partition_shape_card.dart';
 import '../widgets/partition_share_row.dart';
-import '../widgets/partition_side_diagram.dart';
 import 'partition_history_screen.dart';
 
 /// জমির বাটোয়ারা: মোট জমি ও প্রত্যেকের ভাগ লিখলে কার কত, বাকি কত ও মিলল কি না দেখায়।
@@ -41,14 +42,19 @@ class PartitionScreen extends ConsumerStatefulWidget {
 class _PartitionScreenState extends ConsumerState<PartitionScreen> {
   final _total = TextEditingController();
   final _width = TextEditingController();
+  final _sideA = TextEditingController();
+  final _sideB = TextEditingController();
   final _entries = [ShareEntry(), ShareEntry()];
   LandUnit _totalUnit = LandUnit.shotok;
   PartitionSide _side = PartitionSide.width;
+  PartitionShape _shape = PartitionShape.rectangle;
 
   @override
   void dispose() {
     _total.dispose();
     _width.dispose();
+    _sideA.dispose();
+    _sideB.dispose();
     for (final entry in _entries) {
       entry.dispose();
     }
@@ -78,6 +84,8 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
     if (shares.isEmpty) return null;
 
     final fixed = NumberParser.tryParse(_width.text);
+    final a = _positive(_sideA.text);
+    final b = _positive(_sideB.text);
     return PartitionRecord(
       id: ref.read(clockProvider)().microsecondsSinceEpoch.toString(),
       createdAt: ref.read(clockProvider)(),
@@ -86,7 +94,16 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
       side: _side,
       fixedFeet: fixed != null && fixed > 0 ? fixed : null,
       shares: shares,
+      shape: _shape,
+      sideAFeet: a,
+      sideBFeet: b,
     );
+  }
+
+  /// লেখা সংখ্যা ০-র বেশি হলে সেটা, নইলে `null`।
+  double? _positive(String text) {
+    final value = NumberParser.tryParse(text);
+    return value != null && value > 0 ? value : null;
   }
 
   Future<void> _save() async {
@@ -137,6 +154,11 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
       _side = record.side;
       final fixed = record.fixedFeet;
       _width.text = fixed == null ? '' : DecimalText.trimmed(fixed, digits: 10);
+      _shape = record.shape;
+      final a = record.sideAFeet;
+      final b = record.sideBFeet;
+      _sideA.text = a == null ? '' : DecimalText.trimmed(a, digits: 10);
+      _sideB.text = b == null ? '' : DecimalText.trimmed(b, digits: 10);
       _entries
         ..clear()
         ..addAll([
@@ -176,11 +198,35 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
     }
     if (shares.isEmpty) return null;
 
-    final width = NumberParser.tryParse(_width.text);
-    return const PartitionService().split(
-      totalSquareFeet: total * converter.squareFeetPer(_totalUnit),
+    const service = PartitionService();
+    final totalSqft = total * converter.squareFeetPer(_totalUnit);
+
+    // ট্রাপিজিয়াম/ত্রিভুজে দরকারি মাপ দেওয়া হলে সেই মাপে কাটা হয়।
+    final a = _positive(_sideA.text);
+    final b = _positive(_sideB.text);
+    if (_shape == PartitionShape.triangle && b != null) {
+      return service.splitTapered(
+        totalSquareFeet: totalSqft,
+        shareSquareFeet: shares,
+        sideBFeet: b,
+      );
+    }
+    if (_shape == PartitionShape.trapezoid && a != null && b != null) {
+      return service.splitTapered(
+        totalSquareFeet: totalSqft,
+        shareSquareFeet: shares,
+        sideAFeet: a,
+        sideBFeet: b,
+      );
+    }
+
+    final width = _shape == PartitionShape.rectangle
+        ? _positive(_width.text)
+        : null;
+    return service.split(
+      totalSquareFeet: totalSqft,
       shareSquareFeet: shares,
-      widthFeet: width != null && width > 0 ? width : null,
+      widthFeet: width,
     );
   }
 
@@ -272,41 +318,15 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  LandPriceCard(
-                    title: l10n.partitionFixedTitle,
-                    children: [
-                      Text(
-                        l10n.partitionFixedHelp,
-                        style: const TextStyle(fontSize: 15),
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        children: [
-                          for (final side in PartitionSide.values)
-                            ChoiceChip(
-                              label: Text(
-                                side == PartitionSide.width
-                                    ? l10n.partitionSideWidth
-                                    : l10n.partitionSideLength,
-                                style: const TextStyle(fontSize: 16),
-                              ),
-                              selected: side == _side,
-                              onSelected: (_) => setState(() => _side = side),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Center(child: PartitionSideDiagram(side: _side)),
-                      const SizedBox(height: 12),
-                      PriceNumberField(
-                        controller: _width,
-                        label: _side == PartitionSide.width
-                            ? l10n.partitionFixedLabelWidth
-                            : l10n.partitionFixedLabelLength,
-                        onChanged: (_) => _refresh(),
-                      ),
-                    ],
+                  PartitionShapeCard(
+                    shape: _shape,
+                    onShapeChanged: (shape) => setState(() => _shape = shape),
+                    side: _side,
+                    onSideChanged: (side) => setState(() => _side = side),
+                    width: _width,
+                    sideA: _sideA,
+                    sideB: _sideB,
+                    onChanged: _refresh,
                   ),
                   const SizedBox(height: 14),
                   if (result == null)
