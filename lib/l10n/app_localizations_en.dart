@@ -1981,4 +1981,130 @@ class AppLocalizationsEn extends AppLocalizations {
   String partitionPartners(String count) {
     return 'Partners: $count';
   }
+
+  @override
+  String get partitionShapeQuadrilateral => 'Quadrilateral';
+
+  @override
+  String get partitionShapeHelpQuad =>
+      'Enter the four sides and the A-C diagonal in feet. The diagonal is the straight distance from corner A to corner C. Plots are cut from the A-D side towards the B-C side.';
+
+  @override
+  String get partitionQuadLabelAB => 'A-B side (feet)';
+
+  @override
+  String get partitionQuadLabelBC => 'B-C side (feet)';
+
+  @override
+  String get partitionQuadLabelCD => 'C-D side (feet)';
+
+  @override
+  String get partitionQuadLabelDA => 'D-A side (feet)';
+
+  @override
+  String get partitionQuadLabelDiagonal => 'A-C diagonal (feet)';
+
+  @override
+  String get partitionQuadInvalid =>
+      'These measures do not make a quadrilateral. Please check them, especially the diagonal.';
+
+  @override
+  String get partitionQuadDiagramLabel =>
+      'Quadrilateral sketch: corners A, B, C, D and the diagonal from A to C';
+
+  @override
+  String get partitionCornerA => 'A';
+
+  @override
+  String get partitionCornerB => 'B';
+
+  @override
+  String get partitionCornerC => 'C';
+
+  @override
+  String get partitionCornerD => 'D';
+
+  @override
+  String get partitionQuadSideFirst => 'A-B side';
+
+  @override
+  String get partitionQuadSideSecond => 'C-D side';
+
+  @override
+  String partitionTaperCutLine(String length) {
+    return 'Cutting line at end $length feet';
+  }
+
+  @override
+  String partitionAreaOnly(String area) {
+    return 'Land from the measures: $area. Enter the total land to compare.';
+  }
+
+  @override
+  String partitionAreaMatch(String area) {
+    return 'Land from the measures: $area. Matches the total land.';
+  }
+
+  @override
+  String partitionAreaLess(String area, String diff) {
+    return 'Land from the measures: $area. It is $diff less than the total land. Increase the side measures or check the total.';
+  }
+
+  @override
+  String partitionAreaMore(String area, String diff) {
+    return 'Land from the measures: $area. It is $diff more than the total land. Reduce the side measures or check the total.';
+  }
+
+  @override
+  String get partitionQuadSideThird => 'B-C side';
+
+  @override
+  String get partitionQuadSideFourth => 'D-A side';
+
+  @override
+  String get partitionQuadStartTitle =>
+      'Which side should every share touch? (the road side)';
+
+  @override
+  String get partitionQuadStartAd => 'D-A side (North)';
+
+  @override
+  String get partitionQuadStartBc => 'B-C side (South)';
+
+  @override
+  String get partitionQuadStartAb => 'A-B side (East)';
+
+  @override
+  String get partitionQuadStartCd => 'C-D side (West)';
+
+  @override
+  String get partitionQuadDiagTitle => 'Which diagonal will you measure?';
+
+  @override
+  String get partitionQuadDiagAc => 'A-C diagonal';
+
+  @override
+  String get partitionQuadDiagBd => 'B-D diagonal';
+
+  @override
+  String get partitionQuadLabelDiagonalBd => 'B-D diagonal (feet)';
+
+  @override
+  String get partitionQuadCornerTitle =>
+      'Which corner should share 1 start from?';
+
+  @override
+  String partitionQuadFromCorner(String corner) {
+    return 'From corner $corner';
+  }
+
+  @override
+  String partitionQuadNote(String corner, String side) {
+    return 'Share 1 starts at corner $corner; distances run along the $side';
+  }
+
+  @override
+  String partitionQuadSideName(String from, String to) {
+    return '$from-$to side';
+  }
 }

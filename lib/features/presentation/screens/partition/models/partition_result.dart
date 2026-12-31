@@ -1,4 +1,6 @@
+import '../services/quad_geometry.dart';
 import 'partition_shape.dart';
+import 'quad_start.dart';
 
 /// একজনের ভাগ।
 class PartitionShare {
@@ -12,6 +14,7 @@ class PartitionShare {
     this.endBFeet,
     this.startFraction,
     this.endFraction,
+    this.endLineFeet,
   });
 
   final double squareFeet;
@@ -32,6 +35,9 @@ class PartitionShare {
   /// বাহুর কত অংশ থেকে কত অংশ (০–১) এই ভাগ; আয়তক্ষেত্রে `null`।
   final double? startFraction;
   final double? endFraction;
+
+  /// চতুর্ভুজে এই ভাগের শেষের কাটা রেখার দৈর্ঘ্য (ফুট); অন্য আকারে `null`।
+  final double? endLineFeet;
 }
 
 /// বাটোয়ারার ফল। সব মান বর্গফুটে (কোথাও গোল করা হয় না)।
@@ -44,6 +50,10 @@ class PartitionResult {
     this.shape = PartitionShape.rectangle,
     this.sideAFeet,
     this.sideBFeet,
+    this.quad,
+    this.quadStart = QuadStart.ab,
+    this.quadFlip = false,
+    this.quadDiagonalIsBd = false,
   });
 
   final double totalSquareFeet;
@@ -59,6 +69,20 @@ class PartitionResult {
   /// ট্রাপিজিয়ামের ১ম বাহু (ত্রিভুজে `null`) ও ২য় বাহু/ভূমি (ফুট)।
   final double? sideAFeet;
   final double? sideBFeet;
+
+  /// চতুর্ভুজের আসল আকার (ছবি আঁকার জন্য, কোণ ক খ গ ঘ ক্রমে); অন্য আকারে `null`।
+  /// ক–খ বা গ–ঘ থেকে শুরু হলে হিসাব ঘোরানো আকারে হয়, কিন্তু এখানে আসলটাই থাকে।
+  final QuadGeometry? quad;
+
+  /// চতুর্ভুজের ভাগ কোন বাহু থেকে শুরু (দূরত্বও ওই বাহু থেকে মাপা)।
+  ///
+  final QuadStart quadStart;
+
+  /// `true` হলে অংশ ১ ওই বাহুর দ্বিতীয় মাথার কোণ থেকে শুরু।
+  final bool quadFlip;
+
+  /// ইউজার কর্ণ হিসেবে খ–ঘ দিয়েছে (`true`) না ক–গ (`false`); ছবিতে ড্যাশ রেখা সেটাই।
+  final bool quadDiagonalIsBd;
 
   double get usedSquareFeet =>
       shares.fold(0, (sum, share) => sum + share.squareFeet);

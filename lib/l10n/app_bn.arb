@@ -1305,5 +1305,108 @@
         "type": "String"
       }
     }
+  },
+  "partitionShapeQuadrilateral": "চতুর্ভুজ",
+  "partitionShapeHelpQuad": "চার বাহু আর ক–গ কর্ণের মাপ ফুটে লিখুন। কর্ণ মানে ক কোণ থেকে গ কোণ পর্যন্ত সোজা দূরত্ব। ভাগ ক–ঘ দিক থেকে খ–গ দিকে কাটা হবে।",
+  "partitionQuadLabelAB": "ক–খ বাহু (ফুট)",
+  "partitionQuadLabelBC": "খ–গ বাহু (ফুট)",
+  "partitionQuadLabelCD": "গ–ঘ বাহু (ফুট)",
+  "partitionQuadLabelDA": "ঘ–ক বাহু (ফুট)",
+  "partitionQuadLabelDiagonal": "ক–গ কর্ণ (ফুট)",
+  "partitionQuadInvalid": "এই মাপে চতুর্ভুজ হয় না। মাপগুলো আবার দেখুন, বিশেষ করে কর্ণ।",
+  "partitionQuadDiagramLabel": "চতুর্ভুজের ছবি: কোণ ক, খ, গ, ঘ এবং ক থেকে গ কর্ণ",
+  "partitionCornerA": "ক",
+  "partitionCornerB": "খ",
+  "partitionCornerC": "গ",
+  "partitionCornerD": "ঘ",
+  "partitionQuadSideFirst": "ক–খ বাহু",
+  "partitionQuadSideSecond": "গ–ঘ বাহু",
+  "partitionTaperCutLine": "ভাগের শেষে কাটার রেখা {length} ফুট",
+  "@partitionTaperCutLine": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaOnly": "মাপ থেকে জমি: {area}। মোট জমি লিখলে মিল দেখাবে।",
+  "@partitionAreaOnly": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaMatch": "মাপ থেকে জমি: {area}। মোট জমির সঙ্গে মিলেছে।",
+  "@partitionAreaMatch": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaLess": "মাপ থেকে জমি: {area}। মোট জমির চেয়ে {diff} কম। বাহুর মাপ বাড়ান বা মোট জমি দেখুন।",
+  "@partitionAreaLess": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaMore": "মাপ থেকে জমি: {area}। মোট জমির চেয়ে {diff} বেশি। বাহুর মাপ কমান বা মোট জমি দেখুন।",
+  "@partitionAreaMore": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionQuadSideThird": "খ–গ বাহু",
+  "partitionQuadSideFourth": "ঘ–ক বাহু",
+  "partitionQuadStartTitle": "সবার জমি কোন বাহু ছুঁয়ে থাকবে? (যেদিকে রাস্তা)",
+  "partitionQuadStartAd": "ঘ–ক বাহু (উত্তর)",
+  "partitionQuadStartBc": "খ–গ বাহু (দক্ষিণ)",
+  "partitionQuadStartAb": "ক–খ বাহু (পূর্ব)",
+  "partitionQuadStartCd": "গ–ঘ বাহু (পশ্চিম)",
+  "partitionQuadDiagTitle": "কোন কর্ণের মাপ দেবেন?",
+  "partitionQuadDiagAc": "ক–গ কর্ণ",
+  "partitionQuadDiagBd": "খ–ঘ কর্ণ",
+  "partitionQuadLabelDiagonalBd": "খ–ঘ কর্ণ (ফুট)",
+  "partitionQuadCornerTitle": "অংশ ১ কোন কোণ থেকে শুরু হবে?",
+  "partitionQuadFromCorner": "{corner} কোণ থেকে",
+  "partitionQuadNote": "অংশ ১ {corner} কোণ থেকে শুরু; দূরত্ব {side} ধরে গোনা",
+  "@partitionQuadFromCorner": {
+    "placeholders": {
+      "corner": {
+        "type": "String"
+      }
+    }
+  },
+  "@partitionQuadNote": {
+    "placeholders": {
+      "corner": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionQuadSideName": "{from}–{to} বাহু",
+  "@partitionQuadSideName": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

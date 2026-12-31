@@ -31,6 +31,11 @@ abstract interface class ShareService {
 class SharePlusShareService implements ShareService {
   const SharePlusShareService();
 
+  /// ডেস্কটপে (বিশেষ করে উইন্ডোজের হোয়াটসঅ্যাপ) লেখা ও ফাইল একসঙ্গে দিলে শুধু লেখা যায়, ফাইল
+  /// যায় না। তাই ডেস্কটপে ফাইলের সঙ্গে লেখা দেওয়া হয় না। ফোনে আগের মতোই লেখা যায়।
+  String? _textWithFile(String text) =>
+      Platform.isWindows || Platform.isMacOS || Platform.isLinux ? null : text;
+
   @override
   Future<void> shareText(String text) async {
     await SharePlus.instance.share(ShareParams(text: text));
@@ -47,7 +52,7 @@ class SharePlusShareService implements ShareService {
     await file.writeAsString(content);
     await SharePlus.instance.share(
       ShareParams(
-        text: text,
+        text: _textWithFile(text),
         files: [XFile(file.path, mimeType: 'application/json')],
       ),
     );
@@ -64,7 +69,7 @@ class SharePlusShareService implements ShareService {
     await file.writeAsBytes(bytes);
     await SharePlus.instance.share(
       ShareParams(
-        text: text,
+        text: _textWithFile(text),
         files: [XFile(file.path, mimeType: 'application/pdf')],
       ),
     );

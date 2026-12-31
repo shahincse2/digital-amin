@@ -1,5 +1,6 @@
 import '../../converter/models/land_unit.dart';
 import 'partition_shape.dart';
+import 'quad_start.dart';
 import 'partition_side.dart';
 
 /// একজনের ভাগের ইনপুট: যা লেখা হয়েছে ও তার একক।
@@ -23,6 +24,12 @@ class PartitionRecord {
     this.shape = PartitionShape.rectangle,
     this.sideAFeet,
     this.sideBFeet,
+    this.sideCFeet,
+    this.sideDFeet,
+    this.diagonalFeet,
+    this.quadStart = QuadStart.ab,
+    this.quadFlip = false,
+    this.diagonalIsBd = false,
   });
 
   final String id;
@@ -43,4 +50,18 @@ class PartitionRecord {
   final PartitionShape shape;
   final double? sideAFeet;
   final double? sideBFeet;
+
+  /// চতুর্ভুজের খ–গ বাহু, ঘ–ক বাহু ও ক–গ কর্ণ (ফুট)। [sideAFeet] = ক–খ, [sideBFeet] = ঘ–গ।
+  final double? sideCFeet;
+  final double? sideDFeet;
+  final double? diagonalFeet;
+
+  /// চতুর্ভুজে ভাগ কোন বাহু থেকে শুরু।
+  final QuadStart quadStart;
+
+  /// `true` হলে অংশ ১ ওই বাহুর দ্বিতীয় মাথার কোণ থেকে শুরু।
+  final bool quadFlip;
+
+  /// [diagonalFeet] খ–ঘ কর্ণের মাপ হলে `true`; নইলে ক–গ।
+  final bool diagonalIsBd;
 }

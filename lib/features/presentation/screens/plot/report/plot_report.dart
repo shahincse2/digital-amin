@@ -1,3 +1,5 @@
+import '../../partition/services/quad_geometry.dart';
+
 /// রিপোর্টের একটি সারি। UI বা PDF থেকে স্বাধীন, তাই সহজে টেস্ট করা যায়।
 class ReportRow {
   const ReportRow(this.label, this.value, {this.emphasizeFirstLine = false});
@@ -100,6 +102,43 @@ class ReportTaper {
   final String? bottomLabel;
 }
 
+/// চতুর্ভুজের ছবির তথ্য: আসল আকার, ভাগের সীমার অনুপাত, চার বাহুর লেখা ও কোণের অক্ষর।
+class ReportQuad {
+  const ReportQuad({
+    required this.geometry,
+    required this.boundaries,
+    required this.sideLabels,
+    required this.corners,
+    this.note,
+    this.diagonal,
+    this.rotated = false,
+    this.compass = const [],
+  });
+
+  final QuadGeometry geometry;
+
+  /// ভাগের সীমার অনুপাত (০–১), ঘর + ১টি।
+  final List<double> boundaries;
+
+  /// ক–খ, খ–গ, গ–ঘ, ঘ–ক বাহুর লেখা।
+  final List<String> sideLabels;
+
+  /// কোণের অক্ষর (ক, খ, গ, ঘ)।
+  final List<String> corners;
+
+  /// কোন বাহু থেকে দূরত্ব গোনা হয় তার লেখা।
+  final String? note;
+
+  /// ইউজারের দেওয়া কর্ণ কোন দুই কোণের (সূচক ০–৩) মধ্যে; ছবিতে ড্যাশ রেখা। না থাকলে `null`।
+  final (int, int)? diagonal;
+
+  /// `true` হলে ভাগের রেখা খ–গ ও ক–ঘ বাহুর বিন্দু জোড়ে (ভাগ ক–খ/গ–ঘ থেকে শুরু)।
+  final bool rotated;
+
+  /// চার দিকের নাম (ক–খ, খ–গ, গ–ঘ, ঘ–ক বাহুর পাশে); না থাকলে ফাঁকা।
+  final List<String> compass;
+}
+
 /// রিপোর্টের সঙ্গে আঁকা ছবি: পাশাপাশি বা উপর-নিচ সাজানো ঘর।
 class ReportDrawing {
   const ReportDrawing({
@@ -109,7 +148,11 @@ class ReportDrawing {
     this.marks = const [],
     this.note,
     this.taper,
+    this.quad,
   });
+
+  /// `null` না হলে ছবি চতুর্ভুজ আকারে আঁকা হয়।
+  final ReportQuad? quad;
 
   /// `null` না হলে ছবি ট্রাপিজিয়াম/ত্রিভুজ আকারে আঁকা হয় (তখন [marks], [note] ব্যবহার হয় না)।
   final ReportTaper? taper;

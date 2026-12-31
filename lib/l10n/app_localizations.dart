@@ -3491,6 +3491,216 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'অংশীদার: {count} জন'**
   String partitionPartners(String count);
+
+  /// No description provided for @partitionShapeQuadrilateral.
+  ///
+  /// In bn, this message translates to:
+  /// **'চতুর্ভুজ'**
+  String get partitionShapeQuadrilateral;
+
+  /// No description provided for @partitionShapeHelpQuad.
+  ///
+  /// In bn, this message translates to:
+  /// **'চার বাহু আর ক–গ কর্ণের মাপ ফুটে লিখুন। কর্ণ মানে ক কোণ থেকে গ কোণ পর্যন্ত সোজা দূরত্ব। ভাগ ক–ঘ দিক থেকে খ–গ দিকে কাটা হবে।'**
+  String get partitionShapeHelpQuad;
+
+  /// No description provided for @partitionQuadLabelAB.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক–খ বাহু (ফুট)'**
+  String get partitionQuadLabelAB;
+
+  /// No description provided for @partitionQuadLabelBC.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ–গ বাহু (ফুট)'**
+  String get partitionQuadLabelBC;
+
+  /// No description provided for @partitionQuadLabelCD.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ–ঘ বাহু (ফুট)'**
+  String get partitionQuadLabelCD;
+
+  /// No description provided for @partitionQuadLabelDA.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘ–ক বাহু (ফুট)'**
+  String get partitionQuadLabelDA;
+
+  /// No description provided for @partitionQuadLabelDiagonal.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক–গ কর্ণ (ফুট)'**
+  String get partitionQuadLabelDiagonal;
+
+  /// No description provided for @partitionQuadInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই মাপে চতুর্ভুজ হয় না। মাপগুলো আবার দেখুন, বিশেষ করে কর্ণ।'**
+  String get partitionQuadInvalid;
+
+  /// No description provided for @partitionQuadDiagramLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'চতুর্ভুজের ছবি: কোণ ক, খ, গ, ঘ এবং ক থেকে গ কর্ণ'**
+  String get partitionQuadDiagramLabel;
+
+  /// No description provided for @partitionCornerA.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক'**
+  String get partitionCornerA;
+
+  /// No description provided for @partitionCornerB.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ'**
+  String get partitionCornerB;
+
+  /// No description provided for @partitionCornerC.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ'**
+  String get partitionCornerC;
+
+  /// No description provided for @partitionCornerD.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘ'**
+  String get partitionCornerD;
+
+  /// No description provided for @partitionQuadSideFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক–খ বাহু'**
+  String get partitionQuadSideFirst;
+
+  /// No description provided for @partitionQuadSideSecond.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ–ঘ বাহু'**
+  String get partitionQuadSideSecond;
+
+  /// No description provided for @partitionTaperCutLine.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাগের শেষে কাটার রেখা {length} ফুট'**
+  String partitionTaperCutLine(String length);
+
+  /// No description provided for @partitionAreaOnly.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ থেকে জমি: {area}। মোট জমি লিখলে মিল দেখাবে।'**
+  String partitionAreaOnly(String area);
+
+  /// No description provided for @partitionAreaMatch.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ থেকে জমি: {area}। মোট জমির সঙ্গে মিলেছে।'**
+  String partitionAreaMatch(String area);
+
+  /// No description provided for @partitionAreaLess.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ থেকে জমি: {area}। মোট জমির চেয়ে {diff} কম। বাহুর মাপ বাড়ান বা মোট জমি দেখুন।'**
+  String partitionAreaLess(String area, String diff);
+
+  /// No description provided for @partitionAreaMore.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাপ থেকে জমি: {area}। মোট জমির চেয়ে {diff} বেশি। বাহুর মাপ কমান বা মোট জমি দেখুন।'**
+  String partitionAreaMore(String area, String diff);
+
+  /// No description provided for @partitionQuadSideThird.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ–গ বাহু'**
+  String get partitionQuadSideThird;
+
+  /// No description provided for @partitionQuadSideFourth.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘ–ক বাহু'**
+  String get partitionQuadSideFourth;
+
+  /// No description provided for @partitionQuadStartTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সবার জমি কোন বাহু ছুঁয়ে থাকবে? (যেদিকে রাস্তা)'**
+  String get partitionQuadStartTitle;
+
+  /// No description provided for @partitionQuadStartAd.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘ–ক বাহু (উত্তর)'**
+  String get partitionQuadStartAd;
+
+  /// No description provided for @partitionQuadStartBc.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ–গ বাহু (দক্ষিণ)'**
+  String get partitionQuadStartBc;
+
+  /// No description provided for @partitionQuadStartAb.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক–খ বাহু (পূর্ব)'**
+  String get partitionQuadStartAb;
+
+  /// No description provided for @partitionQuadStartCd.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ–ঘ বাহু (পশ্চিম)'**
+  String get partitionQuadStartCd;
+
+  /// No description provided for @partitionQuadDiagTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোন কর্ণের মাপ দেবেন?'**
+  String get partitionQuadDiagTitle;
+
+  /// No description provided for @partitionQuadDiagAc.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক–গ কর্ণ'**
+  String get partitionQuadDiagAc;
+
+  /// No description provided for @partitionQuadDiagBd.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ–ঘ কর্ণ'**
+  String get partitionQuadDiagBd;
+
+  /// No description provided for @partitionQuadLabelDiagonalBd.
+  ///
+  /// In bn, this message translates to:
+  /// **'খ–ঘ কর্ণ (ফুট)'**
+  String get partitionQuadLabelDiagonalBd;
+
+  /// No description provided for @partitionQuadCornerTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ ১ কোন কোণ থেকে শুরু হবে?'**
+  String get partitionQuadCornerTitle;
+
+  /// No description provided for @partitionQuadFromCorner.
+  ///
+  /// In bn, this message translates to:
+  /// **'{corner} কোণ থেকে'**
+  String partitionQuadFromCorner(String corner);
+
+  /// No description provided for @partitionQuadNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'অংশ ১ {corner} কোণ থেকে শুরু; দূরত্ব {side} ধরে গোনা'**
+  String partitionQuadNote(String corner, String side);
+
+  /// No description provided for @partitionQuadSideName.
+  ///
+  /// In bn, this message translates to:
+  /// **'{from}–{to} বাহু'**
+  String partitionQuadSideName(String from, String to);
 }
 
 class _AppLocalizationsDelegate

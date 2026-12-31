@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../converter/services/land_converter_service.dart';
 import '../models/partition_cell.dart';
 import '../models/partition_shape.dart';
+import '../models/quad_start.dart';
 import '../services/partition_taper_text.dart';
 import '../services/partition_text.dart';
 
@@ -14,11 +15,15 @@ class PartitionTaperList extends StatelessWidget {
     required this.cells,
     required this.shape,
     required this.converter,
+    this.quadStart = QuadStart.ab,
+    this.quadFlip = false,
   });
 
   final List<PartitionCell> cells;
   final PartitionShape shape;
   final LandConverterService converter;
+  final QuadStart quadStart;
+  final bool quadFlip;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +51,8 @@ class PartitionTaperList extends StatelessWidget {
                     l10n,
                     cell,
                     shape,
+                    quadStart,
+                    quadFlip,
                   ))
                     Text(line, style: const TextStyle(fontSize: 15)),
                 ],

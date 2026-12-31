@@ -58,7 +58,7 @@ class PartitionTaperDrawing extends StatelessWidget {
         final geometry = TaperGeometry.of(
           topLength: a ?? 0,
           bottomLength: sideBFeet,
-          weights: [for (final c in cells) c.squareFeet],
+          weights: [for (final c in cells) c.taperWeight],
           width: width,
           padding: _padding,
         );
@@ -87,7 +87,7 @@ class PartitionTaperDrawing extends StatelessWidget {
               _sideLabel(
                 PartitionTaperText.sideLabel(
                   l10n,
-                  PartitionTaperText.firstName(l10n),
+                  PartitionTaperText.firstName(l10n, shape),
                   a,
                 ),
               ),

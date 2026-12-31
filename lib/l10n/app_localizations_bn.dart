@@ -1970,4 +1970,129 @@ class AppLocalizationsBn extends AppLocalizations {
   String partitionPartners(String count) {
     return 'অংশীদার: $count জন';
   }
+
+  @override
+  String get partitionShapeQuadrilateral => 'চতুর্ভুজ';
+
+  @override
+  String get partitionShapeHelpQuad =>
+      'চার বাহু আর ক–গ কর্ণের মাপ ফুটে লিখুন। কর্ণ মানে ক কোণ থেকে গ কোণ পর্যন্ত সোজা দূরত্ব। ভাগ ক–ঘ দিক থেকে খ–গ দিকে কাটা হবে।';
+
+  @override
+  String get partitionQuadLabelAB => 'ক–খ বাহু (ফুট)';
+
+  @override
+  String get partitionQuadLabelBC => 'খ–গ বাহু (ফুট)';
+
+  @override
+  String get partitionQuadLabelCD => 'গ–ঘ বাহু (ফুট)';
+
+  @override
+  String get partitionQuadLabelDA => 'ঘ–ক বাহু (ফুট)';
+
+  @override
+  String get partitionQuadLabelDiagonal => 'ক–গ কর্ণ (ফুট)';
+
+  @override
+  String get partitionQuadInvalid =>
+      'এই মাপে চতুর্ভুজ হয় না। মাপগুলো আবার দেখুন, বিশেষ করে কর্ণ।';
+
+  @override
+  String get partitionQuadDiagramLabel =>
+      'চতুর্ভুজের ছবি: কোণ ক, খ, গ, ঘ এবং ক থেকে গ কর্ণ';
+
+  @override
+  String get partitionCornerA => 'ক';
+
+  @override
+  String get partitionCornerB => 'খ';
+
+  @override
+  String get partitionCornerC => 'গ';
+
+  @override
+  String get partitionCornerD => 'ঘ';
+
+  @override
+  String get partitionQuadSideFirst => 'ক–খ বাহু';
+
+  @override
+  String get partitionQuadSideSecond => 'গ–ঘ বাহু';
+
+  @override
+  String partitionTaperCutLine(String length) {
+    return 'ভাগের শেষে কাটার রেখা $length ফুট';
+  }
+
+  @override
+  String partitionAreaOnly(String area) {
+    return 'মাপ থেকে জমি: $area। মোট জমি লিখলে মিল দেখাবে।';
+  }
+
+  @override
+  String partitionAreaMatch(String area) {
+    return 'মাপ থেকে জমি: $area। মোট জমির সঙ্গে মিলেছে।';
+  }
+
+  @override
+  String partitionAreaLess(String area, String diff) {
+    return 'মাপ থেকে জমি: $area। মোট জমির চেয়ে $diff কম। বাহুর মাপ বাড়ান বা মোট জমি দেখুন।';
+  }
+
+  @override
+  String partitionAreaMore(String area, String diff) {
+    return 'মাপ থেকে জমি: $area। মোট জমির চেয়ে $diff বেশি। বাহুর মাপ কমান বা মোট জমি দেখুন।';
+  }
+
+  @override
+  String get partitionQuadSideThird => 'খ–গ বাহু';
+
+  @override
+  String get partitionQuadSideFourth => 'ঘ–ক বাহু';
+
+  @override
+  String get partitionQuadStartTitle =>
+      'সবার জমি কোন বাহু ছুঁয়ে থাকবে? (যেদিকে রাস্তা)';
+
+  @override
+  String get partitionQuadStartAd => 'ঘ–ক বাহু (উত্তর)';
+
+  @override
+  String get partitionQuadStartBc => 'খ–গ বাহু (দক্ষিণ)';
+
+  @override
+  String get partitionQuadStartAb => 'ক–খ বাহু (পূর্ব)';
+
+  @override
+  String get partitionQuadStartCd => 'গ–ঘ বাহু (পশ্চিম)';
+
+  @override
+  String get partitionQuadDiagTitle => 'কোন কর্ণের মাপ দেবেন?';
+
+  @override
+  String get partitionQuadDiagAc => 'ক–গ কর্ণ';
+
+  @override
+  String get partitionQuadDiagBd => 'খ–ঘ কর্ণ';
+
+  @override
+  String get partitionQuadLabelDiagonalBd => 'খ–ঘ কর্ণ (ফুট)';
+
+  @override
+  String get partitionQuadCornerTitle => 'অংশ ১ কোন কোণ থেকে শুরু হবে?';
+
+  @override
+  String partitionQuadFromCorner(String corner) {
+    return '$corner কোণ থেকে';
+  }
+
+  @override
+  String partitionQuadNote(String corner, String side) {
+    return 'অংশ ১ $corner কোণ থেকে শুরু; দূরত্ব $side ধরে গোনা';
+  }
+
+  @override
+  String partitionQuadSideName(String from, String to) {
+    return '$from–$to বাহু';
+  }
 }

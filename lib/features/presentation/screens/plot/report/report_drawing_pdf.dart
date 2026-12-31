@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../partition/services/partition_layout.dart';
 import 'plot_report.dart';
+import 'report_quad_pdf.dart';
 import 'report_taper_pdf.dart';
 
 /// PDF-এ বাংলা লেখা বসানোর কাজ (রিপোর্টের নিজস্ব `_Style.text` এখানে পাঠানো হয়)।
@@ -77,6 +78,8 @@ abstract final class ReportDrawingPdf {
 
   /// ছবির মোটামুটি উচ্চতা (পয়েন্টে), নিচের নোটসহ।
   static double height(ReportDrawing d, {required double width}) {
+    final quad = d.quad;
+    if (quad != null) return ReportQuadPdf.height(quad, width);
     final taper = d.taper;
     if (taper != null) return ReportTaperPdf.height(d, taper, width);
     var total = 14.0;
@@ -99,6 +102,19 @@ abstract final class ReportDrawingPdf {
     required PdfColor border,
     required PdfColor muted,
   }) {
+    final quad = d.quad;
+    if (quad != null) {
+      return pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 14),
+        child: ReportQuadPdf.build(
+          d,
+          quad,
+          width: width,
+          text: text,
+          border: border,
+        ),
+      );
+    }
     final taper = d.taper;
     if (taper != null) {
       return pw.Padding(

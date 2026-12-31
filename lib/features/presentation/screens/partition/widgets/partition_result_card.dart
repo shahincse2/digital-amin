@@ -10,6 +10,7 @@ import '../models/partition_side.dart';
 import '../services/partition_cells.dart';
 import '../services/partition_text.dart';
 import 'partition_plot_drawing.dart';
+import 'partition_quad_drawing.dart';
 import 'partition_taper_drawing.dart';
 import 'partition_taper_list.dart';
 
@@ -83,16 +84,28 @@ class PartitionResultCard extends StatelessWidget {
             fixedFeet: result.widthFeet,
           )
         else ...[
-          PartitionTaperDrawing(
-            cells: cells,
-            shape: result.shape,
-            sideAFeet: result.sideAFeet,
-            sideBFeet: result.sideBFeet ?? 0,
-          ),
+          if (result.quad != null)
+            PartitionQuadDrawing(
+              cells: cells,
+              quad: result.quad!,
+              start: result.quadStart,
+              flip: result.quadFlip,
+              diagonalIsBd: result.quadDiagonalIsBd,
+              frameSideFeet: result.sideAFeet ?? result.quad!.ab,
+            )
+          else
+            PartitionTaperDrawing(
+              cells: cells,
+              shape: result.shape,
+              sideAFeet: result.sideAFeet,
+              sideBFeet: result.sideBFeet ?? 0,
+            ),
           const SizedBox(height: 16),
           PartitionTaperList(
             cells: cells,
             shape: result.shape,
+            quadStart: result.quadStart,
+            quadFlip: result.quadFlip,
             converter: converter,
           ),
         ],

@@ -4,6 +4,7 @@ import '../../converter/models/land_unit.dart';
 import '../models/partition_record.dart';
 import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
+import '../models/quad_start.dart';
 
 Map<String, dynamic> partitionToJson(PartitionRecord record) => {
   'id': record.id,
@@ -15,6 +16,12 @@ Map<String, dynamic> partitionToJson(PartitionRecord record) => {
   'shape': record.shape.name,
   'sideAFeet': record.sideAFeet,
   'sideBFeet': record.sideBFeet,
+  'sideCFeet': record.sideCFeet,
+  'sideDFeet': record.sideDFeet,
+  'diagonalFeet': record.diagonalFeet,
+  'quadStart': record.quadStart.name,
+  'quadFlip': record.quadFlip,
+  'diagonalIsBd': record.diagonalIsBd,
   'shares': [
     for (final share in record.shares)
       {'value': share.value, 'unit': share.unit.name},
@@ -37,6 +44,15 @@ PartitionRecord partitionFromJson(Map<String, dynamic> json) {
     shape: _shape(json['shape']),
     sideAFeet: _optDouble(json['sideAFeet']),
     sideBFeet: _optDouble(json['sideBFeet']),
+    sideCFeet: _optDouble(json['sideCFeet']),
+    sideDFeet: _optDouble(json['sideDFeet']),
+    diagonalFeet: _optDouble(json['diagonalFeet']),
+    diagonalIsBd: json['diagonalIsBd'] == true,
+    quadFlip: json['quadFlip'] == true,
+    quadStart: QuadStart.fromName(
+      json['quadStart'],
+      legacyFromBc: json['quadFromBc'],
+    ),
     shares: [
       for (final item in rawShares)
         if (item is Map<String, dynamic>)

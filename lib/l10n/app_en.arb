@@ -1301,5 +1301,108 @@
         "type": "String"
       }
     }
+  },
+  "partitionShapeQuadrilateral": "Quadrilateral",
+  "partitionShapeHelpQuad": "Enter the four sides and the A-C diagonal in feet. The diagonal is the straight distance from corner A to corner C. Plots are cut from the A-D side towards the B-C side.",
+  "partitionQuadLabelAB": "A-B side (feet)",
+  "partitionQuadLabelBC": "B-C side (feet)",
+  "partitionQuadLabelCD": "C-D side (feet)",
+  "partitionQuadLabelDA": "D-A side (feet)",
+  "partitionQuadLabelDiagonal": "A-C diagonal (feet)",
+  "partitionQuadInvalid": "These measures do not make a quadrilateral. Please check them, especially the diagonal.",
+  "partitionQuadDiagramLabel": "Quadrilateral sketch: corners A, B, C, D and the diagonal from A to C",
+  "partitionCornerA": "A",
+  "partitionCornerB": "B",
+  "partitionCornerC": "C",
+  "partitionCornerD": "D",
+  "partitionQuadSideFirst": "A-B side",
+  "partitionQuadSideSecond": "C-D side",
+  "partitionTaperCutLine": "Cutting line at end {length} feet",
+  "@partitionTaperCutLine": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaOnly": "Land from the measures: {area}. Enter the total land to compare.",
+  "@partitionAreaOnly": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaMatch": "Land from the measures: {area}. Matches the total land.",
+  "@partitionAreaMatch": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaLess": "Land from the measures: {area}. It is {diff} less than the total land. Increase the side measures or check the total.",
+  "@partitionAreaLess": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionAreaMore": "Land from the measures: {area}. It is {diff} more than the total land. Reduce the side measures or check the total.",
+  "@partitionAreaMore": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionQuadSideThird": "B-C side",
+  "partitionQuadSideFourth": "D-A side",
+  "partitionQuadStartTitle": "Which side should every share touch? (the road side)",
+  "partitionQuadStartAd": "D-A side (North)",
+  "partitionQuadStartBc": "B-C side (South)",
+  "partitionQuadStartAb": "A-B side (East)",
+  "partitionQuadStartCd": "C-D side (West)",
+  "partitionQuadDiagTitle": "Which diagonal will you measure?",
+  "partitionQuadDiagAc": "A-C diagonal",
+  "partitionQuadDiagBd": "B-D diagonal",
+  "partitionQuadLabelDiagonalBd": "B-D diagonal (feet)",
+  "partitionQuadCornerTitle": "Which corner should share 1 start from?",
+  "partitionQuadFromCorner": "From corner {corner}",
+  "partitionQuadNote": "Share 1 starts at corner {corner}; distances run along the {side}",
+  "@partitionQuadFromCorner": {
+    "placeholders": {
+      "corner": {
+        "type": "String"
+      }
+    }
+  },
+  "@partitionQuadNote": {
+    "placeholders": {
+      "corner": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "partitionQuadSideName": "{from}-{to} side",
+  "@partitionQuadSideName": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -22,10 +22,13 @@ import '../models/partition_record.dart';
 import '../models/partition_result.dart';
 import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
+import '../models/quad_start.dart';
 import '../models/share_entry.dart';
 import '../providers/partition_history_provider.dart';
 import '../services/partition_report_builder.dart';
 import '../services/partition_service.dart';
+import '../services/quad_geometry.dart';
+import '../widgets/partition_area_check.dart';
 import '../widgets/partition_result_card.dart';
 import '../widgets/partition_shape_card.dart';
 import '../widgets/partition_share_row.dart';
@@ -44,10 +47,16 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
   final _width = TextEditingController();
   final _sideA = TextEditingController();
   final _sideB = TextEditingController();
+  final _sideC = TextEditingController();
+  final _sideD = TextEditingController();
+  final _diagonal = TextEditingController();
   final _entries = [ShareEntry(), ShareEntry()];
   LandUnit _totalUnit = LandUnit.shotok;
   PartitionSide _side = PartitionSide.width;
   PartitionShape _shape = PartitionShape.rectangle;
+  QuadStart _quadStart = QuadStart.ab;
+  bool _quadFlip = false;
+  bool _diagonalIsBd = false;
 
   @override
   void dispose() {
@@ -55,6 +64,9 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
     _width.dispose();
     _sideA.dispose();
     _sideB.dispose();
+    _sideC.dispose();
+    _sideD.dispose();
+    _diagonal.dispose();
     for (final entry in _entries) {
       entry.dispose();
     }
@@ -97,6 +109,12 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
       shape: _shape,
       sideAFeet: a,
       sideBFeet: b,
+      sideCFeet: _positive(_sideC.text),
+      sideDFeet: _positive(_sideD.text),
+      diagonalFeet: _positive(_diagonal.text),
+      quadStart: _quadStart,
+      quadFlip: _quadFlip,
+      diagonalIsBd: _diagonalIsBd,
     );
   }
 
@@ -159,6 +177,12 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
       final b = record.sideBFeet;
       _sideA.text = a == null ? '' : DecimalText.trimmed(a, digits: 10);
       _sideB.text = b == null ? '' : DecimalText.trimmed(b, digits: 10);
+      _sideC.text = _text(record.sideCFeet);
+      _sideD.text = _text(record.sideDFeet);
+      _diagonal.text = _text(record.diagonalFeet);
+      _quadStart = record.quadStart;
+      _quadFlip = record.quadFlip;
+      _diagonalIsBd = record.diagonalIsBd;
       _entries
         ..clear()
         ..addAll([
@@ -173,6 +197,61 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
         entry.dispose();
       }
     });
+  }
+
+  String _text(double? value) =>
+      value == null ? '' : DecimalText.trimmed(value, digits: 10);
+
+  /// চতুর্ভুজের পাঁচটা মাপ দেওয়া আছে কি না।
+  bool get _quadFilled =>
+      _positive(_sideA.text) != null &&
+      _positive(_sideB.text) != null &&
+      _positive(_sideC.text) != null &&
+      _positive(_sideD.text) != null &&
+      _positive(_diagonal.text) != null;
+
+  /// চতুর্ভুজের মাপ ভরা আছে কিন্তু আকার হয় না (যেমন কর্ণ বেশি ছোট বা বড়)।
+  bool get _quadInvalid =>
+      _shape == PartitionShape.quadrilateral &&
+      _quadFilled &&
+      _splitQuad(const PartitionService(), 1, const [0]) == null;
+
+  /// চতুর্ভুজের মাপ ঠিক থাকলে তা থেকে ক্ষেত্রফল ও মোট জমির সঙ্গে মিল; নইলে `null`।
+  Widget? _areaNote(LandConverterService converter) {
+    if (_shape != PartitionShape.quadrilateral || !_quadFilled) return null;
+    final measured = _quadAreaSquareFeet;
+    if (measured == null) return null;
+    final total = NumberParser.tryParse(_total.text);
+    return PartitionAreaCheck(
+      measuredSquareFeet: measured,
+      totalSquareFeet: total == null || total <= 0
+          ? null
+          : total * converter.squareFeetPer(_totalUnit),
+      unit: _totalUnit,
+      converter: converter,
+    );
+  }
+
+  /// পাঁচ মাপ থেকে চতুর্ভুজের ক্ষেত্রফল (বর্গফুট); আকার না হলে `null`।
+  double? get _quadAreaSquareFeet {
+    try {
+      final ab = _positive(_sideA.text) ?? 0;
+      final bc = _positive(_sideC.text) ?? 0;
+      final cd = _positive(_sideB.text) ?? 0;
+      final da = _positive(_sideD.text) ?? 0;
+      final given = _positive(_diagonal.text) ?? 0;
+      return QuadGeometry.of(
+        ab: ab,
+        bc: bc,
+        cd: cd,
+        da: da,
+        diagonal: _diagonalIsBd
+            ? QuadGeometry.acFromBd(ab: ab, bc: bc, cd: cd, da: da, bd: given)
+            : given,
+      ).areaSquareFeet;
+    } on ArgumentError {
+      return null;
+    }
   }
 
   /// ইউজারের বাছা একক: যেসব ভাগে সংখ্যা আছে তাদের একক (ফলের ভাগের ক্রমে) ও মোট জমির একক।
@@ -200,6 +279,10 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
 
     const service = PartitionService();
     final totalSqft = total * converter.squareFeetPer(_totalUnit);
+    if (_shape == PartitionShape.quadrilateral && _quadFilled) {
+      final quad = _splitQuad(service, totalSqft, shares);
+      if (quad != null) return quad;
+    }
 
     // ট্রাপিজিয়াম/ত্রিভুজে দরকারি মাপ দেওয়া হলে সেই মাপে কাটা হয়।
     final a = _positive(_sideA.text);
@@ -230,6 +313,29 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
     );
   }
 
+  PartitionResult? _splitQuad(
+    PartitionService service,
+    double totalSqft,
+    List<double> shares,
+  ) {
+    try {
+      return service.splitQuadrilateral(
+        totalSquareFeet: totalSqft,
+        shareSquareFeet: shares,
+        ab: _positive(_sideA.text) ?? 0,
+        bc: _positive(_sideC.text) ?? 0,
+        cd: _positive(_sideB.text) ?? 0,
+        da: _positive(_sideD.text) ?? 0,
+        diagonal: _positive(_diagonal.text) ?? 0,
+        start: _quadStart,
+        flip: _quadFlip,
+        diagonalIsBd: _diagonalIsBd,
+      );
+    } on ArgumentError {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -245,6 +351,9 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
             leadingIcon: Icons.arrow_back_ios_new_outlined,
             onLeadingPressed: Navigator.of(context).pop,
             title: l10n.partitionTitle,
+            actionIcon: Icons.history,
+            actionTooltip: l10n.partitionSavedList,
+            onActionPressed: () => unawaited(_openSaved()),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -252,17 +361,6 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton.icon(
-                      onPressed: () => unawaited(_openSaved()),
-                      icon: const Icon(Icons.history),
-                      label: Text(
-                        l10n.partitionSavedList,
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  ),
                   Text(
                     l10n.partitionIntro,
                     style: const TextStyle(fontSize: 16),
@@ -326,6 +424,20 @@ class _PartitionScreenState extends ConsumerState<PartitionScreen> {
                     width: _width,
                     sideA: _sideA,
                     sideB: _sideB,
+                    sideC: _sideC,
+                    sideD: _sideD,
+                    diagonal: _diagonal,
+                    isInvalid: _quadInvalid,
+                    diagonalIsBd: _diagonalIsBd,
+                    onDiagonalChanged: (value) =>
+                        setState(() => _diagonalIsBd = value),
+                    quadFlip: _quadFlip,
+                    onQuadFlipChanged: (value) =>
+                        setState(() => _quadFlip = value),
+                    quadStart: _quadStart,
+                    onQuadStartChanged: (value) =>
+                        setState(() => _quadStart = value),
+                    areaNote: _areaNote(converter),
                     onChanged: _refresh,
                   ),
                   const SizedBox(height: 14),

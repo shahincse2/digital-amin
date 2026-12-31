@@ -13,6 +13,7 @@ class PartitionCell {
     this.cutBFeet,
     this.startBFeet,
     this.endBFeet,
+    this.endLineFeet,
   });
 
   final String title;
@@ -29,6 +30,13 @@ class PartitionCell {
   final double? cutBFeet;
   final double? startBFeet;
   final double? endBFeet;
+
+  /// চতুর্ভুজে এই ঘরের শেষের কাটা রেখার দৈর্ঘ্য (ফুট)।
+  final double? endLineFeet;
+
+  /// ট্রাপিজিয়াম/ত্রিভুজ/চতুর্ভুজের ছবিতে ঘরের প্রস্থের আপেক্ষিক মাপ।
+  /// বাহুর মাপই ঠিক অনুপাত দেয় (চতুর্ভুজে ক্ষেত্রফল বাহুর সঙ্গে সরলরেখায় বাড়ে না)।
+  double get taperWeight => cutBFeet ?? cutFeet ?? squareFeet;
 
   final bool isRemaining;
 

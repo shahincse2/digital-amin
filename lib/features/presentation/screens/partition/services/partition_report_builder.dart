@@ -10,10 +10,12 @@ import '../models/partition_focus.dart';
 import '../models/partition_result.dart';
 import '../models/partition_shape.dart';
 import '../models/partition_side.dart';
+import '../models/quad_start.dart';
 import 'partition_cells.dart';
 import 'partition_layout.dart';
 import 'partition_taper_text.dart';
 import 'partition_text.dart';
+import 'quad_geometry.dart';
 
 /// বাটোয়ারার ফল থেকে PDF/লেখার রিপোর্ট বানায়। লেখায় ইউজারের বাছা একক ([focus]) আগে আসে।
 abstract final class PartitionReportBuilder {
@@ -73,7 +75,14 @@ abstract final class PartitionReportBuilder {
           for (final cell in cells)
             ReportRow(
               cell.title,
-              _cellText(cell, side, converter, result.shape),
+              _cellText(
+                cell,
+                side,
+                converter,
+                result.shape,
+                result.quadStart,
+                result.quadFlip,
+              ),
               emphasizeFirstLine: true,
             ),
         ]),
@@ -97,6 +106,8 @@ abstract final class PartitionReportBuilder {
     PartitionSide side,
     LandConverterService converter,
     PartitionShape shape,
+    QuadStart quadStart,
+    bool quadFlip,
   ) {
     final l10n = appL10n;
     final lines = [
@@ -105,7 +116,9 @@ abstract final class PartitionReportBuilder {
 
     if (shape != PartitionShape.rectangle) {
       lines
-        ..addAll(PartitionTaperText.lines(l10n, cell, shape))
+        ..addAll(
+          PartitionTaperText.lines(l10n, cell, shape, quadStart, quadFlip),
+        )
         ..add(PartitionText.others(cell.squareFeet, cell.focusUnit, converter));
       return lines.join('\n');
     }
@@ -141,6 +154,7 @@ abstract final class PartitionReportBuilder {
     final a = result.sideAFeet;
     final b = result.sideBFeet ?? 0;
     final shape = result.shape;
+    final quad = result.quad;
 
     List<String> marks(bool first) {
       final values = first
@@ -152,29 +166,41 @@ abstract final class PartitionReportBuilder {
 
     return ReportDrawing(
       isHorizontal: true,
-      taper: ReportTaper(
-        topLength: a ?? 0,
-        bottomLength: b,
-        topMarks: a == null ? const [] : marks(true),
-        bottomMarks: marks(false),
-        topLabel: a == null
-            ? null
-            : PartitionTaperText.sideLabel(
+      quad: quad == null
+          ? null
+          : _quadSketch(
+              cells,
+              quad,
+              result.quadStart,
+              result.quadFlip,
+              result.quadDiagonalIsBd,
+              result.sideAFeet ?? quad.ab,
+            ),
+      taper: quad != null
+          ? null
+          : ReportTaper(
+              topLength: a ?? 0,
+              bottomLength: b,
+              topMarks: a == null ? const [] : marks(true),
+              bottomMarks: marks(false),
+              topLabel: a == null
+                  ? null
+                  : PartitionTaperText.sideLabel(
+                      l10n,
+                      PartitionTaperText.firstName(l10n, shape),
+                      a,
+                    ),
+              bottomLabel: PartitionTaperText.sideLabel(
                 l10n,
-                PartitionTaperText.firstName(l10n),
-                a,
+                PartitionTaperText.secondName(l10n, shape),
+                b,
               ),
-        bottomLabel: PartitionTaperText.sideLabel(
-          l10n,
-          PartitionTaperText.secondName(l10n, shape),
-          b,
-        ),
-      ),
+            ),
       cells: [
         for (final cell in cells)
           ReportDrawingCell(
             title: cell.title,
-            weight: cell.squareFeet,
+            weight: cell.taperWeight,
             isRemaining: cell.isRemaining,
             lines: [
               PartitionText.value(cell.squareFeet, cell.focusUnit, converter),
@@ -186,6 +212,31 @@ abstract final class PartitionReportBuilder {
             ],
           ),
       ],
+    );
+  }
+
+  static ReportQuad _quadSketch(
+    List<PartitionCell> cells,
+    QuadGeometry quad,
+    QuadStart start,
+    bool flip,
+    bool diagonalIsBd,
+    double frameSide,
+  ) {
+    final l10n = appL10n;
+    return ReportQuad(
+      geometry: quad,
+      boundaries: PartitionCells.quadBoundaries(
+        cells,
+        frameSide,
+        reversed: start.reversedWith(flip: flip),
+      ),
+      note: PartitionTaperText.quadNote(l10n, start, flip: flip),
+      sideLabels: PartitionTaperText.quadSideLabels(l10n, quad),
+      corners: PartitionTaperText.quadCorners(l10n),
+      diagonal: PartitionTaperText.quadDiagonalPair(isBd: diagonalIsBd),
+      rotated: start.isRotated,
+      compass: PartitionTaperText.quadCompass(l10n),
     );
   }
 

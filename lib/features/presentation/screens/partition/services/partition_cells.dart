@@ -26,6 +26,7 @@ abstract final class PartitionCells {
           cutBFeet: result.shares[i].lengthBFeet,
           startBFeet: result.shares[i].startBFeet,
           endBFeet: result.shares[i].endBFeet,
+          endLineFeet: result.shares[i].endLineFeet,
           focusUnit: focus.shareAt(i),
         ),
     ];
@@ -50,6 +51,22 @@ abstract final class PartitionCells {
       );
     }
     return cells;
+  }
+
+  /// চতুর্ভুজের ছবিতে ঘরের সীমার অনুপাত (০–১): ক–খ বাহুর [ab] ফুটের কত অংশ।
+  ///
+  /// [reversed] হলে দূরত্ব উল্টো মাথা থেকে মাপা, তাই ছবির অনুপাত উল্টে (১ − দূরত্ব/[ab]) নিতে হয়।
+  static List<double> quadBoundaries(
+    List<PartitionCell> cells,
+    double ab, {
+    bool reversed = false,
+  }) {
+    if (cells.isEmpty || ab <= 0) return const [0, 1];
+    final raw = [
+      (cells.first.startFeet ?? 0) / ab,
+      for (final c in cells) (c.endFeet ?? ab) / ab,
+    ];
+    return reversed ? [for (final u in raw) 1 - u] : raw;
   }
 
   /// ট্রাপিজিয়াম/ত্রিভুজে "বাকি" ঘর: শেষ ভাগের পর থেকে বাহুর শেষ পর্যন্ত।
