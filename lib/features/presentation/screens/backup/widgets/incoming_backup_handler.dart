@@ -86,6 +86,8 @@ class _IncomingBackupHandlerState extends ConsumerState<IncomingBackupHandler> {
           l10n: l10n,
           plots: data.plots.length,
           history: data.history.length,
+          prices: data.prices.length,
+          partitions: data.partitions.length,
         ),
       );
       if (confirmed != true) return;
@@ -107,11 +109,15 @@ class _ConfirmDialog extends StatelessWidget {
     required this.l10n,
     required this.plots,
     required this.history,
+    required this.prices,
+    required this.partitions,
   });
 
   final AppLocalizations l10n;
   final int plots;
   final int history;
+  final int prices;
+  final int partitions;
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +129,12 @@ class _ConfirmDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(l10n.incomingBackupTitle),
       content: Text(
-        l10n.incomingBackupBody('$plots'.localized, '$history'.localized),
+        [
+          l10n.incomingBackupBody('$plots'.localized, '$history'.localized),
+          if (prices > 0) l10n.backupExtraPrices('$prices'.localized),
+          if (partitions > 0)
+            l10n.backupExtraPartitions('$partitions'.localized),
+        ].join(' '),
         style: const TextStyle(fontSize: 16, height: 1.5),
       ),
       actions: [
