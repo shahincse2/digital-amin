@@ -1,4 +1,5 @@
 import 'package:digital_amin/app/app_colors.dart';
+import 'package:digital_amin/app/app_fonts.dart';
 import 'package:digital_amin/core/l10n/app_l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -33,7 +34,7 @@ class FriendlyErrorWidget extends StatelessWidget {
                     l10n.errorScreenTitle,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontFamily: 'NotoSansBengali',
+                      fontFamily: AppFonts.family,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -44,7 +45,7 @@ class FriendlyErrorWidget extends StatelessWidget {
                     l10n.errorScreenHint,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontFamily: 'NotoSansBengali',
+                      fontFamily: AppFonts.family,
                       fontSize: 15,
                       color: Colors.black87,
                     ),

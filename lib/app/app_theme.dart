@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_fonts.dart';
 
 /// অ্যাপের থিম। শুধু হালকা থিম আছে (কৃষকদের জন্য সবসময় পরিষ্কার সাদা-সবুজ)।
 abstract final class AppTheme {
@@ -9,7 +10,7 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       // অ্যাপের সাথেই আসা বাংলা ফন্ট; পুরনো ফোনেও লেখা একই রকম ও পরিষ্কার দেখায়।
-      fontFamily: 'NotoSansBengali',
+      fontFamily: AppFonts.family,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryColor,
         onError: AppColors.whiteColor,
