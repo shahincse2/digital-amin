@@ -2095,4 +2095,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String partitionQuadSideName(String from, String to) {
     return '$from–$to বাহু';
   }
+
+  @override
+  String backupExtraPartitions(String count) {
+    return 'সেভ করা বাটোয়ারা: $countটি।';
+  }
+
+  @override
+  String restorePartitions(String count) {
+    return 'বাটোয়ারা ফিরেছে: $countটি।';
+  }
+
+  @override
+  String get historyCreatePlot => 'এই হিসাব থেকে প্লট বানান';
 }

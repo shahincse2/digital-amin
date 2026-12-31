@@ -11,6 +11,8 @@ import '../../history/domain/entities/measurement_history.dart';
 import '../../history/presentation/providers/history_providers.dart';
 import '../../land_price/models/land_price_record.dart';
 import '../../land_price/providers/land_price_history_provider.dart';
+import '../../partition/models/partition_record.dart';
+import '../../partition/providers/partition_history_provider.dart';
 import '../../plot/domain/entities/plot.dart';
 import '../../plot/presentation/providers/plot_providers.dart';
 import '../data/backup_codec.dart';
@@ -25,6 +27,7 @@ final class BackupCreated extends BackupOutcome {
     required this.plots,
     required this.history,
     this.prices = 0,
+    this.partitions = 0,
     this.hasProfile = false,
     this.savedTo,
   });
@@ -34,6 +37,9 @@ final class BackupCreated extends BackupOutcome {
 
   /// ব্যাকআপে থাকা সেভ করা মূল্যের সংখ্যা।
   final int prices;
+
+  /// ব্যাকআপে থাকা সেভ করা বাটোয়ারার সংখ্যা।
+  final int partitions;
 
   /// আমিন প্রোফাইল ব্যাকআপে আছে কি না।
   final bool hasProfile;
@@ -62,6 +68,7 @@ final class RestoreDone extends RestoreOutcome {
     required this.history,
     required this.skipped,
     this.prices = 0,
+    this.partitions = 0,
     this.profileRestored = false,
   });
 
@@ -69,6 +76,7 @@ final class RestoreDone extends RestoreOutcome {
   final int history;
   final int skipped;
   final int prices;
+  final int partitions;
 
   /// আমিন প্রোফাইল ফিরেছে কি না (ফোনে আগে থেকে প্রোফাইল থাকলে সেটা বদলায় না)।
   final bool profileRestored;
@@ -104,6 +112,7 @@ class BackupActions {
       List<Plot> plots,
       List<MeasurementHistory> history,
       List<LandPriceRecord> prices,
+      List<PartitionRecord> partitions,
       AminProfile? profile,
     })?
   >
@@ -111,11 +120,13 @@ class BackupActions {
     final plots = await _ref.read(plotsProvider.future);
     final history = await _ref.read(historyProvider.future);
     final prices = _ref.read(landPriceHistoryProvider);
+    final partitions = _ref.read(partitionHistoryProvider);
     final profile = _ref.read(aminProfileProvider);
     final savedProfile = profile.isEmpty ? null : profile;
     if (plots.isEmpty &&
         history.isEmpty &&
         prices.isEmpty &&
+        partitions.isEmpty &&
         savedProfile == null) {
       return null;
     }
@@ -123,6 +134,7 @@ class BackupActions {
       plots: plots,
       history: history,
       prices: prices,
+      partitions: partitions,
       profile: savedProfile,
     );
   }
@@ -132,6 +144,7 @@ class BackupActions {
       List<Plot> plots,
       List<MeasurementHistory> history,
       List<LandPriceRecord> prices,
+      List<PartitionRecord> partitions,
       AminProfile? profile,
     })
     data,
@@ -140,6 +153,7 @@ class BackupActions {
     plots: data.plots,
     history: data.history,
     prices: data.prices,
+    partitions: data.partitions,
     aminProfile: data.profile,
     now: now,
   );
@@ -162,6 +176,7 @@ class BackupActions {
         plots: data.plots.length,
         history: data.history.length,
         prices: data.prices.length,
+        partitions: data.partitions.length,
         hasProfile: data.profile != null,
       );
     } on Exception catch (error, stack) {
@@ -184,6 +199,7 @@ class BackupActions {
         plots: data.plots.length,
         history: data.history.length,
         prices: data.prices.length,
+        partitions: data.partitions.length,
         hasProfile: data.profile != null,
         savedTo: path,
       );
@@ -249,6 +265,10 @@ class BackupActions {
       for (final item in data.prices) {
         await prices.add(item);
       }
+      final partitions = _ref.read(partitionHistoryProvider.notifier);
+      for (final item in data.partitions) {
+        await partitions.add(item);
+      }
       // ফোনে আগে থেকে আমিন প্রোফাইল থাকলে সেটা বদলাই না।
       final profile = data.aminProfile;
       final restoreProfile =
@@ -261,6 +281,7 @@ class BackupActions {
         history: data.history.length,
         skipped: data.skipped,
         prices: data.prices.length,
+        partitions: data.partitions.length,
         profileRestored: restoreProfile,
       );
     } on Exception catch (error, stack) {

@@ -2107,4 +2107,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String partitionQuadSideName(String from, String to) {
     return '$from-$to side';
   }
+
+  @override
+  String backupExtraPartitions(String count) {
+    return 'Saved partitions: $count.';
+  }
+
+  @override
+  String restorePartitions(String count) {
+    return 'Partitions restored: $count.';
+  }
+
+  @override
+  String get historyCreatePlot => 'Create a plot from this calculation';
 }

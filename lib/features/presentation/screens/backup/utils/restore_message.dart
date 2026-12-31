@@ -15,16 +15,19 @@ import '../providers/backup_providers.dart';
       :final plots,
       :final history,
       :final prices,
+      :final partitions,
       :final profileRestored,
       :final skipped,
     ) =>
-      plots + history + prices == 0 && !profileRestored
+      plots + history + prices + partitions == 0 && !profileRestored
           ? (l10n.restoreNothing, true)
           : (
               [
                 if (plots + history > 0)
                   l10n.restoreDone('$plots'.localized, '$history'.localized),
                 if (prices > 0) l10n.restorePrices('$prices'.localized),
+                if (partitions > 0)
+                  l10n.restorePartitions('$partitions'.localized),
                 if (profileRestored) l10n.restoreProfile,
                 if (skipped > 0) l10n.restoreSkipped('$skipped'.localized),
               ].join(' '),

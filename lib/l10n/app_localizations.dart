@@ -3701,6 +3701,24 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'{from}–{to} বাহু'**
   String partitionQuadSideName(String from, String to);
+
+  /// No description provided for @backupExtraPartitions.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেভ করা বাটোয়ারা: {count}টি।'**
+  String backupExtraPartitions(String count);
+
+  /// No description provided for @restorePartitions.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাটোয়ারা ফিরেছে: {count}টি।'**
+  String restorePartitions(String count);
+
+  /// No description provided for @historyCreatePlot.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই হিসাব থেকে প্লট বানান'**
+  String get historyCreatePlot;
 }
 
 class _AppLocalizationsDelegate

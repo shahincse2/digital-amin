@@ -5,6 +5,8 @@ import '../../history/data/history_json.dart';
 import '../../history/domain/entities/measurement_history.dart';
 import '../../land_price/data/land_price_json.dart';
 import '../../land_price/models/land_price_record.dart';
+import '../../partition/data/partition_json.dart';
+import '../../partition/models/partition_record.dart';
 import '../../plot/data/plot_json.dart';
 import '../../plot/domain/entities/plot.dart';
 
@@ -35,6 +37,7 @@ class BackupData {
     required this.plots,
     required this.history,
     this.prices = const [],
+    this.partitions = const [],
     this.aminProfile,
     this.skipped = 0,
   });
@@ -45,6 +48,9 @@ class BackupData {
   /// সেভ করা জমির মূল্যের হিসাব (পুরোনো ফাইলে থাকে না)।
   final List<LandPriceRecord> prices;
 
+  /// সেভ করা জমির বাটোয়ারা (পুরোনো ফাইলে থাকে না)।
+  final List<PartitionRecord> partitions;
+
   /// আমিনের তথ্য; ফাইলে না থাকলে `null`।
   final AminProfile? aminProfile;
 
@@ -52,7 +58,11 @@ class BackupData {
   final int skipped;
 
   bool get isEmpty =>
-      plots.isEmpty && history.isEmpty && prices.isEmpty && aminProfile == null;
+      plots.isEmpty &&
+      history.isEmpty &&
+      prices.isEmpty &&
+      partitions.isEmpty &&
+      aminProfile == null;
 }
 
 /// ব্যাকআপ ফাইলের ফরম্যাট: একটি খামে (envelope) অ্যাপের নাম, ফরম্যাটের সংস্করণ,
@@ -70,6 +80,7 @@ abstract final class BackupCodec {
     required List<MeasurementHistory> history,
     required DateTime now,
     List<LandPriceRecord> prices = const [],
+    List<PartitionRecord> partitions = const [],
     AminProfile? aminProfile,
   }) {
     final payload = <String, dynamic>{
@@ -77,6 +88,8 @@ abstract final class BackupCodec {
       'history': [for (final item in history) historyToJson(item)],
       if (prices.isNotEmpty)
         'prices': [for (final item in prices) landPriceToJson(item)],
+      if (partitions.isNotEmpty)
+        'partitions': [for (final item in partitions) partitionToJson(item)],
       if (aminProfile != null && !aminProfile.isEmpty)
         'aminProfile': aminProfile.toJson(),
     };
@@ -142,6 +155,9 @@ abstract final class BackupCodec {
     final prices = payload.containsKey('prices')
         ? read(payload['prices'], landPriceFromJson)
         : <LandPriceRecord>[];
+    final partitions = payload.containsKey('partitions')
+        ? read(payload['partitions'], partitionFromJson)
+        : <PartitionRecord>[];
     final profileJson = payload['aminProfile'];
     final profile = profileJson is Map<String, dynamic>
         ? AminProfile.fromJson(profileJson)
@@ -150,6 +166,7 @@ abstract final class BackupCodec {
       plots: plots,
       history: history,
       prices: prices,
+      partitions: partitions,
       aminProfile: profile == null || profile.isEmpty ? null : profile,
       skipped: skipped,
     );

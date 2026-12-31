@@ -70,6 +70,8 @@ String _createdMessage(AppLocalizations l10n, BackupCreated created) {
       l10n.backupSavedToDevice(savedTo, plots, history),
     if (created.prices > 0)
       l10n.backupExtraPrices('${created.prices}'.localized),
+    if (created.partitions > 0)
+      l10n.backupExtraPartitions('${created.partitions}'.localized),
     if (created.hasProfile) l10n.backupExtraProfile,
   ].join(' ');
 }

@@ -1408,5 +1408,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "backupExtraPartitions": "সেভ করা বাটোয়ারা: {count}টি।",
+  "@backupExtraPartitions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restorePartitions": "বাটোয়ারা ফিরেছে: {count}টি।",
+  "@restorePartitions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCreatePlot": "এই হিসাব থেকে প্লট বানান"
 }

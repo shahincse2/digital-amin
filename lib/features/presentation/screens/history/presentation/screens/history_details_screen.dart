@@ -11,10 +11,12 @@ import 'package:digital_amin/shared/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../calculator/services/calculation_mapper.dart';
 import '../../../calculator/utils/calculation_report_builder.dart';
 import '../../../calculator/utils/result_share_text.dart';
 import '../../../calculator/utils/share_input_lines.dart';
 import '../../../calculator/widgets/result_summary_card.dart';
+import '../../../plot/presentation/screens/new_plot_screen.dart';
 import '../../../plot/report/plot_report.dart';
 import '../../../plot/report/report_share.dart';
 import '../../domain/entities/measurement_history.dart';
@@ -75,6 +77,25 @@ class HistoryDetailsScreen extends ConsumerWidget {
       ),
       if (dag != null) ReportRow(l10n.infoDag, dag.localized),
     ];
+  }
+
+  /// এই হিসাবের মাপ নিয়ে নতুন প্লটের পাতা খোলে; সেভ হলে হিসাবটা প্লটের সঙ্গে যুক্ত হয়।
+  Future<void> _createPlot(BuildContext context, WidgetRef ref) {
+    final section = item.measurementSection;
+    if (section == null || section.isEmpty) return Future.value();
+    final draft = buildPlotDraft(
+      initial: null,
+      historyId: item.id,
+      method: item.method,
+      result: _breakdown(ref).result,
+      section: section,
+    );
+    return Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => NewPlotScreen(initialDraft: draft),
+      ),
+    );
   }
 
   Future<bool> _confirmDelete(BuildContext context) async {
@@ -179,6 +200,17 @@ class HistoryDetailsScreen extends ConsumerWidget {
                     const SizedBox(height: 6),
                     ResultSummaryCard(result: breakdown.result),
                     const SizedBox(height: 20),
+                    if (!item.isLinked && breakdown.hasParts) ...[
+                      FilledButton.icon(
+                        onPressed: () => unawaited(_createPlot(context, ref)),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(52),
+                        ),
+                        icon: const Icon(Icons.add_location_alt_outlined),
+                        label: Text(l10n.historyCreatePlot),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     OutlinedButton.icon(
                       onPressed: () => unawaited(_share(context, ref)),
                       style: OutlinedButton.styleFrom(

@@ -1404,5 +1404,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "backupExtraPartitions": "Saved partitions: {count}.",
+  "@backupExtraPartitions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "restorePartitions": "Partitions restored: {count}.",
+  "@restorePartitions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCreatePlot": "Create a plot from this calculation"
 }
